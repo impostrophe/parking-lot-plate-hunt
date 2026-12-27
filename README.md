@@ -1,0 +1,27 @@
+# Parking Lot Plate Hunt
+
+[**Open the game**](https://plate-trip-roadbook.impostrophe.chatgpt.site/) · [Try Québec](https://plate-trip-roadbook.impostrophe.chatgpt.site/?plate=QC) · [Plan the Monorail trio](https://plate-trip-roadbook.impostrophe.chatgpt.site/park-day?place=resorts&plan=1)
+
+Pick a passenger to call out the first plate. Tap the illustration when you see it. Two Floridas? Tap Florida again in **All**. You’ll have two sightings and one state. The fifty states are the main hunt. D.C. and Canada are bonuses.
+
+Use the place picker for the parks, water parks, Disney Springs and resorts. Pick a few things to do, reorder your day and tap as you go. Wait estimates come from [ThemeParks.wiki](https://themeparks.wiki/) when available. Check the official park app for current conditions.
+
+## Keep it on your phone
+
+Open the game link above in your regular browser. No account or download required. Give it a moment online the first time to save the artwork for offline play.
+
+- [iPhone, Safari](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/27/ios/27) — Share (sometimes inside the page menu) → Add to Home Screen → Open as Web App → Add.
+- [Android, Chrome](https://support.google.com/chrome/answer/9658361?hl=en&co=GENIE.Platform%3DAndroid) — ⋮ → Install and create shortcut → Install. Some versions show Add to Home screen.
+- [Mac, Safari](https://support.apple.com/en-us/104996) — Share → Add to Dock → Add.
+
+**Before switching browsers, installing or clearing site data**, choose **Save trip file** in the copy that has your trips. Open the new copy and check your list. If it’s empty, choose **Open trip file** and select the saved file. Keep that backup private. Trips live in the browser or installed copy and don’t sync across devices.
+
+## Run the download
+
+1. Get the [latest release](https://github.com/impostrophe/parking-lot-plate-hunt/releases/latest), download **Source code (zip)** and extract it.
+2. Open a terminal in the extracted folder with [Node.js](https://nodejs.org/) installed. Run `node serve.mjs`. No packages to install.
+3. Visit [http://127.0.0.1:4173/](http://127.0.0.1:4173/) on that computer. Press Ctrl+C in the terminal to stop the server.
+
+Use the same address every time. This local copy keeps its own save. The app needs a web server, so opening index.html directly won’t work. For your own HTTPS host, serve the files in `dist/` at the domain root using `routes.json`. Preserve the exact bytes and media types for offline installation. The bundled share links point to the public game.
+
+From [Disney Trip Field Notes](https://disneytripfieldnotes.com/). An independent fan project, unaffiliated with Disney. [Artwork and reference notes](https://plate-trip-roadbook.impostrophe.chatgpt.site/sources).

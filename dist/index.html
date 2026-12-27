@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f9ff">
+  <meta name="description" content="Hunt for all 50 U.S. states, plus bonus plates from Canada and Washington, D.C., in Disney parking lots.">
+  <meta property="og:title" content="Parking Lot Plate Hunt">
+  <meta property="og:description" content="How many states can you spot in a Disney parking lot?">
+  <meta property="og:image" content="https://plate-trip-roadbook.impostrophe.chatgpt.site/park-hunt.webp">
+  <title>Parking Lot Plate Hunt</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/app.webmanifest">
+  <link rel="apple-touch-icon" href="/app-icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="Plate Hunt">
+  <link rel="stylesheet" href="app.css?v=26">
+  <link rel="stylesheet" href="plates.css?v=10">
+  <script defer src="plates.js"></script>
+  <link rel="stylesheet" href="/places.css?v=26">
+  <script defer src="/parks.js"></script>
+  <script defer src="/resorts.js?v=26"></script>
+  <script defer src="/places.js?v=26"></script>
+  <script defer src="app.js?v=26"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap head-row">
+    <button class="brand" id="place" aria-label="Parking Lot Plate Hunt, switch parks" aria-haspopup="dialog"><img src="icon.svg" alt="" width="48" height="48"><span class="wordmark"><small>Parking Lot</small>Plate Hunt</span></button>
+    <nav aria-label="Trips"><button class="btn quiet" id="history"><i data-icon="book"></i>My trips</button><button class="btn primary" id="new"><i data-icon="plus"></i>New trip</button></nav>
+  </div></header>
+  <main class="wrap">
+    <div id="storage-warning" role="alert" hidden>This browser can’t save changes. Keep this tab open to keep tracking.</div>
+    <section class="hero" aria-labelledby="trip-name">
+      <img class="hero-art" alt="" src="park-hunt.webp" fetchpriority="high">
+      <div class="hero-copy">
+        <div class="eyebrow"><i data-icon="pin"></i><span id="trip-status">Disney parking lots</span></div>
+        <div class="title-line"><h1 id="trip-name">Today’s hunt</h1><button class="edit" id="edit" aria-label="Edit trip details"><i data-icon="pencil"></i></button></div>
+        <div class="trip-date"><i data-icon="calendar"></i><span id="trip-date"></span></div>
+        <div class="progress-line"><span><b id="total">0</b> of 50 states <span class="bonus-progress">· <b id="bonus-total">0</b> bonus</span></span><strong id="percent">0%</strong></div>
+        <progress id="progress" max="50" value="0" aria-label="U.S. states spotted"></progress>
+      </div>
+    </section>
+    <section class="collection" aria-label="Plates">
+      <div class="hunt-bar"><div class="controls"><div class="filters" role="group" aria-label="Filter plate collection">
+        <button aria-pressed="true" id="missing">To Spot <span class="count" id="missing-count">64</span></button>
+        <button aria-pressed="false" id="found">Spotted <span class="count" id="found-count">0</span></button>
+        <button aria-pressed="false" id="all">All <span class="count" id="all-count">64</span></button>
+      </div></div>
+      <div class="message-line"><p id="instruction">Tap a plate when you spot it.</p><div id="toast" class="toast" hidden><span id="notice"></span><button id="undo" hidden>Undo</button></div></div></div>
+      <div id="plates" class="plate-grid"></div>
+      <div id="empty" class="empty" hidden></div>
+      <button id="foreign-toggle" class="btn quiet foreign-toggle" type="button" aria-pressed="true">Hide foreign plates</button>
+    </section>
+  </main>
+  <div id="flight-layer" aria-hidden="true"></div>
+  <template id="app-tools">
+    <section class="app-tools" aria-label="App and trip files">
+      <button class="btn quiet install-action" type="button" aria-expanded="false" aria-controls="install-steps">Install app</button>
+      <ol class="install-help" id="install-steps" aria-label="Installation steps" hidden></ol>
+      <details><summary>Transfer trips</summary>
+        <p class="dialog-note">Save here, then open on your other device. Keep the file private. It includes every trip, with names, dates, plans, stamps and sightings.</p>
+        <div class="transfer-actions">
+          <button class="btn quiet export-trips" type="button">Save trip file</button>
+          <button class="btn quiet import-trips" type="button">Open trip file</button>
+        </div>
+        <input type="file" accept=".json,application/json" hidden>
+        <p class="dialog-note transfer-status" role="status"></p>
+        <div class="invite">
+          <span>Invite a friend</span>
+          <button class="btn quiet copy-game" type="button">Copy game link</button>
+        </div>
+        <p class="dialog-note copy-status" role="status"></p>
+        <textarea class="game-address" aria-label="Game link without trip data" rows="3" readonly hidden spellcheck="false">https://plate-trip-roadbook.impostrophe.chatgpt.site/</textarea>
+      </details>
+    </section>
+  </template>
+  <dialog id="quick-pick">
+    <div id="pick-art" aria-hidden="true"></div>
+    <div class="pick-options">
+      <button id="spot-again" aria-label="Spot again" autofocus>
+        <svg aria-hidden="true" viewBox="0 0 40 32"><path d="M17 8v20M8 17h18" stroke-width="5"/><path fill="currentColor" stroke="none" d="M31 0q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8M6 1q0 4 4 5-4 1-4 5-1-4-5-5 4-1 5-5"/></svg>
+        Spot again
+      </button>
+      <button id="send-back" aria-label="Return to To Spot for this trip">
+        <svg aria-hidden="true" viewBox="0 0 40 32"><path d="M14 5 5 14l9 9M7 14h17q10 0 10 9v3"/></svg>
+        To Spot
+      </button>
+    </div>
+    <button id="dismiss-pick" aria-label="Cancel"><i data-icon="x"></i></button>
+  </dialog>
+  <dialog id="sheet" aria-labelledby="sheet-title"><div class="dialog-head"><h2 id="sheet-title"></h2><button class="icon-btn" aria-label="Close" id="close"><i data-icon="x"></i></button></div><div id="sheet-content"></div></dialog>
+</body>
+</html>

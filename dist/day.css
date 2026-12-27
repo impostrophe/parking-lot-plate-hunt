@@ -1,0 +1,71 @@
+.resorts{--blue:#1654ab}
+.resorts .stamp .ticket-name{flex-direction:column;min-width:0;align-items:flex-start;justify-content:center;gap:3px;min-height:57px;line-height:1.15;padding-block:7px}
+.ticket-name small{display:block;color:#51688a;font-size:11px;line-height:1.08;font-weight:620}
+.resorts .land-choice{line-height:1.06;white-space:normal;overflow-wrap:anywhere;padding-block:4px}
+.resorts .illustration{background-size:405% 405%}
+.guideIntro,.resortNote{padding:10px 12px;background:#e1f4f5;border-radius:15px;margin-bottom:14px;color:#15545d;font-size:13px}
+.guideIntro{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px;min-height:46px}
+.guideIntro span{font-size:12px}
+.hotelLink{display:flex;align-items:center;gap:6px;font-size:14px;color:#105966}
+.hotelLink svg{width:18px;height:18px}
+.resortNote b{font:700 20px Georgia,serif}
+.resortNote p{line-height:1.38;margin:6px 0 3px}
+.resortNote div{display:flex;flex-wrap:wrap;gap:10px}
+.resortNote a{padding:6px 0;color:#135494;font-weight:720}
+.hotels .btn{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:6px 5px 10px}
+.hotels .thumb{width:100%;height:auto;aspect-ratio:2.35;overflow:hidden;border-radius:8px}
+.hotels .thumb .illustration{aspect-ratio:1.5;height:auto;margin-top:-10%}
+.building main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+.tray{display:flex;align-items:stretch;gap:5px;position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,610px);padding:7px;z-index:6;color:white;background:linear-gradient(105deg,#172a69 0%,#2740a5 100%);border-radius:20px;box-shadow:0 4px 20px #15275a55}
+.trayMain,.startDay{border-radius:14px;padding:7px 9px;font-size:15px;min-height:50px;line-height:1.17}
+.trayMain{display:flex;align-items:center;flex:1;color:white;text-align:left;gap:9px}
+.trayMain small,.nextOpen small{display:block;font-size:12px;font-weight:580;margin-bottom:3px}
+.trayMain small{color:#dbebff}
+.trayMain b{font-size:15px}
+.stack{display:flex;padding-left:1px}
+.stack:empty{display:none}
+.stack .thumb{width:34px;height:35px;border:2px solid white;border-radius:9px;background:white;transform:rotate(-6deg);box-shadow:0 2px 4px #0003}
+.stack .thumb+.thumb{margin-left:-24px;transform:rotate(4deg)}
+.stack .thumb:last-child{transform:rotate(9deg)}
+.startDay{color:#093959;background:#89f2d3;font-size:14px;max-width:40%;font-weight:780}
+.ordinal{position:absolute;right:6px;bottom:9px;width:28px;height:28px;border-radius:50%;background:#edf0ff;display:grid;place-items:center;color:#2747b5;font-size:17px;pointer-events:none;font-weight:800}
+.stamp.queued{background:#eaf0ff;box-shadow:0 0 0 3px #3d59d1,0 4px 10px #1631a222}
+.queued .ordinal{background:#3451cb;color:white;font-size:14px}
+.building .shelf #msg{bottom:calc(93px + env(safe-area-inset-bottom))}
+.building .shelf [data-act=plan]{background:#e1e7ff;border-radius:12px}
+.nextMini{display:flex;gap:6px;align-items:center;padding:6px 9px 6px 12px;border-radius:14px;background:#e6ebff;color:#183376;margin:3px 0 12px}
+.nextOpen{text-align:left;flex:1;overflow-wrap:anywhere;font-size:15px;min-height:44px}
+.nextOpen [hidden]{display:none}
+.nextOpen [data-now]:not([hidden]){color:#06645d;margin:4px 0 0}
+.finishStop{border-radius:11px;color:white;background:#00765e;padding:0 14px;min-height:42px;font-size:14px}
+.routeTop{display:flex;top:0;justify-content:space-between;background:var(--paper);padding:5px 0}
+.routeTop #undoBar{margin-left:6px}
+.routeTop .link{min-width:50px}
+.routeTop b{font-size:18px}
+.overview .shelf.routeTop{display:flex;position:sticky;top:0}
+#route{display:grid;gap:10px}
+.routeRow{position:relative;display:flex;background:white;box-shadow:0 2px 6px #32468319;border:1px solid #dce2f3;border-radius:15px;scroll-margin:70px 0 95px}
+.routeStop{display:flex;flex:1;align-items:center;gap:8px;font-size:15px;min-width:0;text-align:left;padding:10px 10px 10px 0;line-height:1.12}
+.routeStop small{display:block;margin-top:4px;color:#52678c;font-size:12px;font-weight:550}
+.routeStop .spanTime{color:#28449a;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums}
+.routeStop .slip{color:#a6322b;font-weight:750}
+.handle:focus-visible,.routeStop:focus-visible,.tray button:focus-visible{outline:3px solid #0b66d0;outline-offset:2px}
+.tray button:focus-visible{outline-color:white}
+.routeStop .chevron{font-size:20px;color:#52678c}
+.overview .shelf.routeTop>button{min-width:0}
+html:has(.building){scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.building .stamp{scroll-margin-bottom:8px}
+.handle{width:42px;flex:none;align-self:stretch;color:#4459a1;font-size:13px;touch-action:none;cursor:grab;border-radius:13px;min-height:66px;user-select:none;-webkit-touch-callout:none}
+.handle i{display:block;width:15px;height:12px;background:radial-gradient(circle,#6777a3 1.5px,transparent 1.7px) 0 0/5px 6px;margin:5px auto 0}
+.lifting{position:relative;z-index:5;box-shadow:0 5px 18px #162c7b44;outline:2px solid #405ada;opacity:.96;pointer-events:none}
+.dropHere{background:#e3f8f1;outline:2px dashed #008665}
+.orderHelp{font-size:13px;line-height:1.4;color:#526286;margin:6px 0 12px}
+.advice{position:relative;padding-right:32px}
+.advice .dismiss{position:absolute;top:0;right:0;width:32px;height:36px;min-height:0;font-size:22px;padding:0;margin:0;background:none;color:inherit}
+.advice p{margin:5px 0}
+.overview .day{display:flex;align-items:center;min-height:42px}
+.overview #timeline h2{margin:12px 0}
+.overview .tools{margin-bottom:16px}
+.tray button:active,.routeStop:active{transform:scale(.97)}
+@media(max-width:360px){.trayMain{padding-inline:6px;gap:5px}.trayMain small,.guideIntro span{font-size:11px}.trayMain b{font-size:14px}.routeStop{font-size:14px}.stack .thumb:not(:last-child){display:none}.stack .thumb:last-child{margin-left:0}.routeStop .thumb{width:38px;height:38px}}
+@media(max-height:470px){.building .filters,.building .shelf{position:static}.tray{bottom:3px;padding:4px}.trayMain,.startDay{min-height:38px}.trayMain small{display:none}}

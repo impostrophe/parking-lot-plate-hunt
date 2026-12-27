@@ -1,0 +1,13 @@
+.souvenir-plate {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 2;
+  overflow: visible;
+  filter: drop-shadow(0 1px 0 rgba(52, 45, 29, .22)) drop-shadow(0 3px 3px rgba(52, 45, 29, .09));
+}
+.reference-plate {
+  display:grid;align-items:center;width:100%;aspect-ratio:2/1;object-fit:fill;
+  border-radius:5% / 10%;box-shadow:0 1px 2px #13284942,0 3px 7px #17327717;
+}
+span.reference-plate {box-shadow:none}

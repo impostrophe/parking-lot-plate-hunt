@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Magic Kingdom · My stamps</title>
+<link rel="manifest" href="/app.webmanifest">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/park.css?v=26">
+<link rel="stylesheet" href="/day.css?v=26">
+<link rel="stylesheet" href="/places.css?v=26">
+<main>
+<header>
+ <div class="kicker">Walt Disney World</div>
+ <h1><button id="place" aria-haspopup="dialog" aria-label="Magic Kingdom, switch parks">Magic Kingdom</button></h1>
+ <a id="trip" href="/?trips=park" aria-label="My trips"></a>
+</header>
+<div id="warning" role="alert" hidden>Changes couldn’t be saved on this device.</div>
+<div id="body"></div>
+<footer>Counts and days cover all trips. Times are estimates.<br>
+<div id="references"></div>
+</footer>
+</main>
+<dialog id="sheet" aria-labelledby="heading"></dialog>
+<dialog id="pick" aria-labelledby="pick-name">
+ <div class="prize">
+ <div id="pick-art"></div>
+ <h2 id="pick-name"></h2>
+ <div id="pick-stats"></div>
+ <div class="actions">
+ <button id="again" autofocus><svg viewBox="0 0 24 24"><path d="M10 6v14M3 13h14M19 2v6m-3-3h6"/></svg>Do again</button>
+ <button id="back" aria-label="Return to To do for this trip"><svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6m-6-6h11q7 0 7 9"/></svg>To do</button>
+ </div>
+ <button class="link" id="less">Undo one visit</button>
+ <button id="cancel" aria-label="Cancel">×</button>
+ </div>
+</dialog>
+<div id="fx" aria-hidden="true"></div>
+<div id="undoBar" hidden><span id="msg" class="grow"></span><button id="undo">Undo</button></div>
+<script src="/parks.js"></script>
+<script src="/resorts.js?v=26"></script>
+<script src="/places.js?v=26"></script>
+<script src="/waits.js?v=26"></script>
+<script src="/day.js?v=26"></script>
+<script src="/park.js?v=26"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>
+</html>
