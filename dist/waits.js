@@ -280,6 +280,6 @@ window.ParkWaits=(()=>{
  document.addEventListener('visibilitychange',resume)
  for(const event of ['online','offline','pageshow'])window.addEventListener(event,resume)
  window.addEventListener('pagehide',()=>{clearTimeout(timer);controller?.abort()})
- poll()
- return {paint}
+ const ready=poll()
+ return {paint,ready,minutes:id=>current()&&navigator.onLine&&valid(entry.waits[id])?entry.waits[id]:null}
 })()

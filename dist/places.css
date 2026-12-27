@@ -29,3 +29,11 @@
 .destinations a[href$="place=resorts"] img{grid-row:span 2;width:100%;height:64px}
 .destinations a[href$="place=resorts"] span{align-self:end}
 .destinations a[href$="place=resorts"] small{align-self:start}
+.nearby-park,.stop-pick,.pick-next{display:flex;align-items:center;gap:10px;background:#eaf5ff;color:#163964;padding:10px 12px;border:0;border-radius:15px;margin:8px 0;width:100%;box-sizing:border-box;font:600 15px/1.3 system-ui;text-align:left}
+.nearby-park button,.pick-next{flex:none;justify-content:center;border:0;background:#124eab;color:white;border-radius:12px;padding:12px 10px;font:bold 14px system-ui;cursor:pointer}
+.nearby-park span,.stop-pick small,.pick-note{display:block;color:#395277;font:500 13px/1.4 system-ui}
+.nearby-park a{display:block;color:#104591;font-weight:800;padding:5px 0}
+.stop-pick>span:nth-child(2){flex:1}
+.stop-pick small{margin-top:3px}
+.stop-pick:active{background:#caefea}
+.suggested-stop .ticket{outline:4px solid #096fc6;outline-offset:2px}

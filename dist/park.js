@@ -363,6 +363,55 @@ function resetTypes(){
  type='park';land=0;currentGoal=undefined
 }
 function chooseLand(){
+ drawAreas()
+ $('sheet').querySelector('.top').after(Object.assign(document.createElement('button'),{
+  className:'pick-next',textContent:'✦ What fits next?'
+ }))
+ $('sheet').querySelector('.pick-next').dataset.act='suggest'
+}
+function suggestStops(){
+ const visits=stats(),plan=itinerary()
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts()
+ const t=Object.fromEntries(parts.map(x=>[x.type,x.value]))
+ const live=s.date===t.year+'-'+t.month+'-'+t.day
+ const now=live?+t.hour*60+Number(t.minute):s.start
+ const fixed=plan.filter(x=>x.pin!=null).sort((a,b)=>a.pin-b.pin)[0]
+ const room=fixed?fixed.pin-now-s.gap:Infinity
+ const later=new Set(s.later.map(x=>x.id))
+ const ranked=[]
+ for(const id of order){
+  if(!inArea(id)||collected(id)||later.has(id))continue
+  const item=catalog[id],planned=plan.find(x=>x.id===id)
+  const wait=live?window.ParkWaits?.minutes?.(id):null
+  const duration=Math.max(planned?.min??item.min,wait==null?0:wait+10)
+  if(planned?.pin!=null&&planned!==fixed)continue
+  if(planned!==fixed&&duration>room)continue
+  const goal=Object.values(goals).find(g=>g.ids.includes(id)&&progress(g)===g.ids.length-1)
+  const prior=visits.get(id)
+  const reasons=[]
+  let score=0
+  if(planned){
+   score+=planned===fixed&&room<=15?120:Math.max(15,48-planned.i*8)
+   reasons.push(planned.pin!=null?'Set for '+clock(planned.pin):'Plan #'+(planned.i+1))
+  }
+  if(goal){score+=36;reasons.push('Finish '+goal.name)}
+  if(wait!=null){score+=Math.max(-25,24-wait);reasons.push(wait+' min standby')}
+  if(!prior){score+=9;reasons.push('New to you')}
+  else reasons.push('Last visit '+prior.last)
+  if(duration<=15)score+=4
+  ranked.push({id,score,reasons})
+ }
+ const context=(land?lands[land]:destination.name)+' · '+(live?'Now '+clock(now):'Plan for '+s.date)
+ const note=fixed?label(fixed.id)+' at '+clock(fixed.pin)+(room<=0?' · Check your plan first.':' · '+room+' min before your buffer.'):'Estimates only. Allow time to walk.'
+ const picks=ranked.sort((a,b)=>b.score-a.score).slice(0,3).map(({id,reasons})=>
+  btn('reveal:'+id,thumb({id})+'<span><strong>'+esc(label(id))+'</strong><small>'+esc(reasons.join(' · '))+'</small></span>›','stop-pick')
+ ).join('')
+ modal('What fits next?', '<p class="pick-note">'+esc(context)+'<br>'+esc(note)+'</p>'+
+  (picks||'<p>No matching stops. Try another area or check your plan.</p>')+
+  '<p class="pick-note">Tap a pick to find its stamp. Check hours and access before heading over.</p>'+
+  btn('lands','Change area','pick-next')+(land?btn('land:'+land,'Browse '+esc(lands[land]),'pick-next'):''))
+}
+function drawAreas(){
  if(isResort()){
   const choices=lands.map((name,i)=>btn('land:'+i,(i?thumb({id:destination.hotels[name].key+'visit'}):'')+name+(i?'<small>'+Object.keys(catalog).filter(id=>stopPlace(id)===name&&collected(id)).length+' of 4</small>':'')+(i===land?' ✓':''),'btn'+(i===land?' main':'')))
   modal('Choose a resort','<div class="area-picker hotels">'+choices.join('')+'</div>')
@@ -706,6 +755,16 @@ document.addEventListener('click',e=>{
  case 'type':type=id;currentGoal=undefined;redraw(b);break
  case 'switch':case 'status':statusFilter=id;redraw(b);break
  case 'lands':chooseLand();break
+ case 'suggest':suggestStops();break
+ case 'reveal':{
+  type='park';currentGoal=undefined;statusFilter='all'
+  redraw()
+  const card=ticketFor(id)
+  card?.scrollIntoView({block:'center'})
+  card?.focus({preventScroll:true})
+  card?.closest('.stamp')?.classList.add('suggested-stop')
+  break
+ }
  case 'land':land=+id;currentGoal=undefined;redraw();window.scrollTo(0,0);break
  case 'clearFilters':resetTypes();redraw();break
  case 'plan':if(planning)showDay();else{planning=true;render();pop(document.querySelector('.trayMain'));sound('bling')}break
@@ -760,3 +819,16 @@ const day=()=>form(isResort()?'Resort day':'Park day','<label>Date<input type="d
    ' · '+clock(minutes(v.start))+' · '+v.gap+' min between stops'
 })
 render()
+if(/^#around=\d+$/.test(location.hash)){
+ const area=Number(location.hash.slice(8))
+ if(lands[area]){
+  land=area
+  render()
+  modal('What fits next?', '<p class="pick-note" id="matching" role="status">Checking your day and wait times…</p>')
+  const matching=$('matching')
+  Promise.race([window.ParkWaits?.ready,new Promise(resolve=>setTimeout(resolve,850))]).then(()=>{
+   if(matching.isConnected&&$('sheet').open)suggestStops()
+  })
+ }
+ history.replaceState(history.state,'',location.pathname+location.search)
+}

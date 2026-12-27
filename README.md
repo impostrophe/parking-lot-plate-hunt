@@ -6,6 +6,12 @@ Pick a passenger to call out the first plate. Tap the illustration when you see 
 
 Use the place picker for the parks, water parks, Disney Springs and resorts. Pick a few things to do, reorder your day and tap as you go. Wait estimates come from [ThemeParks.wiki](https://themeparks.wiki/) when available. Check the official park app for current conditions.
 
+## Find something nearby
+
+Tap the title and choose **Find my park**. Confirm the suggested park or area to see up to three picks. This optional location check uses landmarks in the four theme parks and two water parks. The app discards your coordinates after matching.
+
+You can also choose a land, area or resort yourself and tap **What fits next?** Picks consider your plan, badges, visit history and recent standby estimates when available. Tap a pick to find its stamp. You decide when to mark it done.
+
 ## Keep it on your phone
 
 Open the game link above in your regular browser. No account or download required. Give it a moment online the first time to save the artwork for offline play.
