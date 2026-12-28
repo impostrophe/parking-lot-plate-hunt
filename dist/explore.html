@@ -804,6 +804,26 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
  #field .fd-samples button[aria-pressed=true] svg,#field .fd-sample-picks button[aria-pressed=true] span{animation:sample-pop .34s ease-out}
  @keyframes sample-pop{30%{transform:translateY(-5px) rotate(-7deg) scale(1.06)}65%{transform:translateY(-2px) rotate(3deg)}}
 }
+
+#field .fd-photo-row{border-radius:16px;padding:12px;margin:10px 0;border:1px solid #ecd6c3;background:#fffaf5}
+#field .fd-photo-row[data-ready=true]{background:#fff;border-color:#cfdaf1}
+#field .fd-photo-row>.fd-line:first-child{align-items:center;justify-content:flex-start;overflow-wrap:anywhere}
+#field .fd-photo-row>.fd-line:first-child>span:last-child{min-width:0}
+#field .fd-photo-row>.fd-line:first-child img,#field .fd-noimage{flex:none;width:74px;height:74px;object-fit:contain;border-radius:12px;background:#1e2e4a}
+#field .fd-noimage{display:grid;place-items:center;color:white;font-size:22px}
+#field .fd-photo-row strong{display:block;font-size:13px;color:#924602;line-height:1.45}
+#field .fd-photo-row[data-ready=true] strong{color:#037256}
+#field .fd-photo-row small{display:block;margin:0;font-size:12px;line-height:1.5}
+#field .fd-photo-row .fd-link,#field #photo-results>.fd-line .fd-link{font-size:14px;min-height:42px}
+#field #batch-edit input{min-width:0}
+#field .fd-batch-check{display:flex;align-items:flex-start;gap:10px;line-height:1.4;font-size:15px}
+#field #batch-confirm{flex:none;width:22px;height:22px;margin:0}
+#field #lens-bulk{font-size:14px;min-height:42px}
+#field #pin-bulk [hidden],#field #lens-bulk[hidden]{display:none}
+#field #photo-status:not(:empty){font-weight:750;background:#e6efff;color:#154692;padding:12px;border-radius:13px}
+
+#field #photo-status:not(:empty){display:flex;flex-wrap:wrap;gap:5px;justify-content:space-between;align-items:center}
+#field #photo-status .fd-link{font-size:13px}
 </style>
   
   
@@ -2366,7 +2386,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v42'
+const offlineVersion='v43'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -2536,7 +2556,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.16 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.17 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -2693,6 +2713,7 @@ async function openPins(destination=''){
    req.onerror=()=>reject(req.error)
   })
   const records=await transact('readonly',s=>s.getAll())
+  referenceCache=new WeakMap();cacheSize=0
   pins.clear()
   for(const p of [...basePins,...records.sort(boardOrder)])pins.set(p.id,currentLabel(p))
   if(panel.open&&screen==='pins'){
@@ -2823,11 +2844,276 @@ function files(){
  <p>Your pin file holds your personal records and photos. Opening a file adds new records and leaves existing ones alone. Keep the file private.</p>
  ${btn('export','Save pin file','fd-main')}<label>Open pin file<input id="pin-open" type="file" accept=".json"></label>
  ${btn('inspections','Inspections & private backup ›','fd-link')}
+ ${btn('bulkPhotos','Link multiple photos ›','fd-alt')}
  <h3>Spreadsheet import</h3><p>Use a CSV you have permission to import. Name is required. Optional columns include set, year, count, variant, case, wish, trade and notes. A blank count adds a design to find. Duplicate records are skipped.</p>
  ${btn('template','Download example CSV','fd-alt')}
  <label>Choose CSV<input id="csv-file" type="file" accept=".csv,text/csv"></label><div id="fd-preview" role="status"></div>`)
  $('pin-open').onchange=e=>importPins(e.target.files[0])
  $('csv-file').onchange=e=>previewPins(e.target.files[0])
+}
+// Assign local photos only after review. A filename hint is never evidence
+// of ownership or authenticity. Match one unambiguous identity or leave blank.
+function batchNames(){
+ const labels=new Map()
+ for(const p of pins.values()){
+  const keys=[p.id,p.name,galleryName(p),p.year+' '+p.name,p.set+' '+p.name,...(previousNames.get(p.id)||[])]
+  for(const value of keys){
+   const key=norm(value)
+   if(!key)continue
+   if(!labels.has(key))labels.set(key,p.id)
+   else if(labels.get(key)!==p.id)labels.set(key,null)
+  }
+ }
+ return labels
+}
+function batchMap(source){
+ const [head,...rows]=csvRows(source)
+ if(!head||head.length!==2||norm(head[0])!=='file'||norm(head[1])!=='id'||!rows.length||rows.length>100000)throw Error()
+ const links=new Map()
+ for(const r of rows){
+  const [file,id]=r
+  if(r.length!==2||!file||file.length>240||/[\\/\x00-\x1f]/.test(file)||!id||id.length>160||links.has(norm(file)))throw Error()
+  links.set(norm(file),id)
+ }
+ return links
+}
+function batchAssignments(entries,labels,links){
+ const names=new Set(),dupes=new Set()
+ for(const row of entries){
+  const file=norm(row.name)
+  if(names.has(file))dupes.add(file)
+  names.add(file)
+ }
+ for(const row of entries){
+  const file=norm(row.name)
+  const stem=file.replace(/\.[^.]*$/,'')
+  const id=links?links.get(file):labels.get(stem)
+  row.reason=dupes.has(file)?'Repeated filename':links&&!id?'Missing from list':id===null?'More than one design':id&&!pins.has(id)?'Unknown ID':id?'':'Choose a design'
+  row.id=row.reason?'':id
+  row.omit=false
+ }
+}
+function assessAssignments(rows){
+ const used=new Set(),dupes=new Set()
+ for(const row of rows)if(!row.omit&&row.photo&&row.id){
+  if(used.has(row.id))dupes.add(row.id)
+  used.add(row.id)
+ }
+ for(const row of rows){
+  const pin=pins.get(row.id)
+  row.hold=row.omit?'Skipped':row.error||(!pin?row.reason||'Choose a design':
+   pin.photo?'Already has a photo':dupes.has(pin.id)?'Design used twice':'')
+ }
+ return rows.filter(r=>!r.hold)
+}
+// Re-read on the same IDB transaction to preserve a count or photo edited
+// while the review was open. A failed transaction changes no in-memory row.
+async function storeAssignments(ready){
+ const changed=[]
+ await transact('readwrite',store=>{
+  for(const {id,photo,features} of ready){
+   const get=store.get(id)
+   get.onsuccess=()=>{
+    const saved=get.result||baseById.get(id)
+    if(!saved||saved.photo)return
+    const p={...saved,count:saved.count??0,photo}
+    store.put(p)
+    changed.push({p,features})
+   }
+  }
+ })
+ for(const {p,features} of changed){
+  const pin=currentLabel(p)
+  pins.set(p.id,pin)
+  rememberReference(pin,features)
+ }
+ return changed.length
+}
+function bulkPhotos(){
+ show('pins',`<div class="fd-line">${galleryBack()}${btn('files','Files ›','fd-link')}</div>
+ <h2>Link photos</h2>
+ <div id="pin-bulk"><div id="batch-intro">
+ <p>Pick up to 200 photos, one pin per picture. Name files by design ID or unique pin name for automatic matches.</p>
+ <details class="fd-origin"><summary>Use a filename list (CSV)</summary>
+ <p>Keep the camera filenames and list each one beside its design ID. Choose the list before selecting your photos. IDs are in the open index download and your private pin backup.</p>
+ <button type="button" id="photo-sample" class="fd-alt">Download example CSV</button>
+ <label>Optional list<input type="file" id="photo-list" accept=".csv,text/csv"></label></details>
+ <div id="photo-list-state"></div>
+ <label class="fd-pick" id="choose-many">Choose photos<input type="file" id="photo-pick" accept="image/jpeg,image/webp,image/png,image/heic,image/heif" multiple></label>
+ <small>Saved photos stay on this device and appear in Lens and private backups. Counts and existing pictures stay as they are.</small></div>
+ <p id="photo-status" role="status"></p><div id="photo-results"></div>
+ </div>`)
+ const root=$('pin-bulk'),output=$('photo-results'),status=$('photo-status'),picker=$('photo-pick'),list=$('photo-list')
+ const badge=$('photo-list-state')
+ let rows=[],revision=0,mapping=null,filter=false,limit=20,saving=false
+ const active=id=>id===revision&&root.isConnected&&panel.open
+ function reset(){
+  rows=[];filter=false;limit=20
+  $('batch-intro').hidden=false
+  output.replaceChildren();status.textContent=''
+  picker.value=''
+  return ++revision
+ }
+ $('photo-sample').onclick=()=>{
+  const a=document.createElement('a')
+  const ids=[...openEntries.keys()].slice(0,3)
+  const text=['file,id',...ids.map((id,i)=>'Photo-'+(i+1)+'.jpg,'+id)].join('\r\n')
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}))
+  a.download='photo-list.csv';a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ function clearList(message=''){
+  reset();mapping=null;picker.disabled=false;list.value=''
+  badge.textContent=message
+ }
+ list.onchange=async()=>{
+  if(saving||!list.files[0])return
+  const file=list.files[0],id=reset()
+  picker.disabled=true;mapping=null;badge.textContent='Checking list…'
+  try{
+   if(!file.size||file.size>12*1024*1024)throw Error()
+   const table=batchMap(await file.text())
+   if(!active(id))return
+   mapping=table;picker.disabled=false
+   badge.innerHTML=`<div class="fd-line"><small>${mapping.size.toLocaleString()} filenames in list</small><button type="button" id="photo-clear" class="fd-link">Remove list</button></div>`
+   $('photo-clear').onclick=()=>{if(!saving)clearList()}
+  }catch{if(active(id))clearList('List not loaded. Use file,id columns with one row per filename.')}
+ }
+ picker.onchange=async()=>{
+  const files=Array.from(picker.files||[])
+  if(!files.length||saving)return
+  const id=reset()
+  if(files.length>200){status.textContent='Choose up to 200 photos per batch.';return}
+  const staged=files.map(({name})=>({name}))
+  batchAssignments(staged,batchNames(),mapping)
+  const seen=new Set([...pins.values()].map(p=>p.photo).filter(Boolean))
+  for(const [i,file] of files.entries()){
+   if(!active(id))return
+   status.textContent='Preparing '+(i+1)+' of '+files.length+'…'
+   const row=staged[i]
+   if(!file.size||file.size>24*1024*1024||!/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type)){
+    row.error='Choose a supported photo up to 24 MB';continue
+   }
+   try{
+    const image=await pinImage(file)
+    if(!active(id))return
+    if(Math.min(image.width,image.height)<48){row.error='Too small';continue}
+    const c=boardPhoto(image,460)
+    const photo=c.toDataURL('image/jpeg',.87)
+    if(seen.has(photo))row.error='Repeated photo'
+    else{
+     const features=pinFeatures(await decodeReference(photo))
+     if(features.flat)row.error='Too little detail'
+     else{row.photo=photo;row.features=features;seen.add(photo)}
+    }
+   }catch{row.error='Couldn’t read this photo'}
+  }
+  if(!active(id))return
+  rows=staged
+  $('batch-intro').hidden=true
+  review()
+  panel.scrollTop=0
+ }
+ function review(){
+  const ready=assessAssignments(rows)
+  const held=rows.length-ready.length
+  if(!held)filter=false
+  const choices=rows.filter(r=>!filter||r.hold)
+  status.textContent=ready.length+' ready · '+held+' left out'
+  if(ready.length&&choices.length>5){
+   const jump=document.createElement('button')
+   jump.type='button';jump.className='fd-link';jump.textContent='Save options ↓'
+   jump.onclick=()=>$('batch-confirm')?.scrollIntoView({block:'center'})
+   status.append(jump)
+  }
+  output.innerHTML=`<div class="fd-line"><button id="photo-held" class="fd-link" type="button" ${held?'':'hidden'}>${filter?'Show all':'Check skipped · '+held}</button>
+  <button id="photo-reset" class="fd-link" type="button">Clear batch</button></div>
+  <div id="batch-rows">${choices.slice(0,limit).map(row=>{
+   const pin=pins.get(row.id),i=rows.indexOf(row)
+   const title=pin?galleryName(pin):'No design linked'
+   return `<div class="fd-photo-row" data-photo="${i}" data-ready="${!row.hold}">
+    <div class="fd-line">
+    ${row.photo?`<img alt="" src="${row.photo}">`:'<span class="fd-noimage" aria-hidden="true">×</span>'}
+    <span><small>${esc(row.name)}</small><b>${esc(title)}</b>
+    ${pin?`<small>${esc(pin.year)} · ${esc(gallerySet(pin))}</small>`:''}
+    <strong>${esc(row.hold||'✓ Ready')}</strong></span></div>
+    ${row.photo?`<div class="fd-line">
+     <button class="fd-link" type="button" data-batch="edit">${pin?'Change design':'Find design'}</button>
+     <button class="fd-link" type="button" data-batch="omit">${row.omit?'Include':'Skip'}</button></div>`:''}
+   </div>`
+  }).join('')}</div>
+  ${choices.length>limit?`<button type="button" class="fd-alt" id="batch-more">Show more · ${choices.length-limit} left</button>`:''}
+  ${ready.length?`<small>${choices.length>limit?'All ready matches will be included, even those below Show more. ':''}Your counts and existing photos stay as they are.</small><label class="fd-batch-check"><input type="checkbox" autocomplete="off" id="batch-confirm"> I’ve checked the matches and have permission to keep these pictures for private comparison.</label>
+   <button id="batch-store" class="fd-main" type="button" disabled>Save ${ready.length} linked photo${ready.length===1?'':'s'}</button>`:''}
+  <small id="batch-note" role="status"></small>`
+  $('photo-held').onclick=()=>{filter=!filter;limit=20;review()}
+  $('photo-reset').onclick=()=>{reset();panel.scrollTop=0;picker.focus()}
+  if($('batch-more'))$('batch-more').onclick=()=>{limit+=20;review()}
+  for(const box of output.querySelectorAll('[data-photo]')){
+   const item=rows[Number(box.dataset.photo)]
+   const omit=box.querySelector('[data-batch=omit]')
+   if(!omit)continue
+   omit.onclick=()=>{item.omit=!item.omit;review()}
+   box.querySelector('[data-batch=edit]').onclick=()=>edit(box,item)
+  }
+  const confirm=$('batch-confirm'),save=$('batch-store')
+  if(confirm){
+   confirm.checked=false
+   confirm.onchange=()=>{save.disabled=!confirm.checked}
+   save.onclick=async()=>{
+    if(!confirm.checked||saving||!ready.length)return
+    saving=true;picker.disabled=list.disabled=true
+    output.querySelectorAll('button,input').forEach(el=>el.disabled=true)
+    status.textContent='Saving linked photos…'
+    const id=revision
+    try{
+     const n=await storeAssignments(ready)
+     undoPin=null
+     if(!active(id))return
+     const missed=rows.length-n
+     reset()
+     panel.scrollTop=0
+     status.textContent=n+' photo'+(n===1?'':'s')+' saved · '+missed+' skipped. Pin counts unchanged.'
+     output.innerHTML=btn('lens','Try Lens','fd-main')+btn('shelf','See gallery','fd-alt')
+     if(n)fx(true,'full')
+    }catch{
+     if(!active(id))return
+     review()
+     $('batch-note').textContent='No photos saved. Check available storage and try a smaller batch.'
+    }finally{
+     saving=false;picker.disabled=list.disabled=false
+    }
+   }
+  }
+ }
+ function edit(box,item){
+  output.querySelector('#batch-edit')?.remove()
+  const editor=document.createElement('div')
+  editor.id='batch-edit'
+  editor.innerHTML='<div class="fd-line"><input type="search" aria-label="Search for a design" placeholder="Name, year or set"><button type="button" class="fd-link">Close</button></div><div id="batch-options"></div>'
+  box.append(editor)
+  const field=editor.querySelector('input'),choices=editor.lastElementChild
+  editor.querySelector('button').onclick=()=>editor.remove()
+  field.oninput=()=>{
+   const words=pinTokens(field.value).split(' ').filter(Boolean)
+   choices.replaceChildren()
+   if(!words.length)return
+   const found=pinNameResults(words).slice(0,10)
+   if(!found.length){choices.textContent='No matches. Try a shorter name.';return}
+   for(const {p} of found){
+    const button=document.createElement('button')
+    button.type='button';button.className='fd-pick-row'
+    button.innerHTML=token(p)+'<span>'+esc(p.name)+'<small>'+esc(p.year)+' · '+esc(p.set)+(p.photo?' · Has a photo':'')+'</small></span>'
+    button.disabled=!!p.photo
+    button.onclick=()=>{
+     item.id=p.id;item.omit=false;item.reason=''
+     review()
+    }
+    choices.append(button)
+   }
+  }
+  field.focus()
+ }
 }
 function csvRows(text){
  const rows=[]
@@ -4518,7 +4804,7 @@ function pinAngle(a,b){
  return {d:best/432,angle:(shift>18?36-shift:-shift)*10}
 }
 const photoWeights=Float32Array.from({length:196},(_,i)=>1/(1+((i%14-6.5)**2+(Math.floor(i/14)-6.5)**2)/14))
-function pinDistance(a,b){
+function pinDistance(a,b,limit=Infinity){
  let sum=0,w=0
  for(let k=0;k<196;k++){
   const i=4*k,weight=photoWeights[k]
@@ -4528,37 +4814,66 @@ function pinDistance(a,b){
  const raw=sum/(3*w)
  const shape=profileDistance(a.profile,b.profile)
  const combined=.06*raw+.28*shape
+ if(combined>=limit)return Infinity
  if(combined>50)return combined+25
  return combined+.45*pinAngle(a.profile,b.profile).d
 }
-// Reuse a saved reference during this page visit. Keys are gallery objects
-// so edits invalidate their features. Never cache a query or comparison photo.
+// Keep only features for explicitly saved gallery photos. A bounded prefix
+// stays warm on repeated passes, even in a gallery larger than the cache.
+// Never persist query photos, comparison images or feature vectors.
 let referenceCache=new WeakMap(),cacheSize=0
-async function referenceFeatures(p){
+async function decodeReference(uri){
+ if(typeof createImageBitmap==='function'&&typeof Uint8Array.fromBase64==='function'&&
+   uri.startsWith('data:image/jpeg;base64,')){
+  try{
+   const bytes=Uint8Array.fromBase64(uri.slice(uri.indexOf(',')+1))
+   const image=await createImageBitmap(new Blob([bytes],{type:'image/jpeg'}))
+   try{return boardPhoto(image,440)}finally{image.close()}
+  }catch{}
+ }
+ return photoCanvas(uri)
+}
+function rememberReference(p,features){
+ if(features&&cacheSize<1500){
+  referenceCache.set(p,{features,photo:p.photo})
+  cacheSize++
+ }
+}
+async function referenceFeatures(p,stillHere){
  const saved=referenceCache.get(p)
  if(saved&&saved.photo===p.photo)return saved.features
- const features=pinFeatures(await photoCanvas(p.photo))
- if(cacheSize>=1500){referenceCache=new WeakMap();cacheSize=0}
- referenceCache.set(p,{features,photo:p.photo});cacheSize++
+ const canvas=await decodeReference(p.photo)
+ if(!stillHere())return null
+ const features=pinFeatures(canvas)
+ rememberReference(p,features)
  return features
 }
 async function photoRanks(features,refs,stillHere,progress){
  const best=features.map(()=>[])
- for(const [i,p] of refs.entries()){
+ let last=performance.now()
+ for(let start=0;start<refs.length;start+=4){
   if(!stillHere())return null
-  if(i%20===0){
-   progress(i)
-   if(i)await new Promise(resolve=>setTimeout(resolve,0))
+  if(!start||performance.now()-last>=36){
+   progress(start)
+   if(start)await new Promise(resolve=>setTimeout(resolve,0))
+   if(!stillHere())return null
+   last=performance.now()
   }
-  let g
-  try{g=await referenceFeatures(p)}catch{continue}
-  if(g.flat)continue
-  for(const [k,f] of features.entries()){
-   if(!f||f.flat)continue
-   const d=pinDistance(f,g),list=best[k]
-   if(list.length===3&&list[2].d<=d)continue
-   list.push({p,d});list.sort((a,b)=>a.d-b.d)
-   if(list.length>3)list.pop()
+  const slice=refs.slice(start,start+4)
+  const frames=await Promise.all(slice.map(p=>referenceFeatures(p,stillHere).catch(()=>null)))
+  if(!stillHere())return null
+  // Rank in gallery order regardless of image decode order. Only skip the
+  // expensive angle search when its lower bound already loses to third.
+  for(const [i,g] of frames.entries()){
+   if(!g||g.flat)continue
+   for(const [k,f] of features.entries()){
+    if(!f||f.flat)continue
+    const list=best[k],limit=list.length===3?list[2].d:Infinity
+    const d=pinDistance(f,g,limit)
+    if(d>=limit)continue
+    list.push({p:slice[i],d});list.sort((a,b)=>a.d-b.d)
+    if(list.length>3)list.pop()
+   }
   }
  }
  return stillHere()?best:null
@@ -4927,6 +5242,7 @@ function lensView(startPin=null,resume=null,reference=null){
  <p>Fill the frame with one pin in even light. Photos stay on your device and disappear when you leave unless you save one.</p>
  ${reference?`<aside id="lens-reuse"><div class="fd-line"><img src="${reference.images[1]}" alt=""><span>Reference · ${esc(reference.entry.title)}</span>${btn('lens','Clear','fd-link')}</div><small>Take a new front photo to start. Recheck the origin before marking it verified.</small></aside>`:''}
  ${lensPicker('lens-front','Photograph or choose a pin')}
+ <button class="fd-link" type="button" data-f="bulkPhotos" id="lens-bulk"${resume||reference?' hidden':''}>Link multiple gallery photos ›</button>
  <div id="lens-note" role="status"></div>
  <div id="lens-work" hidden>
  <div id="lens-options"></div>
@@ -5156,6 +5472,7 @@ function lensView(startPin=null,resume=null,reference=null){
  }
  async function match(canvas,job){
   closeSearch()
+  $('lens-bulk').hidden=true
   work.hidden=false;fill(0,canvas)
   compare(null,null);optionsBox.replaceChildren();$('lens-none').hidden=true
   const f=pinFeatures(canvas)
@@ -5423,6 +5740,7 @@ function action(key){
   case 'pinRewind':case 'undoPin':if(undoPin)savePin(undoPin).then(ok=>{if(ok){undoPin=null;if($('pin-grid'))pinShelf(true);fx(false,'back')}});break
   case 'deletePin':if(confirm('Delete this pin, photo and count?'))savePin(selectedPin,true).then(ok=>{if(ok){undoPin=null;pinShelf()}});break
   case 'files':files();break
+  case 'bulkPhotos':bulkPhotos();break
   case 'clearPins':clearPins();break
   case 'manage':editMode=!editMode;undoPin=null;pinShelf(true);break
   case 'template':{
@@ -5474,7 +5792,7 @@ panel.onchange=e=>{
   catch{alert('Couldn’t save sound settings.')}
  }
 }
-panel.addEventListener('close',()=>{if(!panel.open){if($('lens-work')||$('inspection-view')||$('journal-body')||$('board-form')||$('board-stage'))panel.replaceChildren();screen=''}})
+panel.addEventListener('close',()=>{if(!panel.open){if($('lens-work')||$('inspection-view')||$('journal-body')||$('pin-bulk')||$('board-form')||$('board-stage'))panel.replaceChildren();screen=''}})
 updateDock()
 window.addEventListener('hashchange',()=>{
  if(location.pathname!=='/explore')return
