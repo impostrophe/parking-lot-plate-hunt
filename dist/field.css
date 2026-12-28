@@ -311,3 +311,13 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field #lens-reuse small{margin:7px 0 0}
 #field #lens-reuse img{width:54px;height:54px;object-fit:contain;border-radius:9px;background:#152450}
 #field #journal-parts:empty{display:none}
+
+#field .fd-study-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#field .fd-study-views span{display:grid;gap:4px;text-align:center;color:#364971;font-size:13px;font-weight:750}
+#field .fd-study-views img{width:100%;aspect-ratio:1;object-fit:contain;background:#162441;border-radius:12px}
+#field #study fieldset{margin:15px 0;padding:6px 10px;border:1px solid #b5cef6;border-radius:14px;min-width:0;background:#f2f8ff}
+#field #study legend{font-size:14px;font-weight:800;color:#193d89}
+#field #study label{display:flex;align-items:flex-start;gap:9px;margin:0;padding:11px 0;font-size:15px;line-height:1.35}
+#field #study input{flex:none;width:21px;height:21px;margin:0;accent-color:#2549cd}
+#field #study-status{overflow-wrap:anywhere}
+#field #study [hidden]{display:none}

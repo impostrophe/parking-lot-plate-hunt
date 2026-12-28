@@ -136,7 +136,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.12 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.13 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -2269,6 +2269,106 @@ async function inspectionsView(design='',message=''){
  }catch{body.textContent=journalErr}
 }
 const reviewDate=e=>new Date(e.created).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+// Only the three left-hand shots can enter a research proposal. Never read
+// notes, reference images or collection IDs. Re-encode even imported photos.
+function studyJpeg(canvas){
+ // Canvas exports may attach color profiles. Work only on the new sRGB
+ // encoder output and remove optional header segments before hashing.
+ const uri=canvas.toDataURL('image/jpeg',.9)
+ if(!uri.startsWith('data:image/jpeg;base64,'))throw Error('jpeg')
+ const raw=atob(uri.split(',')[1])
+ if(raw.slice(0,2)!=='\xff\xd8')throw Error('jpeg')
+ let offset=2,out=raw.slice(0,2)
+ while(offset+4<raw.length&&raw.charCodeAt(offset)===255){
+  const tag=raw.charCodeAt(offset+1)
+  if(tag===218)return btoa(out+raw.slice(offset))
+  const length=raw.charCodeAt(offset+2)*256+raw.charCodeAt(offset+3)
+  if(length<2||offset+2+length>raw.length)throw Error('jpeg')
+  if((tag<224||tag>239)&&tag!==254)out+=raw.slice(offset,offset+2+length)
+  offset+=2+length
+ }
+ throw Error('jpeg')
+}
+function studyCopy(images){
+ const own=[images[0],images[2],images[4]]
+ if(!own.every(Boolean))return
+ const container=$('study')
+ const labels=['Front','Back','Edge']
+ container.innerHTML=`<details class="fd-origin"><summary>Prepare a research copy</summary>
+  <p>Review your three photos. Only these pictures, your choices, file checksums and a new tracking code go in the file.</p>
+  <div class="fd-study-views">${own.map((img,i)=>`<span><img src="${img}" alt="Your ${labels[i].toLowerCase()} view">${labels[i]}</span>`).join('')}</div>
+  <small>Leave out faces, names and personal details. Notes, reference pictures, location tags and collection info stay out.</small>
+  <fieldset><legend>What would you consider?</legend>
+    <label><input type="checkbox" id="study-evaluation" autocomplete="off"> Testing an existing model</label>
+    <label><input type="checkbox" id="study-training" autocomplete="off"> Training a model on these photos</label>
+  </fieldset>
+  <label><input type="checkbox" id="study-owner" autocomplete="off"> I took all three pictures of this one pin.</label>
+  <label><input type="checkbox" id="study-private" autocomplete="off"> I checked the photos for personal details and removed any I found.</label>
+  <p>This saves a private file on your device. Nothing is submitted or approved. Separate permission and a physical review would be needed before use.</p>
+  <button class="fd-main" type="button" id="study-prepare" disabled>Prepare file</button>
+  <small id="study-status" role="status"></small>
+  <button class="fd-alt" type="button" id="study-download" hidden>Save private file</button>
+ </details>`
+ const pane=container.firstElementChild,prepare=$('study-prepare'),save=$('study-download'),status=$('study-status')
+ const [evaluation,training,owner,privacy]=pane.querySelectorAll('input')
+ let epoch=0,request=null
+ const allowed=()=>pane.open&&owner.checked&&privacy.checked&&(evaluation.checked||training.checked)
+ const reset=()=>{
+  epoch++
+  request=null;status.textContent=''
+  save.hidden=true;prepare.hidden=false;prepare.disabled=!allowed()
+ }
+ const clear=()=>{
+  for(const field of pane.querySelectorAll('input'))field.checked=false
+  reset()
+ }
+ clear()
+ pane.ontoggle=()=>{if(!pane.open)clear()}
+ pane.onchange=reset
+ prepare.onclick=async()=>{
+  if(!allowed()||prepare.disabled)return
+  const pending=++epoch
+  prepare.disabled=true;status.textContent='Checking the three views…'
+  try{
+   const views=[]
+   for(let i=0;i<own.length;i++){
+    const img=new Image()
+    img.src=own[i];await img.decode()
+    if(!pane.isConnected||pending!==epoch||!allowed())return
+    const canvas=boardPhoto(img,960)
+    if(Math.min(canvas.width,canvas.height)<128)throw Error('small:'+i)
+    const data=studyJpeg(canvas)
+    if(!data||data.length>2100000)throw Error('size')
+    const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0))
+    const hash=await crypto.subtle.digest('SHA-256',bytes)
+    const sha256=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
+    if(views.some(row=>row.sha256===sha256))throw Error('repeat')
+    views.push({side:labels[i].toLowerCase(),sha256,data})
+   }
+   if(!pane.isConnected||pending!==epoch||!allowed())return
+   request={format:'field-notes-study-request-1',code:crypto.randomUUID(),
+    purposes:{training:training.checked,evaluation:evaluation.checked},
+    confirms:{photographer:true,oneCopy:true,privacy:true},views}
+   status.textContent='Keep this code with your file for any future withdrawal request. Never post the file publicly. '+request.code
+   prepare.hidden=true;save.hidden=false
+   save.scrollIntoView({block:'nearest'})
+  }catch(error){
+   if(!pane.isConnected||pending!==epoch)return
+   status.textContent=error.message==='repeat'?'Use a different photo for each view.':
+    error.message?.startsWith('small:')?labels[Number(error.message.slice(-1))]+' view too small. Use at least 128 pixels on both sides.':
+    'Couldn’t prepare your photos. Try a new comparison on a secure connection.'
+   prepare.disabled=!allowed()
+  }
+ }
+ save.onclick=()=>{
+  if(!request||!allowed())return
+  const a=document.createElement('a')
+  a.download='private-study-'+request.code+'.json'
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(request)],{type:'application/json'}))
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+}
 async function inspectionView(id){
  show('pins',`${btn('inspections','‹ Inspections','fd-link')}<div id="inspection-view"><p>Opening inspection…</p></div>`)
  const body=$('inspection-view')
@@ -2289,6 +2389,7 @@ async function inspectionView(id){
    <small>These are your observations. They cannot confirm authenticity.</small>
    ${images?'<button class="fd-main" id="review-reuse">Use reference for another pin</button><button class="fd-alt" id="review-repeat">Reopen comparison</button>':''}
    ${pin?btn('relative:'+pin.id,'Open '+esc(pin.name),'fd-alt'):''}
+   <div id="study"></div>
    <details class="fd-origin"><summary>Remove inspection</summary>
     <p>Remove this record and its private photos from this device. Your gallery stays as it is.</p>
     <button type="button" class="fd-alt" id="review-delete">Remove this inspection</button>
@@ -2301,6 +2402,7 @@ async function inspectionView(id){
    }catch{status.textContent=journalErr}
   }
   if(images){
+   studyCopy(images)
    $('review-repeat').onclick=()=>lensView(null,data)
    $('review-reuse').onclick=()=>lensView(null,null,data)
    for(const button of body.querySelectorAll('[data-shot]'))button.onclick=()=>{
