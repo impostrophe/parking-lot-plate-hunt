@@ -52,6 +52,7 @@
   let undoAction;
   // Preserve the existing mute preference on upgraded installs.
   let soundOn = true;
+  window.addEventListener('fieldsettings',()=>{try{soundOn=localStorage.getItem('plate-trip.sound.v1')!=='off'}catch{}});
   try { soundOn = localStorage.getItem('plate-trip.sound.v1') !== 'off'; } catch {}
   let audio;
   let volume;

@@ -1,5 +1,13 @@
 # Parking Lot Plate Hunt
 
+## Explore
+
+Tap the title for **Pins**, **Training**, **Parking** and **Settings**. Keep the defaults or try **Ry** to follow your location at launch and on return, with rides first at parks. Manual destination picks pause following until you tap **Current location**. To keep a spot, check the sign and save the section yourself. Device coordinates stay out of saved records. Approximate landmark and parking data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+The starter pin gallery has 34 designs indexed by name, set, year and decade. Its symbols and illustrations are placeholders for your own photos. Tap in **All** to add a copy or open **My case** to adjust one. Custom entries can be on your wish list or in your case. Use **Pin files & references** to transfer your collection separately from your trip file. Keep both files private.
+
+Training includes resort paths, an adjustable beginner timer based on [Jeff Galloway’s runDisney guidance](https://cdn1.parksmedia.wdprapps.disney.com/media/rd/redesign/running-training-programs/runDisney-10K-Training-Plan.pdf#page=2), a walk timer, custom intervals, countdown and stopwatch. Check [Disney’s route directory](https://disneyworld.disney.go.com/recreation/jogging/) and the current resort map. Keep the screen visible for cues. Parking, preferences and training logs stay in this browser and aren't part of either backup.
+
 [**Open the game**](https://plate-trip-roadbook.impostrophe.chatgpt.site/) · [Try Québec](https://plate-trip-roadbook.impostrophe.chatgpt.site/?plate=QC) · [Plan the Monorail trio](https://plate-trip-roadbook.impostrophe.chatgpt.site/park-day?place=resorts&plan=1)
 
 Pick a passenger to call out the first plate. Tap the illustration when you see it. Two Floridas? Tap Florida again in **All**. You’ll have two sightings and one state. The fifty states are the main hunt. D.C. and Canada are bonuses.
@@ -8,7 +16,7 @@ Use the place picker for the parks, water parks, Disney Springs and resorts. Pic
 
 ## Find something nearby
 
-Tap the title and choose **Find my park**. Confirm the suggested park or area to see up to three picks. This optional location check uses landmarks in the four theme parks and two water parks. The app discards your coordinates after matching.
+Tap the title and choose **Current location**. With the default settings, confirm the suggested park or area to see up to three picks. This optional check covers Disney World theme parks, water parks, resorts, Disney Springs and parking areas. The app discards your coordinates after matching.
 
 You can also choose a land, area or resort yourself and tap **What fits next?** Picks consider your plan, badges, visit history and recent standby estimates when available. Tap a pick to find its stamp. You decide when to mark it done.
 

@@ -146,5 +146,7 @@
   "/app-icon-192.png": "app-icon-192.png",
   "/app-icon-512.png": "app-icon-512.png",
   "/app-icon-maskable.png": "app-icon-maskable.png",
-  "/sw.js": "sw.js"
+  "/sw.js": "sw.js",
+  "/field.js": "field.js",
+  "/field.css": "field.css"
 }

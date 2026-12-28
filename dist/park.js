@@ -226,7 +226,8 @@ function inArea(id){
 }
 const order=isResort()?Object.keys(catalog):Object.keys(catalog).sort((a,b)=>label(a).replace(/^The /,'').localeCompare(label(b).replace(/^The /,'')))
 const allCards=()=>[...order.map(make),...[...s.list,...s.later,...s.done].filter(x=>!catalog[x.id]).sort((a,b)=>a.id.localeCompare(b.id))]
-let type='park',statusFilter='all',land=0,currentGoal,planning=new URLSearchParams(location.search).get('plan')==='1'
+const defaultKind=()=>FieldPrefs.types?'park':isResort()?'break':park==='springs'?'shop':'ride'
+let type=defaultKind(),statusFilter='all',land=0,currentGoal,planning=new URLSearchParams(location.search).get('plan')==='1'
 const resortKey=new URLSearchParams(location.search).get('hotel')
 if(isResort()&&resortKey)land=Math.max(0,lands.findIndex(l=>destination.hotels[l]?.key===resortKey))
 const collected=id=>s.done.some(x=>x.id===id)
@@ -259,7 +260,7 @@ function ticket(x,lifetime){
 }
 function options(group,labels,counts){
  const selected=group==='type'?type:statusFilter
- return Object.entries(labels).map(([id,name])=>{
+ return Object.entries(labels).filter(([id])=>group!=='type'||id!=='park'||FieldPrefs.types).map(([id,name])=>{
   const icon=group==='type'?svg(id==='break'?'moment':water&&id==='ride'?'slide':id):''
   const count=counts?' <span id="'+id+'-total">'+counts[id]+'</span>':''
   return '<button data-act="'+group+':'+id+'" aria-pressed="'+(id===selected)+'">'+icon+name+count+'</button>'
@@ -360,7 +361,7 @@ function redraw(b){
  if(b)document.querySelector('[data-act="'+b.dataset.act+'"]')?.focus({preventScroll:true})
 }
 function resetTypes(){
- type='park';land=0;currentGoal=undefined
+ type=defaultKind();land=0;currentGoal=undefined
 }
 function chooseLand(){
  drawAreas()
@@ -757,7 +758,7 @@ document.addEventListener('click',e=>{
  case 'lands':chooseLand();break
  case 'suggest':suggestStops();break
  case 'reveal':{
-  type='park';currentGoal=undefined;statusFilter='all'
+  type=FieldPrefs.types?'park':catalog[id].kind;currentGoal=undefined;statusFilter='all'
   redraw()
   const card=ticketFor(id)
   card?.scrollIntoView({block:'center'})
@@ -765,7 +766,7 @@ document.addEventListener('click',e=>{
   card?.closest('.stamp')?.classList.add('suggested-stop')
   break
  }
- case 'land':land=+id;currentGoal=undefined;redraw();window.scrollTo(0,0);break
+ case 'land':FieldPrefs.manual();land=+id;if(currentGoal)type=defaultKind();currentGoal=undefined;redraw();window.scrollTo(0,0);break
  case 'clearFilters':resetTypes();redraw();break
  case 'plan':if(planning)showDay();else{planning=true;render();pop(document.querySelector('.trayMain'));sound('bling')}break
  case 'overview':showDay();break
@@ -773,8 +774,8 @@ document.addEventListener('click',e=>{
  case 'browse':leaveDay(false);break
  case 'dismiss':hiddenTip=tipKey(itinerary());render();feedback.focus(control('day'));break
  case 'badges':badges();break
- case 'goal':resetTypes();currentGoal=id;statusFilter='all';redraw();break
- case 'clearGoal':currentGoal=undefined;redraw();break
+ case 'goal':resetTypes();type='park';currentGoal=id;statusFilter='all';redraw();break
+ case 'clearGoal':type=defaultKind();currentGoal=undefined;redraw();break
  case 'day':day();break
  case 'close':$('sheet').close();break
  case 'edit':case 'details':if(x)edit(x);break
@@ -819,6 +820,26 @@ const day=()=>form(isResort()?'Resort day':'Park day','<label>Date<input type="d
    ' · '+clock(minutes(v.start))+' · '+v.gap+' min between stops'
 })
 render()
+window.activePlan=()=>planning||overview
+window.addEventListener('fieldsettings',()=>{
+ if(!currentGoal)type=defaultKind()
+ render()
+})
+window.focusArea=(area,picks=false)=>{
+ if(!lands[area])return
+ land=area
+ currentGoal=undefined
+ type=defaultKind()
+ statusFilter='all'
+ render()
+ scrollTo(0,0)
+ if(picks)suggestStops()
+}
+window.areaEntry=/^#(around|focus)=/.test(location.hash)
+if(/^#focus=\d+$/.test(location.hash)){
+ window.focusArea(Number(location.hash.slice(7)))
+ history.replaceState(null,'',location.pathname+location.search)
+}
 if(/^#around=\d+$/.test(location.hash)){
  const area=Number(location.hash.slice(8))
  if(lands[area]){

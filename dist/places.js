@@ -167,47 +167,6 @@ window.ParkTrips=(()=>{
  locate.className='nearby-park'
  locate.innerHTML='<button type="button">◎ Find my park</button><span role="status">One location check on this device. Nothing saved.</span>'
  dialog.querySelector('.destinations').before(locate)
- const [find,result]=locate.children
- let request=0
- dialog.addEventListener('close',()=>{
-  request++
-  find.disabled=false
-  result.textContent='One location check on this device. Nothing saved.'
- })
- find.onclick=()=>{
-  const token=++request
-  const active=()=>dialog.open&&token===request
-  const finish=text=>{
-   if(!active())return
-   find.disabled=false
-   result.textContent=text
-  }
-  const fail=e=>finish(e?.code===1?'Location is off. Pick a park below.':'No location fix. Pick a park below or retry.')
-  if(!navigator.geolocation)return fail()
-  find.disabled=true
-  result.textContent='Checking nearby rides…'
-  try{navigator.geolocation.getCurrentPosition(({coords:c})=>{
-   if(!active())return
-   if(!(c.accuracy<=180))return finish('Location is too broad. Pick a park below.')
-   const points=[]
-   for(const [p,items] of Object.entries(landmarks))for(const [id,[lat,lon]] of Object.entries(items)){
-    const meters=Math.hypot((lat-c.latitude)*111200,(lon-c.longitude)*97800)
-    if(meters<=430&&catalogs[p][id])points.push({p,meters,area:catalogs[p][id].land})
-   }
-   points.sort((a,b)=>a.meters-b.meters)
-   const best=points[0]
-   if(!best)return finish('No nearby park match. Choose a destination below.')
-   const {p,area,meters}=best
-   if(points.some(x=>x.p!==p&&x.meters-meters<c.accuracy*2))return finish('Between parks? Choose one below.')
-   const index=PARKS[p].lands.indexOf(area)+1
-   const precise=index>0&&meters<=150&&c.accuracy<=75&&!points.some(x=>x.area!==area&&x.meters-meters<c.accuracy)
-   finish('Near '+PARKS[p].name+' ')
-   const a=document.createElement('a')
-   a.href=parkURL(p)+'#around='+(precise?index:0)
-   a.textContent=(precise?area:'See picks')+' →'
-   result.append(a)
-  },fail,{timeout:10000,maximumAge:0,enableHighAccuracy:true})}catch{fail()}
- }
  document.body.append(dialog)
  dialog.querySelector('button').onclick=()=>dialog.close()
  dialog.onclick=e=>{if(e.target===dialog||e.target.closest('a'))dialog.close()}
@@ -265,5 +224,5 @@ window.ParkTrips=(()=>{
   return {focus,get keyboard(){return keys},get hold(){return keys||document.activeElement===undo},
    announce(text){live.replaceChildren(document.createTextNode(text))}}
  }
- return {dailyId,isDaily,plateId,choosePlate,parkTrip,key,selected,select,today,empty,merge,validate,parkURL,park,catalogs,storage,checkTrips,feedback}
+ return {landmarks,dailyId,isDaily,plateId,choosePlate,parkTrip,key,selected,select,today,empty,merge,validate,parkURL,park,catalogs,storage,checkTrips,feedback}
 })()
