@@ -405,3 +405,12 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field .fd-grid button.fd-query-match:not(.owned):focus-visible{outline:3px solid #143791;outline-offset:1px}
 #field .fd-brooch{overflow:visible;filter:drop-shadow(0 2px 0 #855427) drop-shadow(0 4px 3px #1423482d)}
 #field .fd-brooch text{font:900 19px system-ui,sans-serif;stroke:#191a4a38;stroke-width:2.4px;paint-order:stroke;letter-spacing:-.5px}
+
+#field .fd-sheet-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px}
+#field .fd-sheet-pair label{margin:6px 0;min-width:0}
+#field .fd-sheet-pair select{width:100%;min-width:0;text-overflow:ellipsis;padding-inline:9px}
+#field .fd-sheet-label{color:#173979;line-height:1.3;margin:12px 0}
+#field .fd-sheet-row{padding:8px 0;overflow-wrap:anywhere;border-top:1px solid #dce4f2}
+#field .fd-sheet-row small,#field .fd-sheet-label small{margin:3px 0}
+#field #fd-preview .fd-line{margin-top:12px}
+#field #sheet-results{overflow-wrap:anywhere}

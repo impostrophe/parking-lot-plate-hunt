@@ -48,6 +48,8 @@ Match `release` to `details[].release` for dated venue and edition information w
 
 Numbered releases include `number` and `of` when verified. Search **Stitch #10** or **Flower #8**, then use **Edit** to see dates and individual sources. Reports from different months can describe the same pin. The optional `museum` section links to ten [Smithsonian Open Access](https://www.si.edu/openaccess) records. One documented trading pin links directly to the checklist. Historical buttons stay in the reference section. Museum images are excluded.
 
+[Get the open inventory ZIP](https://github.com/impostrophe/parking-lot-plate-hunt/releases/latest/download/field-notes-pins.zip). Use **designs.csv** to count designs. Join **memberships.csv** to **releases.csv** to explore repeat appearances. The archive includes nine tables, evidence links, column definitions, checksums and **pins.sqlite** for offline queries. You can import a copy of designs.csv with your own count column into the app.
+
 We dedicate our original factual compilation in `dist/inventory.json` to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). That dedication covers this data file only. It excludes photos, source pages, other checklists, trademarks, artwork and the rest of the application. Personal collections, including uploaded photos, never enter this download.
 
 ### Scan and share a board
@@ -57,7 +59,11 @@ We dedicate our original factual compilation in `dist/inventory.json` to the pub
 3. Tap **Review**. Tap a thumbnail to enlarge a crop or find a design by name. Link it to add a first photo. You can return to **Adjust boxes** without losing names, skips and links on unchanged boxes. Choose **Match against gallery photos** if you already have pictures. Look over the suggestions and tap **Link** for each design you recognize. Linked designs keep their set, photo and existing count. Pick **My case** to collect missing designs or **To find** to make a hunt. Give any new designs a set name. Keep the numbered labels or type your own.
 4. Tap **Tools** and then **Share set**. Anyone with the link can read the set name, pin names, years and variants. Use a checklist file for large sets or to include cropped photos you can share. Recipients can preview it and tap **Add to gallery**. Matching year, set, name and variant preserves existing counts and photos.
 
-The scanner runs locally. Counts, personal notes and trade status stay out of checklists. **Tools → Import & backup** handles private pin backups with photos and permitted CSV imports. Save your trips separately.
+The scanner runs locally. Counts, personal notes and trade status stay out of checklists. Use **Tools → Import & backup → Save pin file** to keep your personal photos. Save inspections and trips separately.
+
+**Moving a spreadsheet** · Select a permitted CSV or TSV in **Tools → Import & backup**. Choose the column with the pin name and check **Match columns**. A count of zero means “To find.” Only select **I own one** for blank counts if that describes the sheet. For a dated find, use YYYY-MM-DD. Confirm the preview before importing. Skipped rows can be downloaded as record numbers and reasons. Any pictures need to be linked separately.
+
+**Save my CSV** keeps personal notes, counts, last-found dates, cases and wish or trade status. Keep it private. A Field Notes ID belongs only to this app. Leave it unmapped for other providers. Existing personal entries win over spreadsheet changes. A private CSV does not contain photos, inspection records or a case layout.
 
 Training includes nine race programs, a weekly planning calendar, trail directory, spoken intervals, workouts and a training log. Pick a program, set the final race date and tap any calendar day to schedule time or log an outing. Program time slots are flexible reminders. Check the linked official training plan for distances and recovery.
 

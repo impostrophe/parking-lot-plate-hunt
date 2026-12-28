@@ -83,7 +83,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v45'
+const offlineVersion='v46'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -253,7 +253,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.19 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.20 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -547,9 +547,11 @@ function files(){
  ${btn('export','Save pin file','fd-main')}<label>Open pin file<input id="pin-open" type="file" accept=".json"></label>
  ${btn('inspections','Inspections & private backup ›','fd-link')}
  ${btn('bulkPhotos','Link multiple photos ›','fd-alt')}
- <h3>Spreadsheet import</h3><p>Use a CSV you have permission to import. Name is required. Optional columns include set, year, count, variant, case, wish, trade and notes. A blank count adds a design to find. Duplicate records are skipped.</p>
- ${btn('template','Download example CSV','fd-alt')}
- <label>Choose CSV<input id="csv-file" type="file" accept=".csv,text/csv"></label><div id="fd-preview" role="status"></div>`)
+ <h3>Spreadsheets</h3><p>Choose a CSV or TSV you can use. Check the columns and counts before saving. Existing records stay safe.</p>
+ <details class="fd-origin"><summary>Save my CSV or get a template</summary><p>The CSV includes personal notes, counts, wishes and cases. Photos and inspection records stay out.</p>
+ ${btn('mySheet','Save my CSV','fd-alt')}<small role="status" id="sheet-info"></small>
+ ${btn('template','Download example CSV','fd-link')}</details>
+ <label>Choose CSV or TSV<input id="csv-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values"></label><div id="fd-preview"></div>`)
  $('pin-open').onchange=e=>importPins(e.target.files[0])
  $('csv-file').onchange=e=>previewPins(e.target.files[0])
 }
@@ -835,41 +837,283 @@ function csvRows(text){
  row.push(field.trim());if(row.some(Boolean))rows.push(row)
  return rows
 }
+// Personal interchange is independent of published data. Use only fields
+// explicitly chosen in the review. Ignore all URLs and external image columns.
+const importColumns={
+ name:['Name','name','title','pin name','pin title','design','design name','item name','nom','nombre'],
+ set:['Set','set','set name','series','series name','pin series','collection name','group','serie'],
+ year:['Year','year','release year','year released','annee','ano'],
+ count:['Count','count','qty','quantity','quantity owned','copies','owned count','number owned','quantite','cantidad'],
+ owned:['Owned','owned','have','in collection','collected','own','is owned'],
+ board:['Case','case','board','case name','board name','binder','display case'],
+ variant:['Variant','variant','finish','version','variante'],
+ wish:['Wish','wish','want','wanted','wishlist','wish list','want list','is wanted'],
+ trade:['Trade','trade','trader','for trade','tradable','traders','is trading'],
+ last:['Last found','last','last seen','last found','date acquired','acquired'],
+ notes:['Notes','notes','note','comments','my notes','memo'],
+ id:['Field Notes ID','field notes id','fieldnotes id']
+}
+const interchangeHeader='field_notes_id,name,set,year,count,case,variant,wish,trade,last,notes'
+const keyHeader=value=>norm(value).replace(/[_\-]+/g,' ').replace(/\s+/g,' ')
+function separatorFor(text){
+ const scores=new Map([[',',0],[';',0],['\t',0]])
+ let quoted=false
+ for(const ch of text){
+  if(ch==='"')quoted=!quoted
+  if(quoted)continue
+  if(ch==='\n'||ch==='\r')break
+  if(scores.has(ch))scores.set(ch,scores.get(ch)+1)
+ }
+ return [...scores].sort((a,b)=>b[1]-a[1])[0][0]
+}
+function spreadsheetRows(text,sep){
+ const rows=[]
+ if(text.includes('\0'))throw Error('Save this as a UTF-8 CSV or TSV file first.')
+ let row=[],cell='',quote=false,after=false,cells=0
+ const finish=()=>{
+  if(++cells>1800000||row.length>=128)throw Error('Try a sheet with fewer rows or columns.')
+  row.push(cell.trim());cell='';after=false
+ }
+ for(let i=0;i<=text.length;i++){
+  const c=text[i]
+  if(quote){
+   if(c==null)throw Error('A quoted field does not close. Check record '+(rows.length+1)+'.')
+   if(c==='"'){
+    if(text[i+1]==='"'){cell+='"';i++}
+    else{quote=false;after=true}
+   }else cell+=c
+  }else if(c==null||c==='\n'||c==='\r'||c===sep){
+   finish()
+   if(c!==sep){
+    if(row.some(Boolean))rows.push(row)
+    if(rows.length>100001)throw Error('Split the file into groups of up to 100,000 records.')
+    row=[]
+    if(c==='\r'&&text[i+1]==='\n')i++
+   }
+  }else if(after){
+   if(!/\s/.test(c))throw Error('Check the separator or quotes in record '+(rows.length+1)+'.')
+  }else if(c==='"'&&!cell.trim()){quote=true;cell=''}
+  else cell+=c
+ }
+ if(rows.length<2)throw Error('Include a header and at least one record.')
+ return rows
+}
+const hasPersonal=p=>!!p&&(p.id.startsWith('u')||p.count||p.photo||p.board||p.trade||p.wish||p.notes||p.variant||p.last||p.added)
+function spreadsheetCell(value){
+ const s=String(value??'')
+ return '"'+(/^[\s\uFEFF]*[=+@\-'＝＋－＠]/u.test(s)?"'":'')+s.replaceAll('"','""')+'"'
+}
+function localCsv(filename,content){
+ const a=document.createElement('a')
+ a.download=filename
+ a.href=URL.createObjectURL(new Blob(['\uFEFF',content],{type:'text/csv;charset=utf-8'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function exportPinSheet(){
+ const data=allPins().filter(hasPersonal)
+ if(!data.length){$('sheet-info').textContent='Add a pin, wish or note first.';return}
+ const rows=data.map(p=>[p.id,p.name,p.set,p.year,p.count??0,p.board,p.variant,p.wish?'yes':'no',p.trade?'yes':'no',p.last,p.notes].map(spreadsheetCell).join(','))
+ localCsv('my-pins-'+ParkTrips.today()+'.csv',[interchangeHeader,...rows].join('\r\n'))
+ $('sheet-info').textContent='Saved '+data.length+' personal records. Keep this sheet private.'
+}
+function inferSheet(headers){
+ const fields=headers.map(keyHeader)
+ const picks={}
+ for(const [key,[title,...aliases]] of Object.entries(importColumns)){
+  const matches=fields.flatMap((f,i)=>aliases.includes(f)?[i]:[])
+  picks[key]=matches.length===1?matches[0]:-1
+ }
+ const isOpen=fields.join(',')==='id,name,variant,variant of'||fields.slice(0,9).join(',')==='id,name,variant,release,year,theme,series,title,region'
+ if(isOpen){
+  picks.id=0;picks.name=1;picks.set=fields.indexOf('title')
+ }
+ return picks
+}
+function pinRowFlag(s){
+ const value=norm(s)
+ if(['1','yes','true','y','x','oui','si','✓','✔'].includes(value))return true
+ if(['','0','false','no','n','non'].includes(value))return false
+ return null
+}
+function reviewSheet(headers,rows,map,defaultCount){
+ const columns=Object.values(map).filter(x=>x>=0)
+ if(map.name<0)throw Error('Which column has the pin name?')
+ if(new Set(columns).size!==columns.length)throw Error('Use each column only once.')
+ const ours=headers.join(',')===interchangeHeader&&map.id===0
+ const saved=new Set(allPins().filter(hasPersonal).map(pinKey))
+ const existing=new Map(),ids=new Set(),seen=new Set()
+ for(const p of basePins){
+  const k=pinKey(p)
+  existing.set(k,existing.has(k)?null:p)
+ }
+ const items=[],skips=[],reasons=new Map()
+ let known=0,owned=0,wishes=0
+ function skip(i,reason){
+  skips.push([i+2,reason])
+  reasons.set(reason,(reasons.get(reason)||0)+1)
+ }
+ for(const [i,row] of rows.entries()){
+  if(row.length!==headers.length){skip(i,'Different column count');continue}
+  const value=key=>{
+   const cell=row[map[key]]||''
+   return ours&&cell.startsWith("'")?cell.slice(1):cell
+  }
+  const id=value('id'),year=value('year')||'Unknown',name=value('name')
+  const variant=value('variant'),board=value('board'),notes=value('notes'),last=value('last')
+  const set=value('set')||'My finds'
+  const wish=pinRowFlag(value('wish')),trade=pinRowFlag(value('trade')),own=pinRowFlag(value('owned'))
+  const qty=value('count')
+  if(!name){skip(i,'Missing name');continue}
+  if(name.length>160||set.length>160||variant.length>100||board.length>80||notes.length>1000){skip(i,'Text too long');continue}
+  if(!/^(?:[12]\d{3}|Unknown)$/.test(year)){skip(i,'Use a four-digit year');continue}
+  if(last&&(!/^[12]\d{3}-\d\d-\d\d$/.test(last)||!Number.isFinite(Date.parse(last))||new Date(last).toISOString().slice(0,10)!==last)){skip(i,'Use YYYY-MM-DD for last found');continue}
+  if([trade,wish,own].includes(null)){skip(i,'Use yes or no for flags');continue}
+  if(qty&&(!/^\d+$/.test(qty)||!Number.isSafeInteger(Number(qty)))){skip(i,'Check count');continue}
+  const count=qty?Number(qty):value('owned')?Number(own):defaultCount
+  if(value('owned')&&qty&&!!count!==own){skip(i,'Count and owned disagree');continue}
+  const p={name,set,year,count,variant,board,wish,trade,notes,last}
+  let base=null,uid=''
+  if(id){
+   base=baseById.get(id)
+   if(base){
+    const record=openEntries.get(id)
+    const names=[base.name,record?.name,...(previousNames.get(id)||[])].filter(Boolean).map(norm)
+    if(!names.includes(norm(name))||year!=='Unknown'&&!yearMatches(base,year)){
+     skip(i,'ID conflicts with name or year');continue
+    }
+   }else if(/^u[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id))uid=id
+   else{skip(i,'Unknown Field Notes ID');continue}
+  }else{
+   const k=pinKey(p)
+   if(existing.has(k)&&!existing.get(k)){skip(i,'More than one design matches');continue}
+   base=existing.get(k)
+  }
+  if(base){
+   p.name=base.name;p.set=base.set;p.year=base.year
+   if(base.mark)p.mark=base.mark
+   if(!ours&&openEntries.get(base.id)?.variant===variant)p.variant=''
+  }
+  p.id=base?.id||uid||'u'+crypto.randomUUID()
+  const key=pinKey(p),prior=pins.get(p.id)
+  if((!ours||!id)&&seen.has(key)||ids.has(p.id)){skip(i,'Repeated in file');continue}
+  if(hasPersonal(prior)||(!ours||!id)&&saved.has(key)){skip(i,'Already saved');continue}
+  if(base&&!hasPersonal(p)){skip(i,'Already in gallery');continue}
+  ids.add(p.id);seen.add(key)
+  if(base)known++
+  if(count)owned++
+  if(wish)wishes++
+  items.push(p)
+ }
+ return {items,skips,reasons,known,owned,wishes}
+}
+// Serialize the final check and writes on the same transaction. Existing
+// personal rows win, even if another tab changed one during review.
+async function mergeUnseen(batch,byId=false){
+ const fresh=[],used=new Set(),snapshot=new Map()
+ const targeted=new Set(batch.map(x=>x.id))
+ await transact('readwrite',store=>{
+  const scan=store.getAllKeys()
+  scan.onsuccess=()=>{
+   let waiting=0
+   const save=()=>{
+    try{
+     for(const p of batch){
+      const key=pinKey(p)
+      if(!byId&&used.has(key)||hasPersonal(snapshot.get(p.id)))continue
+      used.add(key)
+      snapshot.set(p.id,p)
+      store.put(p)
+      fresh.push(p)
+     }
+    }catch{store.transaction.abort()}
+   }
+   for(const id of scan.result){
+    if(!targeted.has(id)&&(byId||baseById.has(id)))continue
+    const check=store.get(id)
+    waiting++
+    check.onsuccess=()=>{
+     const saved=check.result
+     if(hasPersonal(saved)){
+      used.add(pinKey(saved))
+      if(targeted.has(id)||!pins.has(id))snapshot.set(id,currentLabel(saved))
+     }
+     if(!--waiting)save()
+    }
+   }
+   if(!waiting)save()
+  }
+  return scan
+ })
+ for(const [id,p] of snapshot)pins.set(id,p)
+ return fresh.length
+}
+let sheetTicket=0
 async function previewPins(file){
- const view=$('fd-preview')
- if(!file)return
+ const view=$('fd-preview'),ticket=++sheetTicket
+ if(!file){view.replaceChildren();return}
  view.textContent='Checking records…'
  try{
-  const [headers,...rows]=csvRows(await file.text())
-  const fields=headers.map(norm)
-  if(!fields.includes('name'))throw Error('A name column is required.')
-  const seen=new Set(allPins().filter(x=>x.count||x.photo||x.wish||x.trade||x.notes||x.board||x.id.startsWith('u')).map(pinKey))
-  const known=new Map(basePins.map(p=>[pinKey(p),p]))
-  const batch=[]
-  let skipped=0
-  for(const row of rows){
-   const v=k=>row[fields.indexOf(k)]||''
-   const flag=k=>['1','yes','true','y'].includes(norm(v(k)))
-   const p={name:v('name'),set:v('set')||v('series')||'My finds',year:v('year')||'Unknown',count:Number(v('count')||0),board:v('case'),notes:v('notes'),variant:v('variant'),trade:flag('trade'),wish:flag('wish')}
-   if(!p.name||p.name.length>160||p.set.length>160||p.board.length>80||p.variant.length>100||p.notes.length>1000||!Number.isSafeInteger(p.count)||p.count<0||!/^([12]\d{3}|Unknown)$/.test(p.year)){skipped++;continue}
-   const key=pinKey(p)
-   if(seen.has(key)){skipped++;continue}
-   seen.add(key)
-   const existing=known.get(key)
-   if(existing&&pins.get(existing.id)?.variant){skipped++;continue}
-   batch.push({...existing,...p,name:existing?.name||p.name,id:existing?.id||'u'+crypto.randomUUID()})
-  }
-  view.innerHTML=`<p>${batch.length} ready · ${skipped} duplicate or invalid rows skipped</p>${batch.length?btn('commitImport','Import '+batch.length+' records','fd-main'):''}`
-  if(batch.length)view.querySelector('button').onclick=async e=>{
-   e.target.disabled=true
+  if(file.size>32*1024*1024)throw Error('Split this file into pieces smaller than 32 MB.')
+  const source=(await file.text()).replace(/^\uFEFF/,'')
+  if(!view.isConnected||ticket!==sheetTicket)return
+  const sep=separatorFor(source)
+  const [headers,...rows]=spreadsheetRows(source,sep)
+  const mapping=inferSheet(headers)
+  const blank='Blank counts'
+  const select=(title,key,choices,pick)=>`<label>${esc(title)}<select id="sheet-${key}" data-column="${key}">${options(choices,String(pick))}</select></label>`
+  const choices=[['-1','Skip'],...headers.map((h,i)=>[String(i),(i+1)+' · '+(h.slice(0,45)||'Unnamed')])]
+  view.innerHTML=`<div class="fd-saved"><strong>${rows.length.toLocaleString()} rows</strong> · ${sep==='\t'?'Tab':sep===','?'Comma':'Semicolon'} separated<small>Review on this device. No links or images are fetched.</small></div>
+  <div class="fd-sheet-pair">${select('Pin name','name',choices,mapping.name)}${select(blank,'default',[['0','To find'],['1','I own one']],0)}</div>
+  <details class="fd-origin"><summary>Match columns</summary>
+  <div class="fd-sheet-pair">${Object.entries(importColumns).filter(([k])=>k!=='name').map(([key,[title]])=>select(title,key,choices,mapping[key])).join('')}</div>
+  <small>Map only Field Notes IDs. Leave other IDs out. Count or Owned takes priority over the blank-count setting. Use YYYY-MM-DD for Last found.</small></details>
+  <div id="sheet-results" role="status"></div>`
+  const output=$('sheet-results')
+  const review=()=>{
+   const values=Object.fromEntries([...view.querySelectorAll('select')].map(el=>[el.dataset.column,+el.value]))
+   const fallback=values.default
+   delete values.default
    try{
-    await transact('readwrite',s=>{for(const p of batch)s.put(p)})
-    for(const p of batch)pins.set(p.id,p)
-    if(view.isConnected){clearPins();fx()}
-   }catch{view.textContent='Import failed. No records changed. Check storage space.'}
+    const {items,skips,reasons,known,owned,wishes}=reviewSheet(headers,rows,values,fallback)
+    const label=items.length+' ready · '+skips.length+' skipped'
+    output.innerHTML=`<div class="fd-sheet-label"><strong>${label}</strong>
+    <small>${known} gallery matches · ${items.length-known} new · ${owned} owned · ${wishes} wishes</small></div>
+    ${items.slice(0,3).map(p=>`<div class="fd-sheet-row"><strong>${esc(p.name)}</strong><small>${esc(p.set)} · ${esc(p.year)} · ${p.count?'×'+p.count:'To find'}${p.wish?' · Wish':''}</small></div>`).join('')}
+    ${skips.length?`<details class="fd-origin"><summary>Why rows were skipped</summary>
+    ${[...reasons].map(([reason,n])=>`<small>${n} · ${esc(reason)}</small>`).join('')}
+    <button type="button" class="fd-link" id="sheet-report">Save row numbers and reasons</button></details>`:''}
+    <div class="fd-line"><button type="button" class="fd-alt" id="sheet-cancel">Cancel</button>
+    ${items.length?btn('commitImport','Import '+items.length,'fd-main'):''}</div>`
+    if(skips.length)$('sheet-report').onclick=()=>localCsv('skipped-pins.csv',['record,reason',...skips.map(([n,reason])=>n+','+spreadsheetCell(reason))].join('\r\n'))
+    const go=output.querySelector('[data-f="commitImport"]')
+    if(!go)return
+    go.onclick=async()=>{
+     if(!go.isConnected||ticket!==sheetTicket||go.disabled)return
+     for(const el of view.querySelectorAll('button,select'))el.disabled=true
+     const picker=$('csv-file')
+     picker.disabled=true
+     try{
+      const n=await mergeUnseen(items,headers.join(',')===interchangeHeader&&values.id===0)
+      if(view.isConnected){
+       if(n!==items.length)alert(n+' added. '+(items.length-n)+' changed since your preview and were kept.')
+       clearPins();fx()
+      }
+     }catch{output.textContent='Import failed. No records changed. Check storage space.'}
+     finally{picker.disabled=false}
+    }
+   }catch(e){output.textContent=e.message}
   }
- }catch{view.textContent='Check the CSV header and quotation marks, then try again.'}
+  view.onchange=review
+  view.onclick=e=>{
+   if(e.target.id==='sheet-cancel'){
+    $('csv-file').value=''
+    view.replaceChildren();view.onchange=view.onclick=null
+   }
+  }
+  review()
+ }catch(e){if(ticket===sheetTicket)view.textContent=e.message}
 }
+
 function clearPins(){
  pinPriority=null;query=setName=year=collection='';tab='all';pageSize=60;editMode=false;undoPin=null;pinShelf()
 }
@@ -994,8 +1238,10 @@ async function importPins(file){
  try{
   const {format,data}=JSON.parse(await file.text())
   if(format!=='pins-1'||!Array.isArray(data))throw Error()
-  const add=[]
+  const add=[],importedIds=new Set()
   for(const p of data){
+   if(importedIds.has(p.id))throw Error()
+   importedIds.add(p.id)
    const base=baseById.get(p.id)
    // Previous wish-only and photo-only checklist saves may omit count.
    if(base&&p.count===undefined)p.count=0
@@ -1004,9 +1250,8 @@ async function importPins(file){
    if(old?.count||old?.photo||old?.board||old?.wish||old?.trade||old?.notes||old?.variant||old&&!base)continue
    add.push({...(base||{name:p.name,id:p.id,year:p.year,set:p.set}),count:p.count,boardIndex:Number.isSafeInteger(p.boardIndex)?p.boardIndex:0,photo:p.photo,last:/^\d{4}-\d{2}-\d{2}$/.test(p.last)?String(p.last):'',added:Number(p.added)||0,board:String(p.board||'').slice(0,80),variant:String(p.variant||'').slice(0,100),notes:String(p.notes||'').slice(0,1000),trade:p.trade===true,wish:p.wish===true})
   }
-  await transact('readwrite',s=>{for(const x of add)s.put(x)})
-  for(const p of add)pins.set(p.id,p)
-  undoPin=null;tab='all';setName=year=query='';pinShelf();alert(add.length+' records added.')
+  const n=await mergeUnseen(add,true)
+  undoPin=null;tab='all';setName=year=query='';pinShelf();alert(n+' records added.')
  }catch{alert('Could not open that pin file. Check the file and available storage.')}
 }
 
@@ -2001,7 +2246,7 @@ const pinVocabulary=[
  ['october','octobre','octubre'],['november','novembre','noviembre'],['december','decembre','diciembre'],
  ['forky','fourchette','フォーキー'],['fauna','paquerette'],['merryweather','pimprenelle'],
  ['princess','princesse','princesses','princesa','princesas','プリンセス','公主'],
- 
+
  ['tokyo disneysea','tds','東京ディズニーシー','ディズニーシー','東京迪士尼海洋','东京迪士尼海洋','東京海洋迪士尼'],
  ['tokyo disneyland','tdl','東京ディズニーランド','東京迪士尼樂園','东京迪士尼乐园'],
  ['tokyo disney resort','tdr','東京ディズニーリゾート','東京迪士尼度假區','东京迪士尼度假区'],
@@ -2396,6 +2641,9 @@ function indexView(){
  <select id="rename-design" aria-label="Design to correct"></select><small role="status" id="rename-help"></small></details>
  <div class="fd-line">${btn('jsonIndex','Save JSON','fd-alt')}${btn('csvIndex','Save CSV','fd-alt')}</div>
  <small>Only our original factual metadata is offered under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. The files exclude photos, private records and other gallery checklists.</small>
+ <details class="fd-origin"><summary>Reuse the open inventory</summary>
+ <p>For one row per pin, open designs.csv. The ZIP also includes separate release records, source links and an offline SQLite database.</p>
+ ${sourceLink('https://github.com/impostrophe/parking-lot-plate-hunt/releases/latest/download/field-notes-pins.zip','Get the public data ZIP')}</details>
  <h3>Release guides</h3><p>Check a detail against a published flyer. These PDFs open online and may be large.</p>
  <div class="fd-tabs" id="guide-regions">${[['US','US'],['HK','Hong Kong'],['FR','Paris']].map(([id,title])=>`<button data-guide="${id}">${title}</button>`).join('')}</div>
  <div id="guide-rows"></div>`)
@@ -3590,6 +3838,7 @@ function action(key){
   case 'bulkPhotos':bulkPhotos();break
   case 'clearPins':clearPins();break
   case 'manage':editMode=!editMode;undoPin=null;pinShelf(true);break
+  case 'mySheet':exportPinSheet();break
   case 'template':{
    const a=document.createElement('a')
    a.download='pin-template.csv'
