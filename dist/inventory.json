@@ -2,8 +2,8 @@
   "format": "field-notes-pins-1",
   "license": "CC0-1.0",
   "scope": "Our original factual metadata and arrangement only. No license to images, brands or external pages. Partial coverage.",
-  "designs": 181,
-  "releases": 47,
+  "designs": 302,
+  "releases": 83,
   "sources": [
     {
       "key": "mm22",
@@ -211,6 +211,80 @@
       "region": "Walt Disney World",
       "references": [
         "https://wdwnt.com/2026/11/world-showcase-figment-reveal-conceal-mystery-pins-arrive-at-epcot/"
+      ]
+    },
+    {
+      "key": "world-wdw-happy-05",
+      "title": "Walt Disney World · 2005 souvenirs",
+      "region": "Walt Disney World",
+      "references": [
+        "https://n2t.net/ark:/65665/ng49ca746b4-e258-704b-e053-15f76fa0b4fa",
+        "https://collections.si.edu/search/detail/edanmdm%3Anmah_1961334"
+      ]
+    },
+    {
+      "key": "world-munch-1",
+      "title": "Walt Disney World · Munchlings 1",
+      "region": "Walt Disney World",
+      "references": [
+        "https://mickeyblog.com/2022/10/15/new-disney-munchlings-mystery-pin-sets-arrive-at-disney-springs/",
+        "https://www.dismerchandise.com/2022/11/22/disney-munchlings-mystery-pin-set-series-1-5-pc-now-out-for-purchase/",
+        "https://bleedingcool.com/collectibles/disney-munchlings-mystery-pin-set-series-1-arrives-on-shopdisney/"
+      ]
+    },
+    {
+      "key": "world-munch-2",
+      "title": "US parks · Munchlings 2",
+      "region": "US parks",
+      "references": [
+        "https://disneypinsblog.com/new-disney-pins-april-2023-week-1/",
+        "https://www.laughingplace.com/w/news/2023/04/11/pin-tastic-tuesdays-joey-chou-disney-villains-munchlings/",
+        "https://www.disneystore.co.uk/disney-store-disney-munchlings-series-2-limited-release-mystery-pin-set-466044002408.html"
+      ]
+    },
+    {
+      "key": "world-munch-3",
+      "title": "Disneyland Resort · Munchlings 3",
+      "region": "Disneyland Resort",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/disney-munchlings-series-3-mystery-pin-set",
+        "https://collectiblepintrader.com/pin/detail/19233/",
+        "https://parkscollectibles.com/products/disney-pin-munchlings-mystery-series-3"
+      ]
+    },
+    {
+      "key": "world-munch-4",
+      "title": "US parks · Munchlings 4",
+      "region": "US parks",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/disney-munchlings-series-4-mystery-pin-set",
+        "https://mickeyblog.com/2024/10/03/new-munchlings-merchandise-arrived-on-the-disney-store-website/"
+      ]
+    },
+    {
+      "key": "world-eats-24",
+      "title": "Disney Store · Snack mystery",
+      "region": "Disney Store",
+      "references": [
+        "https://www.wdwinfo.com/disney-merchandise/see-the-new-disney-eats-mystery-pin-2-piece-blind-pack/"
+      ]
+    },
+    {
+      "key": "seq-wis19",
+      "title": "Disney Wisdom",
+      "region": "Disney Store",
+      "references": [
+        "https://www.laughingplace.com/w/news/2019/11/14/shopdisney-2019-disney-wisdom-collection/",
+        "https://insidethemagic.net/2018/12/disney-wisdom-collection/"
+      ]
+    },
+    {
+      "key": "seq-sc21",
+      "title": "Stitch Crashes Disney",
+      "region": "Disney retail",
+      "references": [
+        "https://www.laughingplace.com/w/news/2021/08/02/stitch-crashes-disney-collection-shopdisney/",
+        "https://allears.net/2022/01/22/the-final-stitch-crashes-disney-collection-has-landed-in-disney-world/"
       ]
     }
   ],
@@ -1942,6 +2016,1689 @@
       "year": 2026,
       "theme": "EPCOT World Showcase · Figment reveal & conceal",
       "series": "world-wdw-fig-26"
+    },
+    {
+      "id": "w_wdw-happy-05_times",
+      "name": "2005 souvenirs · Happy Times at Walt Disney World",
+      "variant": "",
+      "release": "wdw-happy-05",
+      "year": 2005,
+      "theme": "Park memorabilia · 2005 souvenirs",
+      "series": "world-wdw-happy-05"
+    },
+    {
+      "id": "w_munch-1_baymax",
+      "name": "Munchlings 1 · Baymax · S’more",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_chip",
+      "name": "Munchlings 1 · Chip · Truffle",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_dale",
+      "name": "Munchlings 1 · Dale · Truffle",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_donald",
+      "name": "Munchlings 1 · Donald · Cake pop",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_eeyore",
+      "name": "Munchlings 1 · Eeyore · Muffin",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_goofy",
+      "name": "Munchlings 1 · Goofy · Brownie",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_hades",
+      "name": "Munchlings 1 · Hades · Blueberry cone",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_maleficent",
+      "name": "Munchlings 1 · Maleficent · Mint cone",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_mick-mint",
+      "name": "Munchlings 1 · Mickey · Mint",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_mick-bun",
+      "name": "Munchlings 1 · Mickey · Cinnamon roll",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_min-candy",
+      "name": "Munchlings 1 · Minnie · Meringue",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_min-cake",
+      "name": "Munchlings 1 · Minnie · Cupcake",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_oogie",
+      "name": "Munchlings 1 · Oogie Boogie · Gelato",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_pluto",
+      "name": "Munchlings 1 · Pluto · Peanut cup",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_pooh",
+      "name": "Munchlings 1 · Pooh · Honey cake",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_stitch",
+      "name": "Munchlings 1 · Stitch · Pineapple cake",
+      "variant": "",
+      "release": "munch-1",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_baymax",
+      "name": "Munchlings 1 · Baymax · S’more",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_chip",
+      "name": "Munchlings 1 · Chip · Truffle",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_dale",
+      "name": "Munchlings 1 · Dale · Truffle",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_donald",
+      "name": "Munchlings 1 · Donald · Cake pop",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_eeyore",
+      "name": "Munchlings 1 · Eeyore · Muffin",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_goofy",
+      "name": "Munchlings 1 · Goofy · Brownie",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_hades",
+      "name": "Munchlings 1 · Hades · Blueberry cone",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_maleficent",
+      "name": "Munchlings 1 · Maleficent · Mint cone",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_mick-mint",
+      "name": "Munchlings 1 · Mickey · Mint",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_mick-bun",
+      "name": "Munchlings 1 · Mickey · Cinnamon roll",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_min-candy",
+      "name": "Munchlings 1 · Minnie · Meringue",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_min-cake",
+      "name": "Munchlings 1 · Minnie · Cupcake",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_oogie",
+      "name": "Munchlings 1 · Oogie Boogie · Gelato",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_pluto",
+      "name": "Munchlings 1 · Pluto · Peanut cup",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_pooh",
+      "name": "Munchlings 1 · Pooh · Honey cake",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-1_stitch",
+      "name": "Munchlings 1 · Stitch · Pineapple cake",
+      "variant": "",
+      "release": "munch-1-retail-2022-11",
+      "year": 2022,
+      "theme": "Disney Munchlings · Munchlings 1",
+      "series": "world-munch-1"
+    },
+    {
+      "id": "w_munch-2_angel",
+      "name": "Munchlings 2 · Angel · Açaí",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_bambi",
+      "name": "Munchlings 2 · Bambi · Lettuce",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_daisy",
+      "name": "Munchlings 2 · Daisy · Coconut",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_donald",
+      "name": "Munchlings 2 · Donald · Elote",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_emile",
+      "name": "Munchlings 2 · Emile · Cream puff",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_hdll",
+      "name": "Munchlings 2 · Huey, Dewey & Louie · Pastries",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_louie",
+      "name": "Munchlings 2 · King Louie · Banana bread",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_mickey",
+      "name": "Munchlings 2 · Mickey · Potato",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_minnie",
+      "name": "Munchlings 2 · Minnie · Pancakes",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_mike",
+      "name": "Munchlings 2 · Mike · Bagel",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_mushu",
+      "name": "Munchlings 2 · Mushu · Celery",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_piglet",
+      "name": "Munchlings 2 · Piglet · Strawberry",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_pooh",
+      "name": "Munchlings 2 · Pooh · Pepper",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_rabbit",
+      "name": "Munchlings 2 · White Rabbit · Parfait",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_simba",
+      "name": "Munchlings 2 · Simba · Lemon cake",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_thumper",
+      "name": "Munchlings 2 · Thumper · Carrot cake",
+      "variant": "",
+      "release": "munch-2",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_angel",
+      "name": "Munchlings 2 · Angel · Açaí",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_bambi",
+      "name": "Munchlings 2 · Bambi · Lettuce",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_daisy",
+      "name": "Munchlings 2 · Daisy · Coconut",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_donald",
+      "name": "Munchlings 2 · Donald · Elote",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_emile",
+      "name": "Munchlings 2 · Emile · Cream puff",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_hdll",
+      "name": "Munchlings 2 · Huey, Dewey & Louie · Pastries",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_louie",
+      "name": "Munchlings 2 · King Louie · Banana bread",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_mickey",
+      "name": "Munchlings 2 · Mickey · Potato",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_minnie",
+      "name": "Munchlings 2 · Minnie · Pancakes",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_mike",
+      "name": "Munchlings 2 · Mike · Bagel",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_mushu",
+      "name": "Munchlings 2 · Mushu · Celery",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_piglet",
+      "name": "Munchlings 2 · Piglet · Strawberry",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_pooh",
+      "name": "Munchlings 2 · Pooh · Pepper",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_rabbit",
+      "name": "Munchlings 2 · White Rabbit · Parfait",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_simba",
+      "name": "Munchlings 2 · Simba · Lemon cake",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-2_thumper",
+      "name": "Munchlings 2 · Thumper · Carrot cake",
+      "variant": "",
+      "release": "munch-2-retail-2023-04",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 2",
+      "series": "world-munch-2"
+    },
+    {
+      "id": "w_munch-3_baymax",
+      "name": "Munchlings 3 · Baymax · Oat milk",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_cheshire",
+      "name": "Munchlings 3 · Cheshire Cat · Parfait",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_chip",
+      "name": "Munchlings 3 · Chip · Pita",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_dale",
+      "name": "Munchlings 3 · Dale · Pita",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_duchess",
+      "name": "Munchlings 3 · Duchess · Milkshake",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_flower",
+      "name": "Munchlings 3 · Flower · Swiss roll",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_leroy",
+      "name": "Munchlings 3 · Leroy · Mousse",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_lumiere",
+      "name": "Munchlings 3 · Lumière · Grey Stuff",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_mickey",
+      "name": "Munchlings 3 · Mickey · Lemonade",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_min-bagel",
+      "name": "Munchlings 3 · Minnie · Bagel",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_min-pizza",
+      "name": "Munchlings 3 · Minnie · Pizza",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_mochi",
+      "name": "Munchlings 3 · Mochi · Cookie",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_omalley",
+      "name": "Munchlings 3 · O’Malley · Chicken sandwich",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_pain",
+      "name": "Munchlings 3 · Pain · Berry bar",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_panic",
+      "name": "Munchlings 3 · Panic · Berry bar",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_tramp",
+      "name": "Munchlings 3 · Tramp · Bean roll",
+      "variant": "",
+      "release": "munch-3",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_baymax",
+      "name": "Munchlings 3 · Baymax · Oat milk",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_cheshire",
+      "name": "Munchlings 3 · Cheshire Cat · Parfait",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_chip",
+      "name": "Munchlings 3 · Chip · Pita",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_dale",
+      "name": "Munchlings 3 · Dale · Pita",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_duchess",
+      "name": "Munchlings 3 · Duchess · Milkshake",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_flower",
+      "name": "Munchlings 3 · Flower · Swiss roll",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_leroy",
+      "name": "Munchlings 3 · Leroy · Mousse",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_lumiere",
+      "name": "Munchlings 3 · Lumière · Grey Stuff",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_mickey",
+      "name": "Munchlings 3 · Mickey · Lemonade",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_min-bagel",
+      "name": "Munchlings 3 · Minnie · Bagel",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_min-pizza",
+      "name": "Munchlings 3 · Minnie · Pizza",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_mochi",
+      "name": "Munchlings 3 · Mochi · Cookie",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_omalley",
+      "name": "Munchlings 3 · O’Malley · Chicken sandwich",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_pain",
+      "name": "Munchlings 3 · Pain · Berry bar",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_panic",
+      "name": "Munchlings 3 · Panic · Berry bar",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-3_tramp",
+      "name": "Munchlings 3 · Tramp · Bean roll",
+      "variant": "",
+      "release": "munch-3-retail-2023-10",
+      "year": 2023,
+      "theme": "Disney Munchlings · Munchlings 3",
+      "series": "world-munch-3"
+    },
+    {
+      "id": "w_munch-4_abu",
+      "name": "Munchlings 4 · Abu · Sandwich",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_chip",
+      "name": "Munchlings 4 · Chip · Breakfast roll",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_dale",
+      "name": "Munchlings 4 · Dale · Breakfast roll",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_daisy",
+      "name": "Munchlings 4 · Daisy · Sundae",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_darkwing",
+      "name": "Munchlings 4 · Darkwing Duck · Parfait",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_goliath",
+      "name": "Munchlings 4 · Goliath · Pastry",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_gosalyn",
+      "name": "Munchlings 4 · Gosalyn · Orange juice",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_hdll",
+      "name": "Munchlings 4 · Huey, Dewey & Louie · Cereal",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_kit",
+      "name": "Munchlings 4 · Kit Cloudkicker · Muffin",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_lumpy",
+      "name": "Munchlings 4 · Lumpy · Cupcake",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_marie",
+      "name": "Munchlings 4 · Marie · Strawberry cake",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_mickey",
+      "name": "Munchlings 4 · Mickey · Mocha cake",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_minnie",
+      "name": "Munchlings 4 · Minnie · Tart",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_piglet",
+      "name": "Munchlings 4 · Piglet · Ghost berry",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_scrooge",
+      "name": "Munchlings 4 · Scrooge · Pancakes",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_stitch",
+      "name": "Munchlings 4 · Stitch · Blueberry loaf",
+      "variant": "",
+      "release": "munch-4",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_abu",
+      "name": "Munchlings 4 · Abu · Sandwich",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_chip",
+      "name": "Munchlings 4 · Chip · Breakfast roll",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_dale",
+      "name": "Munchlings 4 · Dale · Breakfast roll",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_daisy",
+      "name": "Munchlings 4 · Daisy · Sundae",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_darkwing",
+      "name": "Munchlings 4 · Darkwing Duck · Parfait",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_goliath",
+      "name": "Munchlings 4 · Goliath · Pastry",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_gosalyn",
+      "name": "Munchlings 4 · Gosalyn · Orange juice",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_hdll",
+      "name": "Munchlings 4 · Huey, Dewey & Louie · Cereal",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_kit",
+      "name": "Munchlings 4 · Kit Cloudkicker · Muffin",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_lumpy",
+      "name": "Munchlings 4 · Lumpy · Cupcake",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_marie",
+      "name": "Munchlings 4 · Marie · Strawberry cake",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_mickey",
+      "name": "Munchlings 4 · Mickey · Mocha cake",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_minnie",
+      "name": "Munchlings 4 · Minnie · Tart",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_piglet",
+      "name": "Munchlings 4 · Piglet · Ghost berry",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_scrooge",
+      "name": "Munchlings 4 · Scrooge · Pancakes",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_munch-4_stitch",
+      "name": "Munchlings 4 · Stitch · Blueberry loaf",
+      "variant": "",
+      "release": "munch-4-retail-2024-10",
+      "year": 2024,
+      "theme": "Disney Munchlings · Munchlings 4",
+      "series": "world-munch-4"
+    },
+    {
+      "id": "w_eats-24_apple",
+      "name": "Snack mystery · Dipped apple",
+      "variant": "",
+      "release": "eats-24",
+      "year": 2024,
+      "theme": "Disney Eats · Snack mystery",
+      "series": "world-eats-24"
+    },
+    {
+      "id": "w_eats-24_burger",
+      "name": "Snack mystery · Burger",
+      "variant": "",
+      "release": "eats-24",
+      "year": 2024,
+      "theme": "Disney Eats · Snack mystery",
+      "series": "world-eats-24"
+    },
+    {
+      "id": "w_eats-24_churro",
+      "name": "Snack mystery · Churro",
+      "variant": "",
+      "release": "eats-24",
+      "year": 2024,
+      "theme": "Disney Eats · Snack mystery",
+      "series": "world-eats-24"
+    },
+    {
+      "id": "w_eats-24_donut",
+      "name": "Snack mystery · Doughnut",
+      "variant": "",
+      "release": "eats-24",
+      "year": 2024,
+      "theme": "Disney Eats · Snack mystery",
+      "series": "world-eats-24"
+    },
+    {
+      "id": "w_eats-24_bar",
+      "name": "Snack mystery · Ice cream bar",
+      "variant": "",
+      "release": "eats-24",
+      "year": 2024,
+      "theme": "Disney Eats · Snack mystery",
+      "series": "world-eats-24"
+    },
+    {
+      "id": "w_eats-24_sandwich",
+      "name": "Snack mystery · Ice cream sandwich",
+      "variant": "",
+      "release": "eats-24",
+      "year": 2024,
+      "theme": "Disney Eats · Snack mystery",
+      "series": "world-eats-24"
+    },
+    {
+      "id": "w_eats-24_whip",
+      "name": "Snack mystery · Pineapple soft serve",
+      "variant": "",
+      "release": "eats-24",
+      "year": 2024,
+      "theme": "Disney Eats · Snack mystery",
+      "series": "world-eats-24"
+    },
+    {
+      "id": "w_eats-24_waffle",
+      "name": "Snack mystery · Waffle",
+      "variant": "",
+      "release": "eats-24",
+      "year": 2024,
+      "theme": "Disney Eats · Snack mystery",
+      "series": "world-eats-24"
+    },
+    {
+      "id": "s_wis19_01_lead",
+      "name": "Dumbo · Portrait",
+      "variant": "",
+      "release": "seq-wis19-01-us",
+      "year": 2019,
+      "theme": "Dumbo",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_01_friend",
+      "name": "Dumbo · Timothy Mouse",
+      "variant": "",
+      "release": "seq-wis19-01-us",
+      "year": 2019,
+      "theme": "Dumbo",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_01_quote",
+      "name": "Dumbo · Quote plaque",
+      "variant": "",
+      "release": "seq-wis19-01-us",
+      "year": 2019,
+      "theme": "Dumbo",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_02_lead",
+      "name": "Mushu · Portrait",
+      "variant": "",
+      "release": "seq-wis19-02-us",
+      "year": 2019,
+      "theme": "Mushu",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_02_friend",
+      "name": "Mushu · Cri-Kee",
+      "variant": "",
+      "release": "seq-wis19-02-us",
+      "year": 2019,
+      "theme": "Mushu",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_02_quote",
+      "name": "Mushu · Quote plaque",
+      "variant": "",
+      "release": "seq-wis19-02-us",
+      "year": 2019,
+      "theme": "Mushu",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_03_lead",
+      "name": "Baloo · Portrait",
+      "variant": "",
+      "release": "seq-wis19-03-us",
+      "year": 2019,
+      "theme": "Baloo",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_03_friend",
+      "name": "Baloo · Bagheera",
+      "variant": "",
+      "release": "seq-wis19-03-us",
+      "year": 2019,
+      "theme": "Baloo",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_03_quote",
+      "name": "Baloo · Quote plaque",
+      "variant": "",
+      "release": "seq-wis19-03-us",
+      "year": 2019,
+      "theme": "Baloo",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_04_lead",
+      "name": "Piglet · Portrait",
+      "variant": "",
+      "release": "seq-wis19-04-us",
+      "year": 2019,
+      "theme": "Piglet",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_04_friend",
+      "name": "Piglet · Tigger",
+      "variant": "",
+      "release": "seq-wis19-04-us",
+      "year": 2019,
+      "theme": "Piglet",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_04_quote",
+      "name": "Piglet · Quote plaque",
+      "variant": "",
+      "release": "seq-wis19-04-us",
+      "year": 2019,
+      "theme": "Piglet",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_05_lead",
+      "name": "Meeko · Portrait",
+      "variant": "",
+      "release": "seq-wis19-05-us",
+      "year": 2019,
+      "theme": "Meeko",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_05_friend",
+      "name": "Meeko · Flit",
+      "variant": "",
+      "release": "seq-wis19-05-us",
+      "year": 2019,
+      "theme": "Meeko",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_05_quote",
+      "name": "Meeko · Quote plaque",
+      "variant": "",
+      "release": "seq-wis19-05-us",
+      "year": 2019,
+      "theme": "Meeko",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_06_lead",
+      "name": "Lumière · Portrait",
+      "variant": "",
+      "release": "seq-wis19-06-us",
+      "year": 2019,
+      "theme": "Lumière",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_06_friend",
+      "name": "Lumière · Cogsworth",
+      "variant": "",
+      "release": "seq-wis19-06-us",
+      "year": 2019,
+      "theme": "Lumière",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_06_quote",
+      "name": "Lumière · Quote plaque",
+      "variant": "",
+      "release": "seq-wis19-06-us",
+      "year": 2019,
+      "theme": "Lumière",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_07_lead",
+      "name": "Jiminy Cricket · Portrait",
+      "variant": "",
+      "release": "seq-wis19-07-us",
+      "year": 2019,
+      "theme": "Jiminy Cricket",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_07_friend",
+      "name": "Jiminy Cricket · Figaro",
+      "variant": "",
+      "release": "seq-wis19-07-us",
+      "year": 2019,
+      "theme": "Jiminy Cricket",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_07_quote",
+      "name": "Jiminy Cricket · Quote plaque",
+      "variant": "",
+      "release": "seq-wis19-07-us",
+      "year": 2019,
+      "theme": "Jiminy Cricket",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_08_lead",
+      "name": "Bambi · Portrait",
+      "variant": "",
+      "release": "seq-wis19-08-us",
+      "year": 2019,
+      "theme": "Bambi",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_08_friend",
+      "name": "Bambi · Flower",
+      "variant": "",
+      "release": "seq-wis19-08-us",
+      "year": 2019,
+      "theme": "Bambi",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_08_quote",
+      "name": "Bambi · Quote plaque",
+      "variant": "",
+      "release": "seq-wis19-08-us",
+      "year": 2019,
+      "theme": "Bambi",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_09_lead",
+      "name": "Merlin · Portrait",
+      "variant": "",
+      "release": "seq-wis19-09-us",
+      "year": 2019,
+      "theme": "Merlin",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_09_friend",
+      "name": "Merlin · Madam Mim",
+      "variant": "",
+      "release": "seq-wis19-09-us",
+      "year": 2019,
+      "theme": "Merlin",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_09_quote",
+      "name": "Merlin · Quote plaque",
+      "variant": "",
+      "release": "seq-wis19-09-us",
+      "year": 2019,
+      "theme": "Merlin",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_10_lead",
+      "name": "Genie · Portrait",
+      "variant": "",
+      "release": "seq-wis19-10-us",
+      "year": 2019,
+      "theme": "Genie",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_10_friend",
+      "name": "Genie · Abu",
+      "variant": "",
+      "release": "seq-wis19-10-us",
+      "year": 2019,
+      "theme": "Genie",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_10_quote",
+      "name": "Genie · Quote plaque",
+      "variant": "",
+      "release": "seq-wis19-10-us",
+      "year": 2019,
+      "theme": "Genie",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_11_lead",
+      "name": "Simba · Portrait",
+      "variant": "",
+      "release": "seq-wis19-11-us",
+      "year": 2019,
+      "theme": "Simba",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_11_friend",
+      "name": "Simba · Pumbaa",
+      "variant": "",
+      "release": "seq-wis19-11-us",
+      "year": 2019,
+      "theme": "Simba",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_11_quote",
+      "name": "Simba · Quote plaque",
+      "variant": "",
+      "release": "seq-wis19-11-us",
+      "year": 2019,
+      "theme": "Simba",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_12_lead",
+      "name": "Fairy Godmother · Portrait",
+      "variant": "",
+      "release": "seq-wis19-12-us",
+      "year": 2019,
+      "theme": "Fairy Godmother",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_12_friend",
+      "name": "Fairy Godmother · Gus",
+      "variant": "",
+      "release": "seq-wis19-12-us",
+      "year": 2019,
+      "theme": "Fairy Godmother",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_wis19_12_quote",
+      "name": "Fairy Godmother · Quote plaque",
+      "variant": "",
+      "release": "seq-wis19-12-us",
+      "year": 2019,
+      "theme": "Fairy Godmother",
+      "series": "seq-wis19"
+    },
+    {
+      "id": "s_sc21_01_pin",
+      "name": "Stitch · Beauty and the Beast",
+      "variant": "",
+      "release": "seq-sc21-01-us",
+      "year": 2021,
+      "theme": "Stitch · Beauty and the Beast",
+      "series": "seq-sc21"
+    },
+    {
+      "id": "s_sc21_02_pin",
+      "name": "Stitch · Lady and the Tramp",
+      "variant": "",
+      "release": "seq-sc21-02-us",
+      "year": 2021,
+      "theme": "Stitch · Lady and the Tramp",
+      "series": "seq-sc21"
+    },
+    {
+      "id": "s_sc21_03_pin",
+      "name": "Stitch · The Lion King",
+      "variant": "",
+      "release": "seq-sc21-03-us",
+      "year": 2021,
+      "theme": "Stitch · The Lion King",
+      "series": "seq-sc21"
+    },
+    {
+      "id": "s_sc21_04_pin",
+      "name": "Stitch · The Little Mermaid",
+      "variant": "",
+      "release": "seq-sc21-04-parks",
+      "year": 2021,
+      "theme": "Stitch · The Little Mermaid",
+      "series": "seq-sc21"
+    },
+    {
+      "id": "s_sc21_05_pin",
+      "name": "Stitch · Pinocchio",
+      "variant": "",
+      "release": "seq-sc21-05-us",
+      "year": 2021,
+      "theme": "Stitch · Pinocchio",
+      "series": "seq-sc21"
+    },
+    {
+      "id": "s_sc21_06_pin",
+      "name": "Stitch · Aladdin",
+      "variant": "",
+      "release": "seq-sc21-06-dlr",
+      "year": 2021,
+      "theme": "Stitch · Aladdin",
+      "series": "seq-sc21"
+    },
+    {
+      "id": "s_sc21_07_pin",
+      "name": "Stitch · Sleeping Beauty",
+      "variant": "",
+      "release": "seq-sc21-07-us",
+      "year": 2021,
+      "theme": "Stitch · Sleeping Beauty",
+      "series": "seq-sc21"
+    },
+    {
+      "id": "s_sc21_08_pin",
+      "name": "Stitch · Snow White",
+      "variant": "",
+      "release": "seq-sc21-08-wdw",
+      "year": 2021,
+      "theme": "Stitch · Snow White",
+      "series": "seq-sc21"
+    },
+    {
+      "id": "s_sc21_09_pin",
+      "name": "Stitch · The Jungle Book",
+      "variant": "",
+      "release": "seq-sc21-09-wdw",
+      "year": 2021,
+      "theme": "Stitch · The Jungle Book",
+      "series": "seq-sc21"
+    },
+    {
+      "id": "s_sc21_10_pin",
+      "name": "Stitch · Pocahontas",
+      "variant": "",
+      "release": "seq-sc21-10-wdw",
+      "year": 2021,
+      "theme": "Stitch · Pocahontas",
+      "series": "seq-sc21"
+    },
+    {
+      "id": "s_sc21_10_pin",
+      "name": "Stitch · Pocahontas",
+      "variant": "",
+      "release": "seq-sc21-10-us",
+      "year": 2022,
+      "theme": "Stitch · Pocahontas",
+      "series": "seq-sc21"
+    },
+    {
+      "id": "s_sc21_11_pin",
+      "name": "Stitch · Peter Pan",
+      "variant": "",
+      "release": "seq-sc21-11-dlr",
+      "year": 2021,
+      "theme": "Stitch · Peter Pan",
+      "series": "seq-sc21"
+    },
+    {
+      "id": "s_sc21_12_pin",
+      "name": "Stitch · Mulan",
+      "variant": "",
+      "release": "seq-sc21-12-wdw",
+      "year": 2022,
+      "theme": "Stitch · Mulan",
+      "series": "seq-sc21"
+    },
+    {
+      "id": "s_sc21_12_pin",
+      "name": "Stitch · Mulan",
+      "variant": "",
+      "release": "seq-sc21-12-us",
+      "year": 2022,
+      "theme": "Stitch · Mulan",
+      "series": "seq-sc21"
     }
   ],
   "details": [
@@ -2136,6 +3893,440 @@
       "channel": "mystery",
       "expected": 12,
       "checked": "2026-12-28"
+    },
+    {
+      "release": "wdw-happy-05",
+      "venue": "Walt Disney World",
+      "issued": "2005",
+      "channel": "archive",
+      "expected": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "munch-1",
+      "venue": "Walt Disney World",
+      "issued": "2022-10",
+      "channel": "mystery",
+      "expected": 16,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "munch-1-retail-2022-11",
+      "venue": "Disney Store",
+      "issued": "2022-11",
+      "channel": "mystery",
+      "expected": 16,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "munch-2",
+      "venue": "US parks",
+      "issued": "2023-04",
+      "channel": "mystery",
+      "expected": 16,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "munch-2-retail-2023-04",
+      "venue": "Disney Store",
+      "issued": "2023-04",
+      "channel": "mystery",
+      "expected": 16,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "munch-3",
+      "venue": "Disneyland Resort",
+      "issued": "2023-10",
+      "channel": "mystery",
+      "expected": 16,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "munch-3-retail-2023-10",
+      "venue": "Disney Store",
+      "issued": "2023-10",
+      "channel": "mystery",
+      "expected": 16,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "munch-4",
+      "venue": "US parks",
+      "issued": "2024-09",
+      "channel": "mystery",
+      "expected": 16,
+      "checked": "2026-12-28",
+      "locations": [
+        "Disneyland Resort",
+        "Walt Disney World"
+      ]
+    },
+    {
+      "release": "munch-4-retail-2024-10",
+      "venue": "Disney Store",
+      "issued": "2024-10",
+      "channel": "mystery",
+      "expected": 16,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "eats-24",
+      "venue": "Disney Store",
+      "issued": "2024-05",
+      "channel": "mystery",
+      "expected": 8,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "seq-wis19-01-us",
+      "venue": "Disney Store",
+      "issued": "2019-01",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 1,
+      "of": 12,
+      "references": [
+        "https://diskingdom.com/2019/01/19/disney-wisdom-dumbo-collection-out-now/",
+        "https://disneypinsblog.com/dumbo-disney-wisdom-pin-set/"
+      ]
+    },
+    {
+      "release": "seq-wis19-02-us",
+      "venue": "Disney Store",
+      "issued": "2019-02",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 2,
+      "of": 12,
+      "references": [
+        "https://disneyfashionista.com/new-february-disney-wisdom-series-staring-mushu/"
+      ]
+    },
+    {
+      "release": "seq-wis19-03-us",
+      "venue": "Disney Store",
+      "issued": "2019-03",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 3,
+      "of": 12,
+      "references": [
+        "https://disneyfashionista.com/new-disney-wisdom-collection-celebrates-the-bare-necessities/"
+      ]
+    },
+    {
+      "release": "seq-wis19-04-us",
+      "venue": "Disney Store",
+      "issued": "2019-04",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 4,
+      "of": 12,
+      "references": [
+        "https://mickeyblog.com/2019/04/20/shopdisney-debuts-april-wisdom-collection-featuring-piglet/",
+        "https://carstairsconsiders.blogspot.com/2019/05/disney-pin-review-piglet-disney-wisdom.html"
+      ]
+    },
+    {
+      "release": "seq-wis19-05-us",
+      "venue": "Disney Store",
+      "issued": "2019-05",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 5,
+      "of": 12,
+      "references": [
+        "https://carstairsconsiders.blogspot.com/2019/05/disney-pin-review-pocahontas-disney.html",
+        "https://wdwnt.com/2019/05/shop-may-disney-wisdom-collectable-series-featuring-meeko-releases-tomorrow-on-shopdisney/"
+      ]
+    },
+    {
+      "release": "seq-wis19-06-us",
+      "venue": "Disney Store",
+      "issued": "2019-06",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 6,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/beauty-and-the-beast-disney-wisdom-pin-set"
+      ]
+    },
+    {
+      "release": "seq-wis19-07-us",
+      "venue": "Disney Store",
+      "issued": "2019-07",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 7,
+      "of": 12,
+      "references": [
+        "https://thepopinsider.com/disney-wisdom-collectible-series-jiminy-cricket/"
+      ]
+    },
+    {
+      "release": "seq-wis19-08-us",
+      "venue": "Disney Store",
+      "issued": "2019-08",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 8,
+      "of": 12,
+      "references": [
+        "https://carstairsconsiders.blogspot.com/2019/08/disney-pin-review-bambi-disney-wisdom.html",
+        "https://www.dismerchandise.com/2019/08/18/disney-wisdom-pin-set-bambi-august-limited-release-has-hit-the-shelves-for-purchase/"
+      ]
+    },
+    {
+      "release": "seq-wis19-09-us",
+      "venue": "Disney Store",
+      "issued": "2019-09",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 9,
+      "of": 12,
+      "references": [
+        "https://mickeyblog.com/2019/09/22/septembers-wisdom-collection-starring-merlin-will-cast-a-spell-on-you/",
+        "https://carstairsconsiders.blogspot.com/2019/09/disney-pins-review-sword-in-stone.html"
+      ]
+    },
+    {
+      "release": "seq-wis19-10-us",
+      "venue": "Disney Store",
+      "issued": "2019-10",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 10,
+      "of": 12,
+      "references": [
+        "https://carstairsconsiders.blogspot.com/2019/10/disney-pin-review-genie-disney-wisdom.html"
+      ]
+    },
+    {
+      "release": "seq-wis19-11-us",
+      "venue": "Disney Store",
+      "issued": "2019-11",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 11,
+      "of": 12,
+      "references": [
+        "https://carstairsconsiders.blogspot.com/2019/11/disney-pin-review-simba-disney-wisdom.html"
+      ]
+    },
+    {
+      "release": "seq-wis19-12-us",
+      "venue": "Disney Store",
+      "issued": "2019-12",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 12,
+      "of": 12,
+      "references": [
+        "https://carstairsconsiders.blogspot.com/2019/12/disney-pin-review-fairy-godmother.html",
+        "https://www.actionfigureinsider.com/disney-store-releases-final-disney-wisdom-collectible-series-plus-more/"
+      ]
+    },
+    {
+      "release": "seq-sc21-01-us",
+      "venue": "Disney Store",
+      "issued": "2021-01",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 1,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/beauty-and-the-beast-stitch-crashes-disney-pin-series-1"
+      ]
+    },
+    {
+      "release": "seq-sc21-02-us",
+      "venue": "Disney Store",
+      "issued": "2021-02",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 2,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/lady-and-the-tramp-stitch-crashes-disney-pin-series-2"
+      ]
+    },
+    {
+      "release": "seq-sc21-03-us",
+      "venue": "Disney Store",
+      "issued": "2021-03",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 3,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/the-lion-king-stitch-crashes-disney-pin-series-3/"
+      ]
+    },
+    {
+      "release": "seq-sc21-04-parks",
+      "venue": "Disney Parks",
+      "issued": "2021-04",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 4,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/the-little-mermaid-stitch-crashes-disney-pin-series-4"
+      ],
+      "locations": [
+        "Disneyland Resort",
+        "Walt Disney World"
+      ]
+    },
+    {
+      "release": "seq-sc21-05-us",
+      "venue": "Disney Store",
+      "issued": "2021-06",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 5,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/pinocchio-stitch-crashes-disney-pin-series-5"
+      ]
+    },
+    {
+      "release": "seq-sc21-06-dlr",
+      "venue": "Disneyland Resort",
+      "issued": "2021-06",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 6,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/aladdin-stitch-crashes-disney-pin-series-6"
+      ]
+    },
+    {
+      "release": "seq-sc21-07-us",
+      "venue": "Disney Store",
+      "issued": "2021-08",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 7,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/sleeping-beauty-stitch-crashes-disney-pin-series-7"
+      ]
+    },
+    {
+      "release": "seq-sc21-08-wdw",
+      "venue": "Walt Disney World",
+      "issued": "2021-09",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 8,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/snow-white-stitch-crashes-disney-pin-series-8",
+        "https://www.disneyfoodblog.com/2021/09/14/the-stitch-crashes-snow-white-collection-is-now-available-in-disney-world/"
+      ]
+    },
+    {
+      "release": "seq-sc21-09-wdw",
+      "venue": "Walt Disney World",
+      "issued": "2021-12",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 9,
+      "of": 12,
+      "references": [
+        "https://wdwnt.com/2021/12/photos-pocahontas-peter-pan-and-the-jungle-book-stitch-crashes-disney-merchandise-at-walt-disney-world/"
+      ]
+    },
+    {
+      "release": "seq-sc21-10-wdw",
+      "venue": "Walt Disney World",
+      "issued": "2021-12",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 10,
+      "of": 12,
+      "references": [
+        "https://wdwnt.com/2021/12/photos-pocahontas-peter-pan-and-the-jungle-book-stitch-crashes-disney-merchandise-at-walt-disney-world/"
+      ]
+    },
+    {
+      "release": "seq-sc21-10-us",
+      "venue": "Disney Store",
+      "issued": "2022-02",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 10,
+      "of": 12,
+      "references": [
+        "https://www.laughingplace.com/w/news/2022/02/25/shopdisney-improved-virtual-waiting-room/"
+      ]
+    },
+    {
+      "release": "seq-sc21-11-dlr",
+      "venue": "Disneyland Resort",
+      "issued": "2021-12",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 11,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/peter-pan-stitch-crashes-disney-pin-series-10"
+      ]
+    },
+    {
+      "release": "seq-sc21-12-wdw",
+      "venue": "Walt Disney World",
+      "issued": "2022-01",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 12,
+      "of": 12,
+      "references": [
+        "https://wdwnt.com/2022/01/photos-new-limited-release-mulan-stitch-crashes-disney-magicband-and-pin-arrive-at-walt-disney-world/",
+        "https://allears.net/2022/01/22/the-final-stitch-crashes-disney-collection-has-landed-in-disney-world/"
+      ]
+    },
+    {
+      "release": "seq-sc21-12-us",
+      "venue": "Disney Store",
+      "issued": "2022-04",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 12,
+      "of": 12,
+      "references": [
+        "https://www.laughingplace.com/w/news/2021/08/02/stitch-crashes-disney-collection-shopdisney/"
+      ]
     }
   ],
   "gaps": [
@@ -2163,5 +4354,116 @@
       "missing": "Confirm the chaser and cruise distribution",
       "reference": "https://wdwnt.com/2026/04/hidden-disney-pins-coming-to-disney-cruise-line-for-first-time/"
     }
-  ]
+  ],
+  "museum": {
+    "source": "Smithsonian Open Access",
+    "license": "CC0-1.0",
+    "reviewed": "2026-12-28",
+    "entries": [
+      {
+        "title": "Mickey · Hands behind back",
+        "period": "Around 1930",
+        "note": "The lettering is red with a black outline. The museum documents a second button with the same pose.",
+        "objects": [
+          {
+            "record": "nmah_662200",
+            "uri": "https://n2t.net/ark:/65665/ng49ca746a4-e17c-704b-e053-15f76fa0b4fa"
+          },
+          {
+            "record": "nmah_1802877",
+            "uri": "https://n2t.net/ark:/65665/ng49ca746b2-9f11-704b-e053-15f76fa0b4fa"
+          }
+        ]
+      },
+      {
+        "title": "Mickey Mouse Club · Orange badge",
+        "period": "Around 1930",
+        "note": "A waving Mickey appears on an orange membership button.",
+        "objects": [
+          {
+            "record": "nmah_1322571",
+            "uri": "https://n2t.net/ark:/65665/ng49ca746ac-3be2-704b-e053-15f76fa0b4fa"
+          }
+        ]
+      },
+      {
+        "title": "Fox Mickey Mouse Club",
+        "period": "1930–1935",
+        "note": "Look for the theater name along the upper edge of the button.",
+        "objects": [
+          {
+            "record": "nmah_1802876",
+            "uri": "https://n2t.net/ark:/65665/ng49ca746b2-9f10-704b-e053-15f76fa0b4fa"
+          }
+        ]
+      },
+      {
+        "title": "Mickey · Emerson Radio",
+        "period": "1930s",
+        "note": "A white promotional button with the radio brand in red.",
+        "objects": [
+          {
+            "record": "nmah_662451",
+            "uri": "https://n2t.net/ark:/65665/ng49ca746a4-c23b-704b-e053-15f76fa0b4fa"
+          }
+        ]
+      },
+      {
+        "title": "Mickey · Spingle-Bell-Chicko-K",
+        "period": "1933",
+        "note": "The inscription curves over Mickey on a white circular button.",
+        "objects": [
+          {
+            "record": "nmah_1975072",
+            "uri": "https://n2t.net/ark:/65665/ng49f93ec6f-729f-1d20-e053-15f76fa0c34f"
+          }
+        ]
+      },
+      {
+        "title": "Pinocchio · Film promotion",
+        "period": "1940",
+        "note": "Cinemas and toy shops distributed this pinback to promote the film.",
+        "objects": [
+          {
+            "record": "nmah_1802878",
+            "uri": "https://n2t.net/ark:/65665/ng49ca746b2-9f12-704b-e053-15f76fa0b4fa"
+          }
+        ]
+      },
+      {
+        "title": "Fox Rivoli Theatre · Mickey Mouse Club",
+        "period": "1955–1959",
+        "note": "The museum dates this theater button to the second half of the 1950s.",
+        "objects": [
+          {
+            "record": "nmah_682431",
+            "uri": "https://n2t.net/ark:/65665/ng49ca746ac-527f-704b-e053-15f76fa0b4fa"
+          }
+        ]
+      },
+      {
+        "title": "Disneyland · I Danced",
+        "period": "1990",
+        "note": "The inscription links this button to Disneyland in 1990.",
+        "objects": [
+          {
+            "record": "nmah_1085538",
+            "uri": "https://n2t.net/ark:/65665/ng49ca746a9-3abd-704b-e053-15f76fa0b4fa"
+          }
+        ]
+      },
+      {
+        "title": "Happy Times at Walt Disney World",
+        "period": "2005",
+        "note": "The maker is listed as the Walt Disney Company. This is a pin, unlike the earlier buttons in this guide.",
+        "objects": [
+          {
+            "record": "nmah_1961334",
+            "uri": "https://n2t.net/ark:/65665/ng49ca746b4-e258-704b-e053-15f76fa0b4fa"
+          }
+        ],
+        "pin": "w_wdw-happy-05_times"
+      }
+    ]
+  }
 }
