@@ -143,3 +143,34 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field .fd-stick{position:sticky;bottom:-1px;z-index:2;background:#f8faff;padding:7px 0;text-align:center;border-top:1px solid #cdd8ed}
 #field .fd-stick small{margin:0}
 #field #board-stage:empty{display:none}
+#field .fd-cosmos .fd-line h2{font-size:20px}
+#field .fd-cosmos .fd-line button{font-size:13px;padding:5px 8px}
+#field .fd-cosmos .fd-line [data-f=lens]{background:#9af3eb;color:#083052}
+#field .fd-sky{background:radial-gradient(circle at 80% 20%,#fff6 .9px,transparent 1.5px) 0 0/23px 25px,linear-gradient(124deg,#101f4b,#315697 68%,#67398a);padding:18px 20px;color:white;border-radius:20px}
+#field .fd-sky h2{font:700 30px Georgia}
+#field .fd-sky small{color:#93f5e2;font:750 11px system-ui;letter-spacing:1.3px}
+#field .fd-sky p{color:#eaf4ff;margin:5px 0 0}
+#field .fd-pick-row{display:flex;align-items:center;gap:14px;width:100%;background:white;box-shadow:0 0 0 1px #d7e3fa;margin:9px 0;padding:8px 12px;color:#16356f;text-align:left}
+#field .fd-pick-row span:nth-child(2){flex:1}
+#field .fd-pick-row .fd-jewel{width:48px;height:48px;flex:none}
+#field .fd-ref{display:block;padding:8px 0;overflow-wrap:anywhere;line-height:1.35}
+#field .fd-guide{padding:9px 0;border-bottom:1px solid #c5d6ec}
+#field .fd-guide small{margin:0}
+#field .fd-origin{padding:8px 0}
+#field #lens-note{font-size:14px;margin:10px 0}
+#field .fd-compare{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#field .fd-compare>div{display:grid;place-items:center;background:#e3ecfa;color:#325586;font:650 13px system-ui;aspect-ratio:1;overflow:hidden;border-radius:15px;position:relative}
+#field .fd-compare canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+#field .fd-compare>div:has(canvas){background:#152450}
+#field .fd-line .fd-pick{font-size:14px;padding:14px 3px;margin-top:6px}
+#field .fd-question{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:3px 0}
+#field .fd-question select{flex:0 0 44%;font-size:14px}
+#lens-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#field .fd-match{display:grid;align-content:start;justify-items:center;background:white;overflow-wrap:anywhere;font-size:13px;border:2px solid #dfebfa;padding:4px}
+#field .fd-match[aria-pressed=true]{background:#ddfdf8;border-color:#00978b}
+#field .fd-match span{max-width:100%}
+#field .fd-match .fd-jewel{width:52px;height:52px}
+#field .fd-line .fd-pick input,#field label.fd-pick input{margin:0;height:100%}
+#field [data-f=index]{overflow-wrap:anywhere}
+#field .fd-cosmos .fd-line h2 button[data-f=index]{font:inherit;background:transparent;white-space:normal;text-align:left;padding:0}
+#field .fd-cosmos .fd-line h2 button[data-f=index] small{display:block;color:#a4fbeb;font:650 11px system-ui;margin:0}

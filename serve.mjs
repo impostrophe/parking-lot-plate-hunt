@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 
 const routes = new Map(Object.entries(JSON.parse(await readFile(new URL('routes.json', import.meta.url)))))
-const mime = {'.css':'text/css','.js':'text/javascript','.webmanifest':'application/manifest+json','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.html':'text/html'}
+const mime = {'.json':'application/json','.css':'text/css','.js':'text/javascript','.webmanifest':'application/manifest+json','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.html':'text/html'}
 const host = '127.0.0.1:4173'
 const server = createServer(async (req, res) => {
   try {

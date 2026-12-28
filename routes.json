@@ -150,5 +150,6 @@
   "/field.js": "field.js",
   "/field.css": "field.css",
   "/explore": "explore.html",
+  "/inventory.json": "inventory.json",
   "/catalog.js": "catalog.js"
 }

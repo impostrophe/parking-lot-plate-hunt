@@ -1,0 +1,462 @@
+{
+  "format": "field-notes-pins-1",
+  "license": "CC0-1.0",
+  "scope": "Our original factual metadata and arrangement only. No license to images, brands or external pages. Partial coverage.",
+  "designs": 48,
+  "releases": 24,
+  "sources": [
+    {
+      "key": "mm22",
+      "title": "Mickey · The Main Attraction",
+      "region": "Disney retail",
+      "references": [
+        "https://disneypinsblog.com/tag/mickey-mouse-the-main-attraction-disney-pins/",
+        "https://disneypinsblog.com/blogs/news/cinderella-castle-fireworks-mickey-mouse-the-main-attraction-disney-pin"
+      ]
+    },
+    {
+      "key": "sn24",
+      "title": "Stitch Attacks Snacks",
+      "region": "Disney Store",
+      "references": [
+        "https://www.laughingplace.com/w/disney-merchandise/stitch-attacks-snacks-collection-shopdisney/",
+        "https://disneypinsblog.com/blogs/news/pretzel-stitch-attacks-snacks-disney-pin-set",
+        "https://disneypinsblog.com/blogs/news/hot-chocolate-stitch-attacks-snacks-disney-pin-set"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "p2_0",
+      "name": "Mickey · Space Mountain",
+      "variant": "",
+      "release": "mm22-01",
+      "year": 2022,
+      "theme": "Space Mountain",
+      "series": "mm22"
+    },
+    {
+      "id": "p2_1",
+      "name": "Mickey · Pirates of the Caribbean",
+      "variant": "",
+      "release": "mm22-02",
+      "year": 2022,
+      "theme": "Pirates of the Caribbean",
+      "series": "mm22"
+    },
+    {
+      "id": "p2_2",
+      "name": "Mickey · Mad Tea Party",
+      "variant": "",
+      "release": "mm22-03",
+      "year": 2022,
+      "theme": "Mad Tea Party",
+      "series": "mm22"
+    },
+    {
+      "id": "p2_3",
+      "name": "Mickey · Small World",
+      "variant": "",
+      "release": "mm22-04",
+      "year": 2022,
+      "theme": "Small World",
+      "series": "mm22"
+    },
+    {
+      "id": "p2_4",
+      "name": "Mickey · Enchanted Tiki Room",
+      "variant": "",
+      "release": "mm22-05",
+      "year": 2022,
+      "theme": "Enchanted Tiki Room",
+      "series": "mm22"
+    },
+    {
+      "id": "p2_5",
+      "name": "Mickey · Peter Pan’s Flight",
+      "variant": "",
+      "release": "mm22-06",
+      "year": 2022,
+      "theme": "Peter Pan’s Flight",
+      "series": "mm22"
+    },
+    {
+      "id": "p2_6",
+      "name": "Mickey · Regal Carrousel",
+      "variant": "",
+      "release": "mm22-07",
+      "year": 2022,
+      "theme": "Regal Carrousel",
+      "series": "mm22"
+    },
+    {
+      "id": "p2_7",
+      "name": "Mickey · Dumbo",
+      "variant": "",
+      "release": "mm22-08",
+      "year": 2022,
+      "theme": "Dumbo",
+      "series": "mm22"
+    },
+    {
+      "id": "p2_8",
+      "name": "Mickey · Big Thunder Mountain",
+      "variant": "",
+      "release": "mm22-09",
+      "year": 2022,
+      "theme": "Big Thunder Mountain",
+      "series": "mm22"
+    },
+    {
+      "id": "p2_9",
+      "name": "Mickey · Haunted Mansion",
+      "variant": "",
+      "release": "mm22-10",
+      "year": 2022,
+      "theme": "Haunted Mansion",
+      "series": "mm22"
+    },
+    {
+      "id": "p2_10",
+      "name": "Mickey · Jungle Cruise",
+      "variant": "",
+      "release": "mm22-11",
+      "year": 2022,
+      "theme": "Jungle Cruise",
+      "series": "mm22"
+    },
+    {
+      "id": "p2_11",
+      "name": "Mickey · Cinderella Castle fireworks",
+      "variant": "",
+      "release": "mm22-12",
+      "year": 2022,
+      "theme": "Cinderella Castle fireworks",
+      "series": "mm22"
+    },
+    {
+      "id": "sn24_01_s",
+      "name": "Pretzel · Stitch",
+      "variant": "",
+      "release": "sn24-01",
+      "year": 2024,
+      "theme": "Pretzel",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_01_a",
+      "name": "Pretzel · Angel",
+      "variant": "",
+      "release": "sn24-01",
+      "year": 2024,
+      "theme": "Pretzel",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_01_t",
+      "name": "Pretzel · Snack",
+      "variant": "",
+      "release": "sn24-01",
+      "year": 2024,
+      "theme": "Pretzel",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_02_s",
+      "name": "Popcorn · Stitch",
+      "variant": "",
+      "release": "sn24-02",
+      "year": 2024,
+      "theme": "Popcorn",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_02_a",
+      "name": "Popcorn · Angel",
+      "variant": "",
+      "release": "sn24-02",
+      "year": 2024,
+      "theme": "Popcorn",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_02_t",
+      "name": "Popcorn · Snack",
+      "variant": "",
+      "release": "sn24-02",
+      "year": 2024,
+      "theme": "Popcorn",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_03_s",
+      "name": "Macarons · Stitch",
+      "variant": "",
+      "release": "sn24-03",
+      "year": 2024,
+      "theme": "Macarons",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_03_a",
+      "name": "Macarons · Angel",
+      "variant": "",
+      "release": "sn24-03",
+      "year": 2024,
+      "theme": "Macarons",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_03_t",
+      "name": "Macarons · Snack",
+      "variant": "",
+      "release": "sn24-03",
+      "year": 2024,
+      "theme": "Macarons",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_04_s",
+      "name": "Lollipop · Stitch",
+      "variant": "",
+      "release": "sn24-04",
+      "year": 2024,
+      "theme": "Lollipop",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_04_a",
+      "name": "Lollipop · Angel",
+      "variant": "",
+      "release": "sn24-04",
+      "year": 2024,
+      "theme": "Lollipop",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_04_t",
+      "name": "Lollipop · Snack",
+      "variant": "",
+      "release": "sn24-04",
+      "year": 2024,
+      "theme": "Lollipop",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_05_s",
+      "name": "Ice cream · Stitch",
+      "variant": "",
+      "release": "sn24-05",
+      "year": 2024,
+      "theme": "Ice cream",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_05_a",
+      "name": "Ice cream · Angel",
+      "variant": "",
+      "release": "sn24-05",
+      "year": 2024,
+      "theme": "Ice cream",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_05_t",
+      "name": "Ice cream · Snack",
+      "variant": "",
+      "release": "sn24-05",
+      "year": 2024,
+      "theme": "Ice cream",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_06_s",
+      "name": "Donut · Stitch",
+      "variant": "",
+      "release": "sn24-06",
+      "year": 2024,
+      "theme": "Donut",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_06_a",
+      "name": "Donut · Angel",
+      "variant": "",
+      "release": "sn24-06",
+      "year": 2024,
+      "theme": "Donut",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_06_t",
+      "name": "Donut · Snack",
+      "variant": "",
+      "release": "sn24-06",
+      "year": 2024,
+      "theme": "Donut",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_07_s",
+      "name": "Shaved ice · Stitch",
+      "variant": "",
+      "release": "sn24-07",
+      "year": 2024,
+      "theme": "Shaved ice",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_07_a",
+      "name": "Shaved ice · Angel",
+      "variant": "",
+      "release": "sn24-07",
+      "year": 2024,
+      "theme": "Shaved ice",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_07_t",
+      "name": "Shaved ice · Snack",
+      "variant": "",
+      "release": "sn24-07",
+      "year": 2024,
+      "theme": "Shaved ice",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_08_s",
+      "name": "Pineapple swirl · Stitch",
+      "variant": "",
+      "release": "sn24-08",
+      "year": 2024,
+      "theme": "Pineapple swirl",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_08_a",
+      "name": "Pineapple swirl · Angel",
+      "variant": "",
+      "release": "sn24-08",
+      "year": 2024,
+      "theme": "Pineapple swirl",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_08_t",
+      "name": "Pineapple swirl · Snack",
+      "variant": "",
+      "release": "sn24-08",
+      "year": 2024,
+      "theme": "Pineapple swirl",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_09_s",
+      "name": "Candy apple · Stitch",
+      "variant": "",
+      "release": "sn24-09",
+      "year": 2024,
+      "theme": "Candy apple",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_09_a",
+      "name": "Candy apple · Angel",
+      "variant": "",
+      "release": "sn24-09",
+      "year": 2024,
+      "theme": "Candy apple",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_09_t",
+      "name": "Candy apple · Snack",
+      "variant": "",
+      "release": "sn24-09",
+      "year": 2024,
+      "theme": "Candy apple",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_10_s",
+      "name": "Churro · Stitch",
+      "variant": "",
+      "release": "sn24-10",
+      "year": 2024,
+      "theme": "Churro",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_10_a",
+      "name": "Churro · Angel",
+      "variant": "",
+      "release": "sn24-10",
+      "year": 2024,
+      "theme": "Churro",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_10_t",
+      "name": "Churro · Snack",
+      "variant": "",
+      "release": "sn24-10",
+      "year": 2024,
+      "theme": "Churro",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_11_s",
+      "name": "Gingerbread cookie · Stitch",
+      "variant": "",
+      "release": "sn24-11",
+      "year": 2024,
+      "theme": "Gingerbread cookie",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_11_a",
+      "name": "Gingerbread cookie · Angel",
+      "variant": "",
+      "release": "sn24-11",
+      "year": 2024,
+      "theme": "Gingerbread cookie",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_11_t",
+      "name": "Gingerbread cookie · Snack",
+      "variant": "",
+      "release": "sn24-11",
+      "year": 2024,
+      "theme": "Gingerbread cookie",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_12_s",
+      "name": "Hot chocolate · Stitch",
+      "variant": "",
+      "release": "sn24-12",
+      "year": 2024,
+      "theme": "Hot chocolate",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_12_a",
+      "name": "Hot chocolate · Angel",
+      "variant": "",
+      "release": "sn24-12",
+      "year": 2024,
+      "theme": "Hot chocolate",
+      "series": "sn24"
+    },
+    {
+      "id": "sn24_12_t",
+      "name": "Hot chocolate · Snack",
+      "variant": "",
+      "release": "sn24-12",
+      "year": 2024,
+      "theme": "Hot chocolate",
+      "series": "sn24"
+    }
+  ]
+}

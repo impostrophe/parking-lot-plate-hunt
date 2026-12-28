@@ -10,7 +10,17 @@ Tap **Menu** for **Pins**, **Training**, **Parking** and **Settings**. Keep the 
 
 ### Make your own pin checklist
 
-Open [Pins](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#pins) to browse 1,709 checklist entries across 27 release years, including partial sets. Tap a design in **All** to count a find. Use **Edit** for photos, display cases, wishes and trades. The built-in illustrations are visual cues.
+Open [Pins](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#pins) to browse 1,745 checklist entries across 27 release years, including partial sets. Tap a design in **All** to count a find. Use **Edit** for photos, display cases, wishes and trades. The built-in illustrations are visual cues.
+
+### Look up a pin
+
+[Pin lens](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#lens) compares one front photo with saved gallery photos on your device. Choose a candidate or bring your own reference. Tap a detail to zoom both pictures. Add reverse views and record what you observe. Angle, glare, wear and production differences can all affect the comparison. This tool cannot certify a pin as real or fake. Photos taken for comparison disappear when you leave unless you explicitly save the pin.
+
+### Use the open inventory
+
+[Browse the open index](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#index) or [download the JSON snapshot](https://plate-trip-roadbook.impostrophe.chatgpt.site/inventory.json). CSV is available from the index. The initial release covers 48 designs in 24 releases plus links to 27 separate reference documents. Each record connects a permanent design ID to a release and a series. Join records to sources by matching `series` to the source `key`. Count unique IDs for designs. A design may be released more than once.
+
+We dedicate our original factual compilation in `dist/inventory.json` to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). That dedication covers this data file only. It excludes photos, source pages, other checklists, trademarks, artwork and the rest of the application. Personal collections, including uploaded photos, never enter this download.
 
 1. Tap **Scan board**. Photograph pins spaced apart on a plain, contrasting background. You can also start with a list of names.
 2. Check the boxes. Tap to add or remove one, or drag to frame a pin. Changing the contrast slider starts a fresh scan.

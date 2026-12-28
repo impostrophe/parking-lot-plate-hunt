@@ -128,7 +128,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.4 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.5 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -265,7 +265,7 @@ function transact(mode,fn){
   tx.onabort=()=>reject(tx.error)
  })
 }
-async function openPins(){
+async function openPins(destination=''){
  show('pins','<p>Opening your case…</p>')
  try{
   if(!db)db=await new Promise((resolve,reject)=>{
@@ -277,7 +277,12 @@ async function openPins(){
   const records=await transact('readonly',s=>s.getAll())
   pins.clear()
   for(const p of [...basePins,...records.sort(boardOrder)])pins.set(p.id,p)
-  if(panel.open&&screen==='pins')location.hash.startsWith('#list=')?openBoardLink():pinShelf()
+  if(panel.open&&screen==='pins'){
+   if(location.hash.startsWith('#list='))openBoardLink()
+   else if(destination==='index')indexView()
+   else if(destination==='lens')lensView()
+   else pinShelf()
+  }
  }catch{show('pins','<p>Couldn’t open this device’s pin case. Allow browser storage and try again.</p>')}
 }
 const allPins=()=>Array.from(pins.values())
@@ -310,11 +315,11 @@ function pinShelf(keep=false){
  if(setName&&!favorites.some(([k])=>k===setName))favorites.push([setName,sets.get(setName)])
  const orbs=[['',{n:pins.size,first:{name:'Sky',mark:'✧'},have:summary.count}],...favorites]
  const oldTop=panel.scrollTop
- show('pins',`<div class="fd-cosmos"><div class="fd-line"><h2>My pin gallery</h2>${btn('scan','Scan board')}${btn('newpin','＋ Add')}</div>
+ show('pins',`<div class="fd-cosmos"><div class="fd-line"><h2>${btn('index','Pins<small>Open index ›</small>')}</h2>${btn('lens','◉ Lens')}${btn('scan','Scan board')}${btn('newpin','＋ Add')}</div>
  <div class="fd-orbs">${orbs.map(([s,g],i)=>btn('orb:'+i,token(g.first)+'<b>'+esc(s?s.split(' · ').at(-1):'Every set')+'</b><small>'+g.have+' / '+g.n+'</small>',setName===s?'chosen':'')).join('')}</div></div>
  <div class="fd-line fd-filter"><input type="search" aria-label="Search pins" id="pin-search" value="${esc(query)}" placeholder="Name, set, notes…"><select aria-label="Release year or decade" id="pin-year">${options([['','Any year'],...[...eras,...years].map(y=>[y,y])],year)}</select></div>
  <div class="fd-line fd-sub"><select aria-label="Pin set" id="pin-set">${options([['','All '+sets.size+' sets'],...[...sets.keys()].sort().map(s=>[s,s])],setName)}</select>
- <select id="pin-collection" aria-label="Collection">${options([['','All pins'],['wish','Wishlist'],['trade','For trade'],['extra','Duplicates'],['own','My additions'],...cases.map(x=>['case:'+x,x])],collection)}</select>
+ <select id="pin-collection" aria-label="Collection">${options([['','All pins'],['wish','Wishlist'],['trade','For trade'],['extra','Duplicates'],['open','Open index'],['own','My additions'],...cases.map(x=>['case:'+x,x])],collection)}</select>
  ${btn('manage',editMode?'Done':'Edit','fd-link')}</div>
  <div class="fd-line fd-tools">${btn('shareSet','Share set','fd-link')}${btn('files','Import & backup','fd-link')}<select id="pin-sort" aria-label="Sort pins">${options([['catalog','Set order'],['recent','Last added'],['name','A to Z'],['year','Newest year']],sortPins)}</select></div>
  <div id="pin-grid"></div>
@@ -337,7 +342,7 @@ function pinShelf(keep=false){
 }
 function pinGrid(){
  const words=norm(query).split(/\s+/).filter(Boolean)
- const filter=p=>!collection||(collection==='wish'?p.wish:collection==='trade'?p.trade&&p.count:collection==='extra'?p.count>1:collection==='own'?p.id.startsWith('u'):'case:'+p.board===collection)
+ const filter=p=>!collection||(collection==='wish'?p.wish:collection==='trade'?p.trade&&p.count:collection==='extra'?p.count>1:collection==='open'?openEntries.has(p.id):collection==='own'?p.id.startsWith('u'):'case:'+p.board===collection)
  const filtered=allPins().filter(p=>(!setName||p.set===setName)&&(!year||year===p.year||year.endsWith('s')&&p.year.startsWith(year.slice(0,3)))&&filter(p)&&(!words.length||words.every(w=>norm([p.name,p.set,p.year,p.variant,p.board,p.notes].join(' ')).includes(w))))
  const found=filtered.filter(ownedBy).length
  let list=filtered.filter(p=>tab==='all'||ownedBy(p)===(tab==='case'))
@@ -440,6 +445,7 @@ function pinEditor(p){
  show('pins',`${btn('shelf','‹ Gallery','fd-link')}
  ${p?`<div class="fd-feature">${token(p)}<h2>${esc(p.name)}</h2><p>${esc(p.set)} · ${esc(p.year)}<br>${p.count||0} collected ${p.count?' · Last added '+esc(p.last):''}</p></div>
  <div class="fd-line">${btn('again','＋ One more','fd-main')}${p.count?btn('minus','− One','fd-alt'):''}</div>`:'<h2>Add a pin</h2>'}
+ ${p?pinProvenance(p)+(p.photo?btn("checkPin","Compare a photo","fd-alt"):""):""}
  <form id="pin-form">${custom?`<label>Name<input name="title" required maxlength="160" value="${esc(p?.name)}"></label>
  <label>Set or theme<input name="group" maxlength="160" placeholder="My finds" value="${esc(p?.set)}"></label>
  <label>Release year<input name="year" type="number" min="1900" max="2100" placeholder="Unknown" value="${p?.year==='Unknown'?'':esc(p?.year)}"></label>`:''}
@@ -1075,6 +1081,264 @@ function openBoardLink(){
  }catch{show('pins',galleryBack()+'<p>This checklist link looks incomplete. Ask for a fresh link or a checklist file.</p>')}
 }
 
+
+// Always export the public snapshot, never a joined view with collection records.
+const openIndex=FieldData.openIndex
+const openEntries=new Map(openIndex.records.map(p=>[p.id,p]))
+const sourceLink=(url,label)=>`<a class="fd-ref" rel="noopener noreferrer" target="_blank" href="${esc(url)}">${esc(label)} ↗</a>`
+function pinProvenance(p){
+ const entry=openEntries.get(p.id)
+ const source=entry?openIndex.sources.find(x=>x.key===entry.series):null
+ const group=source?null:FieldData.pins.find(g=>g.ids.includes(p.id))
+ const label=source?'Open metadata':baseById.has(p.id)?'Gallery checklist':'On this device'
+ const refs=source?.references||(group?[group.source,...(group.links||[])]:[])
+ return `<details class="fd-origin"><summary>${label} · Sources</summary>
+  <p>${source?esc(entry.release)+' · '+esc(entry.theme)+' · '+esc(entry.id)+'<br>Open facts only. Photos are separate.':group?'This entry stays outside the open data file.':'Your personal case stays on this device.'}</p>
+  ${refs.map((url,i)=>sourceLink(url,(i+1)+' · '+new URL(url).hostname)).join('')}
+  ${btn('index','Browse the pin index','fd-link')}</details>`
+}
+function indexDownload(csv){
+ const keys=['id','name','variant','release','year','theme','series','title','region','references','license']
+ const quote=s=>'"'+String(s).replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"'
+ const body=csv?[keys.join(','),...openIndex.records.map(p=>{
+  const s=openIndex.sources.find(x=>x.key===p.series)
+  const row={...p,title:s.title,region:s.region,references:s.references.join(' '),license:openIndex.license}
+  return keys.map(k=>quote(row[k])).join(',')
+ })].join('\r\n'):JSON.stringify(openIndex,null,2)+'\n'
+ const link=document.createElement('a')
+ link.download='field-notes-pins.'+(csv?'csv':'json')
+ link.href=URL.createObjectURL(new Blob([body],{type:csv?'text/csv;charset=utf-8':'application/json'}))
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+function indexView(){
+ show('pins',`${galleryBack()}
+ <div class="fd-sky"><small>FIELD NOTES</small><h2>Open pin index</h2>
+ <p>${openIndex.designs} designs · ${openIndex.releases} releases</p></div>
+ <p>Explore the open part of the gallery. Tap a series to find its pins and track your progress.</p>
+ ${openIndex.sources.map(s=>{
+  const designs=openIndex.records.filter(p=>p.series===s.key)
+  const ids=[...new Set(designs.map(p=>p.id))]
+  return btn('series:'+s.key,token(baseById.get(ids[0]))+'<span>'+esc(s.title)+'<small>'+ids.filter(id=>pins.get(id)?.count).length+' / '+ids.length+' found · '+designs[0].year+'</small></span>›','fd-pick-row')
+ }).join('')}
+ <div class="fd-line">${btn('jsonIndex','Save JSON','fd-alt')}${btn('csvIndex','Save CSV','fd-alt')}</div>
+ <small>Only our original factual metadata is offered under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. The files exclude photos, private records and other gallery checklists.</small>
+ <h3>Release guides</h3><p>Check a detail against a published flyer. These PDFs open online and may be large.</p>
+ <div class="fd-tabs" id="guide-regions">${[['US','US'],['HK','Hong Kong'],['FR','Paris']].map(([id,title])=>`<button data-guide="${id}">${title}</button>`).join('')}</div>
+ <div id="guide-rows"></div>`)
+ const buttons=[...$('guide-regions').querySelectorAll('button')]
+ for(const button of buttons)button.onclick=()=>{
+  for(const b of buttons){b.classList.toggle('on',b===button);b.setAttribute('aria-pressed',String(b===button))}
+  $('guide-rows').innerHTML=FieldData.releaseGuides.filter(g=>g.region===button.dataset.guide).map(g=>`<div class="fd-guide"><small>${esc(g.issuer)} · ${g.year||'Monthly'}</small>${sourceLink(g.url,g.title)}</div>`).join('')
+ }
+ buttons[0].click()
+}
+function seriesView(key){
+ const entry=openIndex.records.find(p=>p.series===key)
+ if(!entry)return
+ tab='all';year=query='';collection='open';editMode=false;undoPin=null;pageSize=60
+ setName=baseById.get(entry.id).set;pinShelf()
+}
+
+// Private photo search. Downsample in memory and compare a spatial color grid
+// to the user's own references. Distances rank options, never certify a pin.
+async function pinImage(file){
+ const bmp=await createImageBitmap(file)
+ try{return boardPhoto(bmp,1050)}finally{bmp.close()}
+}
+async function photoCanvas(uri){
+ const img=new Image()
+ img.src=uri
+ await img.decode()
+ return boardPhoto(img,440)
+}
+function pinFeatures(canvas,fit=false){
+ const preview=boardPhoto(canvas,180)
+ const boxes=fit?[]:boardRegions(preview,65)
+ const box=boxes[0]
+ const useBox=boxes.length===1&&box.w*box.h>preview.width*preview.height*.08
+ const patch=useBox?boardPhoto(preview,180,box):preview
+ const c=document.createElement('canvas')
+ c.width=c.height=14
+ const ctx=c.getContext('2d')
+ const scale=14/Math.max(patch.width,patch.height)
+ if(fit)ctx.drawImage(patch,(14-patch.width*scale)/2,(14-patch.height*scale)/2,patch.width*scale,patch.height*scale)
+ else ctx.drawImage(patch,0,0,14,14)
+ const data=ctx.getImageData(0,0,14,14).data
+ let sum=0,squares=0
+ for(let i=0;i<data.length;i+=4){
+  const l=(data[i]+data[i+1]+data[i+2])/3
+  sum+=l;squares+=l*l
+ }
+ return {data,flat:squares/196-(sum/196)**2<24}
+}
+function pinDistance(a,b){
+ let sum=0,w=0
+ for(let y=0;y<14;y++)for(let x=0;x<14;x++){
+  const i=4*(x+y*14),weight=1/(1+((x-6.5)**2+(y-6.5)**2)/14)
+  for(let j=0;j<3;j++)sum+=weight*Math.abs(a.data[i+j]-b.data[i+j])
+  w+=weight
+ }
+ return sum/(3*w)
+}
+const lensPicker=(id,title)=>`<label class="fd-pick">${title}<input type="file" accept="image/*" id="${id}"></label>`
+function lensView(startPin=null){
+ const refs=allPins().filter(p=>p.photo)
+ let seq=0
+ show('pins',`${galleryBack()}
+ <div class="fd-sky"><small>PRIVATE · ON THIS DEVICE</small><h2>Pin lens</h2><p>${refs.length?refs.length+' gallery photos to compare':'Compare two pins side by side'}</p></div>
+ <p>Fill the frame with one pin in even light. Photos stay on your device and disappear when you leave unless you save one.</p>
+ ${lensPicker('lens-front','Photograph or choose a pin')}
+ <div id="lens-note" role="status"></div>
+ <div id="lens-work" hidden>
+ <div id="lens-options"></div>
+ <button class="fd-alt" id="lens-save">＋ Save as a new pin</button>
+ <h3 id="lens-selection">Choose a reference</h3>
+ <div id="lens-compare" class="fd-compare"><div>Your pin</div><div>Reference</div></div>
+ ${lensPicker('lens-reference','Choose your own reference')}
+ <div id="lens-tools" hidden>
+ <button id="lens-detail" class="fd-alt">Find a detail to inspect</button>
+ <small id="lens-difference" role="status"></small>
+ <label>Magnify both <input type="range" id="lens-zoom" min="1" max="4" step="0.25" value="1"></label>
+ <small>Tap either photo to center both on the same detail.</small>
+ <h3>Inspect this copy</h3>
+ <p>Use a documented example from the same release. A close visual match alone cannot prove authenticity.</p>
+ <label><input id="lens-known" type="checkbox"> Reference has a verified origin</label>
+ <div class="fd-compare" id="lens-backs"><div>Pin back</div><div>Reference back</div></div>
+ <div class="fd-line">${lensPicker('lens-back','Add back')}${lensPicker('lens-refback','Add back reference')}</div>
+ <div id="lens-checks"></div><div id="lens-result" class="fd-saved" role="status"></div></div>
+ <div id="lens-actions"></div></div>
+ ${btn('index','Open pin index & release guides','fd-link')}`)
+ const work=$('lens-work'),status=$('lens-note'),tools=$('lens-tools'),optionsBox=$('lens-options')
+ const info=$('lens-result'),checks=$('lens-checks'),zoom=$('lens-zoom'),known=$('lens-known')
+ const frames=Array.from(panel.querySelectorAll('.fd-compare>div'))
+ const labels=['Design and edition','Enamel and outlines','Back stamp and pattern','Post and edge finish']
+ $('lens-save').onclick=()=>{
+  const image=frames[0].querySelector('canvas')
+  if(!image)return
+  reviewBoard([{photo:boardPhoto(image,320).toDataURL('image/jpeg',.87)}],true)
+ }
+ $('lens-detail').onclick=()=>{
+  const [a,b]=frames.slice(0,2).map(frame=>pinFeatures(frame.firstElementChild,true))
+  const hint=$('lens-difference')
+  if(a.flat||b.flat){hint.textContent='Too little detail. Check focus and light on both photos.';return}
+  // Compare patches, allowing a one-cell alignment shift in the reference.
+  // Locate an area for human inspection without inferring authenticity.
+  let best=0,at=[7,7],total=0
+  for(let y=2;y<12;y++)for(let x=2;x<12;x++){
+   let min=Infinity
+   for(let offsetY=-1;offsetY<=1;offsetY++)for(let offsetX=-1;offsetX<=1;offsetX++){
+    let diff=0
+    for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
+     const i=((y+j)*14+x+k)*4,ref=i+(offsetY*14+offsetX)*4
+     for(let ch=0;ch<3;ch++)diff+=Math.abs(a.data[i+ch]-b.data[ref+ch])
+    }
+    min=Math.min(min,diff/27)
+   }
+   total+=min
+   if(min>best){best=min;at=[x,y]}
+  }
+  if(best<24){hint.textContent='No strong color difference stood out. Check fine details and the reverse.';return}
+  if(total/100>55){hint.textContent='The photos differ widely. Check the design, angle and lighting before comparing details.';return}
+  const pos=at.map(v=>(v+.5)/14*100+'%').join(' ')
+  for(const frame of frames.slice(0,2))frame.firstElementChild.style.transformOrigin=pos
+  zoom.value='2.5';zoom.oninput()
+  hint.textContent='Zoomed to a color difference. Angle, wear and glare can change the result.'
+ }
+ const fill=(n,c)=>{
+  c.setAttribute('aria-label',['Pin','Reference','Pin reverse','Reference reverse'][n])
+  frames[n].replaceChildren(c)
+  frames[n].onclick=e=>{
+   const r=frames[n].getBoundingClientRect()
+   const x=100*(e.clientX-r.left)/r.width,y=100*(e.clientY-r.top)/r.height
+   for(const frame of frames)if(frame.firstElementChild)frame.firstElementChild.style.transformOrigin=x+'% '+y+'%'
+   if(+zoom.value===1)zoom.value='2'
+   zoom.oninput()
+  }
+ }
+ function verdict(){
+  const rows=Array.from(checks.querySelectorAll('select')).map(x=>x.value)
+  const diff=labels.filter((v,i)=>rows[i]==='different')
+  const missing=labels.filter((v,i)=>rows[i]!=='same')
+  info.textContent=diff.length?'Review differences in '+diff.join(', ')+'. Check the release, wear and possible variants.':!known.checked?'Insufficient evidence. Confirm the reference origin first.':!frames[2].firstElementChild||!frames[3].firstElementChild?'Insufficient evidence. Add both reverse photos to inspect the marks.':missing.length?'Still to check · '+missing.join(', '):'Your observations agree on all four details. Origin remains unverified.'
+ }
+ zoom.oninput=()=>{for(const frame of frames)if(frame.firstElementChild)frame.firstElementChild.style.transform='scale('+zoom.value+')'}
+ known.onchange=checks.onchange=verdict
+ function resetReview(){
+  known.checked=false;zoom.value='1'
+  $('lens-difference').textContent=''
+  for(const i of [2,3])frames[i].textContent=i===2?'Pin back':'Reference back'
+  checks.innerHTML=labels.map((name,i)=>`<label class="fd-question">${name}<select data-evidence="${i}"><option value="">Not checked</option><option value="same">Matches</option><option value="different">Differs</option></select></label>`).join('')
+  verdict()
+ }
+ function compare(c,p){
+  $('lens-selection').textContent=p?p.name:c?'Your reference':'Choose a reference'
+  if(c)fill(1,c);else frames[1].textContent='Reference'
+  resetReview();zoom.oninput();tools.hidden=!c
+  const actions=$('lens-actions')
+  actions.innerHTML=p?`${pinProvenance(p)}<button class="fd-main" id="lens-tap">Collect ${esc(p.name)}</button>`:''
+  if(p)$('lens-tap').onclick=()=>{
+   year=query=collection='';tab='all';editMode=false;pageSize=60;setName=p.set
+   countPin(p,1)
+  }
+ }
+ async function match(canvas,job){
+  work.hidden=false;fill(0,canvas)
+  compare(null,null);optionsBox.replaceChildren()
+  const f=pinFeatures(canvas)
+  $('lens-save').disabled=f.flat
+  if(f.flat){status.textContent='Too little detail to match. Try a clearer photo.';return}
+  if(!refs.length){status.textContent='Add a known reference below. Save gallery photos to enable automatic matching.';return}
+  const scores=[]
+  status.textContent='Looking through your gallery…'
+  for(const p of refs){
+   if(job!==seq||!work.isConnected||!panel.open)return
+   try{
+    const thumb=await photoCanvas(p.photo)
+    const g=pinFeatures(thumb)
+    if(!g.flat)scores.push({p,d:pinDistance(f,g)})
+   }catch{}
+  }
+  if(job!==seq||!work.isConnected||!panel.open)return
+  scores.sort((a,b)=>a.d-b.d)
+  const best=scores.slice(0,3)
+  if(!best.length){status.textContent='No usable gallery photos yet.';return}
+  status.textContent=best[0].d>40?'No close match. Check these possibilities or add your own reference.':'Closest gallery photos by color and layout. Tap to compare.'
+  optionsBox.innerHTML=best.map(({p})=>`<button class="fd-match">${token(p)}<span>${esc(p.name)}</span></button>`).join('')
+  const buttons=[...optionsBox.querySelectorAll('button')]
+  for(const [i,b] of buttons.entries())b.onclick=async()=>{
+   const id=++seq,p=best[i].p
+   try{
+    const c=await photoCanvas(p.photo)
+    if(id!==seq||!work.isConnected)return
+    for(const el of buttons)el.setAttribute('aria-pressed',String(el===b))
+    compare(c,p);fx()
+   }catch{status.textContent='This reference could not be opened.'}
+  }
+  if(startPin?.photo&&job===seq){const c=await photoCanvas(startPin.photo);if(job===seq&&work.isConnected)compare(c,startPin)}
+ }
+ for(const [i,id] of ['lens-front','lens-reference','lens-back','lens-refback'].entries()){
+  $(id).onchange=async e=>{
+   const file=e.target.files[0]
+   if(!file)return
+   e.target.value=''
+   const job=++seq
+   try{
+    const c=await pinImage(file)
+    if(job!==seq||!work.isConnected||!panel.open)return
+    if(i===0)await match(c,job)
+    else if(i===1){
+     optionsBox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'))
+     compare(c,null)
+    }else{
+     fill(i,c);zoom.oninput()
+     for(const box of checks.querySelectorAll('select'))if(+box.dataset.evidence>=2)box.value=''
+     verdict()
+    }
+   }catch{status.textContent='Couldn’t read that photo. Try a smaller JPEG or PNG.'}
+  }
+ }
+}
+
 function action(key){
  const [op,id]=key.split(':')
  switch(op){
@@ -1089,6 +1353,12 @@ function action(key){
   case 'forget':put('car',null);updateDock();parking();break
   case 'pinTab':tab=id;pageSize=60;pinGrid();break
   case 'more':pageSize+=60;pinGrid();break
+  case 'index':indexView();break
+  case 'jsonIndex':indexDownload(false);break
+  case 'csvIndex':indexDownload(true);break
+  case 'series':seriesView(id);break
+  case 'lens':lensView();break
+  case 'checkPin':lensView(selectedPin);break
   case 'scan':boardStudio();break
   case 'shareSet':shareBoard();break
   case 'newpin':pinEditor(null);break
@@ -1155,15 +1425,17 @@ panel.onchange=e=>{
   catch{alert('Couldn’t save sound settings.')}
  }
 }
-panel.addEventListener('close',()=>{if(!panel.open)screen=''})
+panel.addEventListener('close',()=>{if(!panel.open){if($('lens-work'))panel.replaceChildren();screen=''}})
 updateDock()
 window.addEventListener('hashchange',()=>{
- if(location.pathname==='/explore'&&location.hash.startsWith('#list='))openPins()
+ if(location.pathname!=='/explore')return
+ if(location.hash.startsWith('#list=')||['#pins','#lens','#index'].includes(location.hash))openPins(location.hash.slice(1))
 })
 window.addEventListener('load',()=>{
  if(location.pathname==='/explore'||location.hash==='#menu'){
   const target=location.hash.slice(1)
-  if(target.startsWith('list='))openPins()
+  if(target==='lens'||target==='index')openPins(target)
+  else if(target.startsWith('list='))openPins()
   else if(Object.hasOwn(titles,target))action(target)
   else place.click()
   return
