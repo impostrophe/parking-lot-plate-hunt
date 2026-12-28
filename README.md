@@ -8,7 +8,16 @@ If you see the old menu, use the Explore link in the browser where you keep your
 
 Tap **Menu** for **Pins**, **Training**, **Parking** and **Settings**. Keep the defaults or try **Ry** to follow your location at launch and on return, with rides first at parks. Manual destination picks pause following until you tap **Current location**. To keep a spot, check the sign and save the section yourself. Device coordinates stay out of saved records. Approximate landmark and parking data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
-The pin gallery indexes 1,197 designs across 27 years, including partial sets. Browse by year or decade, search names and notes or import a permitted CSV catalog. Tap in **All** to count a find. Use **Edit** to add photos, group designs into cases, mark a wish or offer a pin for trade in your personal records. Themed illustrations are visual cues. Pin files include your photos. Use **Import & backup** to transfer them separately from trips.
+### Make your own pin checklist
+
+Open [Pins](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#pins) to browse 1,709 checklist entries across 27 release years, including partial sets. Tap a design in **All** to count a find. Use **Edit** for photos, display cases, wishes and trades. The built-in illustrations are visual cues.
+
+1. Tap **Scan board**. Photograph pins spaced apart on a plain, contrasting background. You can also start with a list of names.
+2. Check the boxes. Tap to add or remove one, or drag to frame a pin. Changing the contrast slider starts a fresh scan.
+3. Tap **Review**. Give your set a name. Keep the numbered labels or type the names you know. The scanner finds shapes and leaves identification to you. Pick **My case** for pins you own or **To find** for a hunt.
+4. Tap **Share set**. Anyone with the link can read the set name, pin names, years and variants. Use a checklist file for large sets or to include cropped photos you can share. Recipients can preview it and tap **Add to gallery**. Matching year, set, name and variant preserves existing counts and photos.
+
+The scanner runs locally. Counts, personal notes and trade status stay out of checklists. **Import & backup** handles private pin backups with photos and permitted CSV imports. Save your trips separately.
 
 Training includes nine race programs, a weekly planning calendar, trail directory, spoken intervals, workouts and a training log. Pick a program, set the final race date and tap any calendar day to schedule time or log an outing. Program time slots are flexible reminders. Check the linked official training plan for distances and recovery.
 

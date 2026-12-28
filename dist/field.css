@@ -126,3 +126,20 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field .fd-enamel path+path{fill:#15204344;stroke:#fff5c0;stroke-width:1}
 #field .fd-enamel text{font:700 17px Georgia;text-anchor:middle;fill:white}
 #field .fd-day span{max-width:38%}
+
+#field .fd-cosmos .fd-line{gap:6px}
+#field .fd-cosmos .fd-line button{font-size:14px;padding:7px 9px}
+#field .fd-cosmos h2{font-size:22px;flex:1}
+#field .fd-pick{position:relative;overflow:hidden;display:block;border-radius:16px;padding:16px;text-align:center;color:white;background:linear-gradient(115deg,#183b91,#6440cb);font-size:16px}
+#field .fd-pick:focus-within{outline:3px solid #00bab4}
+#field .fd-pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#field textarea{display:block;width:100%;border:1px solid #cdd8ed;border-radius:12px;padding:10px;font:500 16px system-ui}
+#board-canvas{display:block;max-width:100%;max-height:54dvh;margin:6px auto;touch-action:none;box-shadow:0 0 0 2px #c4d5ff;border-radius:5px}
+#field .fd-crop{justify-content:flex-start;overflow-wrap:anywhere;padding:6px 0;border-top:1px solid #e1e8fa}
+#field .fd-crop button{min-width:40px;font-size:23px;background:#ebf0ff}
+#field .fd-crop .fd-jewel{width:62px;height:62px;flex:none;margin:0}
+#field .fd-crop .fd-jewel img{object-fit:contain}
+#field .fd-crop.skip input,#field .fd-crop.skip .fd-jewel{opacity:.4}
+#field .fd-stick{position:sticky;bottom:-1px;z-index:2;background:#f8faff;padding:7px 0;text-align:center;border-top:1px solid #cdd8ed}
+#field .fd-stick small{margin:0}
+#field #board-stage:empty{display:none}

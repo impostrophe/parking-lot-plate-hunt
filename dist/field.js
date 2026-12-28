@@ -128,7 +128,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.3 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.4 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -257,6 +257,7 @@ function token(p){
  const art=n==null?(p.mark?esc(p.mark):stateArt(p)):`<i style="background-image:url(/art/kingdom${Math.floor(n/16)}.webp);background-position:${n%4*100/3}% ${Math.floor(n/4)%4*100/3}%"></i>`
  return `<span class="fd-jewel" style="--gem:${shade(p.name)}" aria-hidden="true">${p.photo?'<img alt="" src="'+p.photo+'">':art}</span>`
 }
+const boardOrder=(a,b)=>(a.boardIndex||0)-(b.boardIndex||0)
 function transact(mode,fn){
  return new Promise((resolve,reject)=>{
   const tx=db.transaction('pins',mode),req=fn(tx.objectStore('pins'))
@@ -275,8 +276,8 @@ async function openPins(){
   })
   const records=await transact('readonly',s=>s.getAll())
   pins.clear()
-  for(const p of [...basePins,...records])pins.set(p.id,p)
-  if(panel.open&&screen==='pins')pinShelf()
+  for(const p of [...basePins,...records.sort(boardOrder)])pins.set(p.id,p)
+  if(panel.open&&screen==='pins')location.hash.startsWith('#list=')?openBoardLink():pinShelf()
  }catch{show('pins','<p>Couldn’t open this device’s pin case. Allow browser storage and try again.</p>')}
 }
 const allPins=()=>Array.from(pins.values())
@@ -309,13 +310,13 @@ function pinShelf(keep=false){
  if(setName&&!favorites.some(([k])=>k===setName))favorites.push([setName,sets.get(setName)])
  const orbs=[['',{n:pins.size,first:{name:'Sky',mark:'✧'},have:summary.count}],...favorites]
  const oldTop=panel.scrollTop
- show('pins',`<div class="fd-cosmos"><div class="fd-line"><h2>My pin gallery</h2>${btn('newpin','＋ Add')}</div>
+ show('pins',`<div class="fd-cosmos"><div class="fd-line"><h2>My pin gallery</h2>${btn('scan','Scan board')}${btn('newpin','＋ Add')}</div>
  <div class="fd-orbs">${orbs.map(([s,g],i)=>btn('orb:'+i,token(g.first)+'<b>'+esc(s?s.split(' · ').at(-1):'Every set')+'</b><small>'+g.have+' / '+g.n+'</small>',setName===s?'chosen':'')).join('')}</div></div>
  <div class="fd-line fd-filter"><input type="search" aria-label="Search pins" id="pin-search" value="${esc(query)}" placeholder="Name, set, notes…"><select aria-label="Release year or decade" id="pin-year">${options([['','Any year'],...[...eras,...years].map(y=>[y,y])],year)}</select></div>
  <div class="fd-line fd-sub"><select aria-label="Pin set" id="pin-set">${options([['','All '+sets.size+' sets'],...[...sets.keys()].sort().map(s=>[s,s])],setName)}</select>
  <select id="pin-collection" aria-label="Collection">${options([['','All pins'],['wish','Wishlist'],['trade','For trade'],['extra','Duplicates'],['own','My additions'],...cases.map(x=>['case:'+x,x])],collection)}</select>
  ${btn('manage',editMode?'Done':'Edit','fd-link')}</div>
- <div class="fd-line fd-tools">${btn('files','Import & backup','fd-link')}<select id="pin-sort" aria-label="Sort pins">${options([['catalog','Set order'],['recent','Last added'],['name','A to Z'],['year','Newest year']],sortPins)}</select></div>
+ <div class="fd-line fd-tools">${btn('shareSet','Share set','fd-link')}${btn('files','Import & backup','fd-link')}<select id="pin-sort" aria-label="Sort pins">${options([['catalog','Set order'],['recent','Last added'],['name','A to Z'],['year','Newest year']],sortPins)}</select></div>
  <div id="pin-grid"></div>
  <p>Tap a design to collect it. Tap Edit to mark wishes, offer duplicates for trade, or build a display case. These symbols represent the subjects. Add your own photos to see the real pins.</p>
  <details><summary>Catalog references</summary><p>Independent checklists, including partial sets. Dates refer to release years. Personal entries are stored on this device.</p>
@@ -439,8 +440,8 @@ function pinEditor(p){
  show('pins',`${btn('shelf','‹ Gallery','fd-link')}
  ${p?`<div class="fd-feature">${token(p)}<h2>${esc(p.name)}</h2><p>${esc(p.set)} · ${esc(p.year)}<br>${p.count||0} collected ${p.count?' · Last added '+esc(p.last):''}</p></div>
  <div class="fd-line">${btn('again','＋ One more','fd-main')}${p.count?btn('minus','− One','fd-alt'):''}</div>`:'<h2>Add a pin</h2>'}
- <form id="pin-form">${custom?`<label>Name<input name="title" required maxlength="70" value="${esc(p?.name)}"></label>
- <label>Set or theme<input name="group" maxlength="60" placeholder="My finds" value="${esc(p?.set)}"></label>
+ <form id="pin-form">${custom?`<label>Name<input name="title" required maxlength="160" value="${esc(p?.name)}"></label>
+ <label>Set or theme<input name="group" maxlength="160" placeholder="My finds" value="${esc(p?.set)}"></label>
  <label>Release year<input name="year" type="number" min="1900" max="2100" placeholder="Unknown" value="${p?.year==='Unknown'?'':esc(p?.year)}"></label>`:''}
  <div class="fd-line"><label><input type="checkbox" name="wish" ${p?.wish?'checked':''}> Wishlist</label><label><input type="checkbox" name="trade" ${p?.trade?'checked':''}> For trade</label></div>
  <label>Display case<input name="board" list="boards" maxlength="80" value="${esc(p?.board)}" placeholder="My favorites"><datalist id="boards">${summary.cases.map(x=>'<option value="'+esc(x)+'"></option>').join('')}</datalist></label>
@@ -496,7 +497,7 @@ async function importPins(file){
    if(!base&&!/^u[0-9a-f-]{36}$/.test(p.id)||![p.name,p.year,p.set].every(x=>typeof x==='string'&&x.length>0&&x.length<=160)||!Number.isSafeInteger(p.count)||p.count<0||p.photo!=null&&(typeof p.photo!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo)))throw Error()
    const old=pins.get(p.id)
    if(old?.count||old?.photo||old?.board||old?.wish||old?.trade||old?.notes||old?.variant||old&&!base)continue
-   add.push({...(base||{name:p.name,id:p.id,year:p.year,set:p.set}),count:p.count,photo:p.photo,last:/^\d{4}-\d{2}-\d{2}$/.test(p.last)?String(p.last):'',added:Number(p.added)||0,board:String(p.board||'').slice(0,80),variant:String(p.variant||'').slice(0,100),notes:String(p.notes||'').slice(0,1000),trade:p.trade===true,wish:p.wish===true})
+   add.push({...(base||{name:p.name,id:p.id,year:p.year,set:p.set}),count:p.count,boardIndex:Number.isSafeInteger(p.boardIndex)?p.boardIndex:0,photo:p.photo,last:/^\d{4}-\d{2}-\d{2}$/.test(p.last)?String(p.last):'',added:Number(p.added)||0,board:String(p.board||'').slice(0,80),variant:String(p.variant||'').slice(0,100),notes:String(p.notes||'').slice(0,1000),trade:p.trade===true,wish:p.wish===true})
   }
   await transact('readwrite',s=>{for(const x of add)s.put(x)})
   for(const p of add)pins.set(p.id,p)
@@ -791,6 +792,289 @@ function end(save){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()})
 
+
+// Sample the outside edge of a plain board, then find connected areas of contrast.
+// Work on a reduced copy. Only selected thumbnails can reach IndexedDB.
+function boardRegions(canvas,threshold){
+ const {width:w,height:h}=canvas,n=w*h
+ const rgb=canvas.getContext('2d').getImageData(0,0,w,h).data
+ const edges=[[],[],[]]
+ for(let i=0;i<n;i++)if(i<w||i>=n-w||i%w===0||i%w===w-1)
+  for(let j=0;j<3;j++)edges[j].push(rgb[4*i+j])
+ const [r,g,b]=edges.map(c=>c.sort((a,b)=>a-b)[c.length>>1])
+ const mask=new Uint8Array(n),q=new Int32Array(n)
+ for(let i=0;i<n;i++)mask[i]=((rgb[4*i]-r)**2+(rgb[4*i+1]-g)**2+(rgb[4*i+2]-b)**2)>threshold**2
+ const list=[]
+ for(let i=0;i<n;i++){
+  if(!mask[i])continue
+  let l=w,t=h,right=0,bot=0,end=1
+  q[0]=i;mask[i]=0
+  for(let k=0;k<end;k++){
+   const p=q[k],x=p%w,y=Math.floor(p/w)
+   l=Math.min(l,x);right=Math.max(right,x);t=Math.min(t,y);bot=Math.max(bot,y)
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+    const j=p+dx+w*dy
+    if(x+dx>=0&&x+dx<w&&mask[j]){mask[j]=0;q[end++]=j}
+   }
+  }
+  const a=right-l+1,d=bot-t+1
+  if(end<n*.00065||Math.min(a,d)<6||a*d>n*.55||Math.max(a/d,d/a)>5)continue
+  const pad=Math.ceil(Math.max(a,d)*.07)
+  list.push({x:l-pad,y:t-pad,w:a+2*pad,h:d+2*pad})
+ }
+ const boxes=[]
+ for(const v of list.sort((a,b)=>b.w*b.h-a.w*a.h)){
+  if(!boxes.some(o=>inside(o,v.x+v.w/2,v.y+v.h/2)))boxes.push(v)
+  if(boxes.length===100)break
+ }
+ return boxes.sort((a,b)=>a.y-b.y)
+}
+function inside(o,x,y){return x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h}
+function boardPhoto(image,max,box={x:0,y:0,w:image.width,h:image.height}){
+ const c=document.createElement('canvas'),s=Math.min(1,max/Math.max(box.w,box.h))
+ c.width=Math.max(1,Math.round(box.w*s));c.height=Math.max(1,Math.round(box.h*s))
+ const ctx=c.getContext('2d')
+ ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height)
+ ctx.drawImage(image,box.x,box.y,box.w,box.h,0,0,c.width,c.height)
+ return c
+}
+const galleryBack=()=>btn('shelf','‹ Gallery','fd-link')
+function boardStudio(){
+ show('pins',`${galleryBack()}<h2>Scan a pin board</h2>
+ <p>Spread pins apart on a plain, contrasting background. Fill the frame and leave a little room around the edges. Your photo stays here.</p>
+ <label class="fd-pick">Choose a photo or take one<input type="file" accept="image/*" id="board-file"></label>
+ <div id="board-stage" role="status"></div>
+ <details><summary>Start with a list instead</summary>
+ <label>One design per line<textarea id="board-list" rows="5" placeholder="Monorail&#10;Castle&#10;Fireworks"></textarea></label>
+ <button id="board-paste" class="fd-alt">Review names</button></details>`)
+ const stage=$('board-stage')
+ $('board-paste').onclick=()=>{
+  const names=$('board-list').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
+  if(!names.length||names.length>300||names.some(x=>x.length>160))return alert('Use 1 to 300 names, up to 160 characters each.')
+  reviewBoard(names.map(name=>({name})),false)
+ }
+ let sequence=0
+ $('board-file').onchange=async e=>{
+  const file=e.target.files[0],seq=++sequence
+  if(!file)return
+  stage.textContent='Looking for pins…'
+  try{
+   const bmp=await createImageBitmap(file)
+   const source=boardPhoto(bmp,2200)
+   bmp.close()
+   if(!stage.isConnected||seq!==sequence)return
+   const preview=boardPhoto(source,560)
+   stage.innerHTML=`<canvas id="board-canvas" aria-label="Pin selections"></canvas>
+    <div class="fd-line"><button id="board-clear">Clear</button><button id="board-next" class="fd-main"></button></div>
+    <p>Tap a box to remove it. Tap an empty spot to add one, or drag around a pin. The slider starts a fresh scan.</p>
+    <label>Contrast<input id="board-level" type="range" min="20" max="260" value="85"></label>`
+   const c=$('board-canvas'),ctx=c.getContext('2d'),next=$('board-next')
+   c.width=preview.width;c.height=preview.height
+   let boxes=[],start
+   function paint(temp){
+    ctx.drawImage(preview,0,0)
+    ctx.lineWidth=Math.max(1,c.width/180)
+    for(const b of temp?[...boxes,temp]:boxes){
+     ctx.strokeStyle='#002759';ctx.strokeRect(b.x-1,b.y-1,b.w+2,b.h+2)
+     ctx.strokeStyle='#48ffce';ctx.strokeRect(b.x,b.y,b.w,b.h)
+    }
+    next.textContent='Review '+boxes.length+(boxes.length===1?' pin':' pins')
+    next.disabled=!boxes.length
+   }
+   const scan=()=>{boxes=boardRegions(preview,Number($('board-level').value));paint()}
+   $('board-level').oninput=scan
+   $('board-clear').onclick=()=>{boxes=[];paint()}
+   const point=e=>{
+    const r=c.getBoundingClientRect()
+    return [Math.min(c.width,Math.max(0,(e.clientX-r.left)*c.width/r.width)),Math.min(c.height,Math.max(0,(e.clientY-r.top)*c.height/r.height))]
+   }
+   const drag=e=>{
+    const [x,y]=point(e),[a,b]=start
+    return {x:Math.min(x,a),y:Math.min(y,b),w:Math.abs(a-x),h:Math.abs(b-y)}
+   }
+   c.onpointerdown=e=>{if(e.isPrimary){start=point(e);c.setPointerCapture(e.pointerId)}}
+   c.onpointermove=e=>{if(start&&e.isPrimary)paint(drag(e))}
+   c.onpointercancel=()=>{start=null;paint()}
+   c.onpointerup=e=>{
+    if(!start||!e.isPrimary)return
+    const d=drag(e),[x,y]=start
+    start=null
+    if(Math.min(d.w,d.h)>c.width*.023){if(boxes.length<100)boxes.push(d)}
+    else{
+     const i=boxes.findIndex(b=>inside(b,x,y)),s=Math.min(c.width,c.height)*.17
+     if(i>=0)boxes.splice(i,1)
+     else if(boxes.length<100)boxes.push({x:x-s/2,y:y-s/2,w:s,h:s})
+    }
+    paint()
+   }
+   next.onclick=()=>{
+    const sx=source.width/c.width,sy=source.height/c.height
+    reviewBoard(boxes.sort((a,b)=>Math.abs(a.y+a.h/2-b.y-b.h/2)<Math.min(a.h,b.h)/2?a.x-b.x:a.y-b.y).map(b=>({photo:boardPhoto(source,320,{x:b.x*sx,y:b.y*sy,w:b.w*sx,h:b.h*sy}).toDataURL('image/jpeg',.87)})),true)
+   }
+   scan()
+   stage.scrollIntoView({block:'center'})
+  }catch{stage.textContent='Try a smaller JPEG or PNG, or start with a list below.'}
+ }
+}
+
+const pinIdentity=p=>JSON.stringify([p.year,p.set,p.name,p.variant].map(norm))
+function reviewBoard(items,owned){
+ let label='Board · '+ParkTrips.today(),n=1
+ while(groups().groups.has(label))label='Board · '+ParkTrips.today()+' #'+(++n)
+ show('pins',`${galleryBack()}<h2>${items.length} designs</h2>
+ <p>Keep the numbered names or enter your own. Pick a catalog set to match designs by name and year.</p>
+ <form id="board-form">
+ <label>Set name<input required maxlength="160" id="board-set" list="known-sets" value="${esc(label)}"></label>
+ <datalist id="known-sets">${[...groups().groups.keys()].map(s=>`<option value="${esc(s)}"></option>`).join('')}</datalist>
+ <div class="fd-line"><label>Year<input type="number" id="board-year" min="1900" max="2100" placeholder="Optional"></label>
+ <label>Save to<select id="board-dest">${options([['case','My case'],['todo','To find']],owned?'case':'todo')}</select></label></div>
+ <datalist id="known-designs"></datalist>
+ ${items.map((p,i)=>`<div class="fd-line fd-crop">${p.photo?token({...p,name:String(i)}):i+1}<input list="known-designs" aria-label="Design ${i+1}" maxlength="160" value="${esc(p.name)}" placeholder="Pin ${String(i+1).padStart(2,'0')}"><button type="button" aria-label="Skip design ${i+1}">×</button></div>`).join('')}
+ <div class="fd-stick"><small id="board-hint" role="status"></small><button class="fd-main" id="board-save">Save pins</button></div></form>`)
+ const form=$('board-form'),save=$('board-save'),rows=[...form.querySelectorAll('.fd-crop')]
+ const known=new Map(allPins().map(p=>[pinIdentity(p),p]))
+ function read(){
+  const set=$('board-set').value.trim(),year=$('board-year').value||'Unknown'
+  return rows.flatMap((row,i)=>{
+   const input=row.querySelector('input')
+   return row.classList.contains('skip')?[]:[{...items[i],name:input.value.trim()||input.placeholder,set,year}]
+  })
+ }
+ function update(){
+  const list=read(),keys=new Set(list.map(pinIdentity)),matches=[...keys].filter(k=>known.has(k)).length
+  save.disabled=!list.length||keys.size!==list.length||!list[0].set
+  $('board-hint').textContent=keys.size!==list.length?'Rename or skip repeated designs.':keys.size+' selected · '+matches+' already listed'
+  save.textContent='Save to '+$('board-dest').selectedOptions[0].text
+ }
+ $('board-set').oninput=e=>{
+  const found=allPins().filter(p=>norm(p.set)===norm(e.target.value))
+  $('known-designs').innerHTML=found.map(p=>`<option value="${esc(p.name)}"></option>`).join('')
+  if(found.length&&new Set(found.map(p=>p.year)).size===1)$('board-year').value=found[0].year==='Unknown'?'':found[0].year
+ }
+ for(const row of rows)row.querySelector('button').onclick=e=>{
+  const skip=row.classList.toggle('skip')
+  e.target.textContent=skip?'↶':'×';e.target.setAttribute('aria-label',skip?'Restore design':'Skip design')
+  row.querySelector('input').disabled=skip;update()
+ }
+ form.oninput=update;update()
+ form.onsubmit=e=>{e.preventDefault();if(!save.disabled)storeBoard(read(),$('board-dest').value==='case',save)}
+}
+// Merge inside a single read-write transaction, including the duplicate check.
+// A second tab or a repeated import must never bump a count or replace a photo.
+async function storeBoard(list,own,button){
+ if(pending)return
+ pending=true;button.disabled=true
+ let changes=[],existing=[],collected=0
+ try{
+  await transact('readwrite',s=>{
+   const req=s.getAll()
+   req.onsuccess=()=>{
+    existing=req.result
+    const byKey=new Map([...basePins,...existing].map(p=>[pinIdentity(p),p]))
+    const stamp=Date.now()*1000
+    for(const [index,item] of list.entries()){
+     const key=pinIdentity(item),old=byKey.get(key)
+     const p=old?{...old}:{...item,id:'u'+crypto.randomUUID(),count:0,boardIndex:stamp+index}
+     if(own&&!p.count){p.count=1;p.last=ParkTrips.today();p.added=Date.now();collected++}
+     if(!p.photo&&item.photo)p.photo=item.photo
+     if(old&&old.count===p.count&&old.photo===p.photo)continue
+     changes.push(p);byKey.set(key,p);s.put(p)
+    }
+   }
+  })
+  pins.clear()
+  for(const p of [...basePins,...existing.concat(changes).sort(boardOrder)])pins.set(p.id,p)
+  if(!button.isConnected||!panel.open)return
+  query=year=collection='';setName=list[0].set;tab='all';pageSize=60;editMode=false;undoPin=null
+  pinShelf()
+  $('pin-grid').insertAdjacentHTML('beforebegin',`<div role="status" id="board-saved" class="fd-saved">${changes.length?changes.length+' saved'+(own?' · '+collected+' newly collected':''):'Already in your gallery'} · ${list.length-changes.length} unchanged</div>`)
+  fx()
+ }catch{button.disabled=false;alert('Couldn’t save the set. Check free space and try again.')}
+ finally{pending=false}
+}
+
+function shareBoard(){
+ const sets=[...groups().groups.keys()].sort()
+ show('pins',`${galleryBack()}<h2>Swap checklists</h2>
+ <p>Send a set to a friend. They can collect it at their own pace. Your counts, notes, cases and trade status stay private.</p>
+ <label>Choose a set<select id="send-set">${options([['','Choose a set'],...sets.map(s=>[s,s])],setName)}</select></label>
+ <div id="set-actions"></div>
+ <h3>Got a checklist?</h3><label class="fd-pick">Open checklist file<input type="file" accept=".json,application/json" id="read-set"></label><small id="set-error" role="alert"></small>`)
+ const select=$('send-set'),actions=$('set-actions')
+ select.onchange=()=>{
+  const designs=allPins().filter(p=>p.set===select.value)
+  if(!select.value){actions.innerHTML='';return}
+  if(designs.length>5000){actions.textContent='This set is too large to send.';return}
+  const data={format:'pin-list-1',set:select.value,items:designs.map(p=>[p.name,p.year,p.variant||''])}
+  const raw=JSON.stringify(data),bytes=new TextEncoder().encode(raw)
+  const url=bytes.length<=4300?location.origin+'/explore#list='+btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,''):''
+  actions.innerHTML=`<div class="fd-saved">${designs.length} designs · names, years and variants</div>
+   ${url?`<div class="fd-line">${navigator.share?'<button class="fd-main" id="send-link">Share link</button>':''}<button class="fd-alt" id="copy-list">Copy link</button></div><input aria-label="Checklist link" id="set-link" readonly>`:'<p>Use a file for a set this large.</p>'}
+   ${designs.some(p=>p.photo)?'<label><input type="checkbox" id="with-crops"> Include pin photos in file only</label>':''}
+   <button class="fd-alt" id="send-file">Save checklist file</button>`
+  if(url){
+   const input=$('set-link')
+   input.value=url
+   if($('send-link'))$('send-link').onclick=async()=>{try{await navigator.share({title:data.set,url})}catch{}}
+   $('copy-list').onclick=async e=>{
+    const button=e.currentTarget
+    try{await navigator.clipboard.writeText(url);button.textContent='Copied ✓'}catch{input.focus();input.select();button.textContent='Select & copy'}
+   }
+  }
+  $('send-file').onclick=()=>{
+   const content=$('with-crops')?.checked?JSON.stringify({...data,items:data.items.map((v,i)=>designs[i].photo?[...v,designs[i].photo]:v)}):raw
+   const blob=new Blob([content],{type:'application/json'})
+   if(blob.size>24*1024*1024)return alert('Try saving without photos. The file is over 24 MB.')
+   const a=document.createElement('a')
+   a.download='pin-checklist.json';a.href=URL.createObjectURL(blob);a.click()
+   setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+  }
+ }
+ select.onchange()
+ $('read-set').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  try{
+   if(file.size>24*1024*1024)throw Error()
+   const data=JSON.parse(await file.text())
+   if(e.target.isConnected)receiveBoard(data,true)
+  }catch{if(e.target.isConnected)$('set-error').textContent='Choose a checklist file under 24 MB. For a private backup, use Import & backup.'}
+ }
+}
+function receiveBoard(data,photos){
+ const valid=(s,n)=>typeof s==='string'&&s.trim().length&&s.length<=n&&!/[\x00-\x1f]/.test(s)
+ if(data?.format!=='pin-list-1'||!valid(data.set,160)||!Array.isArray(data.items)||!data.items.length||data.items.length>5000)throw Error()
+ const list=new Map(),known=new Set(allPins().map(pinIdentity))
+ for(const row of data.items){
+  if(!Array.isArray(row)||row.length<3||row.length>4)throw Error()
+  const [name,year,variant,photo]=row
+  if(!valid(name,160)||!valid(year,160)||typeof variant!=='string'||variant.length>100)throw Error()
+  const p={set:data.set.trim(),name:name.trim(),year:year.trim(),variant:variant.trim()}
+  if(photo!=null){
+   if(!photos||typeof photo!=='string'||photo.length>600000||!/^data:image\/jpeg;base64,\/9j\/[a-zA-Z0-9+/=]+$/.test(photo))throw Error()
+   p.photo=photo
+  }
+  list.set(pinIdentity(p),p)
+ }
+ const items=[...list.values()],matches=[...list.keys()].filter(k=>known.has(k)).length
+ show('pins',`${galleryBack()}<h2>${esc(data.set)}</h2>
+ <div class="fd-saved">${list.size-matches} new · ${matches} already listed</div>
+ <p>New designs go to To find. Your counts and photos stay as they are.</p>
+ <button class="fd-main" id="accept-list">Add to gallery</button>
+ ${items.slice(0,100).map(p=>`<div class="fd-line fd-crop">${token(p)}<div>${esc(p.name)}<small>${esc(p.year)} ${esc(p.variant)}</small></div></div>`).join('')}
+ ${list.size>100?'<p>Plus '+(list.size-100)+' more</p>':''}`)
+ $('accept-list').onclick=e=>storeBoard(items,false,e.currentTarget)
+}
+function openBoardLink(){
+ const code=location.hash.slice(6)
+ history.replaceState(null,'',location.pathname+'#pins')
+ try{
+  if(code.length>6000)throw Error()
+  const json=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(code.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0)))
+  receiveBoard(JSON.parse(json),false)
+ }catch{show('pins',galleryBack()+'<p>This checklist link looks incomplete. Ask for a fresh link or a checklist file.</p>')}
+}
+
 function action(key){
  const [op,id]=key.split(':')
  switch(op){
@@ -805,6 +1089,8 @@ function action(key){
   case 'forget':put('car',null);updateDock();parking();break
   case 'pinTab':tab=id;pageSize=60;pinGrid();break
   case 'more':pageSize+=60;pinGrid();break
+  case 'scan':boardStudio();break
+  case 'shareSet':shareBoard();break
   case 'newpin':pinEditor(null);break
   case 'shelf':pinShelf();break
   case 'pin':{
@@ -871,10 +1157,14 @@ panel.onchange=e=>{
 }
 panel.addEventListener('close',()=>{if(!panel.open)screen=''})
 updateDock()
+window.addEventListener('hashchange',()=>{
+ if(location.pathname==='/explore'&&location.hash.startsWith('#list='))openPins()
+})
 window.addEventListener('load',()=>{
  if(location.pathname==='/explore'||location.hash==='#menu'){
   const target=location.hash.slice(1)
-  if(Object.hasOwn(titles,target))action(target)
+  if(target.startsWith('list='))openPins()
+  else if(Object.hasOwn(titles,target))action(target)
   else place.click()
   return
  }
