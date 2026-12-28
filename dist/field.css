@@ -234,3 +234,37 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
  #field .fd-world-row .fd-jewel{width:37px;height:37px}
  #field .fd-tally{font-size:12px;padding:6px 7px}
 }
+
+/* A short gallery header leaves space for another row of pins on phones. */
+#field .fd-orbs{padding:4px 0 9px;scrollbar-width:none}
+#field .fd-orbs button{flex:0 0 auto;display:grid;grid-template-columns:34px auto;gap:0 6px;align-items:center;text-align:left;padding:6px 9px 6px 5px;background:#ffffff0c}
+#field .fd-orbs button.chosen{background:#96f4ff25}
+#field .fd-orbs b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100px}
+#field .fd-orbs small{font-size:11px;margin:0;font-variant-numeric:tabular-nums}
+#field .fd-orbs .fd-jewel{grid-row:1/3;width:33px;height:33px;font-size:17px;margin:0}
+#field .fd-filter{gap:6px;margin:4px 0}
+#field .fd-filter #pin-search{flex:1;min-width:0}
+#field .fd-filter button{white-space:nowrap;font-size:14px;padding:5px 7px}
+#field #pin-options{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:#e5ecfc;position:relative}
+#field #pin-options svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#field #pin-options[aria-expanded=true]{color:white;background:#2548ae}
+#field #pin-options.filtered:after{content:'';position:absolute;top:1px;right:1px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 2px white;background:#008773}
+#field #pin-tools .fd-sub{margin:0 0 7px;gap:6px}
+#field #pin-tools .fd-sub select{height:42px;font-size:16px;font-weight:500;padding:4px}
+#field #pin-tools .fd-tools{justify-content:space-evenly;margin:-4px 0 3px}
+#field .fd-top .fd-rewind{margin:0;background:#dcfaf1;color:#006458;min-width:88px}
+#field .fd-quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#field .fd-grid button{scroll-margin-top:60px}
+#field .fd-grid button:focus-visible{outline:3px solid #2349d3;outline-offset:2px}
+#field .fd-note{font-size:13px;line-height:1.2;padding:1px 0;min-height:44px}
+#field .fd-pin-pop{position:absolute;pointer-events:none;margin:-10px;width:20px;height:20px;text-shadow:0 0 3px white;z-index:3;text-align:center;opacity:0;font:800 19px/20px system-ui}
+#field .fd-grid .fd-last{position:absolute;left:3px;top:5px;padding:2px 4px;border-radius:9px;background:#f3fffd;color:#005744;font:700 10px/1.3 system-ui;box-shadow:0 1px 4px #13574630}
+#field .fd-grid .fd-flag~.fd-last{top:54px}
+#field .fd-grid em{max-width:69%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#field .fd-cosmos .fd-line h2 button[data-f=index] small{white-space:nowrap}
+#field .fd-cosmos .fd-line h2 button[data-f=index]{white-space:nowrap}
+@media(max-width:355px){
+ #field .fd-cosmos .fd-line{gap:4px}
+ #field .fd-cosmos .fd-line button{padding:4px 6px}
+ #field .fd-cosmos .fd-line h2 button[data-f=index]{font-size:17px}
+}

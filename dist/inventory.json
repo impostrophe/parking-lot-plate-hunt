@@ -2,8 +2,8 @@
   "format": "field-notes-pins-1",
   "license": "CC0-1.0",
   "scope": "Our original factual metadata and arrangement only. No license to images, brands or external pages. Partial coverage.",
-  "designs": 302,
-  "releases": 83,
+  "designs": 355,
+  "releases": 93,
   "sources": [
     {
       "key": "mm22",
@@ -285,6 +285,70 @@
       "references": [
         "https://www.laughingplace.com/w/news/2021/08/02/stitch-crashes-disney-collection-shopdisney/",
         "https://allears.net/2022/01/22/the-final-stitch-crashes-disney-collection-has-landed-in-disney-world/"
+      ]
+    },
+    {
+      "key": "f_fieldnotes_s_171b5e184369d34b811c5548",
+      "title": "Disney Store · Shanghai · Pooh Halloween",
+      "region": "Disney Store",
+      "references": [
+        "https://disneymouseketeer.com/winnie-the-pooh-halloween-mystery-pin-blind-box-from-shanghai-disney-resort-on-disneystore-com/"
+      ]
+    },
+    {
+      "key": "f_fieldnotes_s_5365ae148b4c8884b65f1d56",
+      "title": "Disney Store · Shanghai · Scrooge’s vault",
+      "region": "Disney Store",
+      "references": [
+        "https://disneypinsblog.com/scrooge-mcduck-hinged-mystery-pin-set-at-disney-store/"
+      ]
+    },
+    {
+      "key": "f_fieldnotes_s_88007449fe4aa23b59ec86f8",
+      "title": "Hong Kong Disneyland · Safety pins",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/hong-kong-disneyland-safety-pins"
+      ]
+    },
+    {
+      "key": "f_fieldnotes_s_8e540960e7415c03fbba93c0",
+      "title": "Hong Kong Disneyland · Halloween villains",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://disneypinsblog.com/hong-kong-disneyland-halloween-2018-pins/"
+      ]
+    },
+    {
+      "key": "f_fieldnotes_s_b4250c81fc9183be2ef7ef1b",
+      "title": "Hong Kong Disneyland · Pumpkin faces",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://disneypinsblog.com/hong-kong-disneyland-halloween-2018-pins/"
+      ]
+    },
+    {
+      "key": "f_fieldnotes_s_c392fd4dfd722b4e00e530b0",
+      "title": "Hong Kong Disneyland · Ear headbands",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://disneypinsblog.com/2018-hong-kong-disneyland-hidden-mickey-pins/"
+      ]
+    },
+    {
+      "key": "f_fieldnotes_s_c745adb620803d940a5cbdbd",
+      "title": "Hong Kong Disneyland · Halloween glow",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://disneypinsblog.com/hong-kong-disneyland-halloween-2018-pins/"
+      ]
+    },
+    {
+      "key": "f_fieldnotes_s_f45e2dadaf2bd960d8f3be8d",
+      "title": "Shanghai Disneyland · Inside Out 2",
+      "region": "Shanghai Disneyland",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/inside-out-2-mystery-pin-set-at-shanghai-disney-resort"
       ]
     }
   ],
@@ -3699,6 +3763,483 @@
       "year": 2022,
       "theme": "Stitch · Mulan",
       "series": "seq-sc21"
+    },
+    {
+      "id": "f_fieldnotes_d_1363933485e9c6c81a907450",
+      "name": "Pooh Halloween · Tigger · Portrait",
+      "variant": "Portrait",
+      "release": "f_fieldnotes_r_d2fe6f27114732fe1413f6d1",
+      "year": 2026,
+      "theme": "Shanghai · Pooh Halloween",
+      "series": "f_fieldnotes_s_171b5e184369d34b811c5548"
+    },
+    {
+      "id": "f_fieldnotes_d_14b5da47ce33dadf6267f05f",
+      "name": "Pooh Halloween · Pooh · Potion",
+      "variant": "Potion",
+      "release": "f_fieldnotes_r_d2fe6f27114732fe1413f6d1",
+      "year": 2026,
+      "theme": "Shanghai · Pooh Halloween",
+      "series": "f_fieldnotes_s_171b5e184369d34b811c5548"
+    },
+    {
+      "id": "f_fieldnotes_d_7930af95330d6564e2ab2a9f",
+      "name": "Pooh Halloween · Eeyore · Potion",
+      "variant": "Potion",
+      "release": "f_fieldnotes_r_d2fe6f27114732fe1413f6d1",
+      "year": 2026,
+      "theme": "Shanghai · Pooh Halloween",
+      "series": "f_fieldnotes_s_171b5e184369d34b811c5548"
+    },
+    {
+      "id": "f_fieldnotes_d_998071d8aac65eb15555e4ae",
+      "name": "Pooh Halloween · Pooh · Portrait",
+      "variant": "Portrait",
+      "release": "f_fieldnotes_r_d2fe6f27114732fe1413f6d1",
+      "year": 2026,
+      "theme": "Shanghai · Pooh Halloween",
+      "series": "f_fieldnotes_s_171b5e184369d34b811c5548"
+    },
+    {
+      "id": "f_fieldnotes_d_99aac730c5173ac5204a429c",
+      "name": "Pooh Halloween · Eeyore · Portrait",
+      "variant": "Portrait",
+      "release": "f_fieldnotes_r_d2fe6f27114732fe1413f6d1",
+      "year": 2026,
+      "theme": "Shanghai · Pooh Halloween",
+      "series": "f_fieldnotes_s_171b5e184369d34b811c5548"
+    },
+    {
+      "id": "f_fieldnotes_d_a4879dc42d89a30a4a6b1f42",
+      "name": "Pooh Halloween · Piglet · Portrait",
+      "variant": "Portrait",
+      "release": "f_fieldnotes_r_d2fe6f27114732fe1413f6d1",
+      "year": 2026,
+      "theme": "Shanghai · Pooh Halloween",
+      "series": "f_fieldnotes_s_171b5e184369d34b811c5548"
+    },
+    {
+      "id": "f_fieldnotes_d_bb6a7cb07f27cf35b090e3f2",
+      "name": "Pooh Halloween · Piglet · Potion",
+      "variant": "Potion",
+      "release": "f_fieldnotes_r_d2fe6f27114732fe1413f6d1",
+      "year": 2026,
+      "theme": "Shanghai · Pooh Halloween",
+      "series": "f_fieldnotes_s_171b5e184369d34b811c5548"
+    },
+    {
+      "id": "f_fieldnotes_d_e22ad2ada65abf494a98d34e",
+      "name": "Pooh Halloween · Tigger · Potion",
+      "variant": "Potion",
+      "release": "f_fieldnotes_r_d2fe6f27114732fe1413f6d1",
+      "year": 2026,
+      "theme": "Shanghai · Pooh Halloween",
+      "series": "f_fieldnotes_s_171b5e184369d34b811c5548"
+    },
+    {
+      "id": "f_fieldnotes_d_7ef9bc06f8fe479ff59078a9",
+      "name": "Scrooge’s vault · Artifacts",
+      "variant": "",
+      "release": "f_fieldnotes_r_19ee672b07bc34af8a594109",
+      "year": 2026,
+      "theme": "Shanghai · Scrooge’s vault",
+      "series": "f_fieldnotes_s_5365ae148b4c8884b65f1d56"
+    },
+    {
+      "id": "f_fieldnotes_d_a5b41a63e4252218ed311dce",
+      "name": "Scrooge’s vault · Diving",
+      "variant": "",
+      "release": "f_fieldnotes_r_19ee672b07bc34af8a594109",
+      "year": 2026,
+      "theme": "Shanghai · Scrooge’s vault",
+      "series": "f_fieldnotes_s_5365ae148b4c8884b65f1d56"
+    },
+    {
+      "id": "f_fieldnotes_d_aa9cc34dd5176706b390a524",
+      "name": "Scrooge’s vault · Jacket",
+      "variant": "",
+      "release": "f_fieldnotes_r_19ee672b07bc34af8a594109",
+      "year": 2026,
+      "theme": "Shanghai · Scrooge’s vault",
+      "series": "f_fieldnotes_s_5365ae148b4c8884b65f1d56"
+    },
+    {
+      "id": "f_fieldnotes_d_ea948fb2aae27996c4064a26",
+      "name": "Scrooge’s vault · Coin shower",
+      "variant": "",
+      "release": "f_fieldnotes_r_19ee672b07bc34af8a594109",
+      "year": 2026,
+      "theme": "Shanghai · Scrooge’s vault",
+      "series": "f_fieldnotes_s_5365ae148b4c8884b65f1d56"
+    },
+    {
+      "id": "f_fieldnotes_d_f09014c00b93568d9ec88b99",
+      "name": "Scrooge’s vault · Mine",
+      "variant": "",
+      "release": "f_fieldnotes_r_19ee672b07bc34af8a594109",
+      "year": 2026,
+      "theme": "Shanghai · Scrooge’s vault",
+      "series": "f_fieldnotes_s_5365ae148b4c8884b65f1d56"
+    },
+    {
+      "id": "f_fieldnotes_d_f0e0aa51518c37ec7dd081e7",
+      "name": "Scrooge’s vault · Skyline",
+      "variant": "",
+      "release": "f_fieldnotes_r_19ee672b07bc34af8a594109",
+      "year": 2026,
+      "theme": "Shanghai · Scrooge’s vault",
+      "series": "f_fieldnotes_s_5365ae148b4c8884b65f1d56"
+    },
+    {
+      "id": "f_fieldnotes_d_4273b21993d78a489c63eef2",
+      "name": "Safety pins · Pooh",
+      "variant": "",
+      "release": "f_fieldnotes_r_2367383376c1179379abefbb",
+      "year": 2015,
+      "theme": "Safety pins · Pooh and friends",
+      "series": "f_fieldnotes_s_88007449fe4aa23b59ec86f8"
+    },
+    {
+      "id": "f_fieldnotes_d_7c3b703aba17f653fe959f90",
+      "name": "Safety pins · Piglet",
+      "variant": "",
+      "release": "f_fieldnotes_r_2367383376c1179379abefbb",
+      "year": 2015,
+      "theme": "Safety pins · Pooh and friends",
+      "series": "f_fieldnotes_s_88007449fe4aa23b59ec86f8"
+    },
+    {
+      "id": "f_fieldnotes_d_338c6f0fc5ab410e2e8db9de",
+      "name": "Safety pins · Mike",
+      "variant": "",
+      "release": "f_fieldnotes_r_95621dc2e150bef7dfd24ef1",
+      "year": 2015,
+      "theme": "Safety pins · Monsters, Inc.",
+      "series": "f_fieldnotes_s_88007449fe4aa23b59ec86f8"
+    },
+    {
+      "id": "f_fieldnotes_d_58f03ce45ab79fd1e5b96d17",
+      "name": "Safety pins · Sulley",
+      "variant": "",
+      "release": "f_fieldnotes_r_95621dc2e150bef7dfd24ef1",
+      "year": 2015,
+      "theme": "Safety pins · Monsters, Inc.",
+      "series": "f_fieldnotes_s_88007449fe4aa23b59ec86f8"
+    },
+    {
+      "id": "f_fieldnotes_d_4fa900a459dc7bf2e88d7dfa",
+      "name": "Safety pins · Donald",
+      "variant": "",
+      "release": "f_fieldnotes_r_af1ad782785cd196ef0a50fe",
+      "year": 2015,
+      "theme": "Safety pins · Duck pair",
+      "series": "f_fieldnotes_s_88007449fe4aa23b59ec86f8"
+    },
+    {
+      "id": "f_fieldnotes_d_95b4302fb19050595e834086",
+      "name": "Safety pins · Daisy",
+      "variant": "",
+      "release": "f_fieldnotes_r_af1ad782785cd196ef0a50fe",
+      "year": 2015,
+      "theme": "Safety pins · Duck pair",
+      "series": "f_fieldnotes_s_88007449fe4aa23b59ec86f8"
+    },
+    {
+      "id": "f_fieldnotes_d_2b9d03df2f8c14aa0e3dc1aa",
+      "name": "Halloween villains · Jafar",
+      "variant": "",
+      "release": "f_fieldnotes_r_2dbe87ed6ff44c65c18d3a03",
+      "year": 2018,
+      "theme": "Halloween villains",
+      "series": "f_fieldnotes_s_8e540960e7415c03fbba93c0"
+    },
+    {
+      "id": "f_fieldnotes_d_38a0e2de2036db356013bc30",
+      "name": "Halloween villains · Captain Hook",
+      "variant": "",
+      "release": "f_fieldnotes_r_2dbe87ed6ff44c65c18d3a03",
+      "year": 2018,
+      "theme": "Halloween villains",
+      "series": "f_fieldnotes_s_8e540960e7415c03fbba93c0"
+    },
+    {
+      "id": "f_fieldnotes_d_7c6fcd766e3270aec3fb01f7",
+      "name": "Halloween villains · Evil Queen",
+      "variant": "",
+      "release": "f_fieldnotes_r_2dbe87ed6ff44c65c18d3a03",
+      "year": 2018,
+      "theme": "Halloween villains",
+      "series": "f_fieldnotes_s_8e540960e7415c03fbba93c0"
+    },
+    {
+      "id": "f_fieldnotes_d_ae36c5b2f1dc199c07fa493c",
+      "name": "Halloween villains · Ursula",
+      "variant": "",
+      "release": "f_fieldnotes_r_2dbe87ed6ff44c65c18d3a03",
+      "year": 2018,
+      "theme": "Halloween villains",
+      "series": "f_fieldnotes_s_8e540960e7415c03fbba93c0"
+    },
+    {
+      "id": "f_fieldnotes_d_209092128a255a3ada750ed1",
+      "name": "Pumpkin faces · Goofy",
+      "variant": "",
+      "release": "f_fieldnotes_r_6d6f4ec6775d1bb88c1af3d5",
+      "year": 2018,
+      "theme": "Pumpkin faces",
+      "series": "f_fieldnotes_s_b4250c81fc9183be2ef7ef1b"
+    },
+    {
+      "id": "f_fieldnotes_d_3aa565241b6cde6ab81c6332",
+      "name": "Pumpkin faces · Cookie",
+      "variant": "",
+      "release": "f_fieldnotes_r_6d6f4ec6775d1bb88c1af3d5",
+      "year": 2018,
+      "theme": "Pumpkin faces",
+      "series": "f_fieldnotes_s_b4250c81fc9183be2ef7ef1b"
+    },
+    {
+      "id": "f_fieldnotes_d_3de66d48990ceb9ad48e0713",
+      "name": "Pumpkin faces · Pluto",
+      "variant": "",
+      "release": "f_fieldnotes_r_6d6f4ec6775d1bb88c1af3d5",
+      "year": 2018,
+      "theme": "Pumpkin faces",
+      "series": "f_fieldnotes_s_b4250c81fc9183be2ef7ef1b"
+    },
+    {
+      "id": "f_fieldnotes_d_4b0d586e8dafaff99ca92fff",
+      "name": "Pumpkin faces · Gelatoni",
+      "variant": "",
+      "release": "f_fieldnotes_r_6d6f4ec6775d1bb88c1af3d5",
+      "year": 2018,
+      "theme": "Pumpkin faces",
+      "series": "f_fieldnotes_s_b4250c81fc9183be2ef7ef1b"
+    },
+    {
+      "id": "f_fieldnotes_d_4d259323100b6493fb6581e7",
+      "name": "Pumpkin faces · Daisy",
+      "variant": "",
+      "release": "f_fieldnotes_r_6d6f4ec6775d1bb88c1af3d5",
+      "year": 2018,
+      "theme": "Pumpkin faces",
+      "series": "f_fieldnotes_s_b4250c81fc9183be2ef7ef1b"
+    },
+    {
+      "id": "f_fieldnotes_d_782cc319549c61e13470e99e",
+      "name": "Pumpkin faces · Duffy",
+      "variant": "",
+      "release": "f_fieldnotes_r_6d6f4ec6775d1bb88c1af3d5",
+      "year": 2018,
+      "theme": "Pumpkin faces",
+      "series": "f_fieldnotes_s_b4250c81fc9183be2ef7ef1b"
+    },
+    {
+      "id": "f_fieldnotes_d_968221cb4072587d7f1e7df9",
+      "name": "Pumpkin faces · Minnie",
+      "variant": "",
+      "release": "f_fieldnotes_r_6d6f4ec6775d1bb88c1af3d5",
+      "year": 2018,
+      "theme": "Pumpkin faces",
+      "series": "f_fieldnotes_s_b4250c81fc9183be2ef7ef1b"
+    },
+    {
+      "id": "f_fieldnotes_d_cb85b09b4f12ae6e85d70a81",
+      "name": "Pumpkin faces · StellaLou",
+      "variant": "",
+      "release": "f_fieldnotes_r_6d6f4ec6775d1bb88c1af3d5",
+      "year": 2018,
+      "theme": "Pumpkin faces",
+      "series": "f_fieldnotes_s_b4250c81fc9183be2ef7ef1b"
+    },
+    {
+      "id": "f_fieldnotes_d_d24e8130378f809b24f67407",
+      "name": "Pumpkin faces · ShellieMay",
+      "variant": "",
+      "release": "f_fieldnotes_r_6d6f4ec6775d1bb88c1af3d5",
+      "year": 2018,
+      "theme": "Pumpkin faces",
+      "series": "f_fieldnotes_s_b4250c81fc9183be2ef7ef1b"
+    },
+    {
+      "id": "f_fieldnotes_d_e42b3ad38a0d280569542281",
+      "name": "Pumpkin faces · Mickey",
+      "variant": "",
+      "release": "f_fieldnotes_r_6d6f4ec6775d1bb88c1af3d5",
+      "year": 2018,
+      "theme": "Pumpkin faces",
+      "series": "f_fieldnotes_s_b4250c81fc9183be2ef7ef1b"
+    },
+    {
+      "id": "f_fieldnotes_d_efa283fb0cb7239399f29744",
+      "name": "Pumpkin faces · Donald",
+      "variant": "",
+      "release": "f_fieldnotes_r_6d6f4ec6775d1bb88c1af3d5",
+      "year": 2018,
+      "theme": "Pumpkin faces",
+      "series": "f_fieldnotes_s_b4250c81fc9183be2ef7ef1b"
+    },
+    {
+      "id": "f_fieldnotes_d_f2ffcdc55c3e473d03d9f9f7",
+      "name": "Pumpkin faces · Chip",
+      "variant": "",
+      "release": "f_fieldnotes_r_6d6f4ec6775d1bb88c1af3d5",
+      "year": 2018,
+      "theme": "Pumpkin faces",
+      "series": "f_fieldnotes_s_b4250c81fc9183be2ef7ef1b"
+    },
+    {
+      "id": "f_fieldnotes_d_13d95ea47b34cc8c771134e1",
+      "name": "Ear headbands · Duffy",
+      "variant": "",
+      "release": "f_fieldnotes_r_f6f69c15a947bf24ff9c8a45",
+      "year": 2018,
+      "theme": "Ear headbands",
+      "series": "f_fieldnotes_s_c392fd4dfd722b4e00e530b0"
+    },
+    {
+      "id": "f_fieldnotes_d_9b2e8e322b3d05f50a0fd3c2",
+      "name": "Ear headbands · Princess",
+      "variant": "",
+      "release": "f_fieldnotes_r_f6f69c15a947bf24ff9c8a45",
+      "year": 2018,
+      "theme": "Ear headbands",
+      "series": "f_fieldnotes_s_c392fd4dfd722b4e00e530b0"
+    },
+    {
+      "id": "f_fieldnotes_d_b9cbe42d1925d12e1ad52807",
+      "name": "Ear headbands · Sorcerer Mickey",
+      "variant": "",
+      "release": "f_fieldnotes_r_f6f69c15a947bf24ff9c8a45",
+      "year": 2018,
+      "theme": "Ear headbands",
+      "series": "f_fieldnotes_s_c392fd4dfd722b4e00e530b0"
+    },
+    {
+      "id": "f_fieldnotes_d_c98a7b25b8f1dc3a193c6e8e",
+      "name": "Ear headbands · ShellieMay",
+      "variant": "",
+      "release": "f_fieldnotes_r_f6f69c15a947bf24ff9c8a45",
+      "year": 2018,
+      "theme": "Ear headbands",
+      "series": "f_fieldnotes_s_c392fd4dfd722b4e00e530b0"
+    },
+    {
+      "id": "f_fieldnotes_d_a3d8b478fc46366921180eb7",
+      "name": "Halloween glow · Donald",
+      "variant": "",
+      "release": "f_fieldnotes_r_9f0cfb4e675a638f6bc953e0",
+      "year": 2018,
+      "theme": "Halloween glow",
+      "series": "f_fieldnotes_s_c745adb620803d940a5cbdbd"
+    },
+    {
+      "id": "f_fieldnotes_d_bd72935f6ca25be92f69919f",
+      "name": "Halloween glow · Judy Hopps",
+      "variant": "",
+      "release": "f_fieldnotes_r_9f0cfb4e675a638f6bc953e0",
+      "year": 2018,
+      "theme": "Halloween glow",
+      "series": "f_fieldnotes_s_c745adb620803d940a5cbdbd"
+    },
+    {
+      "id": "f_fieldnotes_d_cc9f6167227fd8ec4aed1161",
+      "name": "Halloween glow · Finnick",
+      "variant": "",
+      "release": "f_fieldnotes_r_9f0cfb4e675a638f6bc953e0",
+      "year": 2018,
+      "theme": "Halloween glow",
+      "series": "f_fieldnotes_s_c745adb620803d940a5cbdbd"
+    },
+    {
+      "id": "f_fieldnotes_d_dd66baa9eff8454f8a990a15",
+      "name": "Halloween glow · Baymax",
+      "variant": "",
+      "release": "f_fieldnotes_r_9f0cfb4e675a638f6bc953e0",
+      "year": 2018,
+      "theme": "Halloween glow",
+      "series": "f_fieldnotes_s_c745adb620803d940a5cbdbd"
+    },
+    {
+      "id": "f_fieldnotes_d_041401326f688dfe56269716",
+      "name": "Inside Out 2 · Envy",
+      "variant": "",
+      "release": "f_fieldnotes_r_f5b982b957e506e380100484",
+      "year": 2026,
+      "theme": "Inside Out 2",
+      "series": "f_fieldnotes_s_f45e2dadaf2bd960d8f3be8d"
+    },
+    {
+      "id": "f_fieldnotes_d_322039d3cca5a2d0f25efd6c",
+      "name": "Inside Out 2 · Anger",
+      "variant": "",
+      "release": "f_fieldnotes_r_f5b982b957e506e380100484",
+      "year": 2026,
+      "theme": "Inside Out 2",
+      "series": "f_fieldnotes_s_f45e2dadaf2bd960d8f3be8d"
+    },
+    {
+      "id": "f_fieldnotes_d_4eeff3e1bc147d117e2125eb",
+      "name": "Inside Out 2 · Fear",
+      "variant": "",
+      "release": "f_fieldnotes_r_f5b982b957e506e380100484",
+      "year": 2026,
+      "theme": "Inside Out 2",
+      "series": "f_fieldnotes_s_f45e2dadaf2bd960d8f3be8d"
+    },
+    {
+      "id": "f_fieldnotes_d_53d51a4446732d10ac69ff80",
+      "name": "Inside Out 2 · Sadness",
+      "variant": "",
+      "release": "f_fieldnotes_r_f5b982b957e506e380100484",
+      "year": 2026,
+      "theme": "Inside Out 2",
+      "series": "f_fieldnotes_s_f45e2dadaf2bd960d8f3be8d"
+    },
+    {
+      "id": "f_fieldnotes_d_8267e69102984f322b51dc25",
+      "name": "Inside Out 2 · Anxiety",
+      "variant": "",
+      "release": "f_fieldnotes_r_f5b982b957e506e380100484",
+      "year": 2026,
+      "theme": "Inside Out 2",
+      "series": "f_fieldnotes_s_f45e2dadaf2bd960d8f3be8d"
+    },
+    {
+      "id": "f_fieldnotes_d_8759977cea527f50829e9046",
+      "name": "Inside Out 2 · Joy",
+      "variant": "",
+      "release": "f_fieldnotes_r_f5b982b957e506e380100484",
+      "year": 2026,
+      "theme": "Inside Out 2",
+      "series": "f_fieldnotes_s_f45e2dadaf2bd960d8f3be8d"
+    },
+    {
+      "id": "f_fieldnotes_d_94c02afa675a2c861e567c65",
+      "name": "Inside Out 2 · Embarrassment",
+      "variant": "",
+      "release": "f_fieldnotes_r_f5b982b957e506e380100484",
+      "year": 2026,
+      "theme": "Inside Out 2",
+      "series": "f_fieldnotes_s_f45e2dadaf2bd960d8f3be8d"
+    },
+    {
+      "id": "f_fieldnotes_d_968e77bcefb68e678bf900bf",
+      "name": "Inside Out 2 · Disgust",
+      "variant": "",
+      "release": "f_fieldnotes_r_f5b982b957e506e380100484",
+      "year": 2026,
+      "theme": "Inside Out 2",
+      "series": "f_fieldnotes_s_f45e2dadaf2bd960d8f3be8d"
+    },
+    {
+      "id": "f_fieldnotes_d_c87fc027bdc1210fc40c8333",
+      "name": "Inside Out 2 · Ennui",
+      "variant": "",
+      "release": "f_fieldnotes_r_f5b982b957e506e380100484",
+      "year": 2026,
+      "theme": "Inside Out 2",
+      "series": "f_fieldnotes_s_f45e2dadaf2bd960d8f3be8d"
     }
   ],
   "details": [
@@ -4327,6 +4868,116 @@
       "references": [
         "https://www.laughingplace.com/w/news/2021/08/02/stitch-crashes-disney-collection-shopdisney/"
       ]
+    },
+    {
+      "release": "f_fieldnotes_r_d2fe6f27114732fe1413f6d1",
+      "venue": "Disney Store",
+      "issued": "2026-09",
+      "channel": "mystery",
+      "expected": 8,
+      "checked": "2026-12-28",
+      "references": [
+        "https://disneymouseketeer.com/winnie-the-pooh-halloween-mystery-pin-blind-box-from-shanghai-disney-resort-on-disneystore-com/"
+      ]
+    },
+    {
+      "release": "f_fieldnotes_r_19ee672b07bc34af8a594109",
+      "venue": "Disney Store",
+      "issued": "2026-05",
+      "channel": "mystery",
+      "expected": 6,
+      "checked": "2026-12-28",
+      "references": [
+        "https://disneypinsblog.com/scrooge-mcduck-hinged-mystery-pin-set-at-disney-store/"
+      ]
+    },
+    {
+      "release": "f_fieldnotes_r_2367383376c1179379abefbb",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2015-12",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/hong-kong-disneyland-safety-pins"
+      ]
+    },
+    {
+      "release": "f_fieldnotes_r_95621dc2e150bef7dfd24ef1",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2015-12",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/hong-kong-disneyland-safety-pins"
+      ]
+    },
+    {
+      "release": "f_fieldnotes_r_af1ad782785cd196ef0a50fe",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2015-12",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/hong-kong-disneyland-safety-pins"
+      ]
+    },
+    {
+      "release": "f_fieldnotes_r_2dbe87ed6ff44c65c18d3a03",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2018-08",
+      "channel": "starter",
+      "expected": 4,
+      "checked": "2026-12-28",
+      "references": [
+        "https://disneypinsblog.com/hong-kong-disneyland-halloween-2018-pins/"
+      ]
+    },
+    {
+      "release": "f_fieldnotes_r_6d6f4ec6775d1bb88c1af3d5",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2018-08",
+      "channel": "mystery",
+      "expected": 12,
+      "checked": "2026-12-28",
+      "references": [
+        "https://disneypinsblog.com/hong-kong-disneyland-halloween-2018-pins/"
+      ]
+    },
+    {
+      "release": "f_fieldnotes_r_f6f69c15a947bf24ff9c8a45",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2018-01",
+      "channel": "trade",
+      "expected": 4,
+      "checked": "2026-12-28",
+      "references": [
+        "https://disneypinsblog.com/2018-hong-kong-disneyland-hidden-mickey-pins/"
+      ]
+    },
+    {
+      "release": "f_fieldnotes_r_9f0cfb4e675a638f6bc953e0",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2018-08",
+      "channel": "starter",
+      "expected": 4,
+      "checked": "2026-12-28",
+      "references": [
+        "https://disneypinsblog.com/hong-kong-disneyland-halloween-2018-pins/"
+      ]
+    },
+    {
+      "release": "f_fieldnotes_r_f5b982b957e506e380100484",
+      "venue": "Shanghai Disneyland",
+      "issued": "2026-03",
+      "channel": "mystery",
+      "expected": 9,
+      "checked": "2026-12-28",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/inside-out-2-mystery-pin-set-at-shanghai-disney-resort"
+      ]
     }
   ],
   "gaps": [
@@ -4340,10 +4991,10 @@
     },
     {
       "region": "Shanghai Disneyland",
-      "issued": "2024-06",
+      "issued": "2024-05",
       "title": "Scrooge’s vault",
       "expected": 6,
-      "missing": "Identify the individual hinged poses",
+      "missing": "Check each 2024 vault against the 2026 Disney Store edition",
       "reference": "https://disneypinsblog.com/scrooge-mcduck-mystery-pin-set-at-shanghai-disney-resort/"
     },
     {

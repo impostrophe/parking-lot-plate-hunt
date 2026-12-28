@@ -14,16 +14,23 @@ panel.id='field'
 panel.setAttribute('aria-labelledby','field-name')
 document.body.append(panel)
 let screen='',beeper
-const fx=(up=true)=>{
+let twinkle=0
+const fx=(up=true,cue='')=>{
  try{
   if(localStorage.getItem('plate-trip.sound.v1')==='off')return
   beeper??=new (window.AudioContext||window.webkitAudioContext)()
   beeper.resume().catch(()=>{})
   const ctx=beeper
-  for(const [i,f] of (up?[659,988,1318]:[587,440]).entries()){
-   const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.072
-   o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.09,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.27)
-   o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.3)
+  const colors={find:[[740,1109,1480],[830,1245,1660],[690,1035,1380]],copy:[[698,1047],[784,1176]],full:[[523,1046,1568,2092]],back:[[660,440]]}
+  const bank=colors[cue]
+  const tones=bank?bank[twinkle++%bank.length]:up?[659,988,1318]:[587,440]
+  for(const [i,f] of tones.entries()){
+   const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*(cue==='copy' ? .046 : .072)
+   const decay=cue==='full' ? .48 : cue==='copy' ? .16 : .27
+   o.frequency.value=f
+   if(bank)o.frequency.exponentialRampToValueAtTime(f*(up?1.018:.946),t+.055)
+   g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(bank ? .063 : .09,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+decay)
+   o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+decay+.03)
   }
  }catch{}
 }
@@ -50,6 +57,7 @@ function show(key,html,keep=false){
  const top=panel.scrollTop
  menu.close()
  screen=key
+ panel.onscroll=null
  panel.className='fd-'+key
  panel.innerHTML=`<div class="fd-top">${btn('menu','‹ Menu')}<strong id="field-name">${titles[key]}</strong>${btn('exit','×')}</div><div class="fd-content">${html}</div>`
  panel.querySelector('[data-f=exit]').setAttribute('aria-label','Close')
@@ -128,7 +136,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.9 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.10 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -298,7 +306,7 @@ async function openPins(destination=''){
 }
 const allPins=()=>Array.from(pins.values())
 // A set index keeps Gallery usable even with a large imported collection.
-let collection='',sortPins='catalog',summary,editMode=false
+let collection='',sortPins='catalog',summary,editMode=false,toolsOpen=false,winText=''
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
 const nameAliases=new Map()
 const labelKey=(p,name)=>JSON.stringify([p.year,p.set,name].map(norm))
@@ -309,7 +317,12 @@ for(const [id,aliases] of previousNames){
 const preferredName=p=>nameAliases.size&&nameAliases.get(labelKey(p,p.name))||p.name
 const pinKey=p=>JSON.stringify([p.year,p.set,preferredName(p),p.variant].map(norm))
 const ownedBy=p=>p.count>0
-const pinTime=last=>last?Math.max(0,Math.round((Date.parse(ParkTrips.today())-Date.parse(last))/86400000))+'d':''
+function pinTime(last){
+ const days=Math.max(0,Math.round((Date.parse(ParkTrips.today())-Date.parse(last))/86400000))
+ if(!Number.isFinite(days))return ''
+ const label=days?days+'d':'Today'
+ return `<span class="fd-last" aria-label="Last found ${days?days+(days===1?' day':' days')+' ago':'today'}">${label}</span>`
+}
 const groups=()=>{
  const groups=new Map(),years=new Set(),cases=new Set()
  let count=0
@@ -333,17 +346,45 @@ function pinShelf(keep=false){
  if(setName&&!favorites.some(([k])=>k===setName))favorites.push([setName,sets.get(setName)])
  const orbs=[['',{n:pins.size,first:{name:'Sky',mark:'✧'},have:summary.count}],...favorites]
  const oldTop=panel.scrollTop
- show('pins',`<div class="fd-cosmos"><div class="fd-line"><h2>${btn('index','Pins<small>Open index ›</small>')}</h2>${btn('lens','◉ Lens')}${btn('scan','Scan board')}${btn('newpin','＋ Add')}</div>
+ show('pins',`<div class="fd-cosmos"><div class="fd-line"><h2>${btn('index','Index<small>'+openIndex.designs.toLocaleString()+' pins ›</small>')}</h2>${btn('lens','◉ Lens')}${btn('scan','Scan board')}${btn('newpin','＋ Add')}</div>
  <div class="fd-orbs">${orbs.map(([s,g],i)=>btn('orb:'+i,token(g.first)+'<b>'+esc(s?s.split(' · ').at(-1):'Every set')+'</b><small>'+g.have+' / '+Math.max(g.n,s&&setSizes.get(s)||0)+'</small>',setName===s?'chosen':'')).join('')}</div></div>
- <div class="fd-line fd-filter"><input type="search" aria-label="Search pins" id="pin-search" value="${esc(query)}" placeholder="Name, set, notes…"><select aria-label="Release year or decade" id="pin-year">${options([['','Any year'],...[...eras,...years].map(y=>[y,y])],year)}</select></div>
+ <div class="fd-line fd-filter"><input type="search" aria-label="Search pins" id="pin-search" value="${esc(query)}" placeholder="Find a pin…">
+ <button type="button" id="pin-options" aria-controls="pin-tools" aria-label="Tools, filters, sharing and backup" aria-expanded="${toolsOpen}">${icon('settings')} Tools</button>
+ ${btn('manage',editMode?'Done':'Edit','fd-link')}</div>
+ <div id="pin-tools"${toolsOpen?'':' hidden'}>
+ <div class="fd-line fd-sub"><select aria-label="Release year or decade" id="pin-year">${options([['','Any year'],...[...eras,...years].map(y=>[y,y])],year)}</select>
+ <select id="pin-sort" aria-label="Sort pins">${options([['catalog','Set order'],['recent','Last added'],['name','A to Z'],['year','Newest year']],sortPins)}</select></div>
  <div class="fd-line fd-sub"><select aria-label="Pin set" id="pin-set">${options([['','All '+sets.size+' sets'],...[...sets.keys()].sort().map(s=>[s,s])],setName)}</select>
  <select id="pin-collection" aria-label="Collection">${options([['','All pins'],['wish','Wishlist'],['trade','For trade'],['extra','Duplicates'],['open','Open index'],['own','My additions'],...cases.map(x=>['case:'+x,x])],collection)}</select>
- ${btn('manage',editMode?'Done':'Edit','fd-link')}</div>
- <div class="fd-line fd-tools">${btn('shareSet','Share set','fd-link')}${btn('files','Import & backup','fd-link')}<select id="pin-sort" aria-label="Sort pins">${options([['catalog','Set order'],['recent','Last added'],['name','A to Z'],['year','Newest year']],sortPins)}</select></div>
+ </div>
+ <div class="fd-line fd-tools">${btn('shareSet','Share set','fd-link')}${btn('files','Import & backup','fd-link')}</div></div>
  <div id="pin-grid"></div>
  <p>Tap a design to collect it. Tap Edit to mark wishes, offer duplicates for trade, or build a display case. These symbols represent the subjects. Add your own photos to see the real pins.</p>
- <details><summary>Catalog references</summary><p>Independent checklists, including partial sets. Dates refer to release years. Personal entries are stored on this device.</p>
- ${[...new Set(['https://disneypinsblog.com/pages/hidden-disney-pin-series','https://www.pintradingdb.com/',...window.FieldData.pins.flatMap(g=>[g.source,...(g.links||[])])])].filter(x=>typeof x==='string'&&/^https:\/\//.test(x)).map((s,i)=>'<a target="_blank" rel="noopener" class="fd-source" href="'+esc(s)+'">'+(i+1)+' · '+esc(s.split('/')[2])+'</a>').join('')}</details>`)
+ <details id="pin-refs"><summary>Catalog references</summary><p>Independent checklists, including partial sets. Dates refer to release years. Personal entries are stored on this device.</p></details>`)
+ $('pin-refs').ontoggle=function(){
+  if(!this.open||this.querySelector('a'))return
+  const links=new Set(['https://disneypinsblog.com/pages/hidden-disney-pin-series','https://www.pintradingdb.com/',...FieldData.pins.flatMap(g=>[g.source,...(g.links||[])])])
+  this.insertAdjacentHTML('beforeend',[...links].filter(x=>typeof x==='string'&&/^https:\/\//.test(x)).map((s,i)=>'<a target="_blank" rel="noopener noreferrer" class="fd-source" href="'+esc(s)+'">'+(i+1)+' · '+esc(s.split('/')[2])+'</a>').join(''))
+ }
+ $('pin-options').onclick=()=>{
+  toolsOpen=!toolsOpen
+  $('pin-options').setAttribute('aria-expanded',String(toolsOpen))
+  $('pin-tools').hidden=!toolsOpen
+ }
+ if(undoPin){
+  const header=$('field-name')
+  header.insertAdjacentHTML('afterend',btn('pinRewind',winText.startsWith('✦')?'✦ Undo':'✓ Undo','fd-rewind'))
+  const rewind=header.nextElementSibling
+  const update=()=>{
+   if(!header.isConnected||!$('pin-grid'))return
+   const deep=panel.querySelector('.fd-note').getBoundingClientRect().bottom<=panel.querySelector('.fd-top').getBoundingClientRect().bottom
+   rewind.hidden=!deep
+   header.classList.toggle('fd-quiet',deep)
+  }
+  rewind.hidden=true
+  panel.onscroll=update
+  requestAnimationFrame(update)
+ }
  panel.querySelectorAll('.fd-orbs button').forEach((b,i)=>b.onclick=()=>{
   setName=orbs[i][0];query=year=collection='';pageSize=60;pinShelf()
  })
@@ -359,6 +400,9 @@ function pinShelf(keep=false){
  if(keep)panel.scrollTop=oldTop
 }
 function pinGrid(){
+ const active=[year,setName,collection,sortPins!=='catalog'].filter(Boolean).length
+ $('pin-options').classList.toggle('filtered',!!active)
+ $('pin-options').setAttribute('aria-label','Tools, filters, sharing and backup'+(active?' · '+active+' active':''))
  const words=pinTokens(query).split(/\s+/).filter(Boolean)
  const filter=p=>!collection||(collection==='wish'?p.wish:collection==='trade'?p.trade&&p.count:collection==='extra'?p.count>1:collection==='open'?openEntries.has(p.id):collection==='own'?p.id.startsWith('u'):'case:'+p.board===collection)
  const filtered=allPins().filter(p=>(!setName||p.set===setName)&&yearMatches(p,year)&&filter(p)&&(!words.length||words.every(w=>wordsForPin.get(p.id)?.includes(w)||pinTokens([p.name,p.set,p.year,p.variant,p.board,p.notes,...(previousNames.get(p.id)||[])].join(' ')).includes(w))))
@@ -369,8 +413,8 @@ function pinGrid(){
  const gap=activeCoverage()
  const hint=editMode?'Choose a pin to edit':gap?found+' found · '+gap:found===filtered.length&&found?'✦ All shown pins found!':esc(setName||'Every collection')+' · '+found+' found'
  $('pin-grid').innerHTML=`<div class="fd-tabs">${[['todo','To find',filtered.length-found],['case','My case',found],['all','All',filtered.length]].map(([k,label,n])=>btn('pinTab:'+k,label+' '+n,k===tab?'on':'')).join('')}</div>
- <div class="fd-note" role="status">${undoPin?(gap?'Added · '+gap+' ':esc(undoPin.name)+' added ')+btn('undoPin','Undo'):hint}${(year||setName||collection||query)&&!undoPin?btn('clearPins','Reset'):''}</div>
- <div class="fd-grid ${tab==='case'?'fd-display':''}">${list.slice(0,pageSize).map(p=>btn('pin:'+p.id,`${token(p)}<strong>${esc(galleryName(p))}</strong><small>${esc(pinCardLabel(p))} · ${esc(p.set.split(' · ').at(-1))}</small>${p.count?'<em>✓ ×'+p.count+'</em>':''}${p.wish||p.trade?'<span class="fd-flag">'+(p.wish?'♥':'⇄')+'</span>':''}${p.count&&p.last?'<small>'+pinTime(p.last)+' ago</small>':''}`,p.count?'owned':'')).join('')}</div>
+ <div class="fd-note" role="status">${undoPin?(gap?'Added · '+gap+' ':esc(winText||undoPin.name+' added')+' ')+btn('undoPin','Undo'):hint}${(year||setName||collection||query)&&!undoPin?btn('clearPins','Reset'):''}</div>
+ <div class="fd-grid ${tab==='case'?'fd-display':''}">${list.slice(0,pageSize).map(p=>btn('pin:'+p.id,`${token(p)}<strong>${esc(galleryName(p))}</strong><small>${esc(pinCardLabel(p))} · ${esc(p.set.split(' · ').at(-1))}</small>${p.count?'<em>✓ ×'+p.count+'</em>':''}${p.wish||p.trade?'<span class="fd-flag">'+(p.wish?'♥':'⇄')+'</span>':''}${p.count&&p.last?pinTime(p.last):''}`,p.count?'owned':'')).join('')}</div>
  ${list.length>pageSize?btn('more','Show more · '+(list.length-pageSize)+' left','fd-alt'):!list.length?'<p>No matches here. Try All or reset the filters.</p>':''}`
 }
 function files(){
@@ -451,15 +495,56 @@ async function savePin(p,remove=false){
  }catch{alert('Could not save this pin. Check browser storage.');return false}
  finally{pending=false}
 }
-async function countPin(p,n,extra={}){
- if(n>0&&p.count===Number.MAX_SAFE_INTEGER)return alert('The saved count is already at its limit.')
- fx(n>0)
- if(!await savePin({...p,...extra,count:Math.max(0,(p.count||0)+n),added:n>0?Date.now():p.added,last:n>0?ParkTrips.today():p.last}))return
- undoPin=n>0?p:null
- if(screen!=='pins')return
- pinShelf(!!$('pin-grid'))
- const jewel=panel.querySelector('[data-f="pin:'+p.id+'"] .fd-jewel')
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)jewel?.animate([{transform:'scale(.8) rotate(-16deg)'},{transform:'scale(1.13) rotate(8deg)'},{transform:'none'}],{duration:340})
+function celebratePin(origin,cue){
+ if(!origin||cue==='back'||matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return
+ const rect=panel.getBoundingClientRect()
+ const x=origin.left-rect.left+origin.width/2,y=origin.top-rect.top+origin.height/2+panel.scrollTop
+ const count=cue==='full'?13:cue==='find'?8:4
+ const colors=['#0469e6','#df2f92','#00a780','#7648d8']
+ for(let i=0;i<count;i++){
+  const star=document.createElement('span')
+  star.className='fd-pin-pop'
+  star.setAttribute('aria-hidden','true')
+  star.textContent=i%2?'✧':'✦'
+  star.style.cssText=`left:${x}px;top:${y}px;color:${colors[i%4]}`
+  panel.append(star)
+  const a=Math.PI*2*i/count+.15,r=32+count*1.7+i%3*4
+  const dx=Math.cos(a)*r,dy=Math.sin(a)*r
+  const move=(factor,scale)=>`translate(${dx*factor}px,${dy*factor-6*factor}px) rotate(${factor*75}deg) scale(${scale})`
+  const animation=star.animate([{opacity:0,transform:move(.4,.5)},{opacity:1,transform:move(.8,1.05),offset:.3},{opacity:0,transform:move(1.24,.36)}],
+    {duration:320+count*15,delay:i%3*18,easing:'ease-out'})
+  animation.oncancel=animation.onfinish=()=>star.remove()
+ }
+}
+let pinQueue=Promise.resolve()
+function countPin(p,n,extra={}){
+ const grid=$('pin-grid')
+ const origin=grid?.querySelector('[data-f="pin:'+p.id+'"] .fd-jewel')?.getBoundingClientRect()
+ const source=panel.querySelector('.fd-content')
+ const commit=async()=>{
+  const previous=pins.get(p.id)
+  if(!previous||n<0&&!previous.count)return
+  if(n>0&&previous.count===Number.MAX_SAFE_INTEGER)return alert('The saved count is already at its limit.')
+  const count=(previous.count||0)+n
+  const group=(grid&&summary||groups()).groups.get(previous.set)
+  const total=Math.max(group?.n||0,setSizes.get(previous.set)||0)
+  const complete=count===1&&n>0&&total>1&&group.have+1===total&&!uncertainSets.has(previous.set)
+  const cue=n<0?'back':complete?'full':previous.count?'copy':'find'
+  fx(n>0,cue)
+  const record={...previous,...extra,count,added:n>0?Date.now():previous.added,last:n>0?ParkTrips.today():previous.last}
+  if(!await savePin(record))return
+  undoPin=n>0?previous:null
+  winText=complete?'✦ All '+total+' listed pins found!':galleryName(previous)+(count>1?' ×'+count:' added')
+  if(!panel.open||screen!=='pins'||!source?.isConnected&&!(grid&&$('pin-grid')))return
+  pinShelf(!!$('pin-grid'))
+  const jewel=panel.querySelector('[data-f="pin:'+p.id+'"] .fd-jewel')
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   jewel?.animate?.([{transform:'scale(.8) rotate(-16deg)'},{transform:'scale(1.13) rotate(8deg)'},{transform:'none'}],{duration:340})
+   celebratePin(origin||jewel?.getBoundingClientRect(),cue)
+  }
+ }
+ pinQueue=pinQueue.then(commit,commit)
+ return pinQueue
 }
 function pinEditor(p){
  selectedPin=p
@@ -1174,7 +1259,7 @@ const detailsByRelease=new Map((openIndex.details||[]).map(r=>[r.release,r]))
 const wordsForPin=new Map(),families=new Map(),marketTerms=new Map()
 const venuesFor=d=>[d.venue,...(d.locations||[])]
 const pinTokens=s=>norm(s).replace(/['’]/g,'').replace(/[.\-·/,]+/g,' ').replace(/\s+/g,' ').trim()
-const releaseNames={game:'Game prize',trade:'Trading',mystery:'Mystery',event:'Event',retail:'Retail',booster:'Booster',subscription:'Subscription',cast:'Cast',gift:'Gift',promotion:'Promotion',archive:'Museum record'}
+const releaseNames={game:'Game prize',trade:'Trading',mystery:'Mystery',event:'Event',retail:'Retail',booster:'Booster',starter:'Starter set',subscription:'Subscription',cast:'Cast',gift:'Gift',promotion:'Promotion',archive:'Museum record'}
 for(const source of openIndex.sources)publicSources.set(source.key,{...source,ids:new Set(),places:new Set(),years:new Set(),details:new Map()})
 for(const p of openIndex.records){
  const s=publicSources.get(p.series),d=detailsByRelease.get(p.release)
@@ -1199,6 +1284,7 @@ for(const p of openIndex.records){
  marketTerms.get(p.id).push({terms,places:d?venuesFor(d):[s.region]})
  wordsForPin.set(p.id,((wordsForPin.get(p.id)||'')+' '+terms).trim())
 }
+const uncertainSets=new Set([...publicSources.values()].filter(s=>[...s.details.values()].some(d=>d.expected===null)).map(s=>s.title))
 const setSizes=new Map([...publicSources.values()].map(s=>[baseById.get(s.ids.values().next().value)?.set,Math.max(s.ids.size,...[...s.details.values()].map(d=>d.expected||0))]))
 function pinCardLabel(p){
  const wave=editions.get(p.id)?.[0]
@@ -1447,7 +1533,8 @@ function indexView(){
  ${sourceLink(g.reference,g.title)}<p>${esc(g.missing)}.</p>${btn('gap:'+i,'Add details','fd-link')}</div>`).join('')}</details>
  ${museumSection()}
  <details class="fd-origin"><summary>Fix an existing name</summary><p>Choose a design to suggest a correction. Your collection stays unchanged.</p>
- <select id="rename-design" aria-label="Design to correct">${options([['','Choose a design'],...[...openEntries.values()].map(p=>[p.id,p.name+' · '+p.year])],'')}</select></details>
+ <input type="search" id="rename-search" aria-label="Find a design to correct" placeholder="Name, set or year" autocomplete="off">
+ <select id="rename-design" aria-label="Design to correct"></select><small role="status" id="rename-help"></small></details>
  <div class="fd-line">${btn('jsonIndex','Save JSON','fd-alt')}${btn('csvIndex','Save CSV','fd-alt')}</div>
  <small>Only our original factual metadata is offered under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. The files exclude photos, private records and other gallery checklists.</small>
  <h3>Release guides</h3><p>Check a detail against a published flyer. These PDFs open online and may be large.</p>
@@ -1457,6 +1544,20 @@ function indexView(){
  $('index-place').onchange=e=>{browse.place=e.target.value;seriesResults(true)}
  $('index-reset').onclick=()=>{browse.q=browse.place=$('index-place').value=$('index-query').value='';seriesResults(true)}
  seriesResults()
+ const renameChoices=()=>{
+  const q=pinTokens($('rename-search').value).split(' ').filter(Boolean)
+  const rows=[]
+  for(const p of openEntries.values()){
+   if(q.every(word=>wordsForPin.get(p.id).includes(word))){
+    rows.push([p.id,p.name+' · '+p.year+' · '+publicSources.get(p.series).title])
+    if(rows.length>50)break
+   }
+  }
+  $('rename-design').innerHTML=options([['',rows.length?'Choose a design':'No matches'],...rows.slice(0,50)],'')
+  $('rename-help').textContent=rows.length>50?'Showing the first 50. Type to narrow the list.':''
+ }
+ $('rename-search').oninput=renameChoices
+ renameChoices()
  $('rename-design').onchange=e=>{if(e.target.value)contributeView(e.target.value)}
  const buttons=[...$('guide-regions').querySelectorAll('button')]
  for(const button of buttons)button.onclick=()=>{
@@ -2019,7 +2120,7 @@ function action(key){
   }
   case 'again':countPin(selectedPin,1);break
   case 'minus':countPin(selectedPin,-1);break
-  case 'undoPin':if(undoPin)savePin(undoPin).then(ok=>{if(ok){undoPin=null;if($('pin-grid'))pinShelf(true);fx(false)}});break
+  case 'pinRewind':case 'undoPin':if(undoPin)savePin(undoPin).then(ok=>{if(ok){undoPin=null;if($('pin-grid'))pinShelf(true);fx(false,'back')}});break
   case 'deletePin':if(confirm('Delete this pin, photo and count?'))savePin(selectedPin,true).then(ok=>{if(ok){undoPin=null;pinShelf()}});break
   case 'files':files();break
   case 'clearPins':clearPins();break
