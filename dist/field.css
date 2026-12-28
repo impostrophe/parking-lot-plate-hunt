@@ -434,3 +434,7 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field #wipe-tip{color:#d5e6ff;font-size:13px;line-height:1.35;margin:8px 4px 3px}
 #field #lens-wipe .fd-inspect button{padding:7px 5px;background:#33508d;color:white;font-size:14px}
 #field #lens-wipe #wipe-mark{background:#75e9f9;color:#082153}
+
+#field .fd-capture-tip{display:flex;align-items:center;gap:6px;border-radius:13px;margin:6px 0 9px;padding:7px 7px 7px 12px;background:#e2eefe;color:#173779;font-size:13px;line-height:1.35}
+#field .fd-capture-tip span{flex:1}
+#field .fd-capture-tip .fd-link{min-height:44px;font-size:13px;margin:0;color:#154dc1;background:#fff;border-radius:10px;padding:6px 10px}

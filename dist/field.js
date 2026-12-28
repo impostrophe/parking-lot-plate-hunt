@@ -83,7 +83,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v47'
+const offlineVersion='v48'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -253,7 +253,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.21 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.22 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -3346,6 +3346,54 @@ function planeRect(c){
  const w=c.width/size,h=c.height/size
  return [(1-w)*.5,(1-h)*.5,w,h]
 }
+// Capture hints only. Scale all photos to the same preview size, ignore
+// extreme borders and compare edges within the central part of the frame.
+function captureHint(c){
+ if(Math.min(c.width,c.height)<128)return 'small'
+ const data=boardPhoto(c,224)
+ const {width:w,height:h}=data
+ if(Math.min(w,h)<56)return 'narrow'
+ const rgba=data.getContext('2d').getImageData(0,0,w,h).data
+ const gray=new Float32Array(w*h)
+ for(let i=0;i<w*h;i++)gray[i]=(rgba[i*4]+2*rgba[i*4+1]+rgba[i*4+2])/4
+ let sum=0,n=0,square=0,bright=0,dark=0,edges=0,sharp=0,lap=0
+ const x0=Math.ceil(.16*w),y0=Math.ceil(.16*h)
+ for(let y=y0;y<h-y0;y++)for(let x=x0;x<w-x0;x++){
+  const k=y*w+x,l=gray[k]
+  sum+=l;square+=l*l;n++
+  if(l>=249)bright++
+  if(l<7)dark++
+  const g=Math.abs(gray[k+1]-gray[k-1])+Math.abs(gray[k+w]-gray[k-w])
+  if(g>17)edges++
+  if(g>74)sharp++
+  lap+=Math.abs(4*l-gray[k-1]-gray[k+1]-gray[k-w]-gray[k+w])
+ }
+ const mean=sum/n
+ if(mean<36||dark>n*.44)return 'dark'
+ if(mean>237||bright>n*.53)return 'bright'
+ if(square/n-mean*mean<28)return 'plain'
+ if(edges/n<.006||sharp<4&&lap/n<2.1)return 'soft'
+ return ''
+}
+const captureMessages={
+ small:'Very small image. Try the original file for fine details.',
+ narrow:'Narrow crop. Leave a little space around the pin.',
+ dark:'Very dark. Try brighter, even light without flash.',
+ bright:'Bright areas may hide detail. Tilt away from glare.',
+ plain:'Little contrast. Fill more of the frame with the pin.',
+ soft:'Fine detail may be soft. Tap to focus before retaking.'
+}
+const hintCache=new WeakMap()
+function qualityNotes(originals){
+ const messages=[]
+ for(const [i,c] of originals.entries()){
+  if(!c)continue
+  if(!hintCache.has(c))hintCache.set(c,captureHint(c))
+  const warning=hintCache.get(c)
+  if(warning)messages.push([i,warning])
+ }
+ return messages
+}
 function lensWipe(frames,originals){
  const sides=['front','back','edge']
  const pane=document.createElement('div')
@@ -3556,6 +3604,7 @@ function lensView(startPin=null,resume=null,reference=null){
  ${reference?`<aside id="lens-reuse"><div class="fd-line"><img src="${reference.images[1]}" alt=""><span>Reference · ${esc(reference.entry.title)}</span>${btn('lens','Clear','fd-link')}</div><small>Take a new front photo to start. Recheck the origin before marking it verified.</small></aside>`:''}
  ${lensPicker('lens-front','Photograph or choose a pin')}
  <button class="fd-link" type="button" data-f="bulkPhotos" id="lens-bulk"${resume||reference?' hidden':''}>Link multiple gallery photos ›</button>
+ <div id="capture-0" role="status" hidden></div>
  <div id="lens-note" role="status"></div>
  <div id="lens-work" hidden>
  <div id="lens-options"></div>
@@ -3579,6 +3628,7 @@ function lensView(startPin=null,resume=null,reference=null){
  <p>Use a documented example from the same release. A close visual match alone cannot prove authenticity.</p>
  <label><input id="lens-known" type="checkbox"> Reference has a verified origin</label>
  <div class="fd-compare" id="lens-backs"><div>Pin back</div><div>Reference back</div></div>
+ <div id="capture-2" role="status" hidden></div>
  <div class="fd-line">${lensPicker('lens-back','Add back')}${lensPicker('lens-refback','Add back reference')}</div>
  <div class="fd-line fd-inspect"><button type="button" id="align-backs" aria-pressed="false" hidden>Line up backs</button>
  <button type="button" id="swipe-back" aria-pressed="false" hidden>Slide backs</button></div>
@@ -3586,6 +3636,7 @@ function lensView(startPin=null,resume=null,reference=null){
  <details id="edge-tools" class="fd-origin"><summary>Compare edges</summary>
  <p>Photograph the same side at a low angle. Keep the edge in focus and match the orientation.</p>
  <div class="fd-compare" id="lens-edges"><div>Pin edge</div><div>Reference edge</div></div>
+ <div id="capture-4" role="status" hidden></div>
  <div class="fd-line">${lensPicker('lens-edge','Add edge')}${lensPicker('lens-refedge','Add edge reference')}</div><button type="button" id="swipe-edge" class="fd-alt" aria-pressed="false" hidden>Slide edges</button></details>
  <div id="lens-checks"></div><div id="lens-result" class="fd-saved" role="status"></div>
  <details id="keep-review" class="fd-origin"><summary>Keep inspection</summary>
@@ -3604,6 +3655,24 @@ function lensView(startPin=null,resume=null,reference=null){
  const frames=Array.from(panel.querySelectorAll('.fd-compare>div'))
  const originals=Array(6).fill(null),slotJobs=Array(6).fill(0)
  const wipe=lensWipe(frames,originals)
+ function refreshHints(){
+  const warnings=qualityNotes(originals)
+  const targets=['lens-front','lens-reference','lens-back','lens-refback','lens-edge','lens-refedge']
+  for(let n=0;n<=4;n+=2){
+   const panel=$('capture-'+n)
+   const shown=warnings.filter(([i])=>i===n||i===n+1)
+   panel.replaceChildren()
+   panel.hidden=!shown.length
+   for(const [i,warning] of shown){
+    const row=document.createElement('div')
+    row.className='fd-capture-tip'
+    row.innerHTML=`<span><b>${viewLabels[i]}</b> · ${captureMessages[warning]}</span><button type="button" class="fd-link" aria-label="Replace ${viewLabels[i].toLowerCase()} photo">Replace</button>`
+    row.querySelector('button').onclick=()=>$(targets[i]).click()
+    panel.append(row)
+   }
+  }
+ }
+
  const title=$('review-title'),source=$('review-source'),notes=$('review-notes'),retain=$('review-photos')
  const saveReview=$('review-save'),result=$('review-saved')
  let design='',recording=false,loading=0
@@ -3706,7 +3775,7 @@ function lensView(startPin=null,resume=null,reference=null){
   hint.textContent='Zoomed to a color difference. Angle, wear and glare can change the result.'
  }
  const fill=(n,c,preview=false)=>{
-  if(!preview)originals[n]=c
+  if(!preview){originals[n]=c;refreshHints()}
   c.setAttribute('aria-label',viewLabels[n])
   frames[n].replaceChildren(c)
   wipe.sync()
@@ -3765,7 +3834,7 @@ function lensView(startPin=null,resume=null,reference=null){
  function resetReview(){
   known.checked=false;zoom.value='1'
   originals.fill(null,2)
-  wipe.sync()
+  wipe.sync();refreshHints()
   $('edge-tools').open=false
   $('keep-review').open=false;retain.checked=false;source.value=notes.value='';result.replaceChildren()
   saveReview.disabled=recording||loading
