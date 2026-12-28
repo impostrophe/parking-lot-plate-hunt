@@ -1,10 +1,16 @@
 # Parking Lot Plate Hunt
 
+[**Open Explore**](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore) · [Pins](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#pins) · [Training](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#run) · [Parking](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#parking)
+
 ## Explore
 
-Tap the title for **Pins**, **Training**, **Parking** and **Settings**. Keep the defaults or try **Ry** to follow your location at launch and on return, with rides first at parks. Manual destination picks pause following until you tap **Current location**. To keep a spot, check the sign and save the section yourself. Device coordinates stay out of saved records. Approximate landmark and parking data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+If you see the old menu, use the Explore link in the browser where you keep your trips. It loads the current interface directly and checks for an offline update. Keep it open online while the offline copy updates. Reopen your installed app. Keep your site data. An installed copy may use separate storage. Back up trips and pins separately before moving browsers or devices.
 
-The starter pin gallery has 34 designs indexed by name, set, year and decade. Its symbols and illustrations are placeholders for your own photos. Tap in **All** to add a copy or open **My case** to adjust one. Custom entries can be on your wish list or in your case. Use **Pin files & references** to transfer your collection separately from your trip file. Keep both files private.
+Tap **Menu** for **Pins**, **Training**, **Parking** and **Settings**. Keep the defaults or try **Ry** to follow your location at launch and on return, with rides first at parks. Manual destination picks pause following until you tap **Current location**. To keep a spot, check the sign and save the section yourself. Device coordinates stay out of saved records. Approximate landmark and parking data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+The pin gallery indexes 1,197 designs across 27 years, including partial sets. Browse by year or decade, search names and notes or import a permitted CSV catalog. Tap in **All** to count a find. Use **Edit** to add photos, group designs into cases, mark a wish or offer a pin for trade in your personal records. Themed illustrations are visual cues. Pin files include your photos. Use **Import & backup** to transfer them separately from trips.
+
+Training includes nine race programs, a weekly planning calendar, trail directory, spoken intervals, workouts and a training log. Pick a program, set the final race date and tap any calendar day to schedule time or log an outing. Program time slots are flexible reminders. Check the linked official training plan for distances and recovery.
 
 Training includes resort paths, an adjustable beginner timer based on [Jeff Galloway’s runDisney guidance](https://cdn1.parksmedia.wdprapps.disney.com/media/rd/redesign/running-training-programs/runDisney-10K-Training-Plan.pdf#page=2), a walk timer, custom intervals, countdown and stopwatch. Check [Disney’s route directory](https://disneyworld.disney.go.com/recreation/jogging/) and the current resort map. Keep the screen visible for cues. Parking, preferences and training logs stay in this browser and aren't part of either backup.
 

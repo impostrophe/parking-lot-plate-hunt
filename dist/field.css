@@ -75,3 +75,54 @@ body:has(#field[open]),body:has(#places[open]){overflow:hidden}
 #field #fd-elapsed{margin:0}
 @media(max-width:340px){#field .fd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#places .nearby-park{flex-wrap:wrap}.field-dock button{font-size:11px}}
 
+/* The activity switcher is visible from both kinds of hunt. */
+.fd-launch,header .fd-launch{display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;border:0;background:#e6edff;color:#204498;border-radius:13px;padding:8px 11px;font:750 14px system-ui;min-height:42px;cursor:pointer}
+header:has(.kicker){position:relative}
+header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;padding:6px 10px;color:white;background:#091838cc}
+#field .run-tabs{margin-bottom:12px}
+#field .fd-sub select,#field .fd-tools select{margin:0;height:38px;padding:0 4px;flex:1;min-width:0;font:600 13px system-ui}
+#field .fd-tools{margin-bottom:5px}
+#field .fd-line .fd-link{padding:2px 5px;min-height:40px;font-size:13px}
+#field .fd-day,#field .fd-history{display:flex;justify-content:space-between;align-items:center;min-height:60px;background:white;width:100%;box-shadow:0 1px 4px #10214418;padding:10px 12px;gap:12px;margin:5px 0;text-align:left;font-size:14px}
+#field .fd-day span{flex:0 0 88px;color:#34446c}
+#field .fd-day strong{flex:1;overflow-wrap:anywhere}
+#field .fd-day.complete{background:#d2f8e9;color:#056453}
+#field .fd-day.today{outline:2px solid #2356d6}
+#field .fd-pager{font-size:25px;width:40px}
+#field .fd-weekdays{display:flex;justify-content:space-between;text-align:center}
+#field .fd-weekdays input{display:block;margin:8px 0}
+#field .fd-path{padding:12px 14px;background:#fff;margin:12px 0;border-radius:16px;box-shadow:0 2px 6px #14235014}
+#field .fd-path button{white-space:nowrap;font-size:14px}
+#field .fd-path b{font-size:14px;color:#007459}
+#field .fd-path p{margin:4px 0}
+#field .fd-source,#field .fd-reference{display:block;font-size:14px;padding:7px 0;overflow-wrap:anywhere}
+#field .fd-history{display:block;overflow-wrap:anywhere}
+#field .fd-history small{margin:2px 0}
+#field .fd-flag{position:absolute;top:3px;left:5px;color:#e32567;font-size:20px}
+#field .fd-monogram{font:700 21px Georgia}
+#field .fd-grid small:last-child{font-size:11px}
+#field .fd-grid button{overflow:hidden}
+#field .fd-orbs button{min-width:84px}
+#field .fd-tools select{max-width:44%}
+.fd-version{text-align:center;margin:15px 0 4px;font-size:13px;color:#576482}
+.fd-version a{color:#2143a4}
+#field input[type=date]{min-width:0}
+@media(max-width:530px){
+ .head-row #new{font-size:0;width:39px;height:40px;display:flex;padding:0;gap:0}
+ .head-row #new span{display:none}
+ .head-row #new:after{content:"+";font:600 24px/1 system-ui}
+ .head-row #new .ico,.head-row #new svg,.head-row #place:after{display:none}
+ .head-row #place{gap:5px}
+ .head-row .fd-launch{padding:7px;font-size:13px}
+ .head-row #history{font-size:13px;padding:6px}
+ .head-row #history .ico{display:none}
+ .head-row .brand img{width:30px;height:30px}
+ .head-row .wordmark{font-size:1.1rem}
+}
+@media(max-width:370px){.head-row .brand img{display:none}.head-row .wordmark{font-size:1rem}.head-row .fd-launch{padding:5px}.head-row .wordmark small{letter-spacing:1px}#field .fd-tabs button{font-size:12px}}
+#field .fd-jewel:has(.fd-enamel){background:none;border:0;box-shadow:none}
+#field .fd-enamel{width:100%;height:100%;filter:drop-shadow(0 3px 0 #644225) drop-shadow(0 5px 4px #13264a30)}
+#field .fd-enamel path{fill:var(--gem);stroke:#ffe6a4;stroke-width:3px;stroke-linejoin:round}
+#field .fd-enamel path+path{fill:#15204344;stroke:#fff5c0;stroke-width:1}
+#field .fd-enamel text{font:700 17px Georgia;text-anchor:middle;fill:white}
+#field .fd-day span{max-width:38%}

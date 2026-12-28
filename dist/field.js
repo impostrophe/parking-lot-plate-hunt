@@ -5,9 +5,10 @@ const $=id=>document.getElementById(id)
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const get=(key,def)=>{try{return JSON.parse(localStorage.getItem('field.'+key))??def}catch{return def}}
 const put=(key,v)=>{try{localStorage.setItem('field.'+key,JSON.stringify(v));return true}catch{alert('This browser could not save the change. Check storage space.');return false}}
-const defaults={auto:false,types:true}
+const defaults={auto:false,types:true,voice:false}
 let prefs={...defaults,...get('settings',{})}
 const menu=$('places'),place=$('place')
+document.querySelector('.fd-launch').onclick=()=>place.click()
 const panel=document.createElement('dialog')
 panel.id='field'
 panel.setAttribute('aria-labelledby','field-name')
@@ -68,16 +69,18 @@ function settings(){
  const bundle=prefs.auto&&!prefs.types?'ry':!prefs.auto&&prefs.types?'default':''
  show('settings',`<h2>Make it yours</h2><p>Choose a starting point or adjust one setting at a time.</p>
  <div class="fd-tabs">${btn('default','Default',bundle==='default'?'on':'') }${btn('ry','Ry',bundle==='ry'?'on':'')}<button disabled>Kel · TBD</button></div>
- ${toggle('fd-auto','Follow current location',prefs.auto,'Check when opening the hunt or returning to it. A manual choice pauses following until you tap Current location.')}
+ ${toggle('fd-auto','Follow current location',prefs.auto,'Check on open, return and every 90 seconds while idle in the foreground. A manual choice pauses following until you tap Current location.')}
  ${toggle('fd-types','Show All types',prefs.types,'Off starts parks on rides, resorts on finds and Disney Springs on shops.')}
  ${toggle('fd-sound','Sound effects',audible,'Includes timer cues, stamps and plate celebrations.')}
+ ${toggle('fd-voice','Spoken intervals',!!prefs.voice,'Announce changes while the timer is visible. Requires sound and browser speech support.')}
  <p>Ry turns on location and hides All types. Sound stays as you set it. Settings are local to this browser.</p>
  <button class="fd-main" data-f="apply">Done</button>`)
+ updateSettings()
 }
 function customize(auto,types){
  if(!put('settings',{auto,types}))return
  if(auto!==prefs.auto)override(false)
- prefs={auto,types}
+ prefs={...prefs,auto,types}
  window.dispatchEvent(new Event('fieldsettings'))
  settings()
 }
@@ -125,7 +128,8 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-const hint='On-device check · choose a place below anytime.'
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.3 · <a href="/explore">Check for updates</a></div>')
+const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
 let request=0
@@ -177,6 +181,11 @@ function locate(mode){
    return
   }
   const confident=coords.accuracy<=85&&m.d<210
+  const key=m.p+':'+(m.section||m.area||'')
+  if(mode==='auto'&&confident){
+   if(lastFocus===key)return
+   lastFocus=key
+  }
   if(m.lot){
    if((mode==='auto'||mode==='current')&&confident){
     if(here!=='plates')location.replace('/#parking')
@@ -216,14 +225,17 @@ place.addEventListener('click',()=>{
 function follow(){
  if(prefs.auto&&!manual&&!interrupted())locate('auto')
 }
-let hiddenAt=0
+let lastInteraction=Date.now(),lastFocus='',hiddenAt=0
+document.addEventListener('pointerdown',()=>{lastInteraction=Date.now()},{passive:true})
+document.addEventListener('scroll',()=>{lastInteraction=Date.now()},{passive:true})
+setInterval(()=>{if(!document.hidden&&Date.now()-lastInteraction>45000)follow()},90000)
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){hiddenAt=Date.now();request++}
  else if(Date.now()-hiddenAt>30000)follow()
 })
 document.addEventListener('pointerdown',e=>{if(!menu.open&&!panel.open||e.target.closest('#fd-car'))request++},true)
 
-// The built-in index is intentionally small. Each personal record has its own
+// Public checklists and personal records use stable IDs. Each personal record has its own
 // IndexedDB key, so a new find doesn't rewrite anyone's photo collection.
 const library=[
  ['2025','Hidden Disney · Castles','Balloons|Walt & Mickey|Candy Apple|Haunted Mansion|Sorcerer Mickey|EPCOT · Chaser','🎈,✦,🍎,👻,☽,🌐'],
@@ -233,6 +245,8 @@ const library=[
  ['2019','Hidden Mickey · 8-Bit','Simba|Young Simba|Pumbaa|Baymax · Chaser','☀,🐾,🌿,♥']
 ]
 const basePins=library.flatMap(([year,set,names,marks],i)=>names.split('|').map((name,j)=>({year,set,name,id:'p'+i+'_'+j,mark:marks.split(',')[j]})))
+for(const g of FieldData.pins)g.names.forEach((name,i)=>basePins.push({id:g.ids[i],set:g.set,year:g.year,name}))
+const baseById=new Map(basePins.map(p=>[p.id,p]))
 const pins=new Map(basePins.map(x=>[x.id,x]))
 let db,tab='all',year='',setName='',query='',undoPin,pageSize=60,pending=false,selectedPin
 const colors=['#9754ec','#00a2ba','#fa7354','#e33d8b','#287de0','#22b78d']
@@ -240,7 +254,7 @@ const shade=s=>colors[Array.from(s).reduce((a,b)=>a+b.charCodeAt(0),0)%colors.le
 function token(p){
  const id=['space','pirates','tea','smallworld','tiki','pan','carousel','dumbo','thunder','mansion','cruise','christmasfireworks'][Number(p.id?.split('_')[1])]
  const n=p.id?.startsWith('p2_')?PARKS.kingdom.items[id]?.art:null
- const art=n==null?esc(p.mark||'✧'):`<i style="background-image:url(/art/kingdom${Math.floor(n/16)}.webp);background-position:${n%4*100/3}% ${Math.floor(n/4)%4*100/3}%"></i>`
+ const art=n==null?(p.mark?esc(p.mark):stateArt(p)):`<i style="background-image:url(/art/kingdom${Math.floor(n/16)}.webp);background-position:${n%4*100/3}% ${Math.floor(n/4)%4*100/3}%"></i>`
  return `<span class="fd-jewel" style="--gem:${shade(p.name)}" aria-hidden="true">${p.photo?'<img alt="" src="'+p.photo+'">':art}</span>`
 }
 function transact(mode,fn){
@@ -266,43 +280,138 @@ async function openPins(){
  }catch{show('pins','<p>Couldn’t open this device’s pin case. Allow browser storage and try again.</p>')}
 }
 const allPins=()=>Array.from(pins.values())
+// A set index keeps Gallery usable even with a large imported collection.
+let collection='',sortPins='catalog',summary,editMode=false
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
+const pinKey=p=>[p.year,p.set,p.name,p.variant].map(norm).join('|')
+const ownedBy=p=>p.count>0
+const pinTime=last=>last?Math.max(0,Math.round((Date.parse(ParkTrips.today())-Date.parse(last))/86400000))+'d':''
+const groups=()=>{
+ const groups=new Map(),years=new Set(),cases=new Set()
+ let count=0
+ for(const p of pins.values()){
+  const g=groups.get(p.set)||{first:p,n:0,have:0}
+  g.n++
+  if(p.count){g.have++;count++;g.first=p}
+  groups.set(p.set,g)
+  years.add(p.year)
+  if(p.board)cases.add(p.board)
+ }
+ return {groups,years:[...years].sort().reverse(),cases:[...cases].sort(),count}
+}
 function pinShelf(keep=false){
- const items=allPins()
- const unique=key=>[...new Set(items.map(x=>x[key]))].sort()
- const sets=unique('set')
- if(!sets.includes(setName))setName=''
- if(!unique('year').includes(year)&&!year.endsWith('s'))year=''
- const eras=[...new Set(unique('year').filter(x=>/^\d{4}$/.test(x)).map(x=>x.slice(0,3)+'0s'))].reverse()
+ summary=groups()
+ const {groups:sets,years,cases}=summary
+ if(!sets.has(setName))setName=''
+ if(!years.includes(year)&&!year.endsWith('s'))year=''
+ const eras=[...new Set(years.filter(x=>/^\d{4}$/.test(x)).map(x=>x.slice(0,3)+'0s'))]
+ const favorites=[...sets].sort((a,b)=>b[1].have-a[1].have).slice(0,14)
+ if(setName&&!favorites.some(([k])=>k===setName))favorites.push([setName,sets.get(setName)])
+ const orbs=[['',{n:pins.size,first:{name:'Sky',mark:'✧'},have:summary.count}],...favorites]
+ const oldTop=panel.scrollTop
  show('pins',`<div class="fd-cosmos"><div class="fd-line"><h2>My pin gallery</h2>${btn('newpin','＋ Add')}</div>
- <div class="fd-orbs">${['',...sets].map((s,i)=>{
-  const group=items.filter(p=>!s||p.set===s)
-  const p=s?group.find(x=>x.count)||group[0]:{name:'Sky',mark:'✧'}
-  return btn('orb:'+i,token(p)+'<b>'+esc(s?s.split(' · ').at(-1):'Every set')+'</b><small>'+group.filter(x=>x.count).length+' / '+group.length+'</small>',s===setName?'chosen':'')
- }).join('')}</div></div>
- <div class="fd-line fd-filter"><input type="search" aria-label="Search pins" id="pin-search" value="${esc(query)}" placeholder="Find a pin or set"><select aria-label="Release year or decade" id="pin-year">${options([['','Any year'],...[...eras,...unique('year').reverse()].map(y=>[y,y])],year)}</select></div>
+ <div class="fd-orbs">${orbs.map(([s,g],i)=>btn('orb:'+i,token(g.first)+'<b>'+esc(s?s.split(' · ').at(-1):'Every set')+'</b><small>'+g.have+' / '+g.n+'</small>',setName===s?'chosen':'')).join('')}</div></div>
+ <div class="fd-line fd-filter"><input type="search" aria-label="Search pins" id="pin-search" value="${esc(query)}" placeholder="Name, set, notes…"><select aria-label="Release year or decade" id="pin-year">${options([['','Any year'],...[...eras,...years].map(y=>[y,y])],year)}</select></div>
+ <div class="fd-line fd-sub"><select aria-label="Pin set" id="pin-set">${options([['','All '+sets.size+' sets'],...[...sets.keys()].sort().map(s=>[s,s])],setName)}</select>
+ <select id="pin-collection" aria-label="Collection">${options([['','All pins'],['wish','Wishlist'],['trade','For trade'],['extra','Duplicates'],['own','My additions'],...cases.map(x=>['case:'+x,x])],collection)}</select>
+ ${btn('manage',editMode?'Done':'Edit','fd-link')}</div>
+ <div class="fd-line fd-tools">${btn('files','Import & backup','fd-link')}<select id="pin-sort" aria-label="Sort pins">${options([['catalog','Set order'],['recent','Last added'],['name','A to Z'],['year','Newest year']],sortPins)}</select></div>
  <div id="pin-grid"></div>
- <p>Starter index · themed symbols stand in for pins. Tap a design to count it. Open My case to add your photo or change a count.</p>
- <details><summary>Pin files &amp; references</summary><p>Saved in this browser, separate from trips. Save a pin file before switching devices. It includes your photos. Opening a file adds new pins and skips existing records.</p>
- ${btn('export','Save pin file','fd-alt')}<label>Open pin file<input id="pin-open" type="file" accept=".json"></label>
- <p><a href="https://disneypinsblog.com/pages/hidden-disney-pin-series" target="_blank" rel="noopener">Series guide</a> · <a href="https://www.pintradingdb.com/" target="_blank" rel="noopener">Pin Trading Database</a></p></details>`,keep)
+ <p>Tap a design to collect it. Tap Edit to mark wishes, offer duplicates for trade, or build a display case. These symbols represent the subjects. Add your own photos to see the real pins.</p>
+ <details><summary>Catalog references</summary><p>Independent checklists, including partial sets. Dates refer to release years. Personal entries are stored on this device.</p>
+ ${[...new Set(['https://disneypinsblog.com/pages/hidden-disney-pin-series','https://www.pintradingdb.com/',...window.FieldData.pins.flatMap(g=>[g.source,...(g.links||[])])])].filter(x=>typeof x==='string'&&/^https:\/\//.test(x)).map((s,i)=>'<a target="_blank" rel="noopener" class="fd-source" href="'+esc(s)+'">'+(i+1)+' · '+esc(s.split('/')[2])+'</a>').join('')}</details>`)
  panel.querySelectorAll('.fd-orbs button').forEach((b,i)=>b.onclick=()=>{
-  setName=sets[i-1]||'';query='';year='';pageSize=60;pinShelf(true)
+  setName=orbs[i][0];query=year=collection='';pageSize=60;pinShelf()
  })
- $('pin-search').oninput=e=>{query=e.target.value;pageSize=60;pinGrid()}
- $('pin-year').onchange=e=>{year=e.target.value;pageSize=60;pinGrid()}
- $('pin-open').onchange=e=>importPins(e.target.files[0])
+ const draw=()=>{pageSize=60;pinGrid()}
+ $('pin-search').oninput=e=>{query=e.target.value;draw()}
+ $('pin-year').onchange=e=>{year=e.target.value;draw()}
+ $('pin-set').onchange=e=>{setName=e.target.value;pinShelf(true)}
+ $('pin-collection').onchange=e=>{collection=e.target.value;draw()}
+ $('pin-sort').onchange=e=>{sortPins=e.target.value;draw()}
  const strip=panel.querySelector('.fd-orbs')
  strip.scrollLeft=strip.querySelector('.chosen').offsetLeft-strip.offsetLeft-40
  pinGrid()
+ if(keep)panel.scrollTop=oldTop
 }
 function pinGrid(){
- const filtered=allPins().filter(p=>(!setName||p.set===setName)&&(!year||year===p.year||year.endsWith('s')&&p.year.startsWith(year.slice(0,3)))&&[p.name,p.year,p.set].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
- const found=filtered.filter(p=>p.count).length
- const list=filtered.filter(p=>tab==='all'||!!p.count===(tab==='case'))
+ const words=norm(query).split(/\s+/).filter(Boolean)
+ const filter=p=>!collection||(collection==='wish'?p.wish:collection==='trade'?p.trade&&p.count:collection==='extra'?p.count>1:collection==='own'?p.id.startsWith('u'):'case:'+p.board===collection)
+ const filtered=allPins().filter(p=>(!setName||p.set===setName)&&(!year||year===p.year||year.endsWith('s')&&p.year.startsWith(year.slice(0,3)))&&filter(p)&&(!words.length||words.every(w=>norm([p.name,p.set,p.year,p.variant,p.board,p.notes].join(' ')).includes(w))))
+ const found=filtered.filter(ownedBy).length
+ let list=filtered.filter(p=>tab==='all'||ownedBy(p)===(tab==='case'))
+ const by={recent:(a,b)=>(b.added||0)-(a.added||0),name:(a,b)=>a.name.localeCompare(b.name),year:(a,b)=>(Number(b.year)||0)-(Number(a.year)||0)}
+ if(by[sortPins])list.sort(by[sortPins])
+ const hint=editMode?'Choose a pin to edit':found===filtered.length&&found?'✦ All found!':esc(setName||'Every collection')+' · '+found+' found'
  $('pin-grid').innerHTML=`<div class="fd-tabs">${[['todo','To find',filtered.length-found],['case','My case',found],['all','All',filtered.length]].map(([k,label,n])=>btn('pinTab:'+k,label+' '+n,k===tab?'on':'')).join('')}</div>
- <div class="fd-note" role="status">${undoPin?esc(undoPin.name)+' added '+btn('undoPin','Undo'):esc(setName||'Every collection')+' · '+found+' found'}</div>
- <div class="fd-grid ${tab==='case'?'fd-display':''}">${list.slice(0,pageSize).map(p=>btn('pin:'+p.id,`${token(p)}<strong>${esc(p.name)}</strong><small>${esc(p.year)} · ${esc(p.set.split(' · ').at(-1))}</small>${p.count?'<em>✓ ×'+p.count+'</em>':''}`,p.count?'owned':'')).join('')}</div>
- ${list.length>pageSize?btn('more','Show more','fd-alt'):!list.length?'<p>No pins here yet. Try All or add a pin.</p>':''}`
+ <div class="fd-note" role="status">${undoPin?esc(undoPin.name)+' added '+btn('undoPin','Undo'):hint}${(year||setName||collection||query)&&!undoPin?btn('clearPins','Reset'):''}</div>
+ <div class="fd-grid ${tab==='case'?'fd-display':''}">${list.slice(0,pageSize).map(p=>btn('pin:'+p.id,`${token(p)}<strong>${esc(p.name)}</strong><small>${esc(p.year)} · ${esc(p.set.split(' · ').at(-1))}</small>${p.count?'<em>✓ ×'+p.count+'</em>':''}${p.wish||p.trade?'<span class="fd-flag">'+(p.wish?'♥':'⇄')+'</span>':''}${p.count&&p.last?'<small>'+pinTime(p.last)+' ago</small>':''}`,p.count?'owned':'')).join('')}</div>
+ ${list.length>pageSize?btn('more','Show more · '+(list.length-pageSize)+' left','fd-alt'):!list.length?'<p>No matches here. Try All or reset the filters.</p>':''}`
+}
+function files(){
+ show('pins',`${btn('shelf','‹ Gallery','fd-link')}<h2>Bring your collection</h2>
+ <p>Your pin file holds your personal records and photos. Opening a file adds new records and leaves existing ones alone. Keep the file private.</p>
+ ${btn('export','Save pin file','fd-main')}<label>Open pin file<input id="pin-open" type="file" accept=".json"></label>
+ <h3>Spreadsheet import</h3><p>Use a CSV you have permission to import. Name is required. Optional columns include set, year, count, variant, case, wish, trade and notes. A blank count adds a design to find. Duplicate records are skipped.</p>
+ ${btn('template','Download example CSV','fd-alt')}
+ <label>Choose CSV<input id="csv-file" type="file" accept=".csv,text/csv"></label><div id="fd-preview" role="status"></div>`)
+ $('pin-open').onchange=e=>importPins(e.target.files[0])
+ $('csv-file').onchange=e=>previewPins(e.target.files[0])
+}
+function csvRows(text){
+ const rows=[]
+ let field='',row=[],quoted=false
+ for(let i=0;i<text.length;i++){
+  const ch=text[i]
+  if(ch==='"'){
+   if(quoted&&text[i+1]==='"'){field+='"';i++}
+   else quoted=!quoted
+  }else if(!quoted&&ch===','){row.push(field.trim());field=''}
+  else if(!quoted&&(ch==='\r'||ch==='\n')){
+   row.push(field.trim());if(row.some(Boolean))rows.push(row)
+   field='';row=[]
+  }else field+=ch
+ }
+ if(quoted)throw Error('Unclosed quotation mark.')
+ row.push(field.trim());if(row.some(Boolean))rows.push(row)
+ return rows
+}
+async function previewPins(file){
+ const view=$('fd-preview')
+ if(!file)return
+ view.textContent='Checking records…'
+ try{
+  const [headers,...rows]=csvRows(await file.text())
+  const fields=headers.map(norm)
+  if(!fields.includes('name'))throw Error('A name column is required.')
+  const seen=new Set(allPins().filter(x=>x.count||x.photo||x.wish||x.trade||x.notes||x.board||x.id.startsWith('u')).map(pinKey))
+  const known=new Map(basePins.map(p=>[pinKey(p),p]))
+  const batch=[]
+  let skipped=0
+  for(const row of rows){
+   const v=k=>row[fields.indexOf(k)]||''
+   const flag=k=>['1','yes','true','y'].includes(norm(v(k)))
+   const p={name:v('name'),set:v('set')||v('series')||'My finds',year:v('year')||'Unknown',count:Number(v('count')||0),board:v('case'),notes:v('notes'),variant:v('variant'),trade:flag('trade'),wish:flag('wish')}
+   if(!p.name||p.name.length>160||p.set.length>160||p.board.length>80||p.variant.length>100||p.notes.length>1000||!Number.isSafeInteger(p.count)||p.count<0||!/^([12]\d{3}|Unknown)$/.test(p.year)){skipped++;continue}
+   const key=pinKey(p)
+   if(seen.has(key)){skipped++;continue}
+   seen.add(key)
+   const existing=known.get(key)
+   batch.push({...existing,...p,id:existing?.id||'u'+crypto.randomUUID()})
+  }
+  view.innerHTML=`<p>${batch.length} ready · ${skipped} duplicate or invalid rows skipped</p>${batch.length?btn('commitImport','Import '+batch.length+' records','fd-main'):''}`
+  if(batch.length)view.querySelector('button').onclick=async e=>{
+   e.target.disabled=true
+   try{
+    await transact('readwrite',s=>{for(const p of batch)s.put(p)})
+    for(const p of batch)pins.set(p.id,p)
+    if(view.isConnected){clearPins();fx()}
+   }catch{view.textContent='Import failed. No records changed. Check storage space.'}
+  }
+ }catch{view.textContent='Check the CSV header and quotation marks, then try again.'}
+}
+function clearPins(){
+ query=setName=year=collection='';tab='all';pageSize=60;editMode=false;undoPin=null;pinShelf()
 }
 async function savePin(p,remove=false){
  if(pending)return false
@@ -317,11 +426,10 @@ async function savePin(p,remove=false){
 }
 async function countPin(p,n){
  fx(n>0)
- if(!await savePin({...p,count:Math.max(0,(p.count||0)+n),last:n>0?ParkTrips.today():p.last}))return
+ if(!await savePin({...p,count:Math.max(0,(p.count||0)+n),added:n>0?Date.now():p.added,last:n>0?ParkTrips.today():p.last}))return
  undoPin=n>0?p:null
  if(screen!=='pins')return
- if(!$('pin-grid'))pinShelf()
- else pinGrid()
+ pinShelf(!!$('pin-grid'))
  const jewel=panel.querySelector('[data-f="pin:'+p.id+'"] .fd-jewel')
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)jewel?.animate([{transform:'scale(.8) rotate(-16deg)'},{transform:'scale(1.13) rotate(8deg)'},{transform:'none'}],{duration:340})
 }
@@ -334,6 +442,10 @@ function pinEditor(p){
  <form id="pin-form">${custom?`<label>Name<input name="title" required maxlength="70" value="${esc(p?.name)}"></label>
  <label>Set or theme<input name="group" maxlength="60" placeholder="My finds" value="${esc(p?.set)}"></label>
  <label>Release year<input name="year" type="number" min="1900" max="2100" placeholder="Unknown" value="${p?.year==='Unknown'?'':esc(p?.year)}"></label>`:''}
+ <div class="fd-line"><label><input type="checkbox" name="wish" ${p?.wish?'checked':''}> Wishlist</label><label><input type="checkbox" name="trade" ${p?.trade?'checked':''}> For trade</label></div>
+ <label>Display case<input name="board" list="boards" maxlength="80" value="${esc(p?.board)}" placeholder="My favorites"><datalist id="boards">${summary.cases.map(x=>'<option value="'+esc(x)+'"></option>').join('')}</datalist></label>
+ <label>Edition, variant or catalog number<input name="variant" maxlength="100" value="${esc(p?.variant)}"></label>
+ <label>Notes or where found<input name="notes" maxlength="1000" value="${esc(p?.notes)}"></label>
  <label>Photo from your collection<input name="pic" type="file" accept="image/*"></label>
  ${p?.photo?'<label><input type="checkbox" name="clear"> Remove photo</label>':''}
  ${!p?'<label><input name="owned" type="checkbox" checked> Add to My case now</label>':''}
@@ -349,6 +461,9 @@ function pinEditor(p){
    item.set=f.get('group').trim()||'My finds'
    item.year=f.get('year')||'Unknown'
   }
+  for(const key of ['variant','board','notes'])item[key]=f.get(key).trim()
+  item.wish=f.has('wish');item.trade=f.has('trade')
+  if(!p&&item.count)item.added=Date.now()
   if(f.has('clear'))delete item.photo
   const file=f.get('pic')
   if(file?.size){
@@ -360,11 +475,11 @@ function pinEditor(p){
     item.photo=c.toDataURL('image/jpeg',.84)
    }catch{return alert('Try a JPEG or PNG photo.')}
   }
-  if(await savePin(item)){setName=item.set;year=query='';undoPin=null;tab='all';fx();pinShelf()}
+  if(await savePin(item)){editMode=false;collection='';setName=item.set;year=query='';undoPin=null;tab='all';fx();pinShelf()}
  }
 }
 function exportPins(){
- const data=allPins().filter(x=>x.count||x.photo||x.id.startsWith('u'))
+ const data=allPins().filter(x=>x.count||x.photo||x.board||x.wish||x.trade||x.notes||x.variant||x.id.startsWith('u'))
  const a=document.createElement('a')
  a.download='pin-case-'+ParkTrips.today()+'.json'
  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'pins-1',data})],{type:'application/json'}))
@@ -377,11 +492,11 @@ async function importPins(file){
   if(format!=='pins-1'||!Array.isArray(data))throw Error()
   const add=[]
   for(const p of data){
-   const base=basePins.find(x=>x.id===p.id)
-   if(!base&&!/^u[0-9a-f-]{36}$/.test(p.id)||![p.name,p.year,p.set].every(x=>typeof x==='string'&&x.length>0&&x.length<=70)||!Number.isSafeInteger(p.count)||p.count<0||p.photo!=null&&(typeof p.photo!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo)))throw Error()
+   const base=baseById.get(p.id)
+   if(!base&&!/^u[0-9a-f-]{36}$/.test(p.id)||![p.name,p.year,p.set].every(x=>typeof x==='string'&&x.length>0&&x.length<=160)||!Number.isSafeInteger(p.count)||p.count<0||p.photo!=null&&(typeof p.photo!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo)))throw Error()
    const old=pins.get(p.id)
-   if(old?.count||old?.photo||old&&!base)continue
-   add.push({...(base||{name:p.name,id:p.id,year:p.year,set:p.set}),count:p.count,photo:p.photo,last:String(p.last||'').slice(0,10)})
+   if(old?.count||old?.photo||old?.board||old?.wish||old?.trade||old?.notes||old?.variant||old&&!base)continue
+   add.push({...(base||{name:p.name,id:p.id,year:p.year,set:p.set}),count:p.count,photo:p.photo,last:/^\d{4}-\d{2}-\d{2}$/.test(p.last)?String(p.last):'',added:Number(p.added)||0,board:String(p.board||'').slice(0,80),variant:String(p.variant||'').slice(0,100),notes:String(p.notes||'').slice(0,1000),trade:p.trade===true,wish:p.wish===true})
   }
   await transact('readwrite',s=>{for(const x of add)s.put(x)})
   for(const p of add)pins.set(p.id,p)
@@ -389,22 +504,183 @@ async function importPins(file){
  }catch{alert('Could not open that pin file. Check the file and available storage.')}
 }
 
-const trails=[
- ['Anywhere','Choose your own route','Use a familiar route or a treadmill.'],
- ['All-Star Resorts','1 mi','Follow the paved path linking Sports, Music and Movies.'],
- ['Art of Animation','1.38 mi','Follow Hourglass Lake toward Pop Century.'],
- ['Caribbean Beach','1.25 mi','Take the Barefoot Bay paths. Check your resort map for shorter options.'],
- ['Contemporary','Under 1 mi','Follow the path around Bay Lake Tower and the South Garden Wing.'],
- ['Coronado Springs','0.75 mi','Loop around Lago Dorado.'],
- ['Crescent Lake','0.8 mi loop','Follow the waterfront past BoardWalk and Yacht & Beach Club. Ask about the longer Swan and Dolphin routes.'],
- ['Fort Wilderness','3.1 mi','Look for the wooded jogging route on the campground map.'],
- ['Grand Floridian & Polynesian','1 mi','Follow Seven Seas Lagoon past the Wedding Pavilion between the resorts.'],
- ['Old Key West','1.37 mi','Start at Conch Flats and follow the canal.'],
- ['Pop Century','1.1 or 1.38 mi','Follow the Hourglass Lake paths.'],
- ['Port Orleans','1.7 mi','Follow the Sassagoula River between Riverside and French Quarter.'],
- ['Riviera','1.4 mi','Look for the Barefoot Bay route.'],
- ['Saratoga Springs','0.8 or 1.44 mi','Ask for the two paved loops at the front desk.']
-]
+const updateSettings=()=>{
+ const custom=get('profiles',[])
+ const group=document.createElement('details')
+ group.innerHTML=`<summary>Custom bundles · ${custom.length}</summary><p>Save your current location, filters, training voice and sound preferences under a name.</p>
+ ${custom.map((p,i)=>`<div class="fd-line">${btn('profile:'+i,esc(p.name),'fd-alt')}${btn('dropProfile:'+i,'Delete')}</div>`).join('')}
+ <form id="profile-form"><label>Bundle name<input name="name" maxlength="36" required></label><button class="fd-alt">Save current settings</button></form>`
+ panel.querySelector('[data-f=apply]').before(group)
+ $('profile-form').onsubmit=e=>{
+  e.preventDefault()
+  const name=new FormData(e.target).get('name').trim()
+  if(!name||['default','ry','kel'].includes(norm(name))||custom.some(c=>norm(c.name)===norm(name)))return alert('Choose a new name.')
+  if(put('profiles',[...custom,{name,...prefs,sound:$('fd-sound').checked}])){settings();fx()}
+ }
+}
+function chooseProfile(i,del){
+ const list=get('profiles',[]),p=list[i]
+ if(!p)return
+ if(del){if(confirm('Remove '+p.name+'?')){list.splice(i,1);put('profiles',list)}settings();return}
+ try{localStorage.setItem('plate-trip.sound.v1',p.sound?'on':'off')}catch{}
+ prefs.voice=p.voice
+ override(false)
+ customize(p.auto,p.types)
+}
+function playCue(phase){
+ if(!prefs.voice||!('speechSynthesis' in window))return
+ try{
+  if(localStorage.getItem('plate-trip.sound.v1')==='off')return
+  const msg=new SpeechSynthesisUtterance(phase)
+  msg.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(msg)
+ }catch{}
+}
+function nextPhase(){
+ if(!workout?.start)return
+ const [phase,remaining]=state(workout)
+ if(!['Warm-up walk','Run','Walk'].includes(phase))return
+ workout.skipped=(workout.skipped||0)+remaining
+ workout.elapsed+=remaining*1000
+ put('session',workout);tick()
+}
+function stateArt(p){
+ const name=p.name.toLowerCase()
+ if(/regional pins|state characters|state mickeys/i.test(p.set)){
+  const plate=window.PLATES?.find(x=>name===x.name.toLowerCase()||name.startsWith(x.code.toLowerCase()+' ')||name.startsWith(x.name.toLowerCase()+' ·'))
+  if(plate)return '<i style="background-image:url(/vanity/'+plate.code+'.webp);background-size:contain;background-repeat:no-repeat;background-position:center"></i>'
+ }
+ const subject=Object.keys(PARKS.kingdom.items).find(id=>{
+  const item=PARKS.kingdom.items[id]
+  return item.name.length>5&&name.includes(item.name.toLowerCase())
+ })
+ if(subject){
+  const n=PARKS.kingdom.items[subject].art
+  return `<i style="background-image:url(/art/kingdom${Math.floor(n/16)}.webp);background-position:${n%4*100/3}% ${Math.floor(n/4)%4*100/3}%"></i>`
+ }
+ const initials=p.name.replace(/^#?\d+\s*[-·:]?\s*/,'').split(/\s+/).filter(s=>/^[a-z0-9]/i.test(s)).slice(0,2).map(s=>s[0]).join('').toUpperCase()
+ const motif=[[/marathon|race|rundisney/i,'medal'],[/ear hat|character|ribbon/i,'heart'],[/millennium|milestone|anniversary|dreams/i,'star'],[/state|plate|parking|attraction|sign/i,'badge']].find(([re])=>re.test(p.set))?.[1]||'crest'
+ const shape={heart:'M32 55 9 32C-7 14 17 -3 32 14 47 -3 71 14 55 32Z',medal:'M14 3H28L34 14 40 3H54L43 23A21 21 0 1 1 21 23Z',star:'M32 3 41 18 59 22 48 37 49 55 32 49 15 55 16 37 5 22 23 18Z',crest:'M32 4 56 13V33Q54 49 32 59 10 49 8 33V13Z',badge:'M3 18Q3 11 10 11H54Q61 11 61 18V46Q61 53 54 53H10Q3 53 3 46Z'}[motif]
+ const y=motif==='medal'?45:38
+ return '<svg class="fd-enamel" viewBox="0 0 64 64"><path d="'+shape+'"/><path d="'+shape+'" transform="translate(3 3) scale(.90625)" stroke-width="1"/><text x="32" y="'+y+'">'+esc(initials||'✦')+'</text></svg>'
+}
+const raceGuide=()=>FieldData.races.find(r=>r.race===plans.race).programs
+const program=()=>raceGuide().find(g=>g.id===plans.program)||raceGuide()[0]
+let weekShown=null,sessionKey='',trailSearch='',booked=''
+const trainTabs=id=>'<div class="fd-tabs run-tabs">'+[['run','Timer'],['program','Race plan'],['paths','Paths'],['log','Log']].map(([key,title])=>btn(key,title,key===id?'on':'')).join('')+'</div>'
+const dateShift=(day,days)=>new Date(Date.parse(day)+86400000*days).toISOString().slice(0,10)
+const dayLabel=date=>new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})
+const goalKey=g=>g.id+'-'+plans.date
+function calendar(g){
+ if(!plans.date)return ''
+ const start=dateShift(plans.date,-(g.weeks-1)*7-(new Date(plans.date+'T12:00:00').getDay()+6)%7)
+ const today=ParkTrips.today(),current=Math.floor((Date.parse(today)-Date.parse(start))/604800000)
+ const w=weekShown=Math.max(0,Math.min(weekShown??current,g.totalWeeks-1))
+ const from=dateShift(start,w*7),raceStart=dateShift(plans.date,1-g.days)
+ const log=get('runs',[]),slots=get('schedule',{})
+ const selectedDays=plans.weekdays||[1,3,5]
+ const days=Array.from({length:7},(_,i)=>{
+  const d=dateShift(from,i),race=d>=raceStart&&d<=plans.date
+  const key=goalKey(g)+'-'+d,slot=slots[key]
+  const complete=slot?.done||log.some(l=>l.plan===key)
+  const subtitle=slot?.note?slot.at+' · '+slot.note: (race?'Race day '+(g.days>1?(1+(Date.parse(d)-Date.parse(raceStart))/86400000)+' / '+g.days:''):d>plans.date?'Recovery':selectedDays.includes(i)?(i>=5?'Weekend • see guide':'Training window'):'Open')
+  return btn('schedule:'+d,'<span>'+dayLabel(d)+'</span><strong>'+esc(subtitle)+'</strong><b>'+(complete?'✓':'›')+'</b>','fd-day'+(complete?' complete':'')+(d===today?' today':''))
+ }).join('')
+ return `<article class="fd-saved"><b>${dayLabel(start)} → ${dayLabel(plans.date)}</b><small>${current<0?'Starts in '+(-current)+' weeks':current>=g.totalWeeks?'Program ended':'Current week '+(current+1)} · ${g.weeks} weeks through race week</small></article>
+ <div class="fd-line">${btn('weekBack','‹','fd-pager')}<select aria-label="Select week" id="race-week">${options(Array.from({length:g.totalWeeks},(_,n)=>[n,'Week '+(n+1)+' · '+dayLabel(dateShift(start,n*7))]),w)}</select>${btn('weekNext','›','fd-pager')}</div>
+ ${days}<p>Tap a day to plan, reschedule or log an outing. These time slots are editable reminders. Follow the official guide for that week’s distances, rest and challenge days.</p>`
+}
+function racePlan(){
+ const g=program()
+ show('run',trainTabs('program')+`<h2>Pick your finish line</h2>
+ <form id="fd-goal"><div class="fd-line"><label>Race<select name="race">${options(FieldData.races.map(r=>[r.race,r.race]),plans.race)}</select></label>
+ <label>Final race day<input type="date" min="2000-01-01" max="2099-12-31" name="date" value="${esc(plans.date)}"></label></div>
+ <label>Program<select name="program">${options(raceGuide().map(p=>[p.id,p.name]),g.id)}</select></label>
+ <p>${esc(g.entry)} ${esc(g.focus)}</p><a class="fd-reference" href="${esc(g.url)}" rel="noopener" target="_blank">Official ${g.totalWeeks}-week guide ↗</a>
+ <details><summary>My usual training days</summary><div class="fd-weekdays">${['M','T','W','T','F','S','S'].map((x,i)=>`<label>${x}<input type="checkbox" name="slots" value="${i}" ${(plans.weekdays||[1,3,5]).includes(i)?'checked':''}></label>`).join('')}</div></details>
+ </form>${calendar(g)||'<p>Choose a race date to build your calendar. Use the last day of a multi-day challenge.</p>'}`)
+ $('fd-goal').onchange=e=>{
+  const f=e.currentTarget
+  if(!f.checkValidity())return
+  const vals=new FormData(f)
+  plans.program=plans.race===vals.get('race')?vals.get('program'):''
+  plans.race=vals.get('race')
+  plans.date=vals.get('date')
+  plans.weekdays=vals.getAll('slots').map(Number)
+  weekShown=null;put('training',plans)
+  if(e.target.name==='slots'){
+   const y=panel.scrollTop;racePlan();panel.querySelector('details').open=true;panel.scrollTop=y
+  }else racePlan()
+ }
+ if($('race-week'))$('race-week').onchange=e=>{weekShown=Number(e.target.value);racePlan();$('race-week').scrollIntoView({block:'center'})}
+}
+function schedule(day){
+ const g=program(),key=goalKey(g)+'-'+day
+ const slots=get('schedule',{}),s=slots[key]||{}
+ show('run',trainTabs('program')+`<h2>${dayLabel(day)}</h2><p>${esc(g.name)} · <a target="_blank" rel="noopener" href="${esc(g.url)}">Check this week’s guide ↗</a></p>
+ <form id="day-plan"><label>Session or target<input name="note" maxlength="90" placeholder="e.g. Easy walk around the lake" value="${esc(s.note)}"></label>
+ <div class="fd-line"><label>Date<input type="date" name="day" required value="${day}"></label><label>Time<input name="at" type="time" required value="${esc(s.at||'07:00')}"></label></div>
+ <label>Path<select name="trail">${options(trails.map(([n],i)=>[i,n]),s.trail??plans.trail)}</select></label>
+ <label><input type="checkbox" name="done" ${s.done?'checked':''}> Completed outside the timer</label>
+ <button class="fd-main">Save to my plan</button><button name="play" class="fd-alt">Use with timer →</button>
+ </form>`)
+ $('day-plan').onsubmit=e=>{
+  e.preventDefault()
+  const f=new FormData(e.target),d=f.get('day')
+  const dest=goalKey(g)+'-'+d
+  const monday=dateShift(plans.date,-(g.weeks-1)*7-(new Date(plans.date+'T12:00:00').getDay()+6)%7)
+  const week=Math.floor((Date.parse(d)-Date.parse(monday))/604800000)
+  if(week<0||week>=g.totalWeeks)return alert('Choose a day within this race calendar.')
+  if(dest!==key&&slots[dest])return alert('That day already has a session.')
+  delete slots[key]
+  slots[dest]={note:f.get('note').trim()||'Training',at:f.get('at'),trail:+f.get('trail'),done:f.has('done')}
+  if(!put('schedule',slots))return
+  weekShown=week;fx()
+  if(e.submitter?.name==='play'){
+   booked=dest;plans.trail=slots[dest].trail;put('training',plans);training()
+  }else racePlan()
+ }
+}
+function paths(){
+ const saved=get('paths',[])
+ show('run',trainTabs('paths')+`<h2>Pick a running path</h2><p>Distances are approximate. Confirm access and ask for today’s map at the resort. A connector may need a return walk.</p>
+ <input type="search" id="trail-search" placeholder="Resort, lake or distance…" aria-label="Search routes" value="${esc(trailSearch)}"><div id="fd-paths"></div>`)
+ const draw=()=>{
+  $('fd-paths').innerHTML=FieldData.trails.map((x,i)=>({...x,i})).slice(1).filter(x=>norm(x.name+' '+x.distance+' '+x.guide).includes(norm(trailSearch))).sort((a,b)=>Number(saved.includes(b.i))-Number(saved.includes(a.i))).map(x=>`<article class="fd-path">
+  <div class="fd-line"><strong>${esc(x.name)}</strong>${btn('starPath:'+x.i,saved.includes(x.i)?'★ Saved':'☆ Save')}</div>
+  <b>${esc(x.distance)}</b><p>${esc(x.guide)}</p>
+  <div class="fd-line"><a href="${esc(x.url)}" target="_blank" rel="noopener">Disney guide ↗</a>${btn('usePath:'+x.i,'Use path →')}</div></article>`).join('')||'<p>No matches. Try a resort name.</p>'
+ }
+ $('trail-search').oninput=e=>{trailSearch=e.target.value;draw()};draw()
+}
+function runLog(){
+ const logs=get('runs',[]),lastWeek=dateShift(ParkTrips.today(),-6)
+ const recent=logs.filter(l=>l.day>=lastWeek)
+ show('run',trainTabs('log')+`<h2>Training log</h2><div class="fd-saved"><b>${recent.length} in the last 7 days</b><small>${Math.floor(recent.reduce((n,l)=>n+l.elapsed,0)/60)} min this week · ${logs.length} total workouts</small></div>
+ ${btn('manualLog','＋ Log a workout','fd-alt')}
+ ${logs.map((l,i)=>btn('editLog:'+i,`<b>${esc(l.title)} · ${time(l.elapsed)}</b><small>${esc(l.day)} · ${esc(l.route)} ${esc(l.distance)}</small>`,'fd-history')).join('')}`)
+}
+function editLog(i){
+ const logs=get('runs',[]),l=logs[i]
+ show('run',trainTabs('log')+`<h2>${l?'Workout details':'Log a workout'}</h2>
+ <form id="fd-record"><label>Session<input name="title" maxlength="80" required value="${esc(l?.title||'Walk')}"></label>
+ <label>Date<input type="date" required name="day" max="${ParkTrips.today()}" value="${l?.day||ParkTrips.today()}"></label>
+ <label>Path<input name="route" maxlength="100" value="${esc(l?.route||trails[plans.trail][0])}"></label>
+ <div class="fd-line"><label>Minutes<input name="min" type="number" required min="0" max="9999" value="${l?Math.floor(l.elapsed/60):20}"></label>
+ <label>Seconds<input name="sec" required type="number" min="0" max="59" value="${l?l.elapsed%60:0}"></label></div>
+ <label>Distance<input name="distance" placeholder="e.g. 3.1 mi" maxlength="25" value="${esc(l?.distance)}"></label>
+ <label>Notes<input name="notes" maxlength="320" value="${esc(l?.notes)}"></label><button class="fd-main">Save workout</button></form>
+ ${l?btn('removeLog:'+i,'Remove this entry','fd-alt'):''}`)
+ $('fd-record').onsubmit=e=>{
+  e.preventDefault()
+  const f=new FormData(e.target),elapsed=Number(f.get('min'))*60+Number(f.get('sec'))
+  if(!elapsed)return alert('Enter a duration.')
+  const record={...l,id:l?.id||crypto.randomUUID(),day:f.get('day'),title:f.get('title'),elapsed,route:f.get('route'),distance:f.get('distance'),notes:f.get('notes')}
+  if(l)logs[i]=record;else logs.push(record)
+  logs.sort((a,b)=>b.day.localeCompare(a.day))
+  if(put('runs',logs)){fx();runLog()}
+ }
+}
+const trails=FieldData.trails.map(x=>[x.name,x.distance,x.guide])
 const modes=[['jeff','Run • Walk • Run'],['custom','Intervals'],['walk','Walk'],['timer','Countdown'],['watch','Stopwatch']]
 const plans=get('training',{mode:'jeff',trail:0,ratio:10,work:30,rest:30,length:20,warm:10,race:'5K',date:''})
 let workout=get('session',null),ticker,lock,phaseKey=''
@@ -417,7 +693,8 @@ function training(){
  const m=plans.mode,logs=get('runs',[])
  const days=plans.date?Math.round((Date.parse(plans.date)-Date.parse(ParkTrips.today()))/86400000):null
  const lead=days==null||days<0?'Train at your pace':days?days+' days to your '+plans.race:'Race day · '+plans.race
- show('run',`<div class="fd-scene" style="background-image:url(/art/resorts.webp)"><h2>${esc(lead)}</h2></div>
+ show('run',trainTabs('run')+`<div class="fd-scene" style="background-image:url(/art/resorts.webp)"><h2>${esc(lead)}</h2></div>
+ ${booked?'<p>Logging to '+esc(booked.slice(-10))+' '+btn('detach','Unlink')+'</p>':''}
  <form id="run-form">
  <label>Workout<select name="mode">${options(modes,m)}</select></label>
  ${m==='jeff'?`<p>Jeff Galloway’s runDisney approach · beginner preset. Start with walking. When a 30-minute walk feels comfortable, try short, easy runs with walk breaks from the start.</p>
@@ -448,9 +725,9 @@ function training(){
  f.onsubmit=e=>{
   e.preventDefault();read()
   const warm=m==='jeff'?plans.warm*60:0
-  workout={...plans,warm,work:m==='jeff'?plans.ratio:plans.work,rest:m==='jeff'?60-plans.ratio:plans.rest,
+  workout={...plans,plan:booked,warm,work:m==='jeff'?plans.ratio:plans.work,rest:m==='jeff'?60-plans.ratio:plans.rest,
    total:m==='watch'?0:warm+plans.length*60+(m==='jeff'?300:0),start:Date.now(),elapsed:0,id:crypto.randomUUID()}
-  put('session',workout);phaseKey='';timerView()
+  booked='';put('session',workout);phaseKey='';timerView()
  }
 }
 function state(w){
@@ -477,7 +754,7 @@ function tick(){
  if(!workout)return
  const [phase,remaining,elapsed,done]=state(workout)
  const key=phase+'-'+(['jeff','custom'].includes(workout.mode)&&(phase==='Run'||phase==='Walk')?Math.floor((elapsed-workout.warm)/(workout.work+workout.rest)):0)
- if(key!==phaseKey){if(workout.start)fx(phase==='Run'||done);phaseKey=key}
+ if(key!==phaseKey){if(workout.start){fx(phase==='Run'||done);if(!document.hidden)playCue(phase)};phaseKey=key}
  if(done){clearInterval(ticker);lock?.release()}
  if(screen!=='run'||!$('fd-dial'))return
  $('fd-clock').textContent=time(remaining)
@@ -485,12 +762,15 @@ function tick(){
  if($('fd-phase').textContent!==name)$('fd-phase').textContent=name
  $('fd-dial').style.setProperty('--progress',(workout.total?elapsed/workout.total*360:elapsed%60*6)+'deg')
  $('fd-dial').classList.toggle('running',phase==='Run')
- $('fd-elapsed').textContent=time(elapsed)+' elapsed'+(workout.total?' of '+time(workout.total):'')
+ $('fd-elapsed').textContent=time(elapsed-(workout.skipped||0))+' active'+(workout.total?' · '+time(workout.total-elapsed)+' left':'')
  $('fd-pause').hidden=!!done
+ $('skip-phase').hidden=!!done||!workout.start||phase==='Cool-down walk'||!['jeff','custom'].includes(workout.mode)
+ $('fd-upnext').textContent=done?'Session complete':!workout.start?'Paused during '+phase:!['jeff','custom'].includes(workout.mode)?'':phase==='Warm-up walk'?'Next · Run':elapsed+remaining>=workout.warm+workout.length*60?(phase==='Cool-down walk'||workout.mode==='custom'?'Finishing':'Next · Cool-down walk'):'Next · '+(phase==='Run'?'Walk':'Run')
 }
 function timerView(){
  show('run',`<h2>${trails[workout.trail][0]}</h2><p>${modeName(workout.mode)} · ${routeText(workout.trail)}</p>
  <div id="fd-dial"><div><b role="status" id="fd-phase"></b><strong id="fd-clock"></strong><small id="fd-elapsed"></small></div></div>
+ <div class="fd-line"><span id="fd-upnext"></span><button id="skip-phase" data-f="skip">Next interval ›</button></div>
  <button id="fd-pause" data-f="pause" class="fd-main">${workout.start?'Pause':'Resume'}</button>
  ${btn('finish','Finish & save','fd-alt')}
  <details><summary>End without saving</summary>${btn('discard','Discard this session','fd-alt')}</details>
@@ -501,10 +781,10 @@ function timerView(){
 }
 function end(save){
  if(save){
-  const elapsed=state(workout)[2]
+  const elapsed=state(workout)[2]-(workout.skipped||0)
   if(!elapsed){alert('Give the timer one second before saving.');return}
   const logs=get('runs',[]).filter(l=>l.id!==workout.id)
-  logs.unshift({id:workout.id,elapsed,title:modeName(workout.mode),route:trails[workout.trail][0],day:ParkTrips.today()})
+  logs.unshift({id:workout.id,elapsed,title:modeName(workout.mode),route:trails[workout.trail][0],plan:workout.plan,day:ParkTrips.today()})
   if(!put('runs',logs))return
  }
  clearInterval(ticker);lock?.release();workout=null;put('session',null);fx();updateDock();training()
@@ -529,16 +809,42 @@ function action(key){
   case 'shelf':pinShelf();break
   case 'pin':{
    const p=pins.get(id)
-   if(tab==='case'||p.count&&tab!=='all')pinEditor(p)
+   if(editMode||tab==='case'||p.count&&tab!=='all')pinEditor(p)
    else countPin(p,1)
    break
   }
   case 'again':countPin(selectedPin,1);break
   case 'minus':countPin(selectedPin,-1);break
-  case 'undoPin':if(undoPin)savePin(undoPin).then(ok=>{if(ok){undoPin=null;if($('pin-grid'))pinGrid();fx(false)}});break
+  case 'undoPin':if(undoPin)savePin(undoPin).then(ok=>{if(ok){undoPin=null;if($('pin-grid'))pinShelf(true);fx(false)}});break
   case 'deletePin':if(confirm('Delete this pin, photo and count?'))savePin(selectedPin,true).then(ok=>{if(ok){undoPin=null;pinShelf()}});break
+  case 'files':files();break
+  case 'clearPins':clearPins();break
+  case 'manage':editMode=!editMode;undoPin=null;pinShelf(true);break
+  case 'template':{
+   const a=document.createElement('a')
+   a.download='pin-template.csv'
+   a.href='data:text/csv;charset=utf-8,'+encodeURIComponent('name,set,year,count,case,variant,wish,trade,notes\nGarden frog,Pond life,2001,1,Favorites,Green,no,no,First find')
+   a.click();break
+  }
   case 'export':exportPins();break
+  case 'profile':case 'dropProfile':chooseProfile(+id,op==='dropProfile');break
   case 'run':training();break
+  case 'skip':nextPhase();break
+  case 'detach':booked='';training();break
+  case 'program':racePlan();break
+  case 'paths':paths();break
+  case 'starPath':{
+   const saved=new Set(get('paths',[]))
+   if(saved.has(+id))saved.delete(+id);else saved.add(+id)
+   put('paths',[...saved]);paths();break
+  }
+  case 'usePath':plans.trail=+id;put('training',plans);training();break
+  case 'weekBack':case 'weekNext':weekShown+=op==='weekBack'?-1:1;racePlan();$('race-week').scrollIntoView({block:'center'});break
+  case 'schedule':schedule(id);break
+  case 'log':runLog();break
+  case 'manualLog':editLog(-1);break
+  case 'editLog':editLog(+id);break
+  case 'removeLog':if(confirm('Remove this workout from your log?')){const logs=get('runs',[]);logs.splice(+id,1);put('runs',logs);runLog()}break
   case 'race':if($('run-form').reportValidity()){training();fx()}break
   case 'pause':{
    if(workout.start){workout.elapsed+=Date.now()-workout.start;workout.start=0;lock?.release()}
@@ -555,6 +861,7 @@ dock.onclick=panel.onclick=e=>{
 }
 panel.onchange=e=>{
  const i=e.target
+ if(i.id==='fd-voice'){prefs.voice=i.checked;put('settings',prefs);if(prefs.voice)playCue('Walk')}
  if(i.id==='fd-auto')customize(i.checked,prefs.types)
  if(i.id==='fd-types')customize(prefs.auto,i.checked)
  if(i.id==='fd-sound'){
@@ -565,6 +872,12 @@ panel.onchange=e=>{
 panel.addEventListener('close',()=>{if(!panel.open)screen=''})
 updateDock()
 window.addEventListener('load',()=>{
+ if(location.pathname==='/explore'||location.hash==='#menu'){
+  const target=location.hash.slice(1)
+  if(Object.hasOwn(titles,target))action(target)
+  else place.click()
+  return
+ }
  if(workout){timerView();return}
  if(location.hash==='#parking'){history.replaceState(null,'','/');parking();locate('car');return}
  if(!location.hash&&!location.search&&!window.areaEntry)follow()

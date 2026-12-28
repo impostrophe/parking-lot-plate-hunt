@@ -821,7 +821,9 @@
     document.querySelector('.install-help')?.setAttribute('hidden', '');
   });
   if (location.protocol !== 'file:' && 'serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(error => console.warn('Offline setup failed', error));
+    navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(reg=>{
+      if(location.pathname==='/explore'&&reg.active&&!reg.installing&&navigator.onLine)return reg.update()
+    }).catch(error => console.warn('Offline setup failed', error));
   }
   // Only choose help text here. An available browser prompt always takes precedence.
   function helpDevice() {

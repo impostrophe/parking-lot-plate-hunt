@@ -171,6 +171,7 @@ window.ParkTrips=(()=>{
  dialog.querySelector('button').onclick=()=>dialog.close()
  dialog.onclick=e=>{if(e.target===dialog||e.target.closest('a'))dialog.close()}
  document.getElementById('place').onclick=()=>{
+  dialog.scrollTop=0
   let trip,plateTrip
   try{
    const trips=JSON.parse(localStorage.getItem(key))||[]

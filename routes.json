@@ -148,5 +148,7 @@
   "/app-icon-maskable.png": "app-icon-maskable.png",
   "/sw.js": "sw.js",
   "/field.js": "field.js",
-  "/field.css": "field.css"
+  "/field.css": "field.css",
+  "/explore": "explore.html",
+  "/catalog.js": "catalog.js"
 }
