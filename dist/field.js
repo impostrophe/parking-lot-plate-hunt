@@ -73,7 +73,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v40'
+const offlineVersion='v41'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -243,7 +243,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.14 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.15 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -513,7 +513,7 @@ function pinGrid(){
  $('pin-options').setAttribute('aria-label','Tools, filters, sharing and backup'+(active?' · '+active+' active':''))
  const words=pinTokens(query).split(/\s+/).filter(Boolean)
  const filter=p=>!collection||(collection==='wish'?p.wish:collection==='trade'?p.trade&&p.count:collection==='extra'?p.count>1:collection==='open'?openEntries.has(p.id):collection==='own'?p.id.startsWith('u'):'case:'+p.board===collection)
- const filtered=allPins().filter(p=>(!setName||p.set===setName)&&yearMatches(p,year)&&filter(p)&&(!words.length||words.every(w=>wordsForPin.get(p.id)?.includes(w)||pinTokens([p.name,p.set,p.year,p.variant,p.board,p.notes,...(previousNames.get(p.id)||[])].join(' ')).includes(w))))
+ const filtered=allPins().filter(p=>(!setName||p.set===setName)&&yearMatches(p,year)&&filter(p)&&pinMatch(p,words,true))
  const found=filtered.filter(ownedBy).length
  let list=filtered.filter(p=>tab==='all'||ownedBy(p)===(tab==='case'))
  const by={recent:(a,b)=>(b.added||0)-(a.added||0),name:(a,b)=>a.name.localeCompare(b.name),year:(a,b)=>(Number(b.year)||0)-(Number(a.year)||0)}
@@ -522,7 +522,7 @@ function pinGrid(){
  const hint=editMode?'Choose a pin to edit':gap?found+' found · '+gap:found===filtered.length&&found?'✦ All shown pins found!':esc(setName||'Every collection')+' · '+found+' found'
  $('pin-grid').innerHTML=`<div class="fd-tabs">${[['todo','To find',filtered.length-found],['case','My case',found],['all','All',filtered.length]].map(([k,label,n])=>btn('pinTab:'+k,label+' '+n,k===tab?'on':'')).join('')}</div>
  <div class="fd-note" role="status">${undoPin?(gap?'Added · '+gap+' ':esc(winText||undoPin.name+' added')+' ')+btn('undoPin','Undo'):hint}${(year||setName||collection||query)&&!undoPin?btn('clearPins','Reset'):''}</div>
- <div class="fd-grid ${tab==='case'?'fd-display':''}">${list.slice(0,pageSize).map(p=>btn('pin:'+p.id,`${token(p)}<strong>${esc(galleryName(p))}</strong><small>${esc(pinCardLabel(p))} · ${esc(p.set.split(' · ').at(-1))}</small>${p.count?'<em>✓ ×'+p.count+'</em>':''}${p.wish||p.trade?'<span class="fd-flag">'+(p.wish?'♥':'⇄')+'</span>':''}${p.count&&p.last?pinTime(p.last):''}`,p.count?'owned':'')).join('')}</div>
+ <div class="fd-grid ${tab==='case'?'fd-display':''}">${list.slice(0,pageSize).map(p=>btn('pin:'+p.id,`${token(p)}<strong>${esc(galleryName(p))}</strong><small>${esc(pinCardLabel(p))} · ${esc(gallerySet(p))}</small>${p.count?'<em>✓ ×'+p.count+'</em>':''}${p.wish||p.trade?'<span class="fd-flag">'+(p.wish?'♥':'⇄')+'</span>':''}${p.count&&p.last?pinTime(p.last):''}`,p.count?'owned':'')).join('')}</div>
  ${list.length>pageSize?btn('more','Show more · '+(list.length-pageSize)+' left','fd-alt'):!list.length?'<p>No matches here. Try All or reset the filters.</p>':''}`
 }
 function files(){
@@ -1298,10 +1298,8 @@ function pinNameResults(words){
   const terms=words.join(' ')
   const found=[]
   for(const p of pins.values()){
-   const name=pinTokens(p.name)
-   const keys=wordsForPin.get(p.id)||''
-   const text=pinTokens([p.name,p.set,p.year,p.variant,p.board,...(previousNames.get(p.id)||[])].join(' '))
-   if(!words.every(w=>text.includes(w)||keys.includes(w)))continue
+   if(!pinMatch(p,words))continue
+   const {name}=searchablePin(p)
    const priority=(name===terms?90:name.startsWith(terms)?50:0)+(p.wish?20:0)+(p.count?10:0)
    found.push({p,priority})
   }
@@ -1629,7 +1627,108 @@ const openEntries=new Map(),publicSources=new Map(),pinDates=new Map(),editions=
 const detailsByRelease=new Map((openIndex.details||[]).map(r=>[r.release,r]))
 const wordsForPin=new Map(),families=new Map(),marketTerms=new Map()
 const venuesFor=d=>[d.venue,...(d.locations||[])]
-const pinTokens=s=>norm(s).replace(/['’]/g,'').replace(/[.\-·/,]+/g,' ').replace(/\s+/g,' ').trim()
+// Search vocabulary is local to the app. Keep original labels, stable IDs,
+// panel counts, imports and published facts independent of search aliases.
+const foldPinText=s=>norm(String(s||'').normalize('NFKC')).normalize('NFC')
+ .replace(/['’]/g,'').replace(/[.\-·・/,、，]+/g,' ').replace(/\s+/g,' ').trim()
+const pinVocabulary=[
+ ['tokyo disneysea','tds','東京ディズニーシー','ディズニーシー','東京迪士尼海洋','东京迪士尼海洋','東京海洋迪士尼'],
+ ['tokyo disneyland','tdl','東京ディズニーランド','東京迪士尼樂園','东京迪士尼乐园'],
+ ['tokyo disney resort','tdr','東京ディズニーリゾート','東京迪士尼度假區','东京迪士尼度假区'],
+ ['hong kong disneyland','hkdl','香港迪士尼樂園','香港迪士尼乐园','香港迪士尼','香港ディズニーランド','港迪'],
+ ['shanghai disneyland','shdl','上海迪士尼乐园','上海迪士尼樂園','上海迪士尼','上海ディズニーランド','上迪'],
+ ['disneyland paris','dlp','ディズニーランド パリ','巴黎迪士尼樂園','巴黎迪士尼乐园','巴黎迪士尼'],
+ ['disneyland resort','dlr','カリフォルニア ディズニーランド リゾート'],
+ ['walt disney world','wdw','ウォルト ディズニー ワールド','华特迪士尼世界','華特迪士尼世界'],
+ ['disney cruise line','dcl','ディズニー クルーズライン','迪士尼邮轮','迪士尼郵輪'],
+ ['disney store','ディズニーストア','迪士尼商店'],
+ ['tokyo','東京','东京'],['shanghai','上海'],['hong kong','hongkong','香港'],['paris','巴黎','パリ'],
+ ['hidden mickey','隠れミッキー','隐藏米奇','隱藏米奇'],
+ ['hidden disney','隠れディズニー','隐藏迪士尼','隱藏迪士尼'],
+ ['game','ゲーム景品','景品','ゲーム','遊戲獎品','游戏奖品'],
+ ['abus bazaar','アブーズ バザール','アブーズバザール'],
+ ['jungle carnival','ジャングルカーニバル'],
+ ['mystery','ミステリー','盲盒','盲包','神秘'],
+ ['ear hat','イヤーハット','耳帽'],['headband','カチューシャ','髮箍','发箍'],
+ ['mickey','mickey mouse','ミッキーマウス','ミッキー','米奇老鼠','米老鼠','米奇','raton mickey'],
+ ['minnie','minnie mouse','ミニーマウス','ミニー','米妮老鼠','米妮','美妮'],
+ ['donald','donald duck','ドナルドダック','ドナルド','唐老鴨','唐老鸭','pato donald'],
+ ['daisy','daisy duck','デイジーダック','デイジー','黛絲','黛丝','黛西','pata daisy'],
+ ['goofy','グーフィー','高飛','高飞','dingo','tribilin'],
+ ['pluto','プルート','布魯托','布鲁托'],
+ ['chip dale','chip and dale','chip & dale','チップとデール','チップ&デール','奇奇蒂蒂','奇奇與蒂蒂','奇奇和蒂蒂','tic et tac','chip y dale'],
+ ['chip','チップ','奇奇'],['dale','デール','蒂蒂'],['clarice','クラリス','克莉絲','克莉丝'],
+ ['max','マックス'],['figaro','フィガロ'],['duffy','ダッフィー','達菲','达菲'],
+ ['shelliemay','shellie may','シェリーメイ','雪莉玫'],['gelatoni','ジェラトーニ','傑拉多尼','杰拉多尼'],
+ ['stellalou','stella lou','ステラ ルー','史黛拉兔','星黛露'],
+ ['cookieann','cookie ann','クッキー アン','可琦安'],['olu mel','オル メル','奥乐米拉','奧樂米拉'],
+ ['linabell','lina bell','リーナ ベル','玲娜貝兒','玲娜贝儿'],
+ ['lil lin lin','lil rin rin','lil linlin','リルリンリン'],
+ ['pooh','winnie the pooh','winnie lourson','winnie l ourson','くまのプーさん','プーさん','プー','小熊維尼','小熊维尼','維尼','维尼'],
+ ['piglet','ピグレット','小豬','小猪','porcinet'],['eeyore','イーヨー','屹耳','bourriquet'],
+ ['tigger','ティガー','跳跳虎','tigrou'],['dumbo','ダンボ','小飛象','小飞象'],
+ ['stitch','スティッチ','史迪奇','史迪仔'],['angel','エンジェル','安琪'],
+ ['simba','シンバ','辛巴'],['chandu','チャンドゥ'],['abu','アブー','阿布'],
+ ['aladdin','アラジン','阿拉丁'],['jasmine','ジャスミン','茉莉公主'],
+ ['jafar','ジャファー','賈方','贾方'],['ursula','アースラ','烏蘇拉','乌苏拉'],
+ ['maleficent','マレフィセント','黑魔女','malefique','malefica'],['hook','captain hook','フック船長','capitaine crochet','capitan garfio'],
+ ['mystique','ミスティーク'],['popn live','ポップンライブ'],['tinker bell','tinkerbell','ティンカー ベル','ティンカーベル','小叮噹','小叮当','clochette','campanilla'],
+ ['cinderella','シンデレラ','灰姑娘','仙履奇緣','仙履奇缘','cendrillon','cenicienta'],
+ ['snow white','白雪姫','白雪公主','blanche neige','blancanieves'],
+ ['beauty and the beast','beauty & the beast','美女と野獣','美女與野獸','美女与野兽','la belle et la bete','la bella y la bestia'],
+ ['belle','ベル','贝儿公主','貝兒公主'],['rapunzel','ラプンツェル','長髮公主','长发公主','raiponce'],
+ ['ariel','アリエル','愛麗兒','爱丽儿'],['frozen','アナと雪の女王','冰雪奇緣','冰雪奇缘','la reine des neiges'],
+ ['elsa','エルサ','艾莎'],['olaf','オラフ','雪寶','雪宝'],
+ ['toy story','トイ ストーリー','玩具總動員','玩具总动员'],['buzz','バズ','巴斯光年'],
+ ['woody','ウッディ','胡迪'],['inside out','インサイド ヘッド','腦筋急轉彎','头脑特工队','vice versa','intensamente'],
+ ['halloween','ハロウィーン','ハロウィン','萬聖節','万圣节'],
+ ['christmas','クリスマス','聖誕節','圣诞节','聖誕','圣诞','noel','navidad'],
+ ['easter','イースター','復活節','复活节','paques','pascua'],
+ ['summer','夏祭り','サマー','夏季','verano'],['pirate','パイレーツ','海賊','海盗','海盜','pirata'],
+ ['ghost','ゴースト','おばけ','幽靈','幽灵','fantome','fantasma'],
+ ['castle','お城','城堡','chateau','castillo'],['ornament','オーナメント'],['tiki room','魅惑のチキルーム'],
+ ['rainy day','雨の日','雨天'],['starlight','スターライト'],['villain','ヴィランズ','反派','mechant','villano'],
+ ['anniversary','周年','anniversaire','aniversario'],['balloon','バルーン','氣球','气球','globo'],
+ ['popcorn','ポップコーン','爆米花','palomitas'],['soft serve','ソフトクリーム','軟雪糕','软冰淇淋'],
+ ['pumpkin','かぼちゃ','カボチャ','南瓜','citrouille','calabaza']
+]
+const pinSynonyms=new Map()
+for(const [canonical,...terms] of pinVocabulary){
+ for(const term of terms)pinSynonyms.set(foldPinText(term),canonical)
+}
+const aliasPattern=(()=>{
+ const words=[],ideographs=[]
+ for(const key of pinSynonyms.keys())(/^[a-z]/.test(key)?words:ideographs).push(key)
+ const pattern=arr=>arr.sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&')).join('|')
+ return new RegExp('('+pattern(ideographs)+')|(^|[^a-z])('+pattern(words)+')(?![a-z])','gu')
+})()
+const normalizePinTerms=text=>text.replace(aliasPattern,(_,east,previous,west)=>
+ (previous||'')+' '+pinSynonyms.get(east||west)+' ').replace(/\s+/g,' ').trim()
+const pinTokens=input=>{
+ const text=normalizePinTerms(foldPinText(input))
+ const focused=text.replace(/ピンバッジ|ピンバッチ|徽章|胸針|胸针/gu,' ').replace(/\s+/g,' ').trim()
+ return focused||text
+}
+function pinLookup(input){
+ const raw=foldPinText(input),folded=normalizePinTerms(raw)
+ const full=raw===folded?raw:raw+' '+folded
+ return /tokyo disney(?:land|sea)/.test(full)?full+' tokyo disney resort':full
+}
+const pinSearchMemo=new WeakMap()
+function searchablePin(p){
+ if(!pinSearchMemo.has(p)){
+  const name=pinTokens(p.name)
+  const local=pinLookup([p.name,p.set,p.year,p.variant,p.board,...(previousNames.get(p.id)||[])].join(' '))
+  const terms=local+' '+(wordsForPin.get(p.id)||'')
+  pinSearchMemo.set(p,{name,terms,notes:p.notes?pinLookup(p.notes):''})
+ }
+ return pinSearchMemo.get(p)
+}
+function pinMatch(p,words,notes=false){
+ if(!words.length)return true
+ const entry=searchablePin(p)
+ return words.every(w=>entry.terms.includes(w)||notes&&entry.notes.includes(w))
+}
 const releaseNames={game:'Game prize',trade:'Trading',mystery:'Mystery',event:'Event',retail:'Retail',booster:'Booster',starter:'Starter set',subscription:'Subscription',cast:'Cast',gift:'Gift',promotion:'Promotion',archive:'Museum record'}
 for(const source of openIndex.sources)publicSources.set(source.key,{...source,ids:new Set(),places:new Set(),years:new Set(),details:new Map()})
 for(const p of openIndex.records){
@@ -1649,7 +1748,7 @@ for(const p of openIndex.records){
   if(!families.has(p.variantOf))families.set(p.variantOf,new Set())
   families.get(p.variantOf).add(p.id)
  }
- const terms=pinTokens([p.name,p.theme,p.variant,p.year,s.title,...(p.aliases||[]),
+ const terms=pinLookup([p.name,p.theme,p.variant,p.year,s.title,...(p.aliases||[]),
   ...(d?[releaseNames[d.channel],d.issued,...venuesFor(d),...(d.number?['#'+d.number,'#'+String(d.number).padStart(2,'0'),'series '+d.number]:[])]:[s.region])].join(' '))
  if(!marketTerms.has(p.id))marketTerms.set(p.id,[])
  marketTerms.get(p.id).push({terms,places:d?venuesFor(d):[s.region]})
@@ -1660,6 +1759,11 @@ const setSizes=new Map([...publicSources.values()].map(s=>[baseById.get(s.ids.va
 function pinCardLabel(p){
  const wave=editions.get(p.id)?.[0]
  return (wave?.number?'#'+wave.number+' · ':'')+(year&&!year.endsWith('s')?year:p.year)
+}
+function gallerySet(p){
+ const label=p.set.split(' · ').at(-1)
+ const yr=year&&!year.endsWith('s')?year:p.year
+ return label.endsWith(' '+yr)?label.slice(0,-yr.length-1):label
 }
 const galleryName=p=>{
  const prefix=p.set?.split(' · ').at(-1)+' · '
@@ -1894,7 +1998,7 @@ function indexView(){
  show('pins',`<div class="fd-line">${galleryBack()}${btn('contribute','＋ Suggest a set','fd-link')}</div>
  <div class="fd-sky fd-world"><small>FIELD NOTES</small><h2>Open pin index</h2>
  <p>${openIndex.designs.toLocaleString()} designs · ${openIndex.releases} releases</p></div>
- <div class="fd-index-search"><input type="search" id="index-query" aria-label="Search the open pin index" placeholder="Pin, set or year" autocomplete="off" value="${esc(browse.q)}">
+ <div class="fd-index-search"><input type="search" id="index-query" aria-label="Search the open pin index" placeholder="Try TDS, ミッキー or 2017" autocomplete="off" value="${esc(browse.q)}">
  <select id="index-place" aria-label="Filter by place">${options([['','All places'],...locations.map(v=>[v,v])],browse.place)}</select></div>
  <div class="fd-line fd-index-count"><small role="status" id="index-count"></small><button type="button" id="index-reset" hidden>Reset</button></div>
  <div id="index-results"></div>
@@ -2367,7 +2471,7 @@ async function inspectionsView(design='',message=''){
   let limit=20
   const render=()=>{
    const terms=pinTokens(field.value).split(' ').filter(Boolean)
-   const found=all.filter(e=>(!design||e.design===design)&&terms.every(q=>pinTokens([e.title,e.source,e.notes,pins.get(e.design)?.name].join(' ')).includes(q)))
+   const found=all.filter(e=>(!design||e.design===design)&&terms.every(q=>pinLookup([e.title,e.source,e.notes,pins.get(e.design)?.name].join(' ')).includes(q)))
    $('journal-count').textContent=found.length+(found.length===1?' inspection':' inspections')+(design?' for this design':'')
    cards.innerHTML=found.slice(0,limit).map(e=>btn('inspection:'+e.id,`<span><strong>${esc(e.title)}</strong><small>${esc(reviewDate(e))} · ${reviewText(e)}${e.withPhotos?' · Photos':''}</small></span>›`,'fd-pick-row')).join('')+(found.length>limit?'<button class="fd-alt" id="journal-more">More inspections</button>':'')
    if($('journal-more'))$('journal-more').onclick=()=>{limit+=20;render()}

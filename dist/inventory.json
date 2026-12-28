@@ -2,8 +2,8 @@
   "format": "field-notes-pins-1",
   "license": "CC0-1.0",
   "scope": "Our original factual metadata and arrangement only. No license to images, brands or external pages. Partial coverage.",
-  "designs": 355,
-  "releases": 93,
+  "designs": 455,
+  "releases": 115,
   "sources": [
     {
       "key": "mm22",
@@ -65,7 +65,9 @@
       "title": "Tokyo Disneyland · Lil’ Lin Lin",
       "region": "Tokyo Disneyland",
       "references": [
-        "https://mezzomiki.jp/post-298325/"
+        "https://mezzomiki.jp/post-298325/",
+        "https://restful-d.com/game/sea-202411/",
+        "https://restful-d.com/game/land-202411/"
       ]
     },
     {
@@ -267,6 +269,192 @@
       "region": "Disney Store",
       "references": [
         "https://www.wdwinfo.com/disney-merchandise/see-the-new-disney-eats-mystery-pin-2-piece-blind-pack/"
+      ]
+    },
+    {
+      "key": "world-tds-xmas16",
+      "title": "Tokyo DisneySea · Color of Christmas 2016",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-75281/"
+      ]
+    },
+    {
+      "key": "world-tds-xmas17",
+      "title": "Tokyo DisneySea · Color of Christmas 2017",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-109569/"
+      ]
+    },
+    {
+      "key": "world-tds-xmas18",
+      "title": "Tokyo DisneySea · It’s Christmas Time!",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-144625/"
+      ]
+    },
+    {
+      "key": "world-tds-easter17",
+      "title": "Tokyo DisneySea · Fashionable Easter 2017",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-87328/"
+      ]
+    },
+    {
+      "key": "world-tds-villain16",
+      "title": "Tokyo DisneySea · Halloween villains 2016",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-71346/"
+      ]
+    },
+    {
+      "key": "world-tds-villain17",
+      "title": "Tokyo DisneySea · Halloween — The Villains’ World 2017",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-101694/"
+      ]
+    },
+    {
+      "key": "world-tds-web19",
+      "title": "Tokyo DisneySea · Halloween — Festival of Mystique webs",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-166531/"
+      ]
+    },
+    {
+      "key": "world-tds-pirates19",
+      "title": "Tokyo DisneySea · Pirate ships 2019",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-162760/"
+      ]
+    },
+    {
+      "key": "world-tds-pirates18",
+      "title": "Tokyo DisneySea · Pirates Summer 2018",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-135004/",
+        "https://www.suruga-ya.jp/product/detail/871775328"
+      ]
+    },
+    {
+      "key": "world-tdl-egg16",
+      "title": "Tokyo Disneyland · Easter eggs 2016",
+      "region": "Tokyo Disneyland",
+      "references": [
+        "https://tdrmania.com/easter2016-junglecarnival/",
+        "https://mezzomiki.jp/post-61600/"
+      ]
+    },
+    {
+      "key": "world-tdl-summer16",
+      "title": "Tokyo Disneyland · Summer festival 2016",
+      "region": "Tokyo Disneyland",
+      "references": [
+        "https://mezzomiki.jp/post-67685/"
+      ]
+    },
+    {
+      "key": "world-tdl-pop16",
+      "title": "Tokyo Disneyland · Halloween Pop’n Live 2016",
+      "region": "Tokyo Disneyland",
+      "references": [
+        "https://mezzomiki.jp/post-71521/"
+      ]
+    },
+    {
+      "key": "world-tdl-pop17",
+      "title": "Tokyo Disneyland · Halloween Pop’n Live 2017",
+      "region": "Tokyo Disneyland",
+      "references": [
+        "https://mezzomiki.jp/post-101836/"
+      ]
+    },
+    {
+      "key": "world-tdl-xmas17",
+      "title": "Tokyo Disneyland · Gift of Christmas 2017",
+      "region": "Tokyo Disneyland",
+      "references": [
+        "https://mezzomiki.jp/post-109574/"
+      ]
+    },
+    {
+      "key": "world-tdr-rain24",
+      "title": "Tokyo Disney Resort · Rainy day leaf umbrella",
+      "region": "Tokyo Disney Resort",
+      "references": [
+        "https://mezzomiki.jp/post-283026/"
+      ]
+    },
+    {
+      "key": "world-tdr-ghost25",
+      "title": "Tokyo Disney Resort · Halloween ghosts 2025",
+      "region": "Tokyo Disney Resort",
+      "references": [
+        "https://mezzomiki.jp/post-317948/"
+      ]
+    },
+    {
+      "key": "world-tds-easter18",
+      "title": "Tokyo DisneySea · Fashionable Easter 2018",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://www.disneycolors.net/blog/tds-disneys-easter-2018-04.html",
+        "https://seasons-dlove.net/entry/tds-easter2018-abu-s-bazaar/"
+      ]
+    },
+    {
+      "key": "world-tds-pirates17",
+      "title": "Tokyo DisneySea · Pirate adventures 2017",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-95830/",
+        "https://tdrhack.com/report/mini-report/07082017_tds/"
+      ]
+    },
+    {
+      "key": "world-tdr-xmas23",
+      "title": "Tokyo Disney Resort · Christmas ornaments 2023",
+      "region": "Tokyo Disney Resort",
+      "references": [
+        "https://mezzomiki.jp/post-273607/",
+        "https://mezzomiki.jp/post-273676/",
+        "https://restful-d.com/game/sea-202312/"
+      ]
+    },
+    {
+      "key": "world-tdr-star24",
+      "title": "Tokyo Disney Resort · Starlight after 5 pm",
+      "region": "Tokyo Disney Resort",
+      "references": [
+        "https://mezzomiki.jp/post-301779/",
+        "https://restful-d.com/game/land-202501/"
+      ]
+    },
+    {
+      "key": "world-tds-celebrate35",
+      "title": "Tokyo DisneySea · Resort 35th celebration costumes",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-132148/",
+        "https://www.suruga-ya.com/ja/product/871775322"
+      ]
+    },
+    {
+      "key": "world-tdr-xmas21",
+      "title": "Tokyo Disney Resort · Christmas ornaments 2021",
+      "region": "Tokyo Disney Resort",
+      "references": [
+        "https://mezzomiki.jp/post-220120/",
+        "https://mezzomiki.jp/post-220118/",
+        "https://ameblo.jp/dance-39/entry-12709265544.html"
       ]
     },
     {
@@ -3315,6 +3503,906 @@
       "series": "world-eats-24"
     },
     {
+      "id": "w_tds-xmas16_mickey",
+      "name": "Color of Christmas 2016 · Mickey",
+      "variant": "",
+      "release": "tds-xmas16",
+      "year": 2016,
+      "theme": "Abu’s Bazaar · Color of Christmas 2016",
+      "series": "world-tds-xmas16"
+    },
+    {
+      "id": "w_tds-xmas16_mimi",
+      "name": "Color of Christmas 2016 · Minnie",
+      "variant": "",
+      "release": "tds-xmas16",
+      "year": 2016,
+      "theme": "Abu’s Bazaar · Color of Christmas 2016",
+      "series": "world-tds-xmas16"
+    },
+    {
+      "id": "w_tds-xmas16_donald",
+      "name": "Color of Christmas 2016 · Donald",
+      "variant": "",
+      "release": "tds-xmas16",
+      "year": 2016,
+      "theme": "Abu’s Bazaar · Color of Christmas 2016",
+      "series": "world-tds-xmas16"
+    },
+    {
+      "id": "w_tds-xmas16_daisy",
+      "name": "Color of Christmas 2016 · Daisy",
+      "variant": "",
+      "release": "tds-xmas16",
+      "year": 2016,
+      "theme": "Abu’s Bazaar · Color of Christmas 2016",
+      "series": "world-tds-xmas16"
+    },
+    {
+      "id": "w_tds-xmas16_plutofigaro",
+      "name": "Color of Christmas 2016 · Pluto & Figaro",
+      "variant": "",
+      "release": "tds-xmas16",
+      "year": 2016,
+      "theme": "Abu’s Bazaar · Color of Christmas 2016",
+      "series": "world-tds-xmas16"
+    },
+    {
+      "id": "w_tds-xmas17_mickey",
+      "name": "Color of Christmas 2017 · Mickey",
+      "variant": "",
+      "release": "tds-xmas17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Color of Christmas 2017",
+      "series": "world-tds-xmas17"
+    },
+    {
+      "id": "w_tds-xmas17_mimi",
+      "name": "Color of Christmas 2017 · Minnie",
+      "variant": "",
+      "release": "tds-xmas17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Color of Christmas 2017",
+      "series": "world-tds-xmas17"
+    },
+    {
+      "id": "w_tds-xmas17_donald",
+      "name": "Color of Christmas 2017 · Donald",
+      "variant": "",
+      "release": "tds-xmas17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Color of Christmas 2017",
+      "series": "world-tds-xmas17"
+    },
+    {
+      "id": "w_tds-xmas17_chip",
+      "name": "Color of Christmas 2017 · Chip",
+      "variant": "",
+      "release": "tds-xmas17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Color of Christmas 2017",
+      "series": "world-tds-xmas17"
+    },
+    {
+      "id": "w_tds-xmas17_dale",
+      "name": "Color of Christmas 2017 · Dale",
+      "variant": "",
+      "release": "tds-xmas17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Color of Christmas 2017",
+      "series": "world-tds-xmas17"
+    },
+    {
+      "id": "w_tds-xmas18_mickey",
+      "name": "It’s Christmas Time! · Mickey",
+      "variant": "",
+      "release": "tds-xmas18",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · It’s Christmas Time!",
+      "series": "world-tds-xmas18"
+    },
+    {
+      "id": "w_tds-xmas18_mimi",
+      "name": "It’s Christmas Time! · Minnie",
+      "variant": "",
+      "release": "tds-xmas18",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · It’s Christmas Time!",
+      "series": "world-tds-xmas18"
+    },
+    {
+      "id": "w_tds-xmas18_donald",
+      "name": "It’s Christmas Time! · Donald",
+      "variant": "",
+      "release": "tds-xmas18",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · It’s Christmas Time!",
+      "series": "world-tds-xmas18"
+    },
+    {
+      "id": "w_tds-xmas18_daisy",
+      "name": "It’s Christmas Time! · Daisy",
+      "variant": "",
+      "release": "tds-xmas18",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · It’s Christmas Time!",
+      "series": "world-tds-xmas18"
+    },
+    {
+      "id": "w_tds-xmas18_chipdale",
+      "name": "It’s Christmas Time! · Chip & Dale",
+      "variant": "",
+      "release": "tds-xmas18",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · It’s Christmas Time!",
+      "series": "world-tds-xmas18"
+    },
+    {
+      "id": "w_tds-easter17_mickey",
+      "name": "Fashionable Easter 2017 · Mickey",
+      "variant": "",
+      "release": "tds-easter17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Fashionable Easter 2017",
+      "series": "world-tds-easter17"
+    },
+    {
+      "id": "w_tds-easter17_mimi",
+      "name": "Fashionable Easter 2017 · Minnie",
+      "variant": "",
+      "release": "tds-easter17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Fashionable Easter 2017",
+      "series": "world-tds-easter17"
+    },
+    {
+      "id": "w_tds-easter17_daisy",
+      "name": "Fashionable Easter 2017 · Daisy",
+      "variant": "",
+      "release": "tds-easter17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Fashionable Easter 2017",
+      "series": "world-tds-easter17"
+    },
+    {
+      "id": "w_tds-easter17_chip",
+      "name": "Fashionable Easter 2017 · Chip",
+      "variant": "",
+      "release": "tds-easter17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Fashionable Easter 2017",
+      "series": "world-tds-easter17"
+    },
+    {
+      "id": "w_tds-easter17_dale",
+      "name": "Fashionable Easter 2017 · Dale",
+      "variant": "",
+      "release": "tds-easter17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Fashionable Easter 2017",
+      "series": "world-tds-easter17"
+    },
+    {
+      "id": "w_tds-villain16_mickey",
+      "name": "Halloween villains 2016 · Mickey",
+      "variant": "",
+      "release": "tds-villain16",
+      "year": 2016,
+      "theme": "Abu’s Bazaar · Halloween villains 2016",
+      "series": "world-tds-villain16"
+    },
+    {
+      "id": "w_tds-villain16_mimi",
+      "name": "Halloween villains 2016 · Minnie",
+      "variant": "",
+      "release": "tds-villain16",
+      "year": 2016,
+      "theme": "Abu’s Bazaar · Halloween villains 2016",
+      "series": "world-tds-villain16"
+    },
+    {
+      "id": "w_tds-villain16_jafar",
+      "name": "Halloween villains 2016 · Jafar",
+      "variant": "",
+      "release": "tds-villain16",
+      "year": 2016,
+      "theme": "Abu’s Bazaar · Halloween villains 2016",
+      "series": "world-tds-villain16"
+    },
+    {
+      "id": "w_tds-villain16_maleficent",
+      "name": "Halloween villains 2016 · Maleficent",
+      "variant": "",
+      "release": "tds-villain16",
+      "year": 2016,
+      "theme": "Abu’s Bazaar · Halloween villains 2016",
+      "series": "world-tds-villain16"
+    },
+    {
+      "id": "w_tds-villain16_hook",
+      "name": "Halloween villains 2016 · Captain Hook",
+      "variant": "",
+      "release": "tds-villain16",
+      "year": 2016,
+      "theme": "Abu’s Bazaar · Halloween villains 2016",
+      "series": "world-tds-villain16"
+    },
+    {
+      "id": "w_tds-villain17_mickey",
+      "name": "Halloween — The Villains’ World 2017 · Mickey",
+      "variant": "",
+      "release": "tds-villain17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Halloween — The Villains’ World 2017",
+      "series": "world-tds-villain17"
+    },
+    {
+      "id": "w_tds-villain17_mimi",
+      "name": "Halloween — The Villains’ World 2017 · Minnie",
+      "variant": "",
+      "release": "tds-villain17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Halloween — The Villains’ World 2017",
+      "series": "world-tds-villain17"
+    },
+    {
+      "id": "w_tds-villain17_donald",
+      "name": "Halloween — The Villains’ World 2017 · Donald",
+      "variant": "",
+      "release": "tds-villain17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Halloween — The Villains’ World 2017",
+      "series": "world-tds-villain17"
+    },
+    {
+      "id": "w_tds-villain17_goofy",
+      "name": "Halloween — The Villains’ World 2017 · Goofy",
+      "variant": "",
+      "release": "tds-villain17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Halloween — The Villains’ World 2017",
+      "series": "world-tds-villain17"
+    },
+    {
+      "id": "w_tds-villain17_pair",
+      "name": "Halloween — The Villains’ World 2017 · Maleficent & Ursula",
+      "variant": "",
+      "release": "tds-villain17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Halloween — The Villains’ World 2017",
+      "series": "world-tds-villain17"
+    },
+    {
+      "id": "w_tds-web19_mickey",
+      "name": "Halloween — Festival of Mystique webs · Mickey",
+      "variant": "",
+      "release": "tds-web19",
+      "year": 2019,
+      "theme": "Abu’s Bazaar · Halloween — Festival of Mystique webs",
+      "series": "world-tds-web19"
+    },
+    {
+      "id": "w_tds-web19_mimi",
+      "name": "Halloween — Festival of Mystique webs · Minnie",
+      "variant": "",
+      "release": "tds-web19",
+      "year": 2019,
+      "theme": "Abu’s Bazaar · Halloween — Festival of Mystique webs",
+      "series": "world-tds-web19"
+    },
+    {
+      "id": "w_tds-web19_donald",
+      "name": "Halloween — Festival of Mystique webs · Donald",
+      "variant": "",
+      "release": "tds-web19",
+      "year": 2019,
+      "theme": "Abu’s Bazaar · Halloween — Festival of Mystique webs",
+      "series": "world-tds-web19"
+    },
+    {
+      "id": "w_tds-web19_daisy",
+      "name": "Halloween — Festival of Mystique webs · Daisy",
+      "variant": "",
+      "release": "tds-web19",
+      "year": 2019,
+      "theme": "Abu’s Bazaar · Halloween — Festival of Mystique webs",
+      "series": "world-tds-web19"
+    },
+    {
+      "id": "w_tds-web19_goofy",
+      "name": "Halloween — Festival of Mystique webs · Goofy",
+      "variant": "",
+      "release": "tds-web19",
+      "year": 2019,
+      "theme": "Abu’s Bazaar · Halloween — Festival of Mystique webs",
+      "series": "world-tds-web19"
+    },
+    {
+      "id": "w_tds-pirates19_mickey",
+      "name": "Pirate ships 2019 · Mickey",
+      "variant": "",
+      "release": "tds-pirates19",
+      "year": 2019,
+      "theme": "Abu’s Bazaar · Pirate ships 2019",
+      "series": "world-tds-pirates19"
+    },
+    {
+      "id": "w_tds-pirates19_mimi",
+      "name": "Pirate ships 2019 · Minnie",
+      "variant": "",
+      "release": "tds-pirates19",
+      "year": 2019,
+      "theme": "Abu’s Bazaar · Pirate ships 2019",
+      "series": "world-tds-pirates19"
+    },
+    {
+      "id": "w_tds-pirates19_chip",
+      "name": "Pirate ships 2019 · Chip",
+      "variant": "",
+      "release": "tds-pirates19",
+      "year": 2019,
+      "theme": "Abu’s Bazaar · Pirate ships 2019",
+      "series": "world-tds-pirates19"
+    },
+    {
+      "id": "w_tds-pirates19_dale",
+      "name": "Pirate ships 2019 · Dale",
+      "variant": "",
+      "release": "tds-pirates19",
+      "year": 2019,
+      "theme": "Abu’s Bazaar · Pirate ships 2019",
+      "series": "world-tds-pirates19"
+    },
+    {
+      "id": "w_tds-pirates19_clarice",
+      "name": "Pirate ships 2019 · Clarice",
+      "variant": "",
+      "release": "tds-pirates19",
+      "year": 2019,
+      "theme": "Abu’s Bazaar · Pirate ships 2019",
+      "series": "world-tds-pirates19"
+    },
+    {
+      "id": "w_tds-pirates18_mickey",
+      "name": "Pirates Summer 2018 · Mickey",
+      "variant": "",
+      "release": "tds-pirates18",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · Pirates Summer 2018",
+      "series": "world-tds-pirates18"
+    },
+    {
+      "id": "w_tds-pirates18_mimi",
+      "name": "Pirates Summer 2018 · Minnie",
+      "variant": "",
+      "release": "tds-pirates18",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · Pirates Summer 2018",
+      "series": "world-tds-pirates18"
+    },
+    {
+      "id": "w_tds-pirates18_donald",
+      "name": "Pirates Summer 2018 · Donald",
+      "variant": "",
+      "release": "tds-pirates18",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · Pirates Summer 2018",
+      "series": "world-tds-pirates18"
+    },
+    {
+      "id": "w_tds-pirates18_daisy",
+      "name": "Pirates Summer 2018 · Daisy",
+      "variant": "",
+      "release": "tds-pirates18",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · Pirates Summer 2018",
+      "series": "world-tds-pirates18"
+    },
+    {
+      "id": "w_tds-pirates18_pluto",
+      "name": "Pirates Summer 2018 · Pluto",
+      "variant": "",
+      "release": "tds-pirates18",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · Pirates Summer 2018",
+      "series": "world-tds-pirates18"
+    },
+    {
+      "id": "w_tdl-egg16_mickey",
+      "name": "Easter eggs 2016 · Mickey",
+      "variant": "",
+      "release": "tdl-egg16",
+      "year": 2016,
+      "theme": "Jungle Carnival · Easter eggs 2016",
+      "series": "world-tdl-egg16"
+    },
+    {
+      "id": "w_tdl-egg16_mimi",
+      "name": "Easter eggs 2016 · Minnie",
+      "variant": "",
+      "release": "tdl-egg16",
+      "year": 2016,
+      "theme": "Jungle Carnival · Easter eggs 2016",
+      "series": "world-tdl-egg16"
+    },
+    {
+      "id": "w_tdl-egg16_chip",
+      "name": "Easter eggs 2016 · Chip",
+      "variant": "",
+      "release": "tdl-egg16",
+      "year": 2016,
+      "theme": "Jungle Carnival · Easter eggs 2016",
+      "series": "world-tdl-egg16"
+    },
+    {
+      "id": "w_tdl-egg16_dale",
+      "name": "Easter eggs 2016 · Dale",
+      "variant": "",
+      "release": "tdl-egg16",
+      "year": 2016,
+      "theme": "Jungle Carnival · Easter eggs 2016",
+      "series": "world-tdl-egg16"
+    },
+    {
+      "id": "w_tdl-egg16_bunny",
+      "name": "Easter eggs 2016 · Easter Bunny",
+      "variant": "",
+      "release": "tdl-egg16",
+      "year": 2016,
+      "theme": "Jungle Carnival · Easter eggs 2016",
+      "series": "world-tdl-egg16"
+    },
+    {
+      "id": "w_tdl-summer16_mickey",
+      "name": "Summer festival 2016 · Mickey",
+      "variant": "",
+      "release": "tdl-summer16",
+      "year": 2016,
+      "theme": "Jungle Carnival · Summer festival 2016",
+      "series": "world-tdl-summer16"
+    },
+    {
+      "id": "w_tdl-summer16_mimi",
+      "name": "Summer festival 2016 · Minnie",
+      "variant": "",
+      "release": "tdl-summer16",
+      "year": 2016,
+      "theme": "Jungle Carnival · Summer festival 2016",
+      "series": "world-tdl-summer16"
+    },
+    {
+      "id": "w_tdl-summer16_donald",
+      "name": "Summer festival 2016 · Donald",
+      "variant": "",
+      "release": "tdl-summer16",
+      "year": 2016,
+      "theme": "Jungle Carnival · Summer festival 2016",
+      "series": "world-tdl-summer16"
+    },
+    {
+      "id": "w_tdl-summer16_max",
+      "name": "Summer festival 2016 · Max",
+      "variant": "",
+      "release": "tdl-summer16",
+      "year": 2016,
+      "theme": "Jungle Carnival · Summer festival 2016",
+      "series": "world-tdl-summer16"
+    },
+    {
+      "id": "w_tdl-summer16_clarice",
+      "name": "Summer festival 2016 · Clarice",
+      "variant": "",
+      "release": "tdl-summer16",
+      "year": 2016,
+      "theme": "Jungle Carnival · Summer festival 2016",
+      "series": "world-tdl-summer16"
+    },
+    {
+      "id": "w_tdl-pop16_mickey",
+      "name": "Halloween Pop’n Live 2016 · Mickey",
+      "variant": "",
+      "release": "tdl-pop16",
+      "year": 2016,
+      "theme": "Jungle Carnival · Halloween Pop’n Live 2016",
+      "series": "world-tdl-pop16"
+    },
+    {
+      "id": "w_tdl-pop16_mimi",
+      "name": "Halloween Pop’n Live 2016 · Minnie",
+      "variant": "",
+      "release": "tdl-pop16",
+      "year": 2016,
+      "theme": "Jungle Carnival · Halloween Pop’n Live 2016",
+      "series": "world-tdl-pop16"
+    },
+    {
+      "id": "w_tdl-pop16_donald",
+      "name": "Halloween Pop’n Live 2016 · Donald",
+      "variant": "",
+      "release": "tdl-pop16",
+      "year": 2016,
+      "theme": "Jungle Carnival · Halloween Pop’n Live 2016",
+      "series": "world-tdl-pop16"
+    },
+    {
+      "id": "w_tdl-pop16_daisy",
+      "name": "Halloween Pop’n Live 2016 · Daisy",
+      "variant": "",
+      "release": "tdl-pop16",
+      "year": 2016,
+      "theme": "Jungle Carnival · Halloween Pop’n Live 2016",
+      "series": "world-tdl-pop16"
+    },
+    {
+      "id": "w_tdl-pop16_pluto",
+      "name": "Halloween Pop’n Live 2016 · Pluto",
+      "variant": "",
+      "release": "tdl-pop16",
+      "year": 2016,
+      "theme": "Jungle Carnival · Halloween Pop’n Live 2016",
+      "series": "world-tdl-pop16"
+    },
+    {
+      "id": "w_tdl-pop17_mickey",
+      "name": "Halloween Pop’n Live 2017 · Mickey",
+      "variant": "",
+      "release": "tdl-pop17",
+      "year": 2017,
+      "theme": "Jungle Carnival · Halloween Pop’n Live 2017",
+      "series": "world-tdl-pop17"
+    },
+    {
+      "id": "w_tdl-pop17_mimi",
+      "name": "Halloween Pop’n Live 2017 · Minnie",
+      "variant": "",
+      "release": "tdl-pop17",
+      "year": 2017,
+      "theme": "Jungle Carnival · Halloween Pop’n Live 2017",
+      "series": "world-tdl-pop17"
+    },
+    {
+      "id": "w_tdl-pop17_daisy",
+      "name": "Halloween Pop’n Live 2017 · Daisy",
+      "variant": "",
+      "release": "tdl-pop17",
+      "year": 2017,
+      "theme": "Jungle Carnival · Halloween Pop’n Live 2017",
+      "series": "world-tdl-pop17"
+    },
+    {
+      "id": "w_tdl-pop17_clarice",
+      "name": "Halloween Pop’n Live 2017 · Clarice",
+      "variant": "",
+      "release": "tdl-pop17",
+      "year": 2017,
+      "theme": "Jungle Carnival · Halloween Pop’n Live 2017",
+      "series": "world-tdl-pop17"
+    },
+    {
+      "id": "w_tdl-pop17_chipdale",
+      "name": "Halloween Pop’n Live 2017 · Chip & Dale",
+      "variant": "",
+      "release": "tdl-pop17",
+      "year": 2017,
+      "theme": "Jungle Carnival · Halloween Pop’n Live 2017",
+      "series": "world-tdl-pop17"
+    },
+    {
+      "id": "w_tdl-xmas17_mickey",
+      "name": "Gift of Christmas 2017 · Mickey",
+      "variant": "",
+      "release": "tdl-xmas17",
+      "year": 2017,
+      "theme": "Jungle Carnival · Gift of Christmas 2017",
+      "series": "world-tdl-xmas17"
+    },
+    {
+      "id": "w_tdl-xmas17_mimi",
+      "name": "Gift of Christmas 2017 · Minnie",
+      "variant": "",
+      "release": "tdl-xmas17",
+      "year": 2017,
+      "theme": "Jungle Carnival · Gift of Christmas 2017",
+      "series": "world-tdl-xmas17"
+    },
+    {
+      "id": "w_tdl-xmas17_donald",
+      "name": "Gift of Christmas 2017 · Donald",
+      "variant": "",
+      "release": "tdl-xmas17",
+      "year": 2017,
+      "theme": "Jungle Carnival · Gift of Christmas 2017",
+      "series": "world-tdl-xmas17"
+    },
+    {
+      "id": "w_tdl-xmas17_daisy",
+      "name": "Gift of Christmas 2017 · Daisy",
+      "variant": "",
+      "release": "tdl-xmas17",
+      "year": 2017,
+      "theme": "Jungle Carnival · Gift of Christmas 2017",
+      "series": "world-tdl-xmas17"
+    },
+    {
+      "id": "w_tdl-xmas17_pluto",
+      "name": "Gift of Christmas 2017 · Pluto",
+      "variant": "",
+      "release": "tdl-xmas17",
+      "year": 2017,
+      "theme": "Jungle Carnival · Gift of Christmas 2017",
+      "series": "world-tdl-xmas17"
+    },
+    {
+      "id": "w_tdr-rain24_chipdale",
+      "name": "Rainy day leaf umbrella · Chip & Dale",
+      "variant": "",
+      "release": "tdr-rain24",
+      "year": 2024,
+      "theme": "Jungle Carnival & Abu’s Bazaar · Rainy day leaf umbrella",
+      "series": "world-tdr-rain24"
+    },
+    {
+      "id": "w_tdr-ghost25_balloon",
+      "name": "Halloween ghosts 2025 · Mickey balloon",
+      "variant": "",
+      "release": "tdr-ghost25",
+      "year": 2025,
+      "theme": "Jungle Carnival & Abu’s Bazaar · Halloween ghosts 2025",
+      "series": "world-tdr-ghost25"
+    },
+    {
+      "id": "w_tdr-ghost25_bow",
+      "name": "Halloween ghosts 2025 · Pink bow",
+      "variant": "",
+      "release": "tdr-ghost25",
+      "year": 2025,
+      "theme": "Jungle Carnival & Abu’s Bazaar · Halloween ghosts 2025",
+      "series": "world-tdr-ghost25"
+    },
+    {
+      "id": "w_tdr-ghost25_pop",
+      "name": "Halloween ghosts 2025 · Popcorn",
+      "variant": "",
+      "release": "tdr-ghost25",
+      "year": 2025,
+      "theme": "Jungle Carnival & Abu’s Bazaar · Halloween ghosts 2025",
+      "series": "world-tdr-ghost25"
+    },
+    {
+      "id": "w_tdr-ghost25_swirl",
+      "name": "Halloween ghosts 2025 · Soft serve",
+      "variant": "",
+      "release": "tdr-ghost25",
+      "year": 2025,
+      "theme": "Jungle Carnival & Abu’s Bazaar · Halloween ghosts 2025",
+      "series": "world-tdr-ghost25"
+    },
+    {
+      "id": "w_tdr-ghost25_sleep",
+      "name": "Halloween ghosts 2025 · Sleeping ghost",
+      "variant": "",
+      "release": "tdr-ghost25",
+      "year": 2025,
+      "theme": "Jungle Carnival & Abu’s Bazaar · Halloween ghosts 2025",
+      "series": "world-tdr-ghost25"
+    },
+    {
+      "id": "w_tds-easter18_mickey",
+      "name": "Fashionable Easter 2018 · Mickey",
+      "variant": "",
+      "release": "tds-easter18",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · Fashionable Easter 2018",
+      "series": "world-tds-easter18"
+    },
+    {
+      "id": "w_tds-easter18_mimi",
+      "name": "Fashionable Easter 2018 · Minnie",
+      "variant": "",
+      "release": "tds-easter18",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · Fashionable Easter 2018",
+      "series": "world-tds-easter18"
+    },
+    {
+      "id": "w_tds-easter18_donald",
+      "name": "Fashionable Easter 2018 · Donald",
+      "variant": "",
+      "release": "tds-easter18",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · Fashionable Easter 2018",
+      "series": "world-tds-easter18"
+    },
+    {
+      "id": "w_tds-easter18_daisy",
+      "name": "Fashionable Easter 2018 · Daisy",
+      "variant": "",
+      "release": "tds-easter18",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · Fashionable Easter 2018",
+      "series": "world-tds-easter18"
+    },
+    {
+      "id": "w_tds-easter18_chipdale",
+      "name": "Fashionable Easter 2018 · Chip & Dale",
+      "variant": "",
+      "release": "tds-easter18",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · Fashionable Easter 2018",
+      "series": "world-tds-easter18"
+    },
+    {
+      "id": "w_tds-pirates17_mickey",
+      "name": "Pirate adventures 2017 · Mickey",
+      "variant": "",
+      "release": "tds-pirates17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Pirate adventures 2017",
+      "series": "world-tds-pirates17"
+    },
+    {
+      "id": "w_tds-pirates17_mimi",
+      "name": "Pirate adventures 2017 · Minnie",
+      "variant": "",
+      "release": "tds-pirates17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Pirate adventures 2017",
+      "series": "world-tds-pirates17"
+    },
+    {
+      "id": "w_tds-pirates17_donald",
+      "name": "Pirate adventures 2017 · Donald",
+      "variant": "",
+      "release": "tds-pirates17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Pirate adventures 2017",
+      "series": "world-tds-pirates17"
+    },
+    {
+      "id": "w_tds-pirates17_daisy",
+      "name": "Pirate adventures 2017 · Daisy",
+      "variant": "",
+      "release": "tds-pirates17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Pirate adventures 2017",
+      "series": "world-tds-pirates17"
+    },
+    {
+      "id": "w_tds-pirates17_goofy",
+      "name": "Pirate adventures 2017 · Goofy",
+      "variant": "",
+      "release": "tds-pirates17",
+      "year": 2017,
+      "theme": "Abu’s Bazaar · Pirate adventures 2017",
+      "series": "world-tds-pirates17"
+    },
+    {
+      "id": "w_tdr-xmas23_red",
+      "name": "Christmas ornaments 2023 · Lil’ Lin Lin in red",
+      "variant": "",
+      "release": "tdr-xmas23",
+      "year": 2023,
+      "theme": "Jungle Carnival & Abu’s Bazaar · Christmas ornaments 2023",
+      "series": "world-tdr-xmas23"
+    },
+    {
+      "id": "w_tdr-xmas23_green",
+      "name": "Christmas ornaments 2023 · Lil’ Lin Lin in green",
+      "variant": "",
+      "release": "tdr-xmas23",
+      "year": 2023,
+      "theme": "Jungle Carnival & Abu’s Bazaar · Christmas ornaments 2023",
+      "series": "world-tdr-xmas23"
+    },
+    {
+      "id": "w_tdr-xmas23_castle",
+      "name": "Christmas ornaments 2023 · Cinderella Castle",
+      "variant": "",
+      "release": "tdr-xmas23",
+      "year": 2023,
+      "theme": "Jungle Carnival & Abu’s Bazaar · Christmas ornaments 2023",
+      "series": "world-tdr-xmas23"
+    },
+    {
+      "id": "w_tdr-xmas23_tiki",
+      "name": "Christmas ornaments 2023 · Enchanted Tiki Room",
+      "variant": "",
+      "release": "tdr-xmas23",
+      "year": 2023,
+      "theme": "Jungle Carnival & Abu’s Bazaar · Christmas ornaments 2023",
+      "series": "world-tdr-xmas23"
+    },
+    {
+      "id": "w_tdr-xmas23_balloons",
+      "name": "Christmas ornaments 2023 · Blowfish Balloon Race",
+      "variant": "",
+      "release": "tdr-xmas23",
+      "year": 2023,
+      "theme": "Jungle Carnival & Abu’s Bazaar · Christmas ornaments 2023",
+      "series": "world-tdr-xmas23"
+    },
+    {
+      "id": "w_tdr-star24_mm",
+      "name": "Starlight after 5 pm · Mickey & Minnie",
+      "variant": "",
+      "release": "tdr-star24",
+      "year": 2024,
+      "theme": "Jungle Carnival & Abu’s Bazaar · Starlight after 5 pm",
+      "series": "world-tdr-star24"
+    },
+    {
+      "id": "w_tds-celebrate35_mickey",
+      "name": "Resort 35th celebration costumes · Mickey",
+      "variant": "",
+      "release": "tds-celebrate35",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · Resort 35th celebration costumes",
+      "series": "world-tds-celebrate35"
+    },
+    {
+      "id": "w_tds-celebrate35_mimi",
+      "name": "Resort 35th celebration costumes · Minnie",
+      "variant": "",
+      "release": "tds-celebrate35",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · Resort 35th celebration costumes",
+      "series": "world-tds-celebrate35"
+    },
+    {
+      "id": "w_tds-celebrate35_donald",
+      "name": "Resort 35th celebration costumes · Donald",
+      "variant": "",
+      "release": "tds-celebrate35",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · Resort 35th celebration costumes",
+      "series": "world-tds-celebrate35"
+    },
+    {
+      "id": "w_tds-celebrate35_daisy",
+      "name": "Resort 35th celebration costumes · Daisy",
+      "variant": "",
+      "release": "tds-celebrate35",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · Resort 35th celebration costumes",
+      "series": "world-tds-celebrate35"
+    },
+    {
+      "id": "w_tds-celebrate35_chipdale",
+      "name": "Resort 35th celebration costumes · Chip & Dale",
+      "variant": "",
+      "release": "tds-celebrate35",
+      "year": 2018,
+      "theme": "Abu’s Bazaar · Resort 35th celebration costumes",
+      "series": "world-tds-celebrate35"
+    },
+    {
+      "id": "w_tdr-xmas21_dumbo",
+      "name": "Christmas ornaments 2021 · Dumbo",
+      "variant": "",
+      "release": "tdr-xmas21",
+      "year": 2021,
+      "theme": "Jungle Carnival & Abu’s Bazaar · Christmas ornaments 2021",
+      "series": "world-tdr-xmas21"
+    },
+    {
+      "id": "w_tdr-xmas21_idol",
+      "name": "Christmas ornaments 2021 · Shiriki Utundu",
+      "variant": "",
+      "release": "tdr-xmas21",
+      "year": 2021,
+      "theme": "Jungle Carnival & Abu’s Bazaar · Christmas ornaments 2021",
+      "series": "world-tdr-xmas21"
+    },
+    {
+      "id": "w_tdr-xmas21_hat",
+      "name": "Christmas ornaments 2021 · Ear hat",
+      "variant": "",
+      "release": "tdr-xmas21",
+      "year": 2021,
+      "theme": "Jungle Carnival & Abu’s Bazaar · Christmas ornaments 2021",
+      "series": "world-tdr-xmas21"
+    },
+    {
       "id": "s_wis19_01_lead",
       "name": "Dumbo · Portrait",
       "variant": "",
@@ -4281,7 +5369,11 @@
       "issued": "2024-11",
       "channel": "game",
       "expected": 5,
-      "checked": "2026-12-28"
+      "checked": "2026-12-28",
+      "locations": [
+        "Tokyo Disneyland",
+        "Tokyo DisneySea"
+      ]
     },
     {
       "release": "tdr-tink-26",
@@ -4518,6 +5610,202 @@
       "channel": "mystery",
       "expected": 8,
       "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-xmas16",
+      "venue": "Tokyo DisneySea",
+      "issued": "2016-11",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-xmas17",
+      "venue": "Tokyo DisneySea",
+      "issued": "2017-11",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-xmas18",
+      "venue": "Tokyo DisneySea",
+      "issued": "2018-11",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-easter17",
+      "venue": "Tokyo DisneySea",
+      "issued": "2017-04",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-villain16",
+      "venue": "Tokyo DisneySea",
+      "issued": "2016-09",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-villain17",
+      "venue": "Tokyo DisneySea",
+      "issued": "2017-09",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-web19",
+      "venue": "Tokyo DisneySea",
+      "issued": "2019",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-pirates19",
+      "venue": "Tokyo DisneySea",
+      "issued": "2019-07",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-pirates18",
+      "venue": "Tokyo DisneySea",
+      "issued": "2018-07",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tdl-egg16",
+      "venue": "Tokyo Disneyland",
+      "issued": "2016",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tdl-summer16",
+      "venue": "Tokyo Disneyland",
+      "issued": "2016",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tdl-pop16",
+      "venue": "Tokyo Disneyland",
+      "issued": "2016",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tdl-pop17",
+      "venue": "Tokyo Disneyland",
+      "issued": "2017",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tdl-xmas17",
+      "venue": "Tokyo Disneyland",
+      "issued": "2017",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tdr-rain24",
+      "venue": "Tokyo Disney Resort",
+      "issued": "2024-03",
+      "channel": "game",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "locations": [
+        "Tokyo Disneyland",
+        "Tokyo DisneySea"
+      ]
+    },
+    {
+      "release": "tdr-ghost25",
+      "venue": "Tokyo Disney Resort",
+      "issued": "2025-09",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28",
+      "locations": [
+        "Tokyo Disneyland",
+        "Tokyo DisneySea"
+      ]
+    },
+    {
+      "release": "tds-easter18",
+      "venue": "Tokyo DisneySea",
+      "issued": "2018-03",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-pirates17",
+      "venue": "Tokyo DisneySea",
+      "issued": "2017-07",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tdr-xmas23",
+      "venue": "Tokyo Disney Resort",
+      "issued": "2023-11",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28",
+      "locations": [
+        "Tokyo Disneyland",
+        "Tokyo DisneySea"
+      ]
+    },
+    {
+      "release": "tdr-star24",
+      "venue": "Tokyo Disney Resort",
+      "issued": "2024-12",
+      "channel": "game",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "locations": [
+        "Tokyo Disneyland",
+        "Tokyo DisneySea"
+      ]
+    },
+    {
+      "release": "tds-celebrate35",
+      "venue": "Tokyo DisneySea",
+      "issued": "2018-06",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tdr-xmas21",
+      "venue": "Tokyo Disney Resort",
+      "issued": "2021",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28",
+      "locations": [
+        "Tokyo Disneyland",
+        "Tokyo DisneySea"
+      ]
     },
     {
       "release": "seq-wis19-01-us",
