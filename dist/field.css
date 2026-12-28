@@ -158,6 +158,19 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field .fd-guide small{margin:0}
 #field .fd-origin{padding:8px 0}
 #field #lens-note{font-size:14px;margin:10px 0}
+#field #lens-none{width:100%;color:#354a7e}
+#field #lens-search{font-size:14px;background:white;padding:2px 12px;border:1px solid #cddaf1;border-radius:14px;margin:7px 0}
+#field #lens-search summary{font-size:14px;line-height:1.4;padding:12px 0;color:#1d449c}
+#field #lens-term{width:100%;margin:0 0 7px}
+#field #lens-choices button{overflow-wrap:anywhere}
+#field #lens-choices .fd-jewel{flex:none;width:43px;height:43px}
+#field #lens-choices .fd-assign>span:last-child{flex:1;min-width:0;overflow-wrap:anywhere}
+#field #lens-choices .fd-pick-row small{font-size:12px}
+#field .fd-inspect{gap:7px;margin:7px 0 0}
+#field .fd-inspect button,#field #align-backs{flex:1;background:#e1eaff;min-height:46px;padding:7px;font-size:14px}
+#field #align-backs{width:100%}
+#field .fd-inspect button[aria-pressed="true"],#field #align-backs[aria-pressed="true"]{background:#c5f6ee;color:#07514b}
+#field #lens-tools small:empty{display:none}
 #field .fd-compare{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #field .fd-compare>div{display:grid;place-items:center;background:#e3ecfa;color:#325586;font:650 13px system-ui;aspect-ratio:1;overflow:hidden;border-radius:15px;position:relative}
 #field .fd-compare canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:zoom-in}

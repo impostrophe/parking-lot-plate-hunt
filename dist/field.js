@@ -128,7 +128,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.7 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.8 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -443,6 +443,7 @@ async function savePin(p,remove=false){
  if(pending)return false
  pending=true
  try{
+  if(!remove&&p.count===undefined)p={...p,count:0}
   await transact('readwrite',s=>remove?s.delete(p.id):s.put(p))
   if(remove)pins.delete(p.id)
   else pins.set(p.id,p)
@@ -450,9 +451,10 @@ async function savePin(p,remove=false){
  }catch{alert('Could not save this pin. Check browser storage.');return false}
  finally{pending=false}
 }
-async function countPin(p,n){
+async function countPin(p,n,extra={}){
+ if(n>0&&p.count===Number.MAX_SAFE_INTEGER)return alert('The saved count is already at its limit.')
  fx(n>0)
- if(!await savePin({...p,count:Math.max(0,(p.count||0)+n),added:n>0?Date.now():p.added,last:n>0?ParkTrips.today():p.last}))return
+ if(!await savePin({...p,...extra,count:Math.max(0,(p.count||0)+n),added:n>0?Date.now():p.added,last:n>0?ParkTrips.today():p.last}))return
  undoPin=n>0?p:null
  if(screen!=='pins')return
  pinShelf(!!$('pin-grid'))
@@ -470,7 +472,7 @@ function pinEditor(p){
  <label>Set or theme<input name="group" maxlength="160" placeholder="My finds" value="${esc(p?.set)}"></label>
  <label>Release year<input name="year" type="number" min="1900" max="2100" placeholder="Unknown" value="${p?.year==='Unknown'?'':esc(p?.year)}"></label>`:''}
  <div class="fd-line"><label><input type="checkbox" name="wish" ${p?.wish?'checked':''}> Wishlist</label><label><input type="checkbox" name="trade" ${p?.trade?'checked':''}> For trade</label></div>
- <label>Display case<input name="board" list="boards" maxlength="80" value="${esc(p?.board)}" placeholder="My favorites"><datalist id="boards">${summary.cases.map(x=>'<option value="'+esc(x)+'"></option>').join('')}</datalist></label>
+ <label>Display case<input name="board" list="boards" maxlength="80" value="${esc(p?.board)}" placeholder="My favorites"><datalist id="boards">${(summary||groups()).cases.map(x=>'<option value="'+esc(x)+'"></option>').join('')}</datalist></label>
  <label>Edition, variant or catalog number<input name="variant" maxlength="100" value="${esc(p?.variant)}"></label>
  <label>Notes or where found<input name="notes" maxlength="1000" value="${esc(p?.notes)}"></label>
  <label>Photo from your collection<input name="pic" type="file" accept="image/*"></label>
@@ -506,7 +508,7 @@ function pinEditor(p){
  }
 }
 function exportPins(){
- const data=allPins().filter(x=>x.count||x.photo||x.board||x.wish||x.trade||x.notes||x.variant||x.id.startsWith('u'))
+ const data=allPins().filter(x=>x.count||x.photo||x.board||x.wish||x.trade||x.notes||x.variant||x.id.startsWith('u')).map(p=>({...p,count:p.count??0}))
  const a=document.createElement('a')
  a.download='pin-case-'+ParkTrips.today()+'.json'
  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'pins-1',data})],{type:'application/json'}))
@@ -520,6 +522,8 @@ async function importPins(file){
   const add=[]
   for(const p of data){
    const base=baseById.get(p.id)
+   // Previous wish-only and photo-only checklist saves may omit count.
+   if(base&&p.count===undefined)p.count=0
    if(!base&&!/^u[0-9a-f-]{36}$/.test(p.id)||![p.name,p.year,p.set].every(x=>typeof x==='string'&&x.length>0&&x.length<=160)||!Number.isSafeInteger(p.count)||p.count<0||p.photo!=null&&(typeof p.photo!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo)))throw Error()
    const old=pins.get(p.id)
    if(old?.count||old?.photo||old?.board||old?.wish||old?.trade||old?.notes||old?.variant||old&&!base)continue
@@ -1006,7 +1010,7 @@ function reviewBoard(items,owned){
   button.hidden=true
   let count=0
   for(const [i,candidates] of best.entries()){
-   const choices=candidates.filter(s=>s.d<=35&&s.d<=candidates[0].d+10)
+   const choices=nearPin(candidates)?candidates.filter(s=>s.d<=35&&s.d<=candidates[0].d+10):[]
    if(!choices.length)continue
    count++
    const row=rows[i],input=row.querySelector('input')
@@ -1063,6 +1067,7 @@ async function storeBoard(list,own,button){
      const p=old?{...old}:{...item,id:'u'+crypto.randomUUID(),count:0,boardIndex:stamp+index}
      if(own&&!p.count){p.count=1;p.last=ParkTrips.today();p.added=Date.now();collected++}
      if(!p.photo&&item.photo)p.photo=item.photo
+     if(p.count===undefined)p.count=0
      if(old&&old.count===p.count&&old.photo===p.photo)continue
      changes.push(p);byKey.set(key,p);s.put(p)
     }
@@ -1476,7 +1481,151 @@ function pinFeatures(canvas,fit=false){
   const l=(data[i]+data[i+1]+data[i+2])/3
   sum+=l;squares+=l*l
  }
- return {data,flat:squares/196-(sum/196)**2<24}
+ const locate=useBox&&box.w<preview.width*.72&&box.h<preview.height*.72
+ const profile=fit?null:pinProfile(canvas,locate?{
+  x:box.x*canvas.width/preview.width,y:box.y*canvas.height/preview.height,
+  w:box.w*canvas.width/preview.width,h:box.h*canvas.height/preview.height
+ }:null)
+ return {data,flat:squares/196-(sum/196)**2<24,profile}
+}
+// The central edge mass is less sensitive to the background than the
+// outer frame. Recenter without clipping or altering the saved photograph.
+function pinProfile(canvas,region){
+ const size=96,c=document.createElement('canvas')
+ c.width=c.height=size
+ const ctx=c.getContext('2d',{willReadFrequently:true})
+ const {x,y,w:width,h:height}=region||{x:0,y:0,w:canvas.width,h:canvas.height}
+ const side=region?Math.max(width,height):Math.min(width,height)
+ const left=x+(width-side)/2,top=y+(height-side)/2
+ ctx.drawImage(canvas,left,top,side,side,0,0,size,size)
+ const data=ctx.getImageData(0,0,size,size).data
+ const edges=new Float32Array(size*size)
+ let cx=0,cy=0,w=0
+ for(let y=1;y<size-1;y++)for(let x=1;x<size-1;x++){
+  const k=y*size+x,i=k*4
+  let slope=0
+  for(let ch=i;ch<i+3;ch++)
+   slope+=Math.abs(data[ch+4]-data[ch-4])+Math.abs(data[ch+size*4]-data[ch-size*4])
+  const r2=((x-47.5)**2+(y-47.5)**2)/2304
+  const e=Math.min(1,Math.max(0,(slope-45)/180))*Math.max(0,1-r2*r2)
+  edges[k]=e
+  cx+=x*e;cy+=y*e;w+=e
+ }
+ cx=w?cx/w:47.5;cy=w?cy/w:47.5
+ const radii=new Float32Array(100)
+ for(let y=1;y<size-1;y++)for(let x=1;x<size-1;x++){
+  const a=edges[y*size+x]
+  if(a)radii[Math.floor(Math.hypot(x-cx,y-cy))]+=a
+ }
+ let radius=0,s=0
+ while(radius<46&&s<.82*w)s+=radii[radius++]
+ radius=Math.max(14,radius)
+ // Sample concentric rings. Represent colors as opponent channels with
+ // soft assignment to neighboring hue bins. Keep the original luminance.
+ const bins=new Float32Array(24),values=new Float32Array(6*36*3)
+ let luminance=0,mass=0
+ for(let r=0;r<6;r++)for(let j=0;j<36;j++){
+  const angle=j*Math.PI/18,d=(r+.6)*radius/6
+  const x=Math.max(0,Math.min(94.99,cx+d*Math.cos(angle)))
+  const y=Math.max(0,Math.min(94.99,cy+d*Math.sin(angle)))
+  const i=4*(Math.floor(y)*size+Math.floor(x)),fx=x%1,fy=y%1
+  const sample=k=>((1-fx)*data[i+k]+fx*data[i+4+k])*(1-fy)+((1-fx)*data[i+384+k]+fx*data[i+388+k])*fy
+  const red=sample(0),green=sample(1),blue=sample(2)
+  const l=(red+green*2+blue)*.25,gain=128/(l+48)
+  const u=gain*(red-green),v=gain*(blue-.5*(red+green))
+  const k=(r*36+j)*3
+  values[k]=l;values[k+1]=u;values[k+2]=v
+  luminance+=l
+  const hue=(Math.atan2(v,u)*12/Math.PI+24)%24,n=Math.floor(hue)
+  const chroma=Math.min(1,Math.hypot(u,v)/65)
+  const weight=chroma*chroma*(r<1?.25:1)
+  bins[n]+=weight*(1-hue+n);bins[(n+1)%24]+=weight*(hue-n)
+  mass+=weight
+ }
+ for(let i=0;i<24;i++)bins[i]/=Math.max(mass,12)
+ const gain=142/(luminance/216+24)
+ const spectra=new Float32Array(6*12)
+ for(let r=0;r<6;r++){
+  const offset=r*12
+  for(let j=0;j<36;j++){
+   const i=3*(r*36+j)
+   values[i]*=gain
+   for(let k=0;k<3;k++)spectra[offset+k]+=values[i+k]/36
+  }
+  for(let n=1;n<=9;n++){
+   let a=0,b=0
+   for(let j=0;j<36;j++){
+    const i=(r*36+j)*3,t=(n*j)%36
+    a+=waveX[t]*values[i];b+=waveY[t]*values[i]
+   }
+   spectra[offset+2+n]=Math.hypot(a,b)/18
+  }
+ }
+ return {values,bins,spectra,structure:pinStructure(data,cx,cy,radius),cx:left+(cx+.5)*side/size,cy:top+(cy+.5)*side/size,radius:radius*side/size}
+}
+const waveX=Float32Array.from({length:36},(_,i)=>Math.cos(i*Math.PI/18))
+const waveY=Float32Array.from({length:36},(_,i)=>Math.sin(i*Math.PI/18))
+// Pool local contrast by direction before taking Fourier magnitudes.
+// Similar outer enamel can surround very different interior geometry.
+function pinStructure(data,cx,cy,radius){
+ const magnitudes=new Float32Array(3*11)
+ const bands=new Float32Array(3*36)
+ for(let j=0;j<36;j++){
+  const ax=waveX[j]*radius/24,ay=waveY[j]*radius/24
+  let prev=0
+  for(let n=2;n<27;n++){
+   const x=Math.round(cx+ax*n),y=Math.round(cy+ay*n)
+   if(x<0||y<0||x>=96||y>=96)break
+   const k=4*(96*y+x)
+   const l=.275*data[k]+.55*data[k+1]+.175*data[k+2]
+   if(n>2){
+    const slope=Math.abs(l-prev)
+    bands[(n<=11?0:n<=18?36:72)+j]+=slope
+   }
+   prev=l
+  }
+ }
+ for(let r=0;r<3;r++)for(let harmonic=1;harmonic<=11;harmonic++){
+  let sine=0,cosine=0,power=0
+  for(let j=0;j<36;j++){
+   const v=bands[r*36+j],k=harmonic*j%36
+   sine+=waveY[k]*v
+   cosine+=waveX[k]*v
+   power+=v
+  }
+  magnitudes[r*11+harmonic-1]=Math.hypot(sine,cosine)/Math.max(1800,power)
+ }
+ return magnitudes
+}
+function profileDistance(a,b){
+ let hue=0,spatial=0,pattern=0
+ for(let i=0;i<24;i++)hue+=Math.abs(a.bins[i]-b.bins[i])
+ for(let i=0;i<72;i++){
+  const diff=Math.abs(a.spectra[i]-b.spectra[i])
+  if(i%12<3)spatial+=diff
+  else pattern+=diff
+ }
+ let geometry=0
+ for(let i=0;i<33;i++)geometry+=(a.structure[i]-b.structure[i])**2
+ return 18*hue+spatial/18+pattern/4.5+Math.sqrt(geometry)*65
+}
+// Compare rotated layouts. The shift also lets a collector line up two
+// reverse sides or fronts without uploading either photograph.
+function pinAngle(a,b){
+ let best=Infinity,shift=0
+ for(let delta=0;delta<36;delta++){
+  let error=0
+  for(let r=0;r<6&&error<best;r++){
+   const start=r*108
+   for(let j=0;j<36;j++){
+    const i=start+j*3,k=start+((j+delta)%36)*3
+    error+=Math.abs(a.values[i]-b.values[k])+
+     .55*(Math.abs(a.values[i+1]-b.values[k+1])+Math.abs(a.values[i+2]-b.values[k+2]))
+   }
+  }
+  if(error<best){best=error;shift=delta}
+ }
+ return {d:best/432,angle:(shift>18?36-shift:-shift)*10}
 }
 const photoWeights=Float32Array.from({length:196},(_,i)=>1/(1+((i%14-6.5)**2+(Math.floor(i/14)-6.5)**2)/14))
 function pinDistance(a,b){
@@ -1486,10 +1635,23 @@ function pinDistance(a,b){
   for(let j=0;j<3;j++)sum+=weight*Math.abs(a.data[i+j]-b.data[i+j])
   w+=weight
  }
- return sum/(3*w)
+ const raw=sum/(3*w)
+ const shape=profileDistance(a.profile,b.profile)
+ const combined=.06*raw+.28*shape
+ if(combined>50)return combined+25
+ return combined+.45*pinAngle(a.profile,b.profile).d
 }
-// Decode each gallery photo once for the entire board. Keep three candidates
-// per crop and discard descriptors when the comparison is finished.
+// Reuse a saved reference during this page visit. Keys are gallery objects
+// so edits invalidate their features. Never cache a query or comparison photo.
+let referenceCache=new WeakMap(),cacheSize=0
+async function referenceFeatures(p){
+ const saved=referenceCache.get(p)
+ if(saved&&saved.photo===p.photo)return saved.features
+ const features=pinFeatures(await photoCanvas(p.photo))
+ if(cacheSize>=1500){referenceCache=new WeakMap();cacheSize=0}
+ referenceCache.set(p,{features,photo:p.photo});cacheSize++
+ return features
+}
 async function photoRanks(features,refs,stillHere,progress){
  const best=features.map(()=>[])
  for(const [i,p] of refs.entries()){
@@ -1499,7 +1661,7 @@ async function photoRanks(features,refs,stillHere,progress){
    if(i)await new Promise(resolve=>setTimeout(resolve,0))
   }
   let g
-  try{g=pinFeatures(await photoCanvas(p.photo))}catch{continue}
+  try{g=await referenceFeatures(p)}catch{continue}
   if(g.flat)continue
   for(const [k,f] of features.entries()){
    if(!f||f.flat)continue
@@ -1510,6 +1672,32 @@ async function photoRanks(features,refs,stillHere,progress){
   }
  }
  return stillHere()?best:null
+}
+// Alignment only changes the displayed canvases. The collector can always
+// return to the unmodified sources, including on either side of a pin.
+function alignedPinPair(left,right){
+ const a=pinFeatures(left),b=pinFeatures(right)
+ if(a.flat||b.flat)return null
+ const {angle}=pinAngle(a.profile,b.profile)
+ const canvases=[left,right].map((src,index)=>{
+  const frame=document.createElement('canvas')
+  frame.width=frame.height=640
+  const ctx=frame.getContext('2d')
+  ctx.fillStyle='#152450';ctx.fillRect(0,0,640,640)
+  const f=index?b.profile:a.profile
+  const scale=224/f.radius
+  ctx.translate(320,320)
+  if(index)ctx.rotate(angle*Math.PI/180)
+  ctx.scale(scale,scale)
+  ctx.drawImage(src,-f.cx,-f.cy)
+  return frame
+ })
+ return {canvases,angle}
+}
+function nearPin(list){
+ if(!list.length)return false
+ const d=list[0].d
+ return d<=20||d<=35&&(list.length===1||list[1].d-d>=7)
 }
 const lensPicker=(id,title)=>`<label class="fd-pick">${title}<input type="file" accept="image/*" id="${id}"></label>`
 function lensView(startPin=null){
@@ -1522,12 +1710,18 @@ function lensView(startPin=null){
  <div id="lens-note" role="status"></div>
  <div id="lens-work" hidden>
  <div id="lens-options"></div>
+ <button type="button" id="lens-none" class="fd-link" hidden>None of these</button>
+ <details id="lens-search"><summary>Find by name and save to an existing pin</summary>
+ <input type="search" id="lens-term" autocomplete="off" aria-label="Search gallery by name" placeholder="Character, set or year">
+ <div id="lens-choices" aria-live="polite"></div></details>
  <button class="fd-alt" id="lens-save">＋ Save as a new pin</button>
  <h3 id="lens-selection">Choose a reference</h3>
  <div id="lens-compare" class="fd-compare"><div>Your pin</div><div>Reference</div></div>
  ${lensPicker('lens-reference','Choose your own reference')}
  <div id="lens-tools" hidden>
- <button id="lens-detail" class="fd-alt">Find a detail to inspect</button>
+ <div class="fd-line fd-inspect"><button id="align-fronts" type="button" aria-pressed="false">Line up fronts</button>
+ <button id="lens-detail" type="button">Find a detail</button></div>
+ <small id="aligned-fronts" role="status"></small>
  <small id="lens-difference" role="status"></small>
  <label>Magnify both <input type="range" id="lens-zoom" min="1" max="4" step="0.25" value="1"></label>
  <small>Tap either photo to center both on the same detail.</small>
@@ -1536,15 +1730,70 @@ function lensView(startPin=null){
  <label><input id="lens-known" type="checkbox"> Reference has a verified origin</label>
  <div class="fd-compare" id="lens-backs"><div>Pin back</div><div>Reference back</div></div>
  <div class="fd-line">${lensPicker('lens-back','Add back')}${lensPicker('lens-refback','Add back reference')}</div>
+ <button type="button" id="align-backs" aria-pressed="false" hidden>Line up backs</button>
+ <small id="aligned-backs" role="status"></small>
  <div id="lens-checks"></div><div id="lens-result" class="fd-saved" role="status"></div></div>
  <div id="lens-actions"></div></div>
  ${btn('index','Open pin index & release guides','fd-link')}`)
  const work=$('lens-work'),status=$('lens-note'),tools=$('lens-tools'),optionsBox=$('lens-options')
  const info=$('lens-result'),checks=$('lens-checks'),zoom=$('lens-zoom'),known=$('lens-known')
  const frames=Array.from(panel.querySelectorAll('.fd-compare>div'))
+ const originals=[null,null,null,null]
+ const manual=$('lens-search'),field=$('lens-term'),matches=$('lens-choices')
+ const closeSearch=()=>{
+  manual.open=false
+  field.value=''
+  matches.replaceChildren()
+ }
+ const search=()=>{
+  const words=pinTokens(field.value).split(' ').filter(Boolean)
+  if(!words.length){matches.replaceChildren();return}
+  const terms=words.join(' ')
+  const found=[]
+  for(const p of pins.values()){
+   const name=pinTokens(p.name)
+   const keys=wordsForPin.get(p.id)||''
+   const text=pinTokens([p.name,p.set,p.year,p.variant,p.board,...(previousNames.get(p.id)||[])].join(' '))
+   if(!words.every(w=>text.includes(w)||keys.includes(w)))continue
+   const priority=(name===terms?90:name.startsWith(terms)?50:0)+(p.wish?20:0)+(p.count?10:0)
+   found.push({p,priority})
+  }
+  found.sort((a,b)=>b.priority-a.priority)
+  matches.innerHTML=found.length?`<small>${found.length>12?'Showing 12 of '+found.length+'. Try a year or set name to narrow it down.':'Choose the design that you recognize.'}</small>`:'<p>No design found. Try fewer words or save a new pin below.</p>'
+  for(const {p} of found.slice(0,12)){
+   const button=document.createElement('button')
+   button.type='button';button.className='fd-pick-row'
+   button.innerHTML=token(p)+'<span>'+esc(p.name)+'<small>'+esc(p.set)+' · '+esc(p.year)+(p.photo?' · Photo saved':'')+'</small></span>›'
+   button.onclick=()=>{
+    matches.innerHTML=`<div class="fd-line fd-assign">${token(p)}<span><strong>${esc(p.name)}</strong><small>${esc(p.set)} · ${esc(p.year)}</small></span></div>
+    <p>${p.photo?'Keep the current photo and add a sighting.':'Use your photo as the reference on this device.'}</p>
+    <button type="button" id="lens-attach" class="fd-main">${p.photo?'Collect one more':'Save photo & collect'}</button>
+    ${p.photo?'':'<button type="button" id="lens-photo-only" class="fd-alt">Save photo only</button>'}
+    <button type="button" id="lens-back-list" class="fd-link">‹ Other designs</button>`
+    $('lens-back-list').onclick=search
+    const commit=async add=>{
+     if(pending||!originals[0])return
+     const extra=p.photo?{}:{photo:boardPhoto(originals[0],460).toDataURL('image/jpeg',.84)}
+     seq++
+     year=query=collection='';tab='all';editMode=false;pageSize=60;setName=p.set
+     if(add){await countPin(p,1,extra);return}
+     if(!await savePin({...p,...extra}))return
+     if(!matches.isConnected||!panel.open)return
+     undoPin=null;fx();pinShelf()
+     $('pin-grid').insertAdjacentHTML('beforebegin','<div id="reference-saved" class="fd-saved" role="status">Photo saved · Count unchanged</div>')
+    }
+    $('lens-attach').onclick=()=>commit(true)
+    if(!p.photo)$('lens-photo-only').onclick=()=>commit(false)
+    matches.scrollIntoView({block:'nearest'})
+   }
+   matches.append(button)
+  }
+ }
+ field.oninput=search
+ manual.ontoggle=()=>{if(manual.open&&manual.isConnected)field.focus({preventScroll:true})}
  const labels=['Design and edition','Enamel and outlines','Back stamp and pattern','Post and edge finish']
  $('lens-save').onclick=()=>{
-  const image=frames[0].querySelector('canvas')
+  const image=originals[0]
   if(!image)return
   reviewBoard([{photo:boardPhoto(image,320).toDataURL('image/jpeg',.87)}],true)
  }
@@ -1575,7 +1824,8 @@ function lensView(startPin=null){
   zoom.value='2.5';zoom.oninput()
   hint.textContent='Zoomed to a color difference. Angle, wear and glare can change the result.'
  }
- const fill=(n,c)=>{
+ const fill=(n,c,preview=false)=>{
+  if(!preview)originals[n]=c
   c.setAttribute('aria-label',['Pin','Reference','Pin reverse','Reference reverse'][n])
   frames[n].replaceChildren(c)
   frames[n].onclick=e=>{
@@ -1585,6 +1835,41 @@ function lensView(startPin=null){
    if(+zoom.value===1)zoom.value='2'
    zoom.oninput()
   }
+ }
+ function resetAlignment(n,restore=true){
+  const side=n?'backs':'fronts',button=$('align-'+side)
+  button.textContent='Line up '+side
+  button.setAttribute('aria-pressed','false')
+  $('aligned-'+side).textContent=''
+  if(restore)for(const i of [n,n+1])if(originals[i])fill(i,originals[i],true)
+ }
+ for(const [n,side] of [[0,'fronts'],[2,'backs']]){
+  const button=$('align-'+side)
+  button.onclick=()=>{
+   const info=$('aligned-'+side)
+   zoom.value='1'
+   if(button.getAttribute('aria-pressed')==='true'){
+    resetAlignment(n)
+   }else{
+    if(!originals[n]||!originals[n+1])return
+    const pair=alignedPinPair(originals[n],originals[n+1])
+    if(!pair){info.textContent='Too little detail to line these up. Try a clearer photo.';zoom.oninput();return}
+    pair.canvases.forEach((c,i)=>fill(n+i,c,true))
+    button.setAttribute('aria-pressed','true')
+    button.textContent='Show originals'
+    info.textContent='Approximate alignment'+(pair.angle?' · Reference turned '+Math.abs(pair.angle)+'°':'')+'. Check that the same features line up.'
+   }
+   $('lens-difference').textContent=''
+   zoom.oninput();fx()
+  }
+ }
+ $('lens-none').onclick=()=>{
+  seq++
+  startPin=null
+  compare(null,null)
+  optionsBox.replaceChildren()
+  $('lens-none').hidden=true
+  status.textContent='Find it by name, save a new pin or compare with your own reference.'
  }
  function verdict(){
   const rows=Array.from(checks.querySelectorAll('select')).map(x=>x.value)
@@ -1596,6 +1881,8 @@ function lensView(startPin=null){
  known.onchange=checks.onchange=verdict
  function resetReview(){
   known.checked=false;zoom.value='1'
+  originals[2]=originals[3]=null
+  resetAlignment(2,false);$('align-backs').hidden=true
   $('lens-difference').textContent=''
   for(const i of [2,3])frames[i].textContent=i===2?'Pin back':'Reference back'
   checks.innerHTML=labels.map((name,i)=>`<label class="fd-question">${name}<select data-evidence="${i}"><option value="">Not checked</option><option value="same">Matches</option><option value="different">Differs</option></select></label>`).join('')
@@ -1603,7 +1890,9 @@ function lensView(startPin=null){
  }
  function compare(c,p){
   $('lens-selection').textContent=p?p.name:c?'Your reference':'Choose a reference'
-  if(c)fill(1,c);else frames[1].textContent='Reference'
+  resetAlignment(0,false)
+  if(originals[0])fill(0,originals[0],true)
+  if(c)fill(1,c);else{originals[1]=null;frames[1].textContent='Reference'}
   resetReview();zoom.oninput();tools.hidden=!c
   const actions=$('lens-actions')
   actions.innerHTML=p?`${pinProvenance(p)}<button class="fd-main" id="lens-tap">Collect ${esc(p.name)}</button>`:''
@@ -1613,17 +1902,20 @@ function lensView(startPin=null){
   }
  }
  async function match(canvas,job){
+  closeSearch()
   work.hidden=false;fill(0,canvas)
-  compare(null,null);optionsBox.replaceChildren()
+  compare(null,null);optionsBox.replaceChildren();$('lens-none').hidden=true
   const f=pinFeatures(canvas)
+  manual.hidden=f.flat
   $('lens-save').disabled=f.flat
   if(f.flat){status.textContent='Too little detail to match. Try a clearer photo.';return}
-  if(!refs.length){status.textContent='Add a known reference below. Save gallery photos to enable automatic matching.';return}
+  if(!refs.length){status.textContent='No saved photos yet. Find the design by name to give it a photo, or compare with your own reference.';return}
   status.textContent='Looking through your gallery…'
   const best=(await photoRanks([f],refs,()=>job===seq&&work.isConnected&&panel.open,n=>{status.textContent='Looking through your gallery… '+n+' / '+refs.length}))?.[0]
   if(!best)return
   if(!best.length){status.textContent='No usable gallery photos yet.';return}
-  status.textContent=best[0].d>40?'No close match. Check these possibilities or add your own reference.':'Closest gallery photos by color and layout. Tap to compare.'
+  $('lens-none').hidden=false
+  status.textContent=nearPin(best)?'Similar photos from your gallery. Tap to compare.':'No clear match. Check these possibilities or choose your own reference.'
   optionsBox.innerHTML=best.map(({p})=>`<button class="fd-match">${token(p)}<span>${esc(p.name)}</span></button>`).join('')
   const buttons=[...optionsBox.querySelectorAll('button')]
   for(const [i,b] of buttons.entries())b.onclick=async()=>{
@@ -1632,7 +1924,7 @@ function lensView(startPin=null){
     const c=await photoCanvas(p.photo)
     if(id!==seq||!work.isConnected)return
     for(const el of buttons)el.setAttribute('aria-pressed',String(el===b))
-    compare(c,p);fx()
+    closeSearch();compare(c,p);fx()
    }catch{status.textContent='This reference could not be opened.'}
   }
   if(startPin?.photo&&job===seq){const c=await photoCanvas(startPin.photo);if(job===seq&&work.isConnected)compare(c,startPin)}
@@ -1651,7 +1943,9 @@ function lensView(startPin=null){
      optionsBox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'))
      compare(c,null)
     }else{
+     resetAlignment(2)
      fill(i,c);zoom.oninput()
+     $('align-backs').hidden=!(originals[2]&&originals[3])
      for(const box of checks.querySelectorAll('select'))if(+box.dataset.evidence>=2)box.value=''
      verdict()
     }

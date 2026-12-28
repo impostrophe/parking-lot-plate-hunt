@@ -14,7 +14,7 @@ Open [Pins](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#pins) t
 
 ### Look up a pin
 
-[Pin lens](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#lens) compares one front photo with saved gallery photos on your device. Choose a candidate or bring your own reference. Tap a detail to zoom both pictures. Add reverse views and record what you observe. Angle, glare, wear and production differences can all affect the comparison. This tool cannot certify a pin as real or fake. Photos taken for comparison disappear when you leave unless you explicitly save the pin.
+[Pin lens](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#lens) compares one front photo with saved gallery photos on your device. Choose a candidate or tap **None of these**. With no photos to match, search by name and save the picture to an existing design. Choose **Save photo only** to keep your count unchanged. From the comparison view, use **Line up fronts** or **Line up backs** for an approximate side-by-side alignment. **Show originals** restores the original views. Tap a detail to zoom both pictures and record what you observe. Angle, glare, wear and production differences can all affect the comparison. This tool cannot certify a pin as real or fake. Comparison photos stay in memory only while you use the tool. Saving a photo is a separate action. The alignment preview never replaces the original photo.
 
 ### Use the open inventory
 
