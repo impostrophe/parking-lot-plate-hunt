@@ -10,7 +10,7 @@ Tap **Menu** for **Pins**, **Training**, **Parking** and **Settings**. Keep the 
 
 ### Make your own pin checklist
 
-Open [Pins](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#pins) to browse 1,745 checklist entries across 27 release years, including partial sets. Tap a design in **All** to count a find. Use **Edit** for photos, display cases, wishes and trades. The built-in illustrations are visual cues.
+Open [Pins](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#pins) to browse 1,878 checklist entries across 27 release years, including partial sets. Tap a design in **All** to count a find. Use **Edit** for photos, display cases, wishes and trades. The built-in illustrations are visual cues.
 
 ### Look up a pin
 
@@ -18,7 +18,9 @@ Open [Pins](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#pins) t
 
 ### Use the open inventory
 
-[Browse the open index](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#index) or [download the JSON snapshot](https://plate-trip-roadbook.impostrophe.chatgpt.site/inventory.json). CSV is available from the index. The initial release covers 48 designs in 24 releases plus links to 27 separate reference documents. Each record connects a permanent design ID to a release and a series. Join records to sources by matching `series` to the source `key`. Count unique IDs for designs. A design may be released more than once.
+[Browse the open index](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#index) or [download the JSON snapshot](https://plate-trip-roadbook.impostrophe.chatgpt.site/inventory.json). CSV is available from the index. The index covers 181 designs in 47 releases and links to 27 separate reference documents. Choose a place or search for a character, theme or year. Tap a set to collect. Check **Edit** for release details, sources and links to related finishes. **Help fill the gaps** shows known sets that still lack design-level details. Each record connects a permanent design ID to a release and a series. Join records to sources by matching `series` to the source `key`. Count unique IDs for designs. A design may be released more than once. For example, a Year of the Ox design sold in Hong Kong in 2020 and US parks in 2021 counts once in your case. Designs with separate collectible finishes have different IDs. Where known, `variantOf` identifies the corresponding earlier design.
+
+Match `release` to `details[].release` for dated venue and edition information when available. Dates reflect the year or month a release was documented, which may differ from the anniversary printed on it. `expected` is the reported number of designs in a particular set. A missing or null value means the total is unconfirmed. `gaps` lists research leads and never increases your collection count.
 
 We dedicate our original factual compilation in `dist/inventory.json` to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). That dedication covers this data file only. It excludes photos, source pages, other checklists, trademarks, artwork and the rest of the application. Personal collections, including uploaded photos, never enter this download.
 

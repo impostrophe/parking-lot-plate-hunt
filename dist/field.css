@@ -197,3 +197,27 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field .fd-pair button .fd-jewel{width:37px;height:37px;margin:0;flex:none}
 #field .fd-pair button span:nth-child(2){flex:1}
 #field .fd-pair button small{font-size:12px;margin:1px 0}
+#field .fd-world{margin:0 0 13px;background:radial-gradient(ellipse 99px 99px at 96% -5%,#77ffe144 40%,transparent 41%),radial-gradient(circle at 80% 20%,#fff6 .9px,transparent 1.5px) 0 0/23px 25px,linear-gradient(116deg,#102b60,#2451a6 63%,#9443b6);padding:15px 18px}
+#field .fd-index-search{display:grid;grid-template-columns:1fr 42%;gap:7px}
+#field .fd-index-search>*{min-width:0;margin:0;height:44px;padding:0 9px}
+#field .fd-index-search.selected-place{grid-template-columns:1fr}
+#field .fd-index-count{min-height:38px}
+#field .fd-index-count #index-count{font-size:13px;margin:0}
+#field .fd-index-count #index-reset{font-size:14px}
+#field .fd-world-row{gap:10px;padding:12px 10px;margin:0 0 9px;min-height:84px}
+#field .fd-world-row>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+#field .fd-world-row .fd-jewel{margin:0;width:45px;height:45px}
+#field .fd-world-row strong{display:block;font:740 16px/1.24 system-ui}
+#field .fd-world-row small{font:550 12px/1.3 system-ui;color:#4a6081;margin:2px 0}
+#field .fd-world-row small:first-child{color:#3154a6;font-weight:680}
+#field .fd-tally{font:750 13px system-ui;background:#edf3ff;color:#274b99;padding:6px 9px;border-radius:15px;white-space:nowrap}
+#field .fd-tally.full{background:#caf6eb;color:#00614f}
+#field .fd-releases{background:#eef5ff;border-radius:16px;padding:12px 14px;margin:8px 0;font-size:15px}
+#field .fd-releases small{display:block;margin:4px 0}
+#field .fd-releases button{white-space:normal;text-align:left}
+#field #index-gaps p{margin:5px 0}
+@media(max-width:360px){
+ #field .fd-world-row{gap:7px;padding:10px 8px}
+ #field .fd-world-row .fd-jewel{width:37px;height:37px}
+ #field .fd-tally{font-size:12px;padding:6px 7px}
+}

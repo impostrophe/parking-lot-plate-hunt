@@ -2,8 +2,8 @@
   "format": "field-notes-pins-1",
   "license": "CC0-1.0",
   "scope": "Our original factual metadata and arrangement only. No license to images, brands or external pages. Partial coverage.",
-  "designs": 48,
-  "releases": 24,
+  "designs": 181,
+  "releases": 47,
   "sources": [
     {
       "key": "mm22",
@@ -22,6 +22,195 @@
         "https://www.laughingplace.com/w/disney-merchandise/stitch-attacks-snacks-collection-shopdisney/",
         "https://disneypinsblog.com/blogs/news/pretzel-stitch-attacks-snacks-disney-pin-set",
         "https://disneypinsblog.com/blogs/news/hot-chocolate-stitch-attacks-snacks-disney-pin-set"
+      ]
+    },
+    {
+      "key": "world-tds-abu-21",
+      "title": "Tokyo DisneySea · Arabian Coast",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-202658/",
+        "https://castel.jp/p/1891"
+      ]
+    },
+    {
+      "key": "world-tds-abu-25",
+      "title": "Tokyo DisneySea · Sindbad’s voyage",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-304606/",
+        "https://restful-d.com/game/sea-202505/"
+      ]
+    },
+    {
+      "key": "world-tds-abu-26",
+      "title": "Tokyo DisneySea · Sparkling Jubilee",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-330397/",
+        "https://castel.jp/p/1891"
+      ]
+    },
+    {
+      "key": "world-tdl-40",
+      "title": "Tokyo Disneyland · 40th anniversary silhouettes",
+      "region": "Tokyo Disneyland",
+      "references": [
+        "https://mezzomiki.jp/post-256090/",
+        "https://restful-d.com/game/land-202310/"
+      ]
+    },
+    {
+      "key": "world-tdl-lil-24",
+      "title": "Tokyo Disneyland · Lil’ Lin Lin",
+      "region": "Tokyo Disneyland",
+      "references": [
+        "https://mezzomiki.jp/post-298325/"
+      ]
+    },
+    {
+      "key": "world-tdr-tink-26",
+      "title": "Tokyo Disney Resort · 2026 special edition",
+      "region": "Tokyo Disney Resort",
+      "references": [
+        "https://mezzomiki.jp/post-324589/",
+        "https://castel.jp/p/1891"
+      ]
+    },
+    {
+      "key": "world-sdr-traders-25",
+      "title": "Shanghai Disneyland · Trading partners",
+      "region": "Shanghai Disneyland",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/characters-pin-trading-mystery-pin-set-at-shanghai-disney-resort",
+        "https://wonderfulworldofwalt.com.au/products/Shanghai-Disney-Resort-Disney-Pixar-Classic-Mystery-Pin-Dumbo-p876053099"
+      ]
+    },
+    {
+      "key": "world-sdr-icons-24",
+      "title": "Shanghai Disneyland · Park attractions",
+      "region": "Shanghai Disneyland",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/shanghai-disneyland-attraction-mickey-icon-pin-series"
+      ]
+    },
+    {
+      "key": "world-sdr-villains-24",
+      "title": "Shanghai Disneyland · Spinning villains",
+      "region": "Shanghai Disneyland",
+      "references": [
+        "https://disneypinsblog.com/disney-villains-transformation-pins-at-shanghai-disney-resort/"
+      ]
+    },
+    {
+      "key": "world-hk-ox-20",
+      "title": "Hong Kong Disneyland · Year of the Ox",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/lunar-new-year-2021-hkdl-mystery-pin-collection"
+      ]
+    },
+    {
+      "key": "world-dlp-food-18",
+      "title": "Disneyland Paris · French cuisine",
+      "region": "Disneyland Paris",
+      "references": [
+        "https://www.hellodisneyland.com/actualites/rendez-vous-gourmand-disneyland-paris-2018/",
+        "https://www.passiondlp.com/collections/pdf/rdvg.pdf"
+      ]
+    },
+    {
+      "key": "world-dlp-food-19",
+      "title": "Disneyland Paris · Dining companions",
+      "region": "Disneyland Paris",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/surprise-le-500-le-rendez-vous-gourmand-de-disneyland-paris-pins",
+        "https://www.passiondlp.com/collections/pdf/rdvg.pdf"
+      ]
+    },
+    {
+      "key": "world-dcl-ship-25",
+      "title": "Disney Cruise Line · Cruise characters",
+      "region": "Disney Cruise Line",
+      "references": [
+        "https://disneypinsblog.com/disney-cruise-line-character-mystery-pin-set/"
+      ]
+    },
+    {
+      "key": "world-dcl-port-24",
+      "title": "Disney Cruise Line · Portholes",
+      "region": "Disney Cruise Line",
+      "references": [
+        "https://wdwnt.com/2024/12/full-list-prices-disney-treasure-merchandise/",
+        "https://www.yourwdwstore.net/disney-pin-set--disney-treasure-porthole-booster-set-of-4.html"
+      ]
+    },
+    {
+      "key": "world-dcl-beach-26",
+      "title": "Disney Cruise Line · Beach essentials",
+      "region": "Disney Cruise Line",
+      "references": [
+        "https://wdwnt.com/2026/04/hidden-disney-pins-coming-to-disney-cruise-line-for-first-time/"
+      ]
+    },
+    {
+      "key": "world-dlr-key-1",
+      "title": "Disneyland Resort · Key rewards",
+      "region": "Disneyland Resort",
+      "references": [
+        "https://wdwnt.com/2025/05/first-look-at-key-to-disneyland-interactive-experience-with-trading-pins-for-70th-anniversary/",
+        "https://disneybymark.com/2025/11/new-series-of-key-to-disneyland-pins-released/"
+      ]
+    },
+    {
+      "key": "world-dlr-key-2",
+      "title": "Disneyland Resort · Glitter key rewards",
+      "region": "Disneyland Resort",
+      "references": [
+        "https://www.undercovertourist.com/blog/disneyland-70th-interactive-experiences/",
+        "https://wdwnt.com/2025/11/KEY-TO-DISNEYLAND-ADDS-NEW-PINS/"
+      ]
+    },
+    {
+      "key": "world-dlr-70-blind",
+      "title": "Disneyland Resort · Birthday mystery",
+      "region": "Disneyland Resort",
+      "references": [
+        "https://wdwnt.com/2025/05/full-list-with-prices-of-open-edition-disneyland-70th-celebration-pins-board-and-lanyard/",
+        "https://wdwnt.com/2025/06/disneyland-70th-anniversary-pins-now-available-online/"
+      ]
+    },
+    {
+      "key": "world-d23-70-dest",
+      "title": "D23 · Anniversary destinations",
+      "region": "D23",
+      "references": [
+        "https://mickeyblog.com/2025/10/21/celebrate-70-years-of-disneyland-with-the-new-d23-exclusive-pin-sets/"
+      ]
+    },
+    {
+      "key": "world-d23-70-legacy",
+      "title": "D23 · Legacy logos",
+      "region": "D23",
+      "references": [
+        "https://mickeyblog.com/2025/10/21/celebrate-70-years-of-disneyland-with-the-new-d23-exclusive-pin-sets/"
+      ]
+    },
+    {
+      "key": "world-wdw-epcot-26",
+      "title": "Walt Disney World · Pavilion icons",
+      "region": "Walt Disney World",
+      "references": [
+        "https://mickeyblog.com/2026/07/01/a-new-collection-of-world-showcase-pins-has-arrived-at-epcot/",
+        "https://www.wdwinfo.com/walt-disney-world/epcot/new-epcot-world-showcase-food-pins-at-disney-world/"
+      ]
+    },
+    {
+      "key": "world-wdw-fig-26",
+      "title": "Walt Disney World · Figment reveal & conceal",
+      "region": "Walt Disney World",
+      "references": [
+        "https://wdwnt.com/2026/11/world-showcase-figment-reveal-conceal-mystery-pins-arrive-at-epcot/"
       ]
     }
   ],
@@ -457,6 +646,1522 @@
       "year": 2024,
       "theme": "Hot chocolate",
       "series": "sn24"
+    },
+    {
+      "id": "w_tds-abu-21_abu",
+      "name": "Arabian Coast · Abu",
+      "variant": "",
+      "release": "tds-abu-21",
+      "year": 2021,
+      "theme": "Abu’s Bazaar · Arabian Coast",
+      "series": "world-tds-abu-21"
+    },
+    {
+      "id": "w_tds-abu-21_aladdin",
+      "name": "Arabian Coast · Aladdin",
+      "variant": "",
+      "release": "tds-abu-21",
+      "year": 2021,
+      "theme": "Abu’s Bazaar · Arabian Coast",
+      "series": "world-tds-abu-21"
+    },
+    {
+      "id": "w_tds-abu-21_jasmine",
+      "name": "Arabian Coast · Jasmine",
+      "variant": "",
+      "release": "tds-abu-21",
+      "year": 2021,
+      "theme": "Abu’s Bazaar · Arabian Coast",
+      "series": "world-tds-abu-21"
+    },
+    {
+      "id": "w_tds-abu-21_mickey",
+      "name": "Arabian Coast · Mickey",
+      "variant": "",
+      "release": "tds-abu-21",
+      "year": 2021,
+      "theme": "Abu’s Bazaar · Arabian Coast",
+      "series": "world-tds-abu-21"
+    },
+    {
+      "id": "w_tds-abu-21_mimi",
+      "name": "Arabian Coast · Minnie",
+      "variant": "",
+      "release": "tds-abu-21",
+      "year": 2021,
+      "theme": "Abu’s Bazaar · Arabian Coast",
+      "series": "world-tds-abu-21"
+    },
+    {
+      "id": "w_tds-abu-25_chandu",
+      "name": "Sindbad’s voyage · Chandu",
+      "variant": "",
+      "release": "tds-abu-25",
+      "year": 2025,
+      "theme": "Abu’s Bazaar · Sindbad’s voyage",
+      "series": "world-tds-abu-25"
+    },
+    {
+      "id": "w_tds-abu-25_sindbad",
+      "name": "Sindbad’s voyage · Sindbad",
+      "variant": "",
+      "release": "tds-abu-25",
+      "year": 2025,
+      "theme": "Abu’s Bazaar · Sindbad’s voyage",
+      "series": "world-tds-abu-25"
+    },
+    {
+      "id": "w_tds-abu-25_mickey",
+      "name": "Sindbad’s voyage · Mickey",
+      "variant": "",
+      "release": "tds-abu-25",
+      "year": 2025,
+      "theme": "Abu’s Bazaar · Sindbad’s voyage",
+      "series": "world-tds-abu-25"
+    },
+    {
+      "id": "w_tds-abu-25_mimi",
+      "name": "Sindbad’s voyage · Minnie",
+      "variant": "",
+      "release": "tds-abu-25",
+      "year": 2025,
+      "theme": "Abu’s Bazaar · Sindbad’s voyage",
+      "series": "world-tds-abu-25"
+    },
+    {
+      "id": "w_tds-abu-25_pluto",
+      "name": "Sindbad’s voyage · Pluto",
+      "variant": "",
+      "release": "tds-abu-25",
+      "year": 2025,
+      "theme": "Abu’s Bazaar · Sindbad’s voyage",
+      "series": "world-tds-abu-25"
+    },
+    {
+      "id": "w_tds-abu-26_chipdale",
+      "name": "Sparkling Jubilee · Chip & Dale",
+      "variant": "",
+      "release": "tds-abu-26",
+      "year": 2026,
+      "theme": "Abu’s Bazaar · Sparkling Jubilee",
+      "series": "world-tds-abu-26"
+    },
+    {
+      "id": "w_tds-abu-26_daisy",
+      "name": "Sparkling Jubilee · Daisy",
+      "variant": "",
+      "release": "tds-abu-26",
+      "year": 2026,
+      "theme": "Abu’s Bazaar · Sparkling Jubilee",
+      "series": "world-tds-abu-26"
+    },
+    {
+      "id": "w_tds-abu-26_donald",
+      "name": "Sparkling Jubilee · Donald",
+      "variant": "",
+      "release": "tds-abu-26",
+      "year": 2026,
+      "theme": "Abu’s Bazaar · Sparkling Jubilee",
+      "series": "world-tds-abu-26"
+    },
+    {
+      "id": "w_tds-abu-26_mickey",
+      "name": "Sparkling Jubilee · Mickey",
+      "variant": "",
+      "release": "tds-abu-26",
+      "year": 2026,
+      "theme": "Abu’s Bazaar · Sparkling Jubilee",
+      "series": "world-tds-abu-26"
+    },
+    {
+      "id": "w_tds-abu-26_mimi",
+      "name": "Sparkling Jubilee · Minnie",
+      "variant": "",
+      "release": "tds-abu-26",
+      "year": 2026,
+      "theme": "Abu’s Bazaar · Sparkling Jubilee",
+      "series": "world-tds-abu-26"
+    },
+    {
+      "id": "w_tdl-40_daisy",
+      "name": "40th anniversary silhouettes · Daisy",
+      "variant": "",
+      "release": "tdl-40",
+      "year": 2023,
+      "theme": "Jungle Carnival · 40th anniversary silhouettes",
+      "series": "world-tdl-40"
+    },
+    {
+      "id": "w_tdl-40_donald",
+      "name": "40th anniversary silhouettes · Donald",
+      "variant": "",
+      "release": "tdl-40",
+      "year": 2023,
+      "theme": "Jungle Carnival · 40th anniversary silhouettes",
+      "series": "world-tdl-40"
+    },
+    {
+      "id": "w_tdl-40_mickey",
+      "name": "40th anniversary silhouettes · Mickey",
+      "variant": "",
+      "release": "tdl-40",
+      "year": 2023,
+      "theme": "Jungle Carnival · 40th anniversary silhouettes",
+      "series": "world-tdl-40"
+    },
+    {
+      "id": "w_tdl-40_mimi",
+      "name": "40th anniversary silhouettes · Minnie",
+      "variant": "",
+      "release": "tdl-40",
+      "year": 2023,
+      "theme": "Jungle Carnival · 40th anniversary silhouettes",
+      "series": "world-tdl-40"
+    },
+    {
+      "id": "w_tdl-40_pluto",
+      "name": "40th anniversary silhouettes · Pluto",
+      "variant": "",
+      "release": "tdl-40",
+      "year": 2023,
+      "theme": "Jungle Carnival · 40th anniversary silhouettes",
+      "series": "world-tdl-40"
+    },
+    {
+      "id": "w_tdl-lil-24_candle",
+      "name": "Lil’ Lin Lin · Candle",
+      "variant": "",
+      "release": "tdl-lil-24",
+      "year": 2024,
+      "theme": "Jungle Carnival · Lil’ Lin Lin",
+      "series": "world-tdl-lil-24"
+    },
+    {
+      "id": "w_tdl-lil-24_candy",
+      "name": "Lil’ Lin Lin · Candy",
+      "variant": "",
+      "release": "tdl-lil-24",
+      "year": 2024,
+      "theme": "Jungle Carnival · Lil’ Lin Lin",
+      "series": "world-tdl-lil-24"
+    },
+    {
+      "id": "w_tdl-lil-24_cane",
+      "name": "Lil’ Lin Lin · Candy cane",
+      "variant": "",
+      "release": "tdl-lil-24",
+      "year": 2024,
+      "theme": "Jungle Carnival · Lil’ Lin Lin",
+      "series": "world-tdl-lil-24"
+    },
+    {
+      "id": "w_tdl-lil-24_ginger",
+      "name": "Lil’ Lin Lin · Gingerbread",
+      "variant": "",
+      "release": "tdl-lil-24",
+      "year": 2024,
+      "theme": "Jungle Carnival · Lil’ Lin Lin",
+      "series": "world-tdl-lil-24"
+    },
+    {
+      "id": "w_tdl-lil-24_snow",
+      "name": "Lil’ Lin Lin · Snowflake cookie",
+      "variant": "",
+      "release": "tdl-lil-24",
+      "year": 2024,
+      "theme": "Jungle Carnival · Lil’ Lin Lin",
+      "series": "world-tdl-lil-24"
+    },
+    {
+      "id": "w_tdr-tink-26_tink",
+      "name": "2026 special edition · Tinker Bell",
+      "variant": "",
+      "release": "tdr-tink-26",
+      "year": 2026,
+      "theme": "Park games · 2026 special edition",
+      "series": "world-tdr-tink-26"
+    },
+    {
+      "id": "w_sdr-traders-25_alice",
+      "name": "Trading partners · Alice & Cheshire Cat",
+      "variant": "",
+      "release": "sdr-traders-25",
+      "year": 2025,
+      "theme": "Pin traders · Trading partners",
+      "series": "world-sdr-traders-25"
+    },
+    {
+      "id": "w_sdr-traders-25_bear",
+      "name": "Trading partners · Duffy & ShellieMay",
+      "variant": "",
+      "release": "sdr-traders-25",
+      "year": 2025,
+      "theme": "Pin traders · Trading partners",
+      "series": "world-sdr-traders-25"
+    },
+    {
+      "id": "w_sdr-traders-25_duck",
+      "name": "Trading partners · Huey, Dewey & Louie",
+      "variant": "",
+      "release": "sdr-traders-25",
+      "year": 2025,
+      "theme": "Pin traders · Trading partners",
+      "series": "world-sdr-traders-25"
+    },
+    {
+      "id": "w_sdr-traders-25_dumbo",
+      "name": "Trading partners · Dumbo",
+      "variant": "",
+      "release": "sdr-traders-25",
+      "year": 2025,
+      "theme": "Pin traders · Trading partners",
+      "series": "world-sdr-traders-25"
+    },
+    {
+      "id": "w_sdr-traders-25_genie",
+      "name": "Trading partners · Genie",
+      "variant": "",
+      "release": "sdr-traders-25",
+      "year": 2025,
+      "theme": "Pin traders · Trading partners",
+      "series": "world-sdr-traders-25"
+    },
+    {
+      "id": "w_sdr-traders-25_lotso",
+      "name": "Trading partners · Lotso",
+      "variant": "",
+      "release": "sdr-traders-25",
+      "year": 2025,
+      "theme": "Pin traders · Trading partners",
+      "series": "world-sdr-traders-25"
+    },
+    {
+      "id": "w_sdr-traders-25_rat",
+      "name": "Trading partners · Remy & Emile",
+      "variant": "",
+      "release": "sdr-traders-25",
+      "year": 2025,
+      "theme": "Pin traders · Trading partners",
+      "series": "world-sdr-traders-25"
+    },
+    {
+      "id": "w_sdr-traders-25_joy",
+      "name": "Trading partners · Joy & Sadness",
+      "variant": "",
+      "release": "sdr-traders-25",
+      "year": 2025,
+      "theme": "Pin traders · Trading partners",
+      "series": "world-sdr-traders-25"
+    },
+    {
+      "id": "w_sdr-icons-24_dumbo",
+      "name": "Park attractions · Dumbo",
+      "variant": "",
+      "release": "sdr-icons-24",
+      "year": 2024,
+      "theme": "Mickey icons · Park attractions",
+      "series": "world-sdr-icons-24"
+    },
+    {
+      "id": "w_sdr-icons-24_castle",
+      "name": "Park attractions · Enchanted Storybook Castle",
+      "variant": "",
+      "release": "sdr-icons-24",
+      "year": 2024,
+      "theme": "Mickey icons · Park attractions",
+      "series": "world-sdr-icons-24"
+    },
+    {
+      "id": "w_sdr-icons-24_honey",
+      "name": "Park attractions · Hunny Pot Spin",
+      "variant": "",
+      "release": "sdr-icons-24",
+      "year": 2024,
+      "theme": "Mickey icons · Park attractions",
+      "series": "world-sdr-icons-24"
+    },
+    {
+      "id": "w_sdr-icons-24_jet",
+      "name": "Park attractions · Jet Packs",
+      "variant": "",
+      "release": "sdr-icons-24",
+      "year": 2024,
+      "theme": "Mickey icons · Park attractions",
+      "series": "world-sdr-icons-24"
+    },
+    {
+      "id": "w_sdr-icons-24_pirate",
+      "name": "Park attractions · Pirates of the Caribbean",
+      "variant": "",
+      "release": "sdr-icons-24",
+      "year": 2024,
+      "theme": "Mickey icons · Park attractions",
+      "series": "world-sdr-icons-24"
+    },
+    {
+      "id": "w_sdr-icons-24_rex",
+      "name": "Park attractions · Rex’s Racer",
+      "variant": "",
+      "release": "sdr-icons-24",
+      "year": 2024,
+      "theme": "Mickey icons · Park attractions",
+      "series": "world-sdr-icons-24"
+    },
+    {
+      "id": "w_sdr-icons-24_mine",
+      "name": "Park attractions · Seven Dwarfs Mine Train",
+      "variant": "",
+      "release": "sdr-icons-24",
+      "year": 2024,
+      "theme": "Mickey icons · Park attractions",
+      "series": "world-sdr-icons-24"
+    },
+    {
+      "id": "w_sdr-icons-24_soar",
+      "name": "Park attractions · Soaring Over the Horizon",
+      "variant": "",
+      "release": "sdr-icons-24",
+      "year": 2024,
+      "theme": "Mickey icons · Park attractions",
+      "series": "world-sdr-icons-24"
+    },
+    {
+      "id": "w_sdr-icons-24_tron",
+      "name": "Park attractions · TRON",
+      "variant": "",
+      "release": "sdr-icons-24",
+      "year": 2024,
+      "theme": "Mickey icons · Park attractions",
+      "series": "world-sdr-icons-24"
+    },
+    {
+      "id": "w_sdr-villains-24_queen",
+      "name": "Spinning villains · Evil Queen",
+      "variant": "",
+      "release": "sdr-villains-24",
+      "year": 2024,
+      "theme": "Transformations · Spinning villains",
+      "series": "world-sdr-villains-24"
+    },
+    {
+      "id": "w_sdr-villains-24_jafar",
+      "name": "Spinning villains · Jafar",
+      "variant": "",
+      "release": "sdr-villains-24",
+      "year": 2024,
+      "theme": "Transformations · Spinning villains",
+      "series": "world-sdr-villains-24"
+    },
+    {
+      "id": "w_sdr-villains-24_mal",
+      "name": "Spinning villains · Maleficent",
+      "variant": "",
+      "release": "sdr-villains-24",
+      "year": 2024,
+      "theme": "Transformations · Spinning villains",
+      "series": "world-sdr-villains-24"
+    },
+    {
+      "id": "w_sdr-villains-24_urs",
+      "name": "Spinning villains · Ursula",
+      "variant": "",
+      "release": "sdr-villains-24",
+      "year": 2024,
+      "theme": "Transformations · Spinning villains",
+      "series": "world-sdr-villains-24"
+    },
+    {
+      "id": "w_hk-ox-20_chip",
+      "name": "Year of the Ox · Chip",
+      "variant": "",
+      "release": "hk-ox-20",
+      "year": 2020,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_daisy",
+      "name": "Year of the Ox · Daisy",
+      "variant": "",
+      "release": "hk-ox-20",
+      "year": 2020,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_dale",
+      "name": "Year of the Ox · Dale",
+      "variant": "",
+      "release": "hk-ox-20",
+      "year": 2020,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_donald",
+      "name": "Year of the Ox · Donald",
+      "variant": "",
+      "release": "hk-ox-20",
+      "year": 2020,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_goofy",
+      "name": "Year of the Ox · Goofy",
+      "variant": "",
+      "release": "hk-ox-20",
+      "year": 2020,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_mickey",
+      "name": "Year of the Ox · Mickey",
+      "variant": "",
+      "release": "hk-ox-20",
+      "year": 2020,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_mimi",
+      "name": "Year of the Ox · Minnie",
+      "variant": "",
+      "release": "hk-ox-20",
+      "year": 2020,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_ox",
+      "name": "Year of the Ox · Ox",
+      "variant": "",
+      "release": "hk-ox-20",
+      "year": 2020,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_pluto",
+      "name": "Year of the Ox · Pluto",
+      "variant": "",
+      "release": "hk-ox-20",
+      "year": 2020,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_stitch",
+      "name": "Year of the Ox · Stitch",
+      "variant": "",
+      "release": "hk-ox-20",
+      "year": 2020,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_chip",
+      "name": "Year of the Ox · Chip",
+      "variant": "",
+      "release": "hk-ox-20-us-2021-01",
+      "year": 2021,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_daisy",
+      "name": "Year of the Ox · Daisy",
+      "variant": "",
+      "release": "hk-ox-20-us-2021-01",
+      "year": 2021,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_dale",
+      "name": "Year of the Ox · Dale",
+      "variant": "",
+      "release": "hk-ox-20-us-2021-01",
+      "year": 2021,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_donald",
+      "name": "Year of the Ox · Donald",
+      "variant": "",
+      "release": "hk-ox-20-us-2021-01",
+      "year": 2021,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_goofy",
+      "name": "Year of the Ox · Goofy",
+      "variant": "",
+      "release": "hk-ox-20-us-2021-01",
+      "year": 2021,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_mickey",
+      "name": "Year of the Ox · Mickey",
+      "variant": "",
+      "release": "hk-ox-20-us-2021-01",
+      "year": 2021,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_mimi",
+      "name": "Year of the Ox · Minnie",
+      "variant": "",
+      "release": "hk-ox-20-us-2021-01",
+      "year": 2021,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_ox",
+      "name": "Year of the Ox · Ox",
+      "variant": "",
+      "release": "hk-ox-20-us-2021-01",
+      "year": 2021,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_pluto",
+      "name": "Year of the Ox · Pluto",
+      "variant": "",
+      "release": "hk-ox-20-us-2021-01",
+      "year": 2021,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_hk-ox-20_stitch",
+      "name": "Year of the Ox · Stitch",
+      "variant": "",
+      "release": "hk-ox-20-us-2021-01",
+      "year": 2021,
+      "theme": "Lunar New Year · Year of the Ox",
+      "series": "world-hk-ox-20"
+    },
+    {
+      "id": "w_dlp-food-18_belle",
+      "name": "French cuisine · Beauty and the Beast",
+      "variant": "",
+      "release": "dlp-food-18",
+      "year": 2018,
+      "theme": "Rendez-Vous Gourmand · French cuisine",
+      "series": "world-dlp-food-18"
+    },
+    {
+      "id": "w_dlp-food-18_lady",
+      "name": "French cuisine · Lady and the Tramp",
+      "variant": "",
+      "release": "dlp-food-18",
+      "year": 2018,
+      "theme": "Rendez-Vous Gourmand · French cuisine",
+      "series": "world-dlp-food-18"
+    },
+    {
+      "id": "w_dlp-food-18_remy",
+      "name": "French cuisine · Remy & Emile",
+      "variant": "",
+      "release": "dlp-food-18",
+      "year": 2018,
+      "theme": "Rendez-Vous Gourmand · French cuisine",
+      "series": "world-dlp-food-18"
+    },
+    {
+      "id": "w_dlp-food-19_chip",
+      "name": "Dining companions · Chip & Dale",
+      "variant": "",
+      "release": "dlp-food-19",
+      "year": 2019,
+      "theme": "Rendez-Vous Gourmand · Dining companions",
+      "series": "world-dlp-food-19"
+    },
+    {
+      "id": "w_dlp-food-19_dumbo",
+      "name": "Dining companions · Dumbo & Timothy",
+      "variant": "",
+      "release": "dlp-food-19",
+      "year": 2019,
+      "theme": "Rendez-Vous Gourmand · Dining companions",
+      "series": "world-dlp-food-19"
+    },
+    {
+      "id": "w_dlp-food-19_tea",
+      "name": "Dining companions · Mad Hatter & Dormouse",
+      "variant": "",
+      "release": "dlp-food-19",
+      "year": 2019,
+      "theme": "Rendez-Vous Gourmand · Dining companions",
+      "series": "world-dlp-food-19"
+    },
+    {
+      "id": "w_dcl-ship-25_daisy",
+      "name": "Cruise characters · Daisy",
+      "variant": "",
+      "release": "dcl-ship-25",
+      "year": 2025,
+      "theme": "On the ship · Cruise characters",
+      "series": "world-dcl-ship-25"
+    },
+    {
+      "id": "w_dcl-ship-25_donald",
+      "name": "Cruise characters · Donald",
+      "variant": "",
+      "release": "dcl-ship-25",
+      "year": 2025,
+      "theme": "On the ship · Cruise characters",
+      "series": "world-dcl-ship-25"
+    },
+    {
+      "id": "w_dcl-ship-25_goofy",
+      "name": "Cruise characters · Goofy",
+      "variant": "",
+      "release": "dcl-ship-25",
+      "year": 2025,
+      "theme": "On the ship · Cruise characters",
+      "series": "world-dcl-ship-25"
+    },
+    {
+      "id": "w_dcl-ship-25_mickey",
+      "name": "Cruise characters · Mickey",
+      "variant": "",
+      "release": "dcl-ship-25",
+      "year": 2025,
+      "theme": "On the ship · Cruise characters",
+      "series": "world-dcl-ship-25"
+    },
+    {
+      "id": "w_dcl-ship-25_mimi",
+      "name": "Cruise characters · Minnie",
+      "variant": "",
+      "release": "dcl-ship-25",
+      "year": 2025,
+      "theme": "On the ship · Cruise characters",
+      "series": "world-dcl-ship-25"
+    },
+    {
+      "id": "w_dcl-ship-25_pluto",
+      "name": "Cruise characters · Pluto",
+      "variant": "",
+      "release": "dcl-ship-25",
+      "year": 2025,
+      "theme": "On the ship · Cruise characters",
+      "series": "world-dcl-ship-25"
+    },
+    {
+      "id": "w_dcl-ship-25_ship",
+      "name": "Cruise characters · Ship",
+      "variant": "",
+      "release": "dcl-ship-25",
+      "year": 2025,
+      "theme": "On the ship · Cruise characters",
+      "series": "world-dcl-ship-25"
+    },
+    {
+      "id": "w_dcl-ship-25_stitch",
+      "name": "Cruise characters · Stitch",
+      "variant": "",
+      "release": "dcl-ship-25",
+      "year": 2025,
+      "theme": "On the ship · Cruise characters",
+      "series": "world-dcl-ship-25"
+    },
+    {
+      "id": "w_dcl-port-24_chip",
+      "name": "Portholes · Chip & Dale",
+      "variant": "",
+      "release": "dcl-port-24",
+      "year": 2024,
+      "theme": "Disney Treasure · Portholes",
+      "series": "world-dcl-port-24"
+    },
+    {
+      "id": "w_dcl-port-24_donald",
+      "name": "Portholes · Donald",
+      "variant": "",
+      "release": "dcl-port-24",
+      "year": 2024,
+      "theme": "Disney Treasure · Portholes",
+      "series": "world-dcl-port-24"
+    },
+    {
+      "id": "w_dcl-port-24_goofy",
+      "name": "Portholes · Goofy",
+      "variant": "",
+      "release": "dcl-port-24",
+      "year": 2024,
+      "theme": "Disney Treasure · Portholes",
+      "series": "world-dcl-port-24"
+    },
+    {
+      "id": "w_dcl-port-24_mice",
+      "name": "Portholes · Mickey & Minnie",
+      "variant": "",
+      "release": "dcl-port-24",
+      "year": 2024,
+      "theme": "Disney Treasure · Portholes",
+      "series": "world-dcl-port-24"
+    },
+    {
+      "id": "w_dcl-beach-26_daisy",
+      "name": "Beach essentials · Daisy",
+      "variant": "",
+      "release": "dcl-beach-26",
+      "year": 2026,
+      "theme": "Hidden Disney · Beach essentials",
+      "series": "world-dcl-beach-26"
+    },
+    {
+      "id": "w_dcl-beach-26_donald",
+      "name": "Beach essentials · Donald",
+      "variant": "",
+      "release": "dcl-beach-26",
+      "year": 2026,
+      "theme": "Hidden Disney · Beach essentials",
+      "series": "world-dcl-beach-26"
+    },
+    {
+      "id": "w_dcl-beach-26_goofy",
+      "name": "Beach essentials · Goofy",
+      "variant": "",
+      "release": "dcl-beach-26",
+      "year": 2026,
+      "theme": "Hidden Disney · Beach essentials",
+      "series": "world-dcl-beach-26"
+    },
+    {
+      "id": "w_dcl-beach-26_mickey",
+      "name": "Beach essentials · Mickey",
+      "variant": "",
+      "release": "dcl-beach-26",
+      "year": 2026,
+      "theme": "Hidden Disney · Beach essentials",
+      "series": "world-dcl-beach-26"
+    },
+    {
+      "id": "w_dcl-beach-26_mimi",
+      "name": "Beach essentials · Minnie",
+      "variant": "",
+      "release": "dcl-beach-26",
+      "year": 2026,
+      "theme": "Hidden Disney · Beach essentials",
+      "series": "world-dcl-beach-26"
+    },
+    {
+      "id": "w_dcl-beach-26_pluto",
+      "name": "Beach essentials · Pluto",
+      "variant": "",
+      "release": "dcl-beach-26",
+      "year": 2026,
+      "theme": "Hidden Disney · Beach essentials",
+      "series": "world-dcl-beach-26"
+    },
+    {
+      "id": "w_dlr-key-1_bayou",
+      "name": "Key rewards · Bayou Country · Hunny pot",
+      "variant": "",
+      "release": "dlr-key-1",
+      "year": 2025,
+      "theme": "Key to Disneyland · Key rewards",
+      "series": "world-dlr-key-1"
+    },
+    {
+      "id": "w_dlr-key-1_castle",
+      "name": "Key rewards · Sleeping Beauty Castle",
+      "variant": "",
+      "release": "dlr-key-1",
+      "year": 2025,
+      "theme": "Key to Disneyland · Key rewards",
+      "series": "world-dlr-key-1"
+    },
+    {
+      "id": "w_dlr-key-1_falcon",
+      "name": "Key rewards · Millennium Falcon",
+      "variant": "",
+      "release": "dlr-key-1",
+      "year": 2025,
+      "theme": "Key to Disneyland · Key rewards",
+      "series": "world-dlr-key-1"
+    },
+    {
+      "id": "w_dlr-key-1_house",
+      "name": "Key rewards · Mickey’s House",
+      "variant": "",
+      "release": "dlr-key-1",
+      "year": 2025,
+      "theme": "Key to Disneyland · Key rewards",
+      "series": "world-dlr-key-1"
+    },
+    {
+      "id": "w_dlr-key-1_jungle",
+      "name": "Key rewards · Jungle Cruise boat",
+      "variant": "",
+      "release": "dlr-key-1",
+      "year": 2025,
+      "theme": "Key to Disneyland · Key rewards",
+      "series": "world-dlr-key-1"
+    },
+    {
+      "id": "w_dlr-key-1_mark",
+      "name": "Key rewards · Mark Twain Riverboat",
+      "variant": "",
+      "release": "dlr-key-1",
+      "year": 2025,
+      "theme": "Key to Disneyland · Key rewards",
+      "series": "world-dlr-key-1"
+    },
+    {
+      "id": "w_dlr-key-1_mansion",
+      "name": "Key rewards · Haunted Mansion gargoyle",
+      "variant": "",
+      "release": "dlr-key-1",
+      "year": 2025,
+      "theme": "Key to Disneyland · Key rewards",
+      "series": "world-dlr-key-1"
+    },
+    {
+      "id": "w_dlr-key-1_partners",
+      "name": "Key rewards · Partners statue",
+      "variant": "",
+      "release": "dlr-key-1",
+      "year": 2025,
+      "theme": "Key to Disneyland · Key rewards",
+      "series": "world-dlr-key-1"
+    },
+    {
+      "id": "w_dlr-key-1_space",
+      "name": "Key rewards · Space Mountain",
+      "variant": "",
+      "release": "dlr-key-1",
+      "year": 2025,
+      "theme": "Key to Disneyland · Key rewards",
+      "series": "world-dlr-key-1"
+    },
+    {
+      "id": "w_dlr-key-2_bayou",
+      "name": "Glitter key rewards · Bayou Country · Hunny pot · Gold glitter",
+      "variant": "Gold glitter",
+      "release": "dlr-key-2",
+      "year": 2025,
+      "theme": "Key to Disneyland · Glitter key rewards",
+      "series": "world-dlr-key-2",
+      "variantOf": "w_dlr-key-1_bayou"
+    },
+    {
+      "id": "w_dlr-key-2_castle",
+      "name": "Glitter key rewards · Sleeping Beauty Castle · Gold glitter",
+      "variant": "Gold glitter",
+      "release": "dlr-key-2",
+      "year": 2025,
+      "theme": "Key to Disneyland · Glitter key rewards",
+      "series": "world-dlr-key-2",
+      "variantOf": "w_dlr-key-1_castle"
+    },
+    {
+      "id": "w_dlr-key-2_falcon",
+      "name": "Glitter key rewards · Millennium Falcon · Gold glitter",
+      "variant": "Gold glitter",
+      "release": "dlr-key-2",
+      "year": 2025,
+      "theme": "Key to Disneyland · Glitter key rewards",
+      "series": "world-dlr-key-2",
+      "variantOf": "w_dlr-key-1_falcon"
+    },
+    {
+      "id": "w_dlr-key-2_house",
+      "name": "Glitter key rewards · Mickey’s House · Gold glitter",
+      "variant": "Gold glitter",
+      "release": "dlr-key-2",
+      "year": 2025,
+      "theme": "Key to Disneyland · Glitter key rewards",
+      "series": "world-dlr-key-2",
+      "variantOf": "w_dlr-key-1_house"
+    },
+    {
+      "id": "w_dlr-key-2_jungle",
+      "name": "Glitter key rewards · Jungle Cruise boat · Gold glitter",
+      "variant": "Gold glitter",
+      "release": "dlr-key-2",
+      "year": 2025,
+      "theme": "Key to Disneyland · Glitter key rewards",
+      "series": "world-dlr-key-2",
+      "variantOf": "w_dlr-key-1_jungle"
+    },
+    {
+      "id": "w_dlr-key-2_mark",
+      "name": "Glitter key rewards · Mark Twain Riverboat · Gold glitter",
+      "variant": "Gold glitter",
+      "release": "dlr-key-2",
+      "year": 2025,
+      "theme": "Key to Disneyland · Glitter key rewards",
+      "series": "world-dlr-key-2",
+      "variantOf": "w_dlr-key-1_mark"
+    },
+    {
+      "id": "w_dlr-key-2_mansion",
+      "name": "Glitter key rewards · Haunted Mansion gargoyle · Gold glitter",
+      "variant": "Gold glitter",
+      "release": "dlr-key-2",
+      "year": 2025,
+      "theme": "Key to Disneyland · Glitter key rewards",
+      "series": "world-dlr-key-2",
+      "variantOf": "w_dlr-key-1_mansion"
+    },
+    {
+      "id": "w_dlr-key-2_partners",
+      "name": "Glitter key rewards · Partners statue · Gold glitter",
+      "variant": "Gold glitter",
+      "release": "dlr-key-2",
+      "year": 2025,
+      "theme": "Key to Disneyland · Glitter key rewards",
+      "series": "world-dlr-key-2",
+      "variantOf": "w_dlr-key-1_partners"
+    },
+    {
+      "id": "w_dlr-key-2_space",
+      "name": "Glitter key rewards · Space Mountain · Gold glitter",
+      "variant": "Gold glitter",
+      "release": "dlr-key-2",
+      "year": 2025,
+      "theme": "Key to Disneyland · Glitter key rewards",
+      "series": "world-dlr-key-2",
+      "variantOf": "w_dlr-key-1_space"
+    },
+    {
+      "id": "w_dlr-key-2_key",
+      "name": "Glitter key rewards · Key to Disneyland · Gold glitter",
+      "variant": "Gold glitter",
+      "release": "dlr-key-2",
+      "year": 2025,
+      "theme": "Key to Disneyland · Glitter key rewards",
+      "series": "world-dlr-key-2"
+    },
+    {
+      "id": "w_dlr-70-blind_buzz",
+      "name": "Birthday mystery · Buzz & Jessie",
+      "variant": "",
+      "release": "dlr-70-blind",
+      "year": 2025,
+      "theme": "Disneyland 70 · Birthday mystery",
+      "series": "world-dlr-70-blind"
+    },
+    {
+      "id": "w_dlr-70-blind_mad",
+      "name": "Birthday mystery · Mad Hatter",
+      "variant": "",
+      "release": "dlr-70-blind",
+      "year": 2025,
+      "theme": "Disneyland 70 · Birthday mystery",
+      "series": "world-dlr-70-blind"
+    },
+    {
+      "id": "w_dlr-70-blind_jiminy",
+      "name": "Birthday mystery · Jiminy Cricket",
+      "variant": "",
+      "release": "dlr-70-blind",
+      "year": 2025,
+      "theme": "Disneyland 70 · Birthday mystery",
+      "series": "world-dlr-70-blind"
+    },
+    {
+      "id": "w_dlr-70-blind_jose",
+      "name": "Birthday mystery · José",
+      "variant": "",
+      "release": "dlr-70-blind",
+      "year": 2025,
+      "theme": "Disneyland 70 · Birthday mystery",
+      "series": "world-dlr-70-blind"
+    },
+    {
+      "id": "w_dlr-70-blind_merlin",
+      "name": "Birthday mystery · Merlin",
+      "variant": "",
+      "release": "dlr-70-blind",
+      "year": 2025,
+      "theme": "Disneyland 70 · Birthday mystery",
+      "series": "world-dlr-70-blind"
+    },
+    {
+      "id": "w_dlr-70-blind_miguel",
+      "name": "Birthday mystery · Miguel",
+      "variant": "",
+      "release": "dlr-70-blind",
+      "year": 2025,
+      "theme": "Disneyland 70 · Birthday mystery",
+      "series": "world-dlr-70-blind"
+    },
+    {
+      "id": "w_dlr-70-blind_cars",
+      "name": "Birthday mystery · Lightning McQueen",
+      "variant": "",
+      "release": "dlr-70-blind",
+      "year": 2025,
+      "theme": "Disneyland 70 · Birthday mystery",
+      "series": "world-dlr-70-blind"
+    },
+    {
+      "id": "w_dlr-70-blind_stitch",
+      "name": "Birthday mystery · Stitch",
+      "variant": "",
+      "release": "dlr-70-blind",
+      "year": 2025,
+      "theme": "Disneyland 70 · Birthday mystery",
+      "series": "world-dlr-70-blind"
+    },
+    {
+      "id": "w_d23-70-dest_bayou",
+      "name": "Anniversary destinations · Bayou Country",
+      "variant": "",
+      "release": "d23-70-dest",
+      "year": 2025,
+      "theme": "Disneyland 70 · Anniversary destinations",
+      "series": "world-d23-70-dest"
+    },
+    {
+      "id": "w_d23-70-dest_peak",
+      "name": "Anniversary destinations · Grizzly Peak",
+      "variant": "",
+      "release": "d23-70-dest",
+      "year": 2025,
+      "theme": "Disneyland 70 · Anniversary destinations",
+      "series": "world-d23-70-dest"
+    },
+    {
+      "id": "w_d23-70-dest_small",
+      "name": "Anniversary destinations · It’s a Small World",
+      "variant": "",
+      "release": "d23-70-dest",
+      "year": 2025,
+      "theme": "Disneyland 70 · Anniversary destinations",
+      "series": "world-d23-70-dest"
+    },
+    {
+      "id": "w_d23-70-dest_pier",
+      "name": "Anniversary destinations · Pixar Pier",
+      "variant": "",
+      "release": "d23-70-dest",
+      "year": 2025,
+      "theme": "Disneyland 70 · Anniversary destinations",
+      "series": "world-d23-70-dest"
+    },
+    {
+      "id": "w_d23-70-dest_castle",
+      "name": "Anniversary destinations · Sleeping Beauty Castle",
+      "variant": "",
+      "release": "d23-70-dest",
+      "year": 2025,
+      "theme": "Disneyland 70 · Anniversary destinations",
+      "series": "world-d23-70-dest"
+    },
+    {
+      "id": "w_d23-70-legacy_d10",
+      "name": "Legacy logos · 10th anniversary",
+      "variant": "",
+      "release": "d23-70-legacy",
+      "year": 2025,
+      "theme": "Disneyland 70 · Legacy logos",
+      "series": "world-d23-70-legacy"
+    },
+    {
+      "id": "w_d23-70-legacy_d25",
+      "name": "Legacy logos · 25th anniversary",
+      "variant": "",
+      "release": "d23-70-legacy",
+      "year": 2025,
+      "theme": "Disneyland 70 · Legacy logos",
+      "series": "world-d23-70-legacy"
+    },
+    {
+      "id": "w_d23-70-legacy_d35",
+      "name": "Legacy logos · 35th anniversary",
+      "variant": "",
+      "release": "d23-70-legacy",
+      "year": 2025,
+      "theme": "Disneyland 70 · Legacy logos",
+      "series": "world-d23-70-legacy"
+    },
+    {
+      "id": "w_d23-70-legacy_d40",
+      "name": "Legacy logos · 40th anniversary",
+      "variant": "",
+      "release": "d23-70-legacy",
+      "year": 2025,
+      "theme": "Disneyland 70 · Legacy logos",
+      "series": "world-d23-70-legacy"
+    },
+    {
+      "id": "w_d23-70-legacy_d50",
+      "name": "Legacy logos · 50th anniversary",
+      "variant": "",
+      "release": "d23-70-legacy",
+      "year": 2025,
+      "theme": "Disneyland 70 · Legacy logos",
+      "series": "world-d23-70-legacy"
+    },
+    {
+      "id": "w_d23-70-legacy_d60",
+      "name": "Legacy logos · 60th anniversary",
+      "variant": "",
+      "release": "d23-70-legacy",
+      "year": 2025,
+      "theme": "Disneyland 70 · Legacy logos",
+      "series": "world-d23-70-legacy"
+    },
+    {
+      "id": "w_d23-70-legacy_d70",
+      "name": "Legacy logos · 70th anniversary",
+      "variant": "",
+      "release": "d23-70-legacy",
+      "year": 2025,
+      "theme": "Disneyland 70 · Legacy logos",
+      "series": "world-d23-70-legacy"
+    },
+    {
+      "id": "w_wdw-epcot-26_hat",
+      "name": "Pavilion icons · Canada · Trapper hat",
+      "variant": "",
+      "release": "wdw-epcot-26",
+      "year": 2026,
+      "theme": "EPCOT World Showcase · Pavilion icons",
+      "series": "world-wdw-epcot-26"
+    },
+    {
+      "id": "w_wdw-epcot-26_macaron",
+      "name": "Pavilion icons · France · Macaron ice cream sandwich",
+      "variant": "",
+      "release": "wdw-epcot-26",
+      "year": 2026,
+      "theme": "EPCOT World Showcase · Pavilion icons",
+      "series": "world-wdw-epcot-26"
+    },
+    {
+      "id": "w_wdw-epcot-26_pretzel",
+      "name": "Pavilion icons · Germany · Pretzel",
+      "variant": "",
+      "release": "wdw-epcot-26",
+      "year": 2026,
+      "theme": "EPCOT World Showcase · Pavilion icons",
+      "series": "world-wdw-epcot-26"
+    },
+    {
+      "id": "w_wdw-epcot-26_cannoli",
+      "name": "Pavilion icons · Italy · Cannoli",
+      "variant": "",
+      "release": "wdw-epcot-26",
+      "year": 2026,
+      "theme": "EPCOT World Showcase · Pavilion icons",
+      "series": "world-wdw-epcot-26"
+    },
+    {
+      "id": "w_wdw-epcot-26_band",
+      "name": "Pavilion icons · Mexico · Skeleton band",
+      "variant": "",
+      "release": "wdw-epcot-26",
+      "year": 2026,
+      "theme": "EPCOT World Showcase · Pavilion icons",
+      "series": "world-wdw-epcot-26"
+    },
+    {
+      "id": "w_wdw-epcot-26_arms",
+      "name": "Pavilion icons · Norway · Coat of arms",
+      "variant": "",
+      "release": "wdw-epcot-26",
+      "year": 2026,
+      "theme": "EPCOT World Showcase · Pavilion icons",
+      "series": "world-wdw-epcot-26"
+    },
+    {
+      "id": "w_wdw-epcot-26_puffin",
+      "name": "Pavilion icons · Norway · Puffin",
+      "variant": "",
+      "release": "wdw-epcot-26",
+      "year": 2026,
+      "theme": "EPCOT World Showcase · Pavilion icons",
+      "series": "world-wdw-epcot-26"
+    },
+    {
+      "id": "w_wdw-epcot-26_bread",
+      "name": "Pavilion icons · Norway · School bread",
+      "variant": "",
+      "release": "wdw-epcot-26",
+      "year": 2026,
+      "theme": "EPCOT World Showcase · Pavilion icons",
+      "series": "world-wdw-epcot-26"
+    },
+    {
+      "id": "w_wdw-epcot-26_helmet",
+      "name": "Pavilion icons · Norway · Viking helmet",
+      "variant": "",
+      "release": "wdw-epcot-26",
+      "year": 2026,
+      "theme": "EPCOT World Showcase · Pavilion icons",
+      "series": "world-wdw-epcot-26"
+    },
+    {
+      "id": "w_wdw-epcot-26_fish",
+      "name": "Pavilion icons · United Kingdom · Fish and chips",
+      "variant": "",
+      "release": "wdw-epcot-26",
+      "year": 2026,
+      "theme": "EPCOT World Showcase · Pavilion icons",
+      "series": "world-wdw-epcot-26"
+    },
+    {
+      "id": "w_wdw-fig-26_it",
+      "name": "Figment reveal & conceal · Italy",
+      "variant": "",
+      "release": "wdw-fig-26",
+      "year": 2026,
+      "theme": "EPCOT World Showcase · Figment reveal & conceal",
+      "series": "world-wdw-fig-26"
+    },
+    {
+      "id": "w_wdw-fig-26_mx",
+      "name": "Figment reveal & conceal · Mexico",
+      "variant": "",
+      "release": "wdw-fig-26",
+      "year": 2026,
+      "theme": "EPCOT World Showcase · Figment reveal & conceal",
+      "series": "world-wdw-fig-26"
+    },
+    {
+      "id": "w_wdw-fig-26_ma",
+      "name": "Figment reveal & conceal · Morocco",
+      "variant": "",
+      "release": "wdw-fig-26",
+      "year": 2026,
+      "theme": "EPCOT World Showcase · Figment reveal & conceal",
+      "series": "world-wdw-fig-26"
+    }
+  ],
+  "details": [
+    {
+      "release": "tds-abu-21",
+      "venue": "Tokyo DisneySea",
+      "issued": "2021-03",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-abu-25",
+      "venue": "Tokyo DisneySea",
+      "issued": "2025-01",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-abu-26",
+      "venue": "Tokyo DisneySea",
+      "issued": "2026-04",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tdl-40",
+      "venue": "Tokyo Disneyland",
+      "issued": "2023-04",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tdl-lil-24",
+      "venue": "Tokyo Disneyland",
+      "issued": "2024-11",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tdr-tink-26",
+      "venue": "Tokyo Disney Resort",
+      "issued": "2026",
+      "channel": "game",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "locations": [
+        "Tokyo Disneyland",
+        "Tokyo DisneySea"
+      ]
+    },
+    {
+      "release": "sdr-traders-25",
+      "venue": "Shanghai Disneyland",
+      "issued": "2025-12",
+      "channel": "mystery",
+      "expected": 8,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "sdr-icons-24",
+      "venue": "Shanghai Disneyland",
+      "issued": "2024-12",
+      "channel": "retail",
+      "expected": 9,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "sdr-villains-24",
+      "venue": "Shanghai Disneyland",
+      "issued": "2024-12",
+      "channel": "retail",
+      "expected": 4,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "hk-ox-20",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2020-12",
+      "channel": "mystery",
+      "expected": 10,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "hk-ox-20-us-2021-01",
+      "venue": "US parks",
+      "issued": "2021-01",
+      "channel": "mystery",
+      "expected": 10,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "dlp-food-18",
+      "venue": "Disneyland Paris",
+      "issued": "2018-08",
+      "channel": "event",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "editionSize": 500
+    },
+    {
+      "release": "dlp-food-19",
+      "venue": "Disneyland Paris",
+      "issued": "2019-08",
+      "channel": "event",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "editionSize": 500
+    },
+    {
+      "release": "dcl-ship-25",
+      "venue": "Disney Cruise Line",
+      "issued": "2025-05",
+      "channel": "mystery",
+      "expected": 8,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "dcl-port-24",
+      "venue": "Disney Cruise Line",
+      "issued": "2024-12",
+      "channel": "booster",
+      "expected": 4,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "dcl-beach-26",
+      "venue": "Disney Cruise Line",
+      "issued": "2026-05",
+      "channel": "trade",
+      "expected": 6,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "dlr-key-1",
+      "venue": "Disneyland Resort",
+      "issued": "2025-05",
+      "channel": "game",
+      "expected": 9,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "dlr-key-2",
+      "venue": "Disneyland Resort",
+      "issued": "2025-11",
+      "channel": "game",
+      "expected": 10,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "dlr-70-blind",
+      "venue": "Disneyland Resort",
+      "issued": "2025-05",
+      "channel": "mystery",
+      "expected": 8,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "d23-70-dest",
+      "venue": "D23",
+      "issued": "2025-10",
+      "channel": "retail",
+      "expected": 5,
+      "checked": "2026-12-28",
+      "editionSize": 1000
+    },
+    {
+      "release": "d23-70-legacy",
+      "venue": "D23",
+      "issued": "2025-10",
+      "channel": "retail",
+      "expected": 7,
+      "checked": "2026-12-28",
+      "editionSize": 1000
+    },
+    {
+      "release": "wdw-epcot-26",
+      "venue": "Walt Disney World",
+      "issued": "2026",
+      "channel": "retail",
+      "expected": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "wdw-fig-26",
+      "venue": "Walt Disney World",
+      "issued": "2026-11",
+      "channel": "mystery",
+      "expected": 12,
+      "checked": "2026-12-28"
+    }
+  ],
+  "gaps": [
+    {
+      "region": "Shanghai Disneyland",
+      "issued": "2024-12",
+      "title": "Character snowmen",
+      "expected": 21,
+      "missing": "Match every subject to its package slot",
+      "reference": "https://disneypinsblog.com/disney-character-snowman-mystery-pin-set-at-shanghai-disney-resort/"
+    },
+    {
+      "region": "Shanghai Disneyland",
+      "issued": "2024-06",
+      "title": "Scrooge’s vault",
+      "expected": 6,
+      "missing": "Identify the individual hinged poses",
+      "reference": "https://disneypinsblog.com/scrooge-mcduck-mystery-pin-set-at-shanghai-disney-resort/"
+    },
+    {
+      "region": "Aulani",
+      "issued": "2026",
+      "title": "Duffy flower pins",
+      "expected": null,
+      "missing": "Confirm the chaser and cruise distribution",
+      "reference": "https://wdwnt.com/2026/04/hidden-disney-pins-coming-to-disney-cruise-line-for-first-time/"
     }
   ]
 }

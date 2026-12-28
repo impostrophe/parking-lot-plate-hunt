@@ -128,7 +128,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.6 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.7 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -318,7 +318,7 @@ const groups=()=>{
   g.n++
   if(p.count){g.have++;count++;g.first=p}
   groups.set(p.set,g)
-  years.add(p.year)
+  for(const y of pinDates.get(p.id)||[p.year])years.add(y)
   if(p.board)cases.add(p.board)
  }
  return {groups,years:[...years].sort().reverse(),cases:[...cases].sort(),count}
@@ -334,7 +334,7 @@ function pinShelf(keep=false){
  const orbs=[['',{n:pins.size,first:{name:'Sky',mark:'✧'},have:summary.count}],...favorites]
  const oldTop=panel.scrollTop
  show('pins',`<div class="fd-cosmos"><div class="fd-line"><h2>${btn('index','Pins<small>Open index ›</small>')}</h2>${btn('lens','◉ Lens')}${btn('scan','Scan board')}${btn('newpin','＋ Add')}</div>
- <div class="fd-orbs">${orbs.map(([s,g],i)=>btn('orb:'+i,token(g.first)+'<b>'+esc(s?s.split(' · ').at(-1):'Every set')+'</b><small>'+g.have+' / '+g.n+'</small>',setName===s?'chosen':'')).join('')}</div></div>
+ <div class="fd-orbs">${orbs.map(([s,g],i)=>btn('orb:'+i,token(g.first)+'<b>'+esc(s?s.split(' · ').at(-1):'Every set')+'</b><small>'+g.have+' / '+Math.max(g.n,s&&setSizes.get(s)||0)+'</small>',setName===s?'chosen':'')).join('')}</div></div>
  <div class="fd-line fd-filter"><input type="search" aria-label="Search pins" id="pin-search" value="${esc(query)}" placeholder="Name, set, notes…"><select aria-label="Release year or decade" id="pin-year">${options([['','Any year'],...[...eras,...years].map(y=>[y,y])],year)}</select></div>
  <div class="fd-line fd-sub"><select aria-label="Pin set" id="pin-set">${options([['','All '+sets.size+' sets'],...[...sets.keys()].sort().map(s=>[s,s])],setName)}</select>
  <select id="pin-collection" aria-label="Collection">${options([['','All pins'],['wish','Wishlist'],['trade','For trade'],['extra','Duplicates'],['open','Open index'],['own','My additions'],...cases.map(x=>['case:'+x,x])],collection)}</select>
@@ -359,17 +359,18 @@ function pinShelf(keep=false){
  if(keep)panel.scrollTop=oldTop
 }
 function pinGrid(){
- const words=norm(query).split(/\s+/).filter(Boolean)
+ const words=pinTokens(query).split(/\s+/).filter(Boolean)
  const filter=p=>!collection||(collection==='wish'?p.wish:collection==='trade'?p.trade&&p.count:collection==='extra'?p.count>1:collection==='open'?openEntries.has(p.id):collection==='own'?p.id.startsWith('u'):'case:'+p.board===collection)
- const filtered=allPins().filter(p=>(!setName||p.set===setName)&&(!year||year===p.year||year.endsWith('s')&&p.year.startsWith(year.slice(0,3)))&&filter(p)&&(!words.length||words.every(w=>norm([p.name,p.set,p.year,p.variant,p.board,p.notes,...(previousNames.get(p.id)||[])].join(' ')).includes(w))))
+ const filtered=allPins().filter(p=>(!setName||p.set===setName)&&yearMatches(p,year)&&filter(p)&&(!words.length||words.every(w=>wordsForPin.get(p.id)?.includes(w)||pinTokens([p.name,p.set,p.year,p.variant,p.board,p.notes,...(previousNames.get(p.id)||[])].join(' ')).includes(w))))
  const found=filtered.filter(ownedBy).length
  let list=filtered.filter(p=>tab==='all'||ownedBy(p)===(tab==='case'))
  const by={recent:(a,b)=>(b.added||0)-(a.added||0),name:(a,b)=>a.name.localeCompare(b.name),year:(a,b)=>(Number(b.year)||0)-(Number(a.year)||0)}
  if(by[sortPins])list.sort(by[sortPins])
- const hint=editMode?'Choose a pin to edit':found===filtered.length&&found?'✦ All found!':esc(setName||'Every collection')+' · '+found+' found'
+ const gap=activeCoverage()
+ const hint=editMode?'Choose a pin to edit':gap?found+' found · '+gap:found===filtered.length&&found?'✦ All shown pins found!':esc(setName||'Every collection')+' · '+found+' found'
  $('pin-grid').innerHTML=`<div class="fd-tabs">${[['todo','To find',filtered.length-found],['case','My case',found],['all','All',filtered.length]].map(([k,label,n])=>btn('pinTab:'+k,label+' '+n,k===tab?'on':'')).join('')}</div>
- <div class="fd-note" role="status">${undoPin?esc(undoPin.name)+' added '+btn('undoPin','Undo'):hint}${(year||setName||collection||query)&&!undoPin?btn('clearPins','Reset'):''}</div>
- <div class="fd-grid ${tab==='case'?'fd-display':''}">${list.slice(0,pageSize).map(p=>btn('pin:'+p.id,`${token(p)}<strong>${esc(p.name)}</strong><small>${esc(p.year)} · ${esc(p.set.split(' · ').at(-1))}</small>${p.count?'<em>✓ ×'+p.count+'</em>':''}${p.wish||p.trade?'<span class="fd-flag">'+(p.wish?'♥':'⇄')+'</span>':''}${p.count&&p.last?'<small>'+pinTime(p.last)+' ago</small>':''}`,p.count?'owned':'')).join('')}</div>
+ <div class="fd-note" role="status">${undoPin?(gap?'Added · '+gap+' ':esc(undoPin.name)+' added ')+btn('undoPin','Undo'):hint}${(year||setName||collection||query)&&!undoPin?btn('clearPins','Reset'):''}</div>
+ <div class="fd-grid ${tab==='case'?'fd-display':''}">${list.slice(0,pageSize).map(p=>btn('pin:'+p.id,`${token(p)}<strong>${esc(galleryName(p))}</strong><small>${esc(year&&!year.endsWith('s')?year:p.year)} · ${esc(p.set.split(' · ').at(-1))}</small>${p.count?'<em>✓ ×'+p.count+'</em>':''}${p.wish||p.trade?'<span class="fd-flag">'+(p.wish?'♥':'⇄')+'</span>':''}${p.count&&p.last?'<small>'+pinTime(p.last)+' ago</small>':''}`,p.count?'owned':'')).join('')}</div>
  ${list.length>pageSize?btn('more','Show more · '+(list.length-pageSize)+' left','fd-alt'):!list.length?'<p>No matches here. Try All or reset the filters.</p>':''}`
 }
 function files(){
@@ -583,7 +584,7 @@ function stateArt(p){
   const n=PARKS.kingdom.items[subject].art
   return `<i style="background-image:url(/art/kingdom${Math.floor(n/16)}.webp);background-position:${n%4*100/3}% ${Math.floor(n/4)%4*100/3}%"></i>`
  }
- const initials=p.name.replace(/^#?\d+\s*[-·:]?\s*/,'').split(/\s+/).filter(s=>/^[a-z0-9]/i.test(s)).slice(0,2).map(s=>s[0]).join('').toUpperCase()
+ const initials=galleryName(p).replace(/^#?\d+\s*[-·:]?\s*/,'').split(/\s+/).filter(s=>/^[a-z0-9]/i.test(s)).slice(0,2).map(s=>s[0]).join('').toUpperCase()
  const motif=[[/marathon|race|rundisney/i,'medal'],[/ear hat|character|ribbon/i,'heart'],[/millennium|milestone|anniversary|dreams/i,'star'],[/state|plate|parking|attraction|sign/i,'badge']].find(([re])=>re.test(p.set))?.[1]||'crest'
  const shape={heart:'M32 55 9 32C-7 14 17 -3 32 14 47 -3 71 14 55 32Z',medal:'M14 3H28L34 14 40 3H54L43 23A21 21 0 1 1 21 23Z',star:'M32 3 41 18 59 22 48 37 49 55 32 49 15 55 16 37 5 22 23 18Z',crest:'M32 4 56 13V33Q54 49 32 59 10 49 8 33V13Z',badge:'M3 18Q3 11 10 11H54Q61 11 61 18V46Q61 53 54 53H10Q3 53 3 46Z'}[motif]
  const y=motif==='medal'?45:38
@@ -1163,27 +1164,80 @@ function openBoardLink(){
 
 // Always export the public snapshot, never a joined view with collection records.
 const openIndex=FieldData.openIndex
-const openEntries=new Map(openIndex.records.map(p=>[p.id,p]))
+const openEntries=new Map(),publicSources=new Map(),pinDates=new Map(),editions=new Map()
+const detailsByRelease=new Map((openIndex.details||[]).map(r=>[r.release,r]))
+const wordsForPin=new Map(),families=new Map()
+const venuesFor=d=>[d.venue,...(d.locations||[])]
+const pinTokens=s=>norm(s).replace(/['’]/g,'').replace(/[.\-·/,]+/g,' ').replace(/\s+/g,' ').trim()
+const releaseNames={game:'Game prize',trade:'Trading',mystery:'Mystery',event:'Event',retail:'Retail',booster:'Booster',subscription:'Subscription',cast:'Cast',gift:'Gift',promotion:'Promotion'}
+for(const source of openIndex.sources)publicSources.set(source.key,{...source,ids:new Set(),places:new Set(),years:new Set(),details:new Map()})
+for(const p of openIndex.records){
+ const s=publicSources.get(p.series),d=detailsByRelease.get(p.release)
+ s.ids.add(p.id)
+ s.years.add(p.year)
+ if(!openEntries.has(p.id))openEntries.set(p.id,p)
+ if(!pinDates.has(p.id))pinDates.set(p.id,new Set())
+ pinDates.get(p.id).add(String(p.year))
+ if(!editions.has(p.id))editions.set(p.id,[])
+ if(d){
+  s.details.set(p.release,d)
+  for(const v of venuesFor(d))s.places.add(v)
+  editions.get(p.id).push(d)
+ }else s.places.add(s.region)
+ if(p.variantOf){
+  if(!families.has(p.variantOf))families.set(p.variantOf,new Set())
+  families.get(p.variantOf).add(p.id)
+ }
+ wordsForPin.set(p.id,pinTokens([wordsForPin.get(p.id),p.name,p.theme,p.variant,p.year,s.title,...(p.aliases||[]),
+  ...(d?[releaseNames[d.channel],d.issued,...venuesFor(d)]:[s.region])].join(' ')))
+}
+const setSizes=new Map([...publicSources.values()].map(s=>[baseById.get(s.ids.values().next().value)?.set,Math.max(s.ids.size,...[...s.details.values()].map(d=>d.expected||0))]))
+const galleryName=p=>{
+ const prefix=p.set?.split(' · ').at(-1)+' · '
+ return wordsForPin.has(p.id)&&p.name.startsWith(prefix)?p.name.slice(prefix.length):p.name
+}
+const yearMatches=(p,chosen)=>!chosen||[...(pinDates.get(p.id)||[p.year])].some(y=>y===chosen||chosen.endsWith('s')&&y.startsWith(chosen.slice(0,3)))
+const dateLabel=v=>v.length===4?v:new Intl.DateTimeFormat('en-US',{month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(v+'-01'))
+const activeCoverage=()=>{
+ if(collection!=='open'||!setName||query||year)return ''
+ const source=[...publicSources.values()].find(s=>baseById.get(s.ids.values().next().value)?.set===setName)
+ if(!source)return ''
+ const d=source.details.values().next().value
+ if(!d)return ''
+ if(d.expected==null)return 'More designs possible'
+ return d.expected>source.ids.size?source.ids.size+' of '+d.expected+' listed':''
+}
 const sourceLink=(url,label)=>`<a class="fd-ref" rel="noopener noreferrer" target="_blank" href="${esc(url)}">${esc(label)} ↗</a>`
+function releaseHistory(p){
+ const row=openEntries.get(p.id)
+ if(!row)return ''
+ const original=row.variantOf||row.id
+ const siblings=[original,...(families.get(original)||[])].filter(id=>id!==p.id&&pins.has(id))
+ const entries=editions.get(p.id)||[]
+ if(!entries.length&&!siblings.length)return ''
+ return `<section class="fd-releases"><strong>${esc(row.theme)}</strong>
+ ${entries.map(d=>`<small>${esc(dateLabel(d.issued))} · ${esc((d.locations||[d.venue]).join(' & '))} · ${esc(releaseNames[d.channel])}${d.editionSize?' · LE '+d.editionSize.toLocaleString('en-US'):''}</small>`).join('')}
+ ${siblings.map(id=>btn('relative:'+id,'See '+esc(pins.get(id).name)+' ›','fd-link')).join('')}</section>`
+}
 function pinProvenance(p){
  const entry=openEntries.get(p.id)
- const source=entry?openIndex.sources.find(x=>x.key===entry.series):null
+ const source=entry?publicSources.get(entry.series):null
  const group=source?null:FieldData.pins.find(g=>g.ids.includes(p.id))
  const label=source?'Open metadata':baseById.has(p.id)?'Gallery checklist':'On this device'
  const refs=source?.references||(group?[group.source,...(group.links||[])]:[])
- return `<details class="fd-origin"><summary>${label} · Sources</summary>
+ return `${releaseHistory(p)}<details class="fd-origin"><summary>${label} · Sources</summary>
   <p>${source?esc(entry.release)+' · '+esc(entry.theme)+' · '+esc(entry.id)+'<br>Open facts only. Photos are separate.':group?'This entry stays outside the open data file.':'Your personal case stays on this device.'}</p>
   ${refs.map((url,i)=>sourceLink(url,(i+1)+' · '+new URL(url).hostname)).join('')}
   ${entry?btn('contribute:'+entry.id,'Suggest a name correction','fd-link'):''}
   ${btn('index','Browse the pin index','fd-link')}</details>`
 }
 function indexDownload(csv){
- const keys=['id','name','variant','release','year','theme','series','title','region','references','license']
+ const keys=['id','name','variant','release','year','theme','series','title','region','references','license','variantOf','issued','venue','channel','editionSize','expected','locations','checked']
  const quote=s=>'"'+String(s).replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"'
  const body=csv?[keys.join(','),...openIndex.records.map(p=>{
-  const s=openIndex.sources.find(x=>x.key===p.series)
-  const row={...p,title:s.title,region:s.region,references:s.references.join(' '),license:openIndex.license}
-  return keys.map(k=>quote(row[k])).join(',')
+  const s=publicSources.get(p.series),d=detailsByRelease.get(p.release)
+  const row={...p,...d,title:s.title,region:s.region,references:s.references.join(' '),license:openIndex.license,locations:d?.locations?.join(' | ')}
+  return keys.map(k=>quote(row[k]??'')).join(',')
  })].join('\r\n'):JSON.stringify(openIndex,null,2)+'\n'
  const link=document.createElement('a')
  link.download='field-notes-pins.'+(csv?'csv':'json')
@@ -1312,17 +1366,60 @@ function contributeView(target=''){
  }
 }
 
+const browse={q:'',place:'',limit:18}
+function seriesResults(reset=false){
+ if(reset)browse.limit=18
+ const words=pinTokens(browse.q).split(' ').filter(Boolean)
+ const items=[]
+ for(const group of publicSources.values()){
+  if(browse.place&&!group.places.has(browse.place))continue
+  const ids=[...group.ids]
+  const first=ids.find(id=>words.every(word=>wordsForPin.get(id).includes(word)))
+  if(!first)continue
+  const n=ids.length,have=ids.filter(id=>pins.get(id)?.count).length
+  const info=group.details.values().next().value
+  const years=[...group.years].sort()
+  const date=years.length>1?years[0]+'–'+years.at(-1):years[0]
+  const partial=info&&(info.expected===null||n<info.expected)
+  const status=partial?(info.expected?n+' of '+info.expected+' listed':'Partial list'):n+(n===1?' design':' designs')
+  const place=browse.place||group.region
+  const header=group.title.startsWith(group.region+' · ')?group.title.slice(group.region.length+3):group.title
+  const line=[place,date]
+  const title=words.length&&n>1&&!words.every(w=>pinTokens(header+' '+line.join(' ')).includes(w))?galleryName(pins.get(first)):header
+  const subtitle=title===header?[info&&releaseNames[info.channel],status].filter(Boolean).join(' · '):header+' · '+status
+  const goal=Math.max(n,info?.expected||0)
+  const active=!!have&&have<goal
+  const done=have===n&&!partial
+  const button=btn('series:'+group.key,token(pins.get(first))+`<span><small>${esc(line.join(' · '))}</small><strong>${esc(title)}</strong>
+   <small>${esc(subtitle)}</small></span><b class="fd-tally${done?' full':''}" aria-label="${have} of ${goal} found">${done?'✓ ':''}${have}/${goal}</b>`,'fd-pick-row fd-world-row')
+  items.push({button,active,done,date:years.at(-1),have})
+ }
+ items.sort((a,b)=>b.active-a.active||a.done-b.done||b.have-a.have||b.date-a.date)
+ $('index-count').textContent=items.length+(items.length===1?' set':' sets')+(browse.q||browse.place?' matched':' · Tap a set to collect')
+ $('index-results').innerHTML=items.slice(0,browse.limit).map(r=>r.button).join('')+
+ (items.length>browse.limit?'<button type="button" class="fd-alt" id="index-more">More sets · '+(items.length-browse.limit)+' left</button>':items.length?'':'<p>No indexed sets here yet. Try another place or suggest a set.</p>')
+ if($('index-more'))$('index-more').onclick=()=>{
+  const marker=browse.limit
+  browse.limit+=18
+  seriesResults()
+  $('index-results').querySelectorAll('button')[marker]?.focus({preventScroll:true})
+ }
+ $('index-reset').hidden=!(browse.q||browse.place)
+ $('index-place').parentNode.classList.toggle('selected-place',!!browse.place)
+}
 function indexView(){
- show('pins',`${galleryBack()}
- <div class="fd-sky"><small>FIELD NOTES</small><h2>Open pin index</h2>
- <p>${openIndex.designs} designs · ${openIndex.releases} releases</p></div>
- <p>Explore the open part of the gallery. Tap a series to find its pins and track your progress.</p>
- ${openIndex.sources.map(s=>{
-  const designs=openIndex.records.filter(p=>p.series===s.key)
-  const ids=[...new Set(designs.map(p=>p.id))]
-  return btn('series:'+s.key,token(baseById.get(ids[0]))+'<span>'+esc(s.title)+'<small>'+ids.filter(id=>pins.get(id)?.count).length+' / '+ids.length+' found · '+designs[0].year+'</small></span>›','fd-pick-row')
- }).join('')}
- ${btn('contribute','＋ Suggest a missing set','fd-main')}
+ const locations=[...new Set([...publicSources.values()].flatMap(g=>[...g.places]))].sort()
+ show('pins',`<div class="fd-line">${galleryBack()}${btn('contribute','＋ Suggest a set','fd-link')}</div>
+ <div class="fd-sky fd-world"><small>FIELD NOTES</small><h2>Open pin index</h2>
+ <p>${openIndex.designs.toLocaleString()} designs · ${openIndex.releases} releases</p></div>
+ <div class="fd-index-search"><input type="search" id="index-query" aria-label="Search the open pin index" placeholder="Pin, set or year" autocomplete="off" value="${esc(browse.q)}">
+ <select id="index-place" aria-label="Filter by place">${options([['','All places'],...locations.map(v=>[v,v])],browse.place)}</select></div>
+ <div class="fd-line fd-index-count"><small role="status" id="index-count"></small><button type="button" id="index-reset" hidden>Reset</button></div>
+ <div id="index-results"></div>
+ <details class="fd-origin" id="index-gaps"><summary>Help fill the gaps</summary>
+ <p>These sets still need details. You can prepare a suggestion without sharing your personal collection.</p>
+ ${(openIndex.gaps||[]).map((g,i)=>`<div class="fd-guide"><small>${esc(g.region)} · ${esc(g.issued)}${g.expected?' · '+g.expected+' designs':''}</small>
+ ${sourceLink(g.reference,g.title)}<p>${esc(g.missing)}.</p>${btn('gap:'+i,'Add details','fd-link')}</div>`).join('')}</details>
  <details class="fd-origin"><summary>Fix an existing name</summary><p>Choose a design to suggest a correction. Your collection stays unchanged.</p>
  <select id="rename-design" aria-label="Design to correct">${options([['','Choose a design'],...[...openEntries.values()].map(p=>[p.id,p.name+' · '+p.year])],'')}</select></details>
  <div class="fd-line">${btn('jsonIndex','Save JSON','fd-alt')}${btn('csvIndex','Save CSV','fd-alt')}</div>
@@ -1330,6 +1427,10 @@ function indexView(){
  <h3>Release guides</h3><p>Check a detail against a published flyer. These PDFs open online and may be large.</p>
  <div class="fd-tabs" id="guide-regions">${[['US','US'],['HK','Hong Kong'],['FR','Paris']].map(([id,title])=>`<button data-guide="${id}">${title}</button>`).join('')}</div>
  <div id="guide-rows"></div>`)
+ $('index-query').oninput=e=>{browse.q=e.target.value;seriesResults(true)}
+ $('index-place').onchange=e=>{browse.place=e.target.value;seriesResults(true)}
+ $('index-reset').onclick=()=>{browse.q=browse.place=$('index-place').value=$('index-query').value='';seriesResults(true)}
+ seriesResults()
  $('rename-design').onchange=e=>{if(e.target.value)contributeView(e.target.value)}
  const buttons=[...$('guide-regions').querySelectorAll('button')]
  for(const button of buttons)button.onclick=()=>{
@@ -1578,6 +1679,17 @@ function action(key){
   case 'jsonIndex':indexDownload(false);break
   case 'csvIndex':indexDownload(true);break
   case 'series':seriesView(id);break
+  case 'relative':if(pins.has(id))pinEditor(pins.get(id));break
+  case 'gap':{
+   const gap=openIndex.gaps[Number(id)]
+   if(gap){
+    contributeView()
+    const fields=$('pin-proposal').elements
+    for(const [k,v] of Object.entries({title:gap.title,year:gap.issued.slice(0,4),region:gap.region,link:gap.reference}))fields.namedItem(k).value=v
+    fields.namedItem('theme').focus({preventScroll:true})
+   }
+   break
+  }
   case 'lens':lensView();break
   case 'checkPin':lensView(selectedPin);break
   case 'scan':boardStudio();break
