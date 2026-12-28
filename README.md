@@ -16,7 +16,15 @@ Use **Tools** for year, set, collection and sort order, as well as sharing and b
 
 ### Look up a pin
 
-[Pin lens](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#lens) compares one front photo with saved gallery photos on your device. Choose a candidate or tap **None of these**. With no photos to match, search by name and save the picture to an existing design. Choose **Save photo only** to keep your count unchanged. From the comparison view, use **Line up fronts** or **Line up backs** for an approximate side-by-side alignment. **Show originals** restores the original views. Tap a detail to zoom both pictures and record what you observe. Angle, glare, wear and production differences can all affect the comparison. This tool cannot certify a pin as real or fake. Comparison photos stay in memory only while you use the tool. Saving a photo is a separate action. The alignment preview never replaces the original photo.
+[Pin lens](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#lens) compares one front photo with saved gallery photos on your device. Choose a candidate or tap **None of these**. With no photos to match, search by name and save the picture to an existing design. Choose **Save photo only** to keep your count unchanged. From the comparison view, use **Line up fronts** or **Line up backs** for an approximate side-by-side alignment. **Show originals** restores the original views. Tap a detail to zoom both pictures and record what you observe. Angle, glare, wear and production differences can all affect the comparison. This tool cannot certify a pin as real or fake. Comparison photos stay in memory unless you choose to save them. The alignment preview never replaces the original photo.
+
+### Keep a private inspection
+
+In Lens, photograph the front and choose a reference. Add reverse photos and open **Compare edges** for two more views. Good lighting, a matching release and a documented reference matter. Use **Keep inspection** to record your observations, source and title without changing the pin count. Photos are optional and off by default. When selected, the app keeps reduced copies of the original views on this device. Keep only pictures you have permission to save.
+
+[Inspections](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#inspections) lets you search, reopen or remove records. Reopening requires saved photos. Saving again creates a new record. **Use reference for another pin** reuses only the reference side and starts with unchecked observations. An origin check is your own assessment. No inspection is uploaded or used for training.
+
+The regular pin backup excludes inspections. Choose **Inspections → Private backup** before moving devices. Save each part and open it in the same section on the other device. The file contains private notes and any saved inspection photos. Existing inspections with matching IDs are skipped. Removing a record from this device leaves previously downloaded copies intact.
 
 ### Use the open inventory
 

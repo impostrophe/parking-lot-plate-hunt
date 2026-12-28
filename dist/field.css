@@ -289,3 +289,25 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field .fd-crop .fd-numbered .fd-jewel{border:0;border-radius:10px;background:#122051;box-shadow:0 2px 4px #13264a20}
 #field #board-form:has(#board-inspect) .fd-stick{position:static}
 #field .fd-candidates button{scroll-margin-bottom:88px}
+
+#field #journal-cards .fd-pick-row{justify-content:space-between;gap:9px;margin:0 0 7px;overflow-wrap:anywhere}
+#field #journal-cards small{font-size:12px;margin:3px 0 0}
+#field #journal-search{margin:8px 0}
+#field #lens-selection{scroll-margin-top:60px}
+#field #inspection-view .fd-check{margin:7px 0;font-size:13px;gap:7px}
+#field #inspection-view .fd-check b{white-space:nowrap;color:#2047a8}
+#field .fd-archive{margin:7px 0}
+#field .fd-archive>div button{display:block;width:100%;height:100%;padding:0;background:#152450}
+#field .fd-archive img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+#field #review-large img{display:block;width:100%;max-height:63dvh;object-fit:contain;background:#152450;border-radius:12px}
+#field #inspection-view .fd-written{white-space:pre-wrap}
+#field #edge-tools .fd-line label{overflow-wrap:anywhere}
+#field #keep-review textarea{display:block;resize:vertical;width:100%;border:1px solid #cdd8ed;border-radius:12px;margin:5px 0;padding:9px;font:500 16px system-ui}
+#field #review-saved p{margin:6px 0}
+#field #review-status{scroll-margin-top:64px}
+
+#field #lens-reuse{border-radius:14px;background:#e8f1ff;padding:10px;margin:8px 0}
+#field #lens-reuse .fd-line span{flex:1;min-width:0;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+#field #lens-reuse small{margin:7px 0 0}
+#field #lens-reuse img{width:54px;height:54px;object-fit:contain;border-radius:9px;background:#152450}
+#field #journal-parts:empty{display:none}

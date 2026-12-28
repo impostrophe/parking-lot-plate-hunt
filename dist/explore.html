@@ -714,6 +714,28 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field .fd-crop .fd-numbered .fd-jewel{border:0;border-radius:10px;background:#122051;box-shadow:0 2px 4px #13264a20}
 #field #board-form:has(#board-inspect) .fd-stick{position:static}
 #field .fd-candidates button{scroll-margin-bottom:88px}
+
+#field #journal-cards .fd-pick-row{justify-content:space-between;gap:9px;margin:0 0 7px;overflow-wrap:anywhere}
+#field #journal-cards small{font-size:12px;margin:3px 0 0}
+#field #journal-search{margin:8px 0}
+#field #lens-selection{scroll-margin-top:60px}
+#field #inspection-view .fd-check{margin:7px 0;font-size:13px;gap:7px}
+#field #inspection-view .fd-check b{white-space:nowrap;color:#2047a8}
+#field .fd-archive{margin:7px 0}
+#field .fd-archive>div button{display:block;width:100%;height:100%;padding:0;background:#152450}
+#field .fd-archive img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+#field #review-large img{display:block;width:100%;max-height:63dvh;object-fit:contain;background:#152450;border-radius:12px}
+#field #inspection-view .fd-written{white-space:pre-wrap}
+#field #edge-tools .fd-line label{overflow-wrap:anywhere}
+#field #keep-review textarea{display:block;resize:vertical;width:100%;border:1px solid #cdd8ed;border-radius:12px;margin:5px 0;padding:9px;font:500 16px system-ui}
+#field #review-saved p{margin:6px 0}
+#field #review-status{scroll-margin-top:64px}
+
+#field #lens-reuse{border-radius:14px;background:#e8f1ff;padding:10px;margin:8px 0}
+#field #lens-reuse .fd-line span{flex:1;min-width:0;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+#field #lens-reuse small{margin:7px 0 0}
+#field #lens-reuse img{width:54px;height:54px;object-fit:contain;border-radius:9px;background:#152450}
+#field #journal-parts:empty{display:none}
 </style>
   
   
@@ -2329,7 +2351,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.11 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.12 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -2492,6 +2514,7 @@ async function openPins(destination=''){
    if(location.hash.startsWith('#list='))openBoardLink()
    else if(destination==='index')indexView()
    else if(destination==='contribute')contributeView()
+   else if(destination==='inspections')inspectionsView()
    else if(destination==='lens')lensView()
    else pinShelf()
   }
@@ -2614,6 +2637,7 @@ function files(){
  show('pins',`${btn('shelf','‹ Gallery','fd-link')}<h2>Bring your collection</h2>
  <p>Your pin file holds your personal records and photos. Opening a file adds new records and leaves existing ones alone. Keep the file private.</p>
  ${btn('export','Save pin file','fd-main')}<label>Open pin file<input id="pin-open" type="file" accept=".json"></label>
+ ${btn('inspections','Inspections & private backup ›','fd-link')}
  <h3>Spreadsheet import</h3><p>Use a CSV you have permission to import. Name is required. Optional columns include set, year, count, variant, case, wish, trade and notes. A blank count adds a design to find. Duplicate records are skipped.</p>
  ${btn('template','Download example CSV','fd-alt')}
  <label>Choose CSV<input id="csv-file" type="file" accept=".csv,text/csv"></label><div id="fd-preview" role="status"></div>`)
@@ -2745,7 +2769,7 @@ function pinEditor(p){
  show('pins',`${btn('shelf','‹ Gallery','fd-link')}
  ${p?`<div class="fd-feature">${token(p)}<h2>${esc(p.name)}</h2><p>${esc(p.set)} · ${esc(p.year)}<br>${p.count||0} collected ${p.count?' · Last added '+esc(p.last):''}</p></div>
  <div class="fd-line">${btn('again','＋ One more','fd-main')}${p.count?btn('minus','− One','fd-alt'):''}</div>`:'<h2>Add a pin</h2>'}
- ${p?pinProvenance(p)+(p.photo?btn("checkPin","Compare a photo","fd-alt"):""):""}
+ ${p?pinProvenance(p)+(p.photo?btn("checkPin","Compare a photo","fd-alt")+btn('inspections:'+p.id,'Inspections for this design ›','fd-link'):""):""}
  <form id="pin-form">${custom?`<label>Name<input name="title" required maxlength="160" value="${esc(p?.name)}"></label>
  <label>Set or theme<input name="group" maxlength="160" placeholder="My finds" value="${esc(p?.set)}"></label>
  <label>Release year<input name="year" type="number" min="1900" max="2100" placeholder="Unknown" value="${p?.year==='Unknown'?'':esc(p?.year)}"></label>`:''}
@@ -4276,13 +4300,241 @@ function nearPin(list){
  const d=list[0].d
  return d<=20||d<=35&&(list.length===1||list[1].d-d>=7)
 }
+// Inspections are private, separate from ownership and from the public index.
+// The list reads small records only. Images are retrieved one comparison at a time.
+const reviewLabels=['Design and edition','Enamel and outlines','Back stamp and pattern','Post and edge finish']
+const viewLabels=['Pin','Reference','Pin reverse','Reference reverse','Pin edge','Reference edge']
+const reviewChoices={'':'Not checked',same:'Matches',different:'Differs'}
+let journalDB
+async function journalTx(mode,operation){
+ if(!journalDB)journalDB=await new Promise((resolve,reject)=>{
+  const req=indexedDB.open('field-pin-inspections',1)
+  req.onupgradeneeded=()=>{
+   req.result.createObjectStore('entries',{keyPath:'id'})
+   req.result.createObjectStore('images')
+  }
+  req.onerror=()=>reject(req.error)
+  req.onsuccess=()=>{
+   const conn=req.result
+   conn.onversionchange=()=>{conn.close();journalDB=null}
+   resolve(conn)
+  }
+ })
+ return new Promise((resolve,reject)=>{
+  const tx=journalDB.transaction(['entries','images'],mode)
+  let read
+  tx.onabort=()=>reject(tx.error||Error('Cancelled'))
+  tx.oncomplete=()=>resolve(read?.())
+  try{read=operation(tx.objectStore('entries'),tx.objectStore('images'))}
+  catch(e){tx.abort();reject(e)}
+ })
+}
+function journalList(){
+ return journalTx('readonly',s=>{
+  const q=s.getAll()
+  return ()=>q.result.sort((a,b)=>b.created-a.created)
+ })
+}
+function journalGet(id){
+ return journalTx('readonly',(s,i)=>{
+  const a=s.get(id),b=i.get(id)
+  return ()=>a.result?{entry:a.result,images:b.result||null}:null
+ })
+}
+function journalAdd(items){
+ return journalTx('readwrite',(s,i)=>{
+  let n=0
+  for(const {entry,images} of items){
+   const q=s.getKey(entry.id)
+   q.onsuccess=()=>{
+    if(q.result!==undefined)return
+    s.add({...entry,bytes:images?images.reduce((n,s)=>n+(s?.length||0),0):0})
+    if(images)i.add(images,entry.id)
+    n++
+   }
+  }
+  return ()=>n
+ })
+}
+const journalDelete=id=>journalTx('readwrite',(s,i)=>{s.delete(id);i.delete(id)})
+const journalErr='Couldn’t open or save this inspection. Check browser storage and available space.'
+function reviewText(entry){
+ const changes=entry.checks.filter(k=>k==='different').length
+ if(changes)return changes+(changes===1?' difference':' differences')+' marked'
+ const done=entry.checks.filter(Boolean).length
+ return done?done+' of 4 checked':'No details checked'
+}
+async function validInspection({entry:e,images}){
+ const valid=(s,n)=>typeof s==='string'&&s.length<=n
+ if(!e||!valid(e.id,36)||!/^([a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/.test(e.id)||
+   !Number.isSafeInteger(e.created)||e.created<1||e.created>8640000000000000||
+   !valid(e.title,160)||!e.title.trim()||!valid(e.notes,1200)||!valid(e.source,300)||
+   !valid(e.design,96)||e.design&&!/^[\w-]+$/.test(e.design)||typeof e.known!=='boolean'||
+   !Array.isArray(e.checks)||e.checks.length!==4||e.checks.some(x=>typeof x!=='string'||!Object.hasOwn(reviewChoices,x)))throw Error()
+ if(images!==null){
+  if(!Array.isArray(images)||images.length!==6||!images[0]||!images[1])throw Error()
+  for(const data of images){
+   if(data===null)continue
+   if(!valid(data,2100000)||!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(data))throw Error()
+   const image=new Image()
+   image.src=data;await image.decode()
+   if(!image.naturalWidth||!image.naturalHeight||Math.max(image.naturalWidth,image.naturalHeight)>1024)throw Error()
+  }
+ }
+ const {id,title,notes,source,created,design,known,checks}=e
+ return {entry:{id,title,notes,source,created,design,known,checks,withPhotos:!!images},images}
+}
+async function journalExport(){
+ const result=$('review-status'),links=$('journal-parts')
+ if(!result)return
+ try{
+  const all=await journalList()
+  if(!result.isConnected)return
+  links.replaceChildren()
+  if(!all.length){result.textContent='No saved inspections yet.';return}
+  const pages=[[]]
+  let bytes=0
+  for(const e of all){
+   const size=(e.bytes||0)+12000
+   if(pages.at(-1).length>=2000||bytes+size>56*1024*1024){pages.push([]);bytes=0}
+   pages.at(-1).push(e.id)
+   bytes+=size
+  }
+  const download=async(page,i)=>{
+   try{
+    const items=await journalTx('readonly',(entries,photos)=>{
+     const pairs=page.map(id=>[entries.get(id),photos.get(id)])
+     return ()=>pairs.map(([a,b])=>({entry:a.result,images:b.result||null}))
+    })
+    if(!result.isConnected)return
+    if(items.some(({entry})=>!entry)){result.textContent='The saved list changed. Prepare your backup again.';return}
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'pin-inspections-1',items})],{type:'application/json'}))
+    a.download='private-pin-inspections-'+ParkTrips.today()+(pages.length>1?'-part-'+(i+1):'')+'.json'
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+    result.textContent=items.length+' inspections prepared with any saved photos. Keep this file private.'
+   }catch{result.textContent=journalErr}
+  }
+  if(pages.length===1){await download(pages[0],0);return}
+  result.textContent='Save every part. Open each file separately to restore your inspections.'
+  pages.forEach((page,i)=>{
+   const button=document.createElement('button')
+   button.className='fd-alt';button.textContent='Save part '+(i+1)+' of '+pages.length
+   button.onclick=()=>download(page,i);links.append(button)
+  })
+ }catch{result.textContent=journalErr}
+}
+async function journalImport(file){
+ const result=$('review-status')
+ if(!file||!result)return
+ result.textContent='Checking your file…'
+ let list=[]
+ try{
+  if(file.size>128*1024*1024)throw Error()
+  const {format,items}=JSON.parse(await file.text())
+  if(format!=='pin-inspections-1'||!Array.isArray(items)||items.length>2500)throw Error()
+  const seen=new Set()
+  for(const raw of items){
+   if(!result.isConnected)return
+   const item=await validInspection(raw)
+   if(seen.has(item.entry.id))throw Error()
+   seen.add(item.entry.id);list.push(item)
+  }
+ }catch{result.textContent='Use a valid inspection backup up to 128 MB and 2,500 entries. Nothing added.';return}
+ if(!result.isConnected)return
+ try{
+  const n=await journalAdd(list)
+  await inspectionsView('',n+' added · '+(list.length-n)+' already saved')
+ }catch{result.textContent=journalErr}
+}
+async function inspectionsView(design='',message=''){
+ show('pins',`<div class="fd-line">${btn('lens','‹ Lens','fd-link')}${galleryBack()}</div>
+ <div class="fd-sky"><small>PRIVATE · THIS DEVICE</small><h2>Inspections</h2>
+ <p>Your comparisons, separate from the collection. No verdicts or uploads.</p></div>
+ <div id="journal-body"><p>Opening inspections…</p></div>
+ <details class="fd-origin"><summary>Private backup</summary>
+ <p>This separate file contains inspection notes and any photos you chose to keep. Opening one only adds missing inspections.</p>
+ <button class="fd-alt" id="journal-export">Save inspection file</button>
+ <div id="journal-parts"></div>
+ <label>Open inspection file<input type="file" accept=".json" id="journal-import"></label></details>
+ <small id="review-status" role="status">${esc(message)}</small>`)
+ const body=$('journal-body')
+ $('journal-export').onclick=journalExport
+ $('journal-import').onchange=e=>{journalImport(e.target.files[0]);e.target.value=''}
+ try{
+  const all=await journalList()
+  if(!body.isConnected||!panel.open)return
+  if(!all.length){
+   body.innerHTML=`<p>Compare a pin in Lens, then choose <b>Keep inspection</b> to save your observations here.</p>${btn('lens','Open Lens','fd-main')}`
+   return
+  }
+  body.innerHTML=`<div class="fd-line"><input type="search" id="journal-search" autocomplete="off" aria-label="Search saved inspections" placeholder="Name, source or notes…"></div>
+   <div class="fd-line"><small id="journal-count" role="status"></small>${design?btn('inspections','All inspections','fd-link'):''}</div>
+   <div id="journal-cards"></div>`
+  const field=$('journal-search'),cards=$('journal-cards')
+  let limit=20
+  const render=()=>{
+   const terms=pinTokens(field.value).split(' ').filter(Boolean)
+   const found=all.filter(e=>(!design||e.design===design)&&terms.every(q=>pinTokens([e.title,e.source,e.notes,pins.get(e.design)?.name].join(' ')).includes(q)))
+   $('journal-count').textContent=found.length+(found.length===1?' inspection':' inspections')+(design?' for this design':'')
+   cards.innerHTML=found.slice(0,limit).map(e=>btn('inspection:'+e.id,`<span><strong>${esc(e.title)}</strong><small>${esc(reviewDate(e))} · ${reviewText(e)}${e.withPhotos?' · Photos':''}</small></span>›`,'fd-pick-row')).join('')+(found.length>limit?'<button class="fd-alt" id="journal-more">More inspections</button>':'')
+   if($('journal-more'))$('journal-more').onclick=()=>{limit+=20;render()}
+  }
+  field.oninput=()=>{limit=20;render()};render()
+ }catch{body.textContent=journalErr}
+}
+const reviewDate=e=>new Date(e.created).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+async function inspectionView(id){
+ show('pins',`${btn('inspections','‹ Inspections','fd-link')}<div id="inspection-view"><p>Opening inspection…</p></div>`)
+ const body=$('inspection-view')
+ try{
+  const data=await journalGet(id)
+  if(!body.isConnected||!panel.open)return
+  if(!data){body.textContent='This inspection is no longer saved.';return}
+  const {entry:e,images}=data
+  const pin=pins.get(e.design)
+  const photos=images?[0,2,4].filter(n=>images[n]||images[n+1]).map(n=>`<div class="fd-compare fd-archive">
+   ${[n,n+1].map(i=>`<div>${images[i]?`<button type="button" data-shot="${i}" aria-label="Enlarge ${viewLabels[i]}"><img alt="${viewLabels[i]}" src="${images[i]}"></button>`:'No photo'}</div>`).join('')}</div>`).join(''):''
+  body.innerHTML=`<h2>${esc(e.title)}</h2><p>${esc(reviewDate(e))} · ${reviewText(e)}</p>
+   ${images?'<small>Yours on the left · Reference on the right</small>'+photos+'<div id="review-large"></div>':'<small>Saved without photos</small>'}
+   <small>${e.known?'You marked the reference origin as verified.':'Reference origin unchecked.'}</small>
+   ${e.source?`<p class="fd-written">${esc(e.source)}</p>`:''}
+   ${reviewLabels.map((label,i)=>`<div class="fd-line fd-check"><span>${label}</span><b>${reviewChoices[e.checks[i]]}</b></div>`).join('')}
+   ${e.notes?`<p class="fd-written">${esc(e.notes)}</p>`:''}
+   <small>These are your observations. They cannot confirm authenticity.</small>
+   ${images?'<button class="fd-main" id="review-reuse">Use reference for another pin</button><button class="fd-alt" id="review-repeat">Reopen comparison</button>':''}
+   ${pin?btn('relative:'+pin.id,'Open '+esc(pin.name),'fd-alt'):''}
+   <details class="fd-origin"><summary>Remove inspection</summary>
+    <p>Remove this record and its private photos from this device. Your gallery stays as it is.</p>
+    <button type="button" class="fd-alt" id="review-delete">Remove this inspection</button>
+   </details><small id="review-delete-status" role="status"></small>`
+  $('review-delete').onclick=async()=>{
+   const status=$('review-delete-status')
+   try{
+    await journalDelete(id)
+    if(body.isConnected)await inspectionsView('','Inspection removed')
+   }catch{status.textContent=journalErr}
+  }
+  if(images){
+   $('review-repeat').onclick=()=>lensView(null,data)
+   $('review-reuse').onclick=()=>lensView(null,null,data)
+   for(const button of body.querySelectorAll('[data-shot]'))button.onclick=()=>{
+    const i=Number(button.dataset.shot),large=$('review-large')
+    large.innerHTML=`<button class="fd-link">Close ${viewLabels[i].toLowerCase()} view</button><img src="${images[i]}" alt="${viewLabels[i]}">`
+    large.firstElementChild.onclick=()=>{large.replaceChildren();button.focus()}
+    large.scrollIntoView({block:'center'})
+   }
+  }
+ }catch{body.textContent=journalErr}
+}
 const lensPicker=(id,title)=>`<label class="fd-pick">${title}<input type="file" accept="image/*" id="${id}"></label>`
-function lensView(startPin=null){
+function lensView(startPin=null,resume=null,reference=null){
  const refs=allPins().filter(p=>p.photo)
  let seq=0
- show('pins',`${galleryBack()}
+ show('pins',`<div class="fd-line">${galleryBack()}${btn('inspections','Inspections ›','fd-link')}</div>
  <div class="fd-sky"><small>PRIVATE · ON THIS DEVICE</small><h2>Pin lens</h2><p>${refs.length?refs.length+' gallery photos to compare':'Compare two pins side by side'}</p></div>
  <p>Fill the frame with one pin in even light. Photos stay on your device and disappear when you leave unless you save one.</p>
+ ${reference?`<aside id="lens-reuse"><div class="fd-line"><img src="${reference.images[1]}" alt=""><span>Reference · ${esc(reference.entry.title)}</span>${btn('lens','Clear','fd-link')}</div><small>Take a new front photo to start. Recheck the origin before marking it verified.</small></aside>`:''}
  ${lensPicker('lens-front','Photograph or choose a pin')}
  <div id="lens-note" role="status"></div>
  <div id="lens-work" hidden>
@@ -4309,13 +4561,51 @@ function lensView(startPin=null){
  <div class="fd-line">${lensPicker('lens-back','Add back')}${lensPicker('lens-refback','Add back reference')}</div>
  <button type="button" id="align-backs" aria-pressed="false" hidden>Line up backs</button>
  <small id="aligned-backs" role="status"></small>
- <div id="lens-checks"></div><div id="lens-result" class="fd-saved" role="status"></div></div>
+ <details id="edge-tools" class="fd-origin"><summary>Compare edges</summary>
+ <p>Photograph the same side at a low angle. Keep the edge in focus and match the orientation.</p>
+ <div class="fd-compare" id="lens-edges"><div>Pin edge</div><div>Reference edge</div></div>
+ <div class="fd-line">${lensPicker('lens-edge','Add edge')}${lensPicker('lens-refedge','Add edge reference')}</div></details>
+ <div id="lens-checks"></div><div id="lens-result" class="fd-saved" role="status"></div>
+ <details id="keep-review" class="fd-origin"><summary>Keep inspection</summary>
+ <p>A private record on this device. It won’t count as a find. Nothing is sent or used to train a model.</p>
+ <label>Title<input type="text" id="review-title" maxlength="160" autocomplete="off" placeholder="Pin name or description"></label>
+ <label>Reference source<input type="text" id="review-source" maxlength="300" autocomplete="off" placeholder="Release, shop or receipt"></label>
+ <label>Observations<textarea id="review-notes" maxlength="1200" rows="3" placeholder="What stood out?"></textarea></label>
+ <label><input type="checkbox" id="review-photos"> Include these photos in this inspection</label>
+ <small>Keep only photos you can save. With photos, you can reopen the comparison. Use the separate inspection backup to move these records.</small>
+ <button type="button" id="review-save" class="fd-main">Save inspection</button>
+ <div id="review-saved" role="status"></div></details></div>
  <div id="lens-actions"></div></div>
  ${btn('index','Open pin index & release guides','fd-link')}`)
  const work=$('lens-work'),status=$('lens-note'),tools=$('lens-tools'),optionsBox=$('lens-options')
  const info=$('lens-result'),checks=$('lens-checks'),zoom=$('lens-zoom'),known=$('lens-known')
  const frames=Array.from(panel.querySelectorAll('.fd-compare>div'))
- const originals=[null,null,null,null]
+ const originals=Array(6).fill(null),slotJobs=Array(6).fill(0)
+ const title=$('review-title'),source=$('review-source'),notes=$('review-notes'),retain=$('review-photos')
+ const saveReview=$('review-save'),result=$('review-saved')
+ let design='',recording=false,loading=0
+ function reviewChanged(){
+  if(!result.childNodes.length)return
+  result.replaceChildren()
+  saveReview.disabled=recording||loading
+ }
+ for(const el of [title,source,notes,retain,known,checks])el.addEventListener('input',reviewChanged)
+ saveReview.onclick=async()=>{
+  if(!originals[0]||!originals[1]||recording||loading)return
+  if(!title.value.trim()){result.textContent='Give this inspection a title.';title.focus();return}
+  const entry={id:crypto.randomUUID(),created:Date.now(),title:title.value.trim(),notes:notes.value.trim(),source:source.value.trim(),
+   design,known:known.checked,checks:Array.from(checks.querySelectorAll('select'),x=>x.value),withPhotos:retain.checked}
+  recording=saveReview.disabled=true
+  const revision=seq
+  try{
+   const images=entry.withPhotos?originals.map(c=>c?boardPhoto(c,960).toDataURL('image/jpeg',.88):null):null
+   await journalAdd([{entry,images}])
+   if(!result.isConnected||revision!==seq)return
+   fx(true,'copy')
+   result.innerHTML=`<p>Saved on this device${images?' with photos':' without photos'}. Counts unchanged.</p>${btn('inspection:'+entry.id,'View inspection ›','fd-link')}`
+  }catch{result.textContent=journalErr;saveReview.disabled=false}
+  finally{recording=false;if(revision!==seq&&!loading)saveReview.disabled=false}
+ }
  const manual=$('lens-search'),field=$('lens-term'),matches=$('lens-choices')
  const closeSearch=()=>{
   manual.open=false
@@ -4358,7 +4648,7 @@ function lensView(startPin=null){
  }
  field.oninput=search
  manual.ontoggle=()=>{if(manual.open&&manual.isConnected)field.focus({preventScroll:true})}
- const labels=['Design and edition','Enamel and outlines','Back stamp and pattern','Post and edge finish']
+ const labels=reviewLabels
  $('lens-save').onclick=()=>{
   const image=originals[0]
   if(!image)return
@@ -4393,7 +4683,7 @@ function lensView(startPin=null){
  }
  const fill=(n,c,preview=false)=>{
   if(!preview)originals[n]=c
-  c.setAttribute('aria-label',['Pin','Reference','Pin reverse','Reference reverse'][n])
+  c.setAttribute('aria-label',viewLabels[n])
   frames[n].replaceChildren(c)
   frames[n].onclick=e=>{
    const r=frames[n].getBoundingClientRect()
@@ -4432,7 +4722,8 @@ function lensView(startPin=null){
  }
  $('lens-none').onclick=()=>{
   seq++
-  startPin=null
+  startPin=reference=null
+  $('lens-reuse')?.remove()
   compare(null,null)
   optionsBox.replaceChildren()
   $('lens-none').hidden=true
@@ -4448,14 +4739,18 @@ function lensView(startPin=null){
  known.onchange=checks.onchange=verdict
  function resetReview(){
   known.checked=false;zoom.value='1'
-  originals[2]=originals[3]=null
+  originals.fill(null,2)
+  $('edge-tools').open=false
+  $('keep-review').open=false;retain.checked=false;source.value=notes.value='';result.replaceChildren()
+  saveReview.disabled=recording||loading
   resetAlignment(2,false);$('align-backs').hidden=true
   $('lens-difference').textContent=''
-  for(const i of [2,3])frames[i].textContent=i===2?'Pin back':'Reference back'
+  for(const i of [2,3,4,5]){frames[i].textContent=viewLabels[i];frames[i].onclick=null}
   checks.innerHTML=labels.map((name,i)=>`<label class="fd-question">${name}<select data-evidence="${i}"><option value="">Not checked</option><option value="same">Matches</option><option value="different">Differs</option></select></label>`).join('')
   verdict()
  }
  function compare(c,p){
+  title.value=p?.name||'';design=p?.id||''
   $('lens-selection').textContent=p?p.name:c?'Your reference':'Choose a reference'
   resetAlignment(0,false)
   if(originals[0])fill(0,originals[0],true)
@@ -4476,6 +4771,20 @@ function lensView(startPin=null){
   manual.hidden=f.flat
   $('lens-save').disabled=f.flat
   if(f.flat){status.textContent='Too little detail to match. Try a clearer photo.';return}
+  if(reference){
+   const {images,entry}=reference
+   const parts=await Promise.all([1,3,5].map(i=>images[i]?photoCanvas(images[i]):null))
+   if(job!==seq||!work.isConnected||!panel.open)return
+   compare(parts[0],pins.get(entry.design))
+   if(parts[1])fill(3,parts[1])
+   if(parts[2]){$('edge-tools').open=true;fill(5,parts[2])}
+   source.value=entry.source;title.value=entry.title
+   $('lens-selection').textContent=entry.title
+   $('lens-none').hidden=false
+   status.textContent='Your new pin is on the left. Saved reference on the right.'
+   $('lens-selection').scrollIntoView({block:'start'})
+   return
+  }
   if(!refs.length){status.textContent='No saved photos yet. Find the design by name to give it a photo, or compare with your own reference.';return}
   status.textContent='Looking through your gallery…'
   const best=(await photoRanks([f],refs,()=>job===seq&&work.isConnected&&panel.open,n=>{status.textContent='Looking through your gallery… '+n+' / '+refs.length}))?.[0]
@@ -4496,28 +4805,54 @@ function lensView(startPin=null){
   }
   if(startPin?.photo&&job===seq){const c=await photoCanvas(startPin.photo);if(job===seq&&work.isConnected)compare(c,startPin)}
  }
- for(const [i,id] of ['lens-front','lens-reference','lens-back','lens-refback'].entries()){
+ for(const [i,id] of ['lens-front','lens-reference','lens-back','lens-refback','lens-edge','lens-refedge'].entries()){
   $(id).onchange=async e=>{
    const file=e.target.files[0]
    if(!file)return
    e.target.value=''
-   const job=++seq
+   const job=i<2?++seq:seq,token=++slotJobs[i]
+   loading++;saveReview.disabled=true
    try{
     const c=await pinImage(file)
-    if(job!==seq||!work.isConnected||!panel.open)return
+    if(job!==seq||token!==slotJobs[i]||!work.isConnected||!panel.open)return
     if(i===0)await match(c,job)
     else if(i===1){
+     reference=null;$('lens-reuse')?.remove()
      optionsBox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'))
      compare(c,null)
     }else{
-     resetAlignment(2)
+     reviewChanged()
+     if(i<4)resetAlignment(2)
      fill(i,c);zoom.oninput()
      $('align-backs').hidden=!(originals[2]&&originals[3])
-     for(const box of checks.querySelectorAll('select'))if(+box.dataset.evidence>=2)box.value=''
+     for(const box of checks.querySelectorAll('select'))if(+box.dataset.evidence>=(i<4?2:3))box.value=''
      verdict()
     }
-   }catch{status.textContent='Couldn’t read that photo. Try a smaller JPEG or PNG.'}
+   }catch{if(job===seq&&token===slotJobs[i])status.textContent='Couldn’t read that photo. Try a smaller JPEG or PNG.'}
+   finally{loading--;saveReview.disabled=!!loading||recording||!!result.querySelector('button')}
   }
+ }
+ if(resume){
+  const {images,entry}=resume
+  const job=++seq
+  loading++;status.textContent='Opening private comparison…'
+  Promise.all(images.map(image=>image?photoCanvas(image):null)).then(photos=>{
+   if(seq!==job||!work.isConnected||!panel.open)return
+   work.hidden=false
+   fill(0,photos[0])
+   compare(photos[1],pins.get(entry.design))
+   for(let i=2;i<6;i++)if(photos[i])fill(i,photos[i])
+   $('align-backs').hidden=!(photos[2]&&photos[3])
+   $('edge-tools').open=!!(photos[4]||photos[5])
+   known.checked=entry.known
+   checks.querySelectorAll('select').forEach((box,i)=>box.value=entry.checks[i])
+   title.value=entry.title;notes.value=entry.notes;source.value=entry.source
+   $('keep-review').open=true
+   status.textContent='Reopened from '+reviewDate(entry)+'. Saving makes a new inspection. Choose again to keep photos.'
+   verdict();zoom.oninput()
+   $('lens-selection').scrollIntoView({block:'start'})
+  }).catch(()=>{if(seq===job)status.textContent='Couldn’t open every saved view. The inspection is unchanged.'})
+  .finally(()=>{loading--;saveReview.disabled=!!loading||recording})
  }
 }
 
@@ -4551,6 +4886,8 @@ function action(key){
    }
    break
   }
+  case 'inspections':inspectionsView(id);break
+  case 'inspection':inspectionView(id);break
   case 'lens':lensView();break
   case 'checkPin':lensView(selectedPin);break
   case 'scan':boardStudio();break
@@ -4619,16 +4956,16 @@ panel.onchange=e=>{
   catch{alert('Couldn’t save sound settings.')}
  }
 }
-panel.addEventListener('close',()=>{if(!panel.open){if($('lens-work'))panel.replaceChildren();screen=''}})
+panel.addEventListener('close',()=>{if(!panel.open){if($('lens-work')||$('inspection-view')||$('journal-body')||$('board-form')||$('board-stage'))panel.replaceChildren();screen=''}})
 updateDock()
 window.addEventListener('hashchange',()=>{
  if(location.pathname!=='/explore')return
- if(location.hash.startsWith('#list=')||['#pins','#lens','#index','#contribute'].includes(location.hash))openPins(location.hash.slice(1))
+ if(location.hash.startsWith('#list=')||['#pins','#lens','#index','#contribute','#inspections'].includes(location.hash))openPins(location.hash.slice(1))
 })
 window.addEventListener('load',()=>{
  if(location.pathname==='/explore'||location.hash==='#menu'){
   const target=location.hash.slice(1)
-  if(target==='lens'||target==='index'||target==='contribute')openPins(target)
+  if(target==='lens'||target==='index'||target==='contribute'||target==='inspections')openPins(target)
   else if(target.startsWith('list='))openPins()
   else if(Object.hasOwn(titles,target))action(target)
   else place.click()
