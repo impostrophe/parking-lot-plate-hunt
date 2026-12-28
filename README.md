@@ -8,6 +8,8 @@ If you see the old menu, use the Explore link in the browser where you keep your
 
 Tap **Menu** for **Pins**, **Training**, **Parking** and **Settings**. Keep the defaults or try **Ry** to follow your location at launch and on return, with rides first at parks. Manual destination picks pause following until you tap **Current location**. To keep a spot, check the sign and save the section yourself. Device coordinates stay out of saved records. Approximate landmark and parking data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
+Before leaving Wi-Fi, open **Menu → Settings** and scroll to **Offline copy**. Look for **Ready offline**. If setup was interrupted, stay connected and use **Try again**. If a file is missing, use **Restore missing files**. These controls preserve your local trips, pin case and inspections. Live waits, external sources and some park information still need a connection.
+
 ### Make your own pin checklist
 
 Open [Pins](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#pins) to browse 2,052 checklist entries across 27 release years, including partial sets. Tap a design in **All** to count a find. Use **Edit** for photos, display cases, wishes and trades. The built-in illustrations are visual cues.

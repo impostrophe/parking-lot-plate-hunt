@@ -321,3 +321,7 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field #study input{flex:none;width:21px;height:21px;margin:0;accent-color:#2549cd}
 #field #study-status{overflow-wrap:anywhere}
 #field #study [hidden]{display:none}
+
+#field .fd-offline{margin-top:18px;padding:15px 4px 0;border-top:1px solid #cbd7ee}
+#field .fd-offline [hidden]{display:none}
+#field #offline-state[data-state=current]{color:#067056}

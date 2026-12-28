@@ -70,6 +70,107 @@ function override(on){
  manual=on
  try{sessionStorage.setItem('field.manual',on?'yes':'no')}catch{}
 }
+// One registration entry for plates, parks and the direct Explore screen.
+// An existing worker can be active while its replacement is still staging.
+// The active worker reports its version and the actual route inventory.
+const offlineVersion='v40'
+let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
+let registering=false
+const watched=new WeakSet()
+function offlineStatus(mode,text){
+ offlineMode=mode;offlineText=text
+ const label=$('offline-state'),button=$('offline-retry'),update=$('offline-open')
+ if(!label||!button||!update)return
+ label.textContent=text;label.dataset.state=mode
+ button.hidden=['working','unavailable','current','new'].includes(mode)||!navigator.onLine
+ button.textContent=mode==='partial'?'Restore missing files':'Try again'
+ update.hidden=mode!=='new'
+}
+function offlineCheck(active,repair=false){
+ if(!active)return offlineProblem()
+ const ticket=++offlineTicket
+ const channel=new MessageChannel()
+ const timeout=setTimeout(()=>finish(null),repair?65000:4000)
+ function finish(status){
+  clearTimeout(timeout);channel.port1.close()
+  if(ticket!==offlineTicket)return
+  if(!status||!Number.isInteger(status.total)||status.total<1||!/^(v[0-9]+)$/.test(status.version))return offlineProblem()
+  if(status.version!==offlineVersion){
+   if(Number(status.version.slice(1))>Number(offlineVersion.slice(1)))
+    return offlineStatus('new','A newer version is installed. Reopen Explore to use it.')
+   return offlineProblem()
+  }
+  const summary=status.present+' of '+status.total+' files'
+  if(status.present===status.total){
+   clearTimeout(retryJob)
+   offlineStatus('current','Ready offline · '+summary)
+  }else offlineStatus('partial',summary+' saved. '+(navigator.onLine?'Restore the rest before going offline.':'Reconnect to finish setup.'))
+ }
+ channel.port1.onmessage=e=>finish(e.data)
+ try{active.postMessage({kind:'offline-state',version:offlineVersion,repair},[channel.port2])}
+ catch{finish(null)}
+}
+function offlineProblem(){
+ offlineTicket++
+ offlineStatus('retry',navigator.onLine?'Couldn’t verify this version. Keep the app open and try again.':'Reconnect to check the offline copy.')
+ if(navigator.onLine&&!offlineCount){
+  offlineCount++
+  retryJob=setTimeout(()=>{if(navigator.onLine&&offlineMode==='retry')offlineSetup(true)},15000)
+ }
+}
+function followInstall(reg){
+ const worker=reg.installing||reg.waiting
+ if(!worker||watched.has(worker))return
+ watched.add(worker);offlineTicket++
+ offlineStatus('working','Saving this version. Keep the app open while online.')
+ const check=()=>{
+  if(worker.state==='activated'||worker.state==='redundant'){
+   worker.removeEventListener('statechange',check)
+   if(worker.state==='activated')offlineCheck(worker)
+   else if(!reg.installing||reg.installing===worker)offlineProblem()
+  }
+ }
+ worker.addEventListener('statechange',check)
+ check()
+}
+async function offlineSetup(retry=false){
+ if(!('serviceWorker' in navigator)||location.protocol==='file:'||!window.isSecureContext)
+  return offlineStatus('unavailable','Offline setup needs a supported browser and a secure site.')
+ if(registering)return
+ registering=true;offlineTicket++;clearTimeout(retryJob)
+ offlineStatus('working',retry?'Checking for missing files…':'Checking the offline copy…')
+ try{
+  const sw=navigator.serviceWorker
+  let reg=await sw.getRegistration('/')
+  if(!reg||!reg.active&&!reg.installing&&!reg.waiting)
+   reg=await sw.register('/sw.js',{updateViaCache:'none'})
+  if(!watched.has(reg)){
+   watched.add(reg)
+   reg.addEventListener('updatefound',()=>followInstall(reg))
+  }
+  if(reg.installing||reg.waiting){followInstall(reg);return}
+  const active=reg.active
+  if(!active)return offlineProblem()
+  offlineCheck(active,retry)
+  if(navigator.onLine&&(retry||location.pathname==='/explore'))await reg.update().catch(()=>{})
+  else if(navigator.onLine)await sw.register('/sw.js',{updateViaCache:'none'}).catch(()=>{})
+ }catch{offlineProblem()}finally{registering=false}
+}
+function offlineRefresh(){
+ if(!('serviceWorker' in navigator))return
+ navigator.serviceWorker.getRegistration('/').then(reg=>{
+  if(!reg?.active||reg.installing||reg.waiting)return
+  offlineCheck(reg.active)
+ }).catch(()=>{})
+}
+window.addEventListener('online',()=>{
+ if(['partial','retry'].includes(offlineMode))offlineSetup(true)
+ else offlineRefresh()
+})
+window.addEventListener('offline',()=>{
+ if(['retry','partial'].includes(offlineMode))offlineStatus(offlineMode,'Reconnect to finish offline setup.')
+})
+offlineSetup()
 function settings(){
  let audible=true
  try{audible=localStorage.getItem('plate-trip.sound.v1')!=='off'}catch{}
@@ -82,7 +183,13 @@ function settings(){
  ${toggle('fd-sound','Sound effects',audible,'Includes timer cues, stamps and plate celebrations.')}
  ${toggle('fd-voice','Spoken intervals',!!prefs.voice,'Announce changes while the timer is visible. Requires sound and browser speech support.')}
  <p>Ry turns on location and hides All types. Sound stays as you set it. Settings are local to this browser.</p>
- <button class="fd-main" data-f="apply">Done</button>`)
+ <button class="fd-main" data-f="apply">Done</button>
+ <div class="fd-offline"><b>Offline copy</b><small role="status" id="offline-state"></small>
+ <button class="fd-link" type="button" id="offline-retry" hidden>Try again</button>
+ <a class="fd-link" id="offline-open" href="/explore" hidden>Reopen Explore</a></div>`)
+ $('offline-retry').onclick=()=>offlineSetup(true)
+ offlineStatus(offlineMode,offlineText)
+ if(offlineMode!=='working')offlineRefresh()
  updateSettings()
 }
 function customize(auto,types){
@@ -136,7 +243,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.13 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.14 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
