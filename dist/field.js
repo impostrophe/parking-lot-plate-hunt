@@ -128,7 +128,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.5 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.6 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -247,6 +247,16 @@ const library=[
 const basePins=library.flatMap(([year,set,names,marks],i)=>names.split('|').map((name,j)=>({year,set,name,id:'p'+i+'_'+j,mark:marks.split(',')[j]})))
 for(const g of FieldData.pins)g.names.forEach((name,i)=>basePins.push({id:g.ids[i],set:g.set,year:g.year,name}))
 const baseById=new Map(basePins.map(p=>[p.id,p]))
+// Preserve old checklist links and saves when the public name is corrected.
+const correctedNames=new Map(),previousNames=new Map()
+for(const entry of FieldData.openIndex.records){
+ const base=baseById.get(entry.id)
+ if(!base||!entry.aliases?.length)continue
+ previousNames.set(base.id,[...new Set([base.name,...entry.aliases])])
+ base.name=entry.name
+ correctedNames.set(base.id,base.name)
+}
+const currentLabel=p=>correctedNames.has(p.id)?{...p,name:correctedNames.get(p.id)}:p
 const pins=new Map(basePins.map(x=>[x.id,x]))
 let db,tab='all',year='',setName='',query='',undoPin,pageSize=60,pending=false,selectedPin
 const colors=['#9754ec','#00a2ba','#fa7354','#e33d8b','#287de0','#22b78d']
@@ -276,10 +286,11 @@ async function openPins(destination=''){
   })
   const records=await transact('readonly',s=>s.getAll())
   pins.clear()
-  for(const p of [...basePins,...records.sort(boardOrder)])pins.set(p.id,p)
+  for(const p of [...basePins,...records.sort(boardOrder)])pins.set(p.id,currentLabel(p))
   if(panel.open&&screen==='pins'){
    if(location.hash.startsWith('#list='))openBoardLink()
    else if(destination==='index')indexView()
+   else if(destination==='contribute')contributeView()
    else if(destination==='lens')lensView()
    else pinShelf()
   }
@@ -289,7 +300,14 @@ const allPins=()=>Array.from(pins.values())
 // A set index keeps Gallery usable even with a large imported collection.
 let collection='',sortPins='catalog',summary,editMode=false
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
-const pinKey=p=>[p.year,p.set,p.name,p.variant].map(norm).join('|')
+const nameAliases=new Map()
+const labelKey=(p,name)=>JSON.stringify([p.year,p.set,name].map(norm))
+for(const [id,aliases] of previousNames){
+ const p=baseById.get(id)
+ for(const name of aliases)nameAliases.set(labelKey(p,name),p.name)
+}
+const preferredName=p=>nameAliases.size&&nameAliases.get(labelKey(p,p.name))||p.name
+const pinKey=p=>JSON.stringify([p.year,p.set,preferredName(p),p.variant].map(norm))
 const ownedBy=p=>p.count>0
 const pinTime=last=>last?Math.max(0,Math.round((Date.parse(ParkTrips.today())-Date.parse(last))/86400000))+'d':''
 const groups=()=>{
@@ -343,7 +361,7 @@ function pinShelf(keep=false){
 function pinGrid(){
  const words=norm(query).split(/\s+/).filter(Boolean)
  const filter=p=>!collection||(collection==='wish'?p.wish:collection==='trade'?p.trade&&p.count:collection==='extra'?p.count>1:collection==='open'?openEntries.has(p.id):collection==='own'?p.id.startsWith('u'):'case:'+p.board===collection)
- const filtered=allPins().filter(p=>(!setName||p.set===setName)&&(!year||year===p.year||year.endsWith('s')&&p.year.startsWith(year.slice(0,3)))&&filter(p)&&(!words.length||words.every(w=>norm([p.name,p.set,p.year,p.variant,p.board,p.notes].join(' ')).includes(w))))
+ const filtered=allPins().filter(p=>(!setName||p.set===setName)&&(!year||year===p.year||year.endsWith('s')&&p.year.startsWith(year.slice(0,3)))&&filter(p)&&(!words.length||words.every(w=>norm([p.name,p.set,p.year,p.variant,p.board,p.notes,...(previousNames.get(p.id)||[])].join(' ')).includes(w))))
  const found=filtered.filter(ownedBy).length
  let list=filtered.filter(p=>tab==='all'||ownedBy(p)===(tab==='case'))
  const by={recent:(a,b)=>(b.added||0)-(a.added||0),name:(a,b)=>a.name.localeCompare(b.name),year:(a,b)=>(Number(b.year)||0)-(Number(a.year)||0)}
@@ -403,7 +421,8 @@ async function previewPins(file){
    if(seen.has(key)){skipped++;continue}
    seen.add(key)
    const existing=known.get(key)
-   batch.push({...existing,...p,id:existing?.id||'u'+crypto.randomUUID()})
+   if(existing&&pins.get(existing.id)?.variant){skipped++;continue}
+   batch.push({...existing,...p,name:existing?.name||p.name,id:existing?.id||'u'+crypto.randomUUID()})
   }
   view.innerHTML=`<p>${batch.length} ready · ${skipped} duplicate or invalid rows skipped</p>${batch.length?btn('commitImport','Import '+batch.length+' records','fd-main'):''}`
   if(batch.length)view.querySelector('button').onclick=async e=>{
@@ -923,12 +942,15 @@ function boardStudio(){
  }
 }
 
-const pinIdentity=p=>JSON.stringify([p.year,p.set,p.name,p.variant].map(norm))
+const pinIdentity=pinKey
 function reviewBoard(items,owned){
  let label='Board · '+ParkTrips.today(),n=1
  while(groups().groups.has(label))label='Board · '+ParkTrips.today()+' #'+(++n)
+ const refs=items.some(item=>item.photo)?allPins().filter(p=>p.photo):[]
+ const linked=new Map()
  show('pins',`${galleryBack()}<h2>${items.length} designs</h2>
  <p>Keep the numbered names or enter your own. Pick a catalog set to match designs by name and year.</p>
+ ${refs.length?'<button id="board-find" type="button" class="fd-alt">◉ Match against '+refs.length+' gallery photos</button><div id="board-suggestions" role="status"></div>':''}
  <form id="board-form">
  <label>Set name<input required maxlength="160" id="board-set" list="known-sets" value="${esc(label)}"></label>
  <datalist id="known-sets">${[...groups().groups.keys()].map(s=>`<option value="${esc(s)}"></option>`).join('')}</datalist>
@@ -943,13 +965,17 @@ function reviewBoard(items,owned){
   const set=$('board-set').value.trim(),year=$('board-year').value||'Unknown'
   return rows.flatMap((row,i)=>{
    const input=row.querySelector('input')
-   return row.classList.contains('skip')?[]:[{...items[i],name:input.value.trim()||input.placeholder,set,year}]
+   if(row.classList.contains('skip'))return []
+   const p=linked.get(i)
+   return p?[{name:p.name,set:p.set,year:p.year,variant:p.variant||'',matchedId:p.id}]:[{...items[i],name:input.value.trim()||input.placeholder,set,year}]
   })
  }
  function update(){
   const list=read(),keys=new Set(list.map(pinIdentity)),matches=[...keys].filter(k=>known.has(k)).length
-  save.disabled=!list.length||keys.size!==list.length||!list[0].set
-  $('board-hint').textContent=keys.size!==list.length?'Rename or skip repeated designs.':keys.size+' selected · '+matches+' already listed'
+  const allLinked=list.length>0&&list.every(p=>p.matchedId)
+  $('board-set').disabled=$('board-year').disabled=allLinked
+  save.disabled=!list.length||keys.size!==list.length||list.some(p=>!p.set)
+  $('board-hint').textContent=keys.size!==list.length?'Rename, unlink or skip repeated designs.':keys.size+' selected · '+matches+' already listed'
   save.textContent='Save to '+$('board-dest').selectedOptions[0].text
  }
  $('board-set').oninput=e=>{
@@ -957,10 +983,56 @@ function reviewBoard(items,owned){
   $('known-designs').innerHTML=found.map(p=>`<option value="${esc(p.name)}"></option>`).join('')
   if(found.length&&new Set(found.map(p=>p.year)).size===1)$('board-year').value=found[0].year==='Unknown'?'':found[0].year
  }
- for(const row of rows)row.querySelector('button').onclick=e=>{
+ for(const [i,row] of rows.entries())row.querySelector('button').onclick=e=>{
   const skip=row.classList.toggle('skip')
-  e.target.textContent=skip?'↶':'×';e.target.setAttribute('aria-label',skip?'Restore design':'Skip design')
-  row.querySelector('input').disabled=skip;update()
+  e.target.textContent=skip?'↶':'×';e.target.setAttribute('aria-label',(skip?'Restore design ':'Skip design ')+(i+1))
+  row.querySelector('input').disabled=skip||linked.has(i)
+  if(row.nextElementSibling?.classList.contains('fd-pair'))row.nextElementSibling.hidden=skip
+  update()
+ }
+ if(refs.length)$('board-find').onclick=async e=>{
+  const button=e.currentTarget,status=$('board-suggestions')
+  button.disabled=true
+  button.textContent='Looking for matches…'
+  const stillHere=()=>form.isConnected&&panel.open
+  const features=[]
+  for(const item of items){
+   if(!stillHere())return
+   try{features.push(pinFeatures(await photoCanvas(item.photo)))}catch{features.push(null)}
+  }
+  const best=await photoRanks(features,refs,stillHere,n=>{status.textContent=n+' of '+refs.length+' references checked'})
+  if(!best||!stillHere())return
+  button.hidden=true
+  let count=0
+  for(const [i,candidates] of best.entries()){
+   const choices=candidates.filter(s=>s.d<=35&&s.d<=candidates[0].d+10)
+   if(!choices.length)continue
+   count++
+   const row=rows[i],input=row.querySelector('input')
+   const pair=document.createElement('div')
+   pair.className='fd-pair';pair.hidden=row.classList.contains('skip')
+   row.after(pair)
+   for(const {p} of choices){
+    const option=document.createElement('button')
+    option.type='button'
+    option.setAttribute('aria-pressed','false')
+    option.innerHTML=token(p)+'<span><strong>'+esc(p.name)+'</strong><small>'+esc(p.year)+' · '+esc(p.set)+(p.count?' · ×'+p.count:p.wish?' · Wishlist':'')+'</small></span><b>Link</b>'
+    option.onclick=()=>{
+     const active=linked.get(i)!==p
+     if(active)linked.set(i,p);else linked.delete(i)
+     for(const sibling of pair.children){
+      const chosen=sibling===option&&active
+      sibling.setAttribute('aria-pressed',String(chosen))
+      sibling.querySelector('b').textContent=chosen?'Unlink':'Link'
+     }
+     if(!input.disabled)input.dataset.manual=input.value
+     input.value=active?p.name:input.dataset.manual||''
+     input.disabled=active;update();fx(active)
+    }
+    pair.append(option)
+   }
+  }
+  status.textContent=count?'Possible matches for '+count+' of '+items.length+'. Tap Link to use a saved design. Linked pins keep their own set and photo. Existing counts stay intact.':'No close matches. Check the crops and names before saving.'
  }
  form.oninput=update;update()
  form.onsubmit=e=>{e.preventDefault();if(!save.disabled)storeBoard(read(),$('board-dest').value==='case',save)}
@@ -970,16 +1042,23 @@ function reviewBoard(items,owned){
 async function storeBoard(list,own,button){
  if(pending)return
  pending=true;button.disabled=true
- let changes=[],existing=[],collected=0
+ let changes=[],existing=[],collected=0,stale=false
  try{
   await transact('readwrite',s=>{
    const req=s.getAll()
    req.onsuccess=()=>{
     existing=req.result
-    const byKey=new Map([...basePins,...existing].map(p=>[pinIdentity(p),p]))
+    const current=new Map([...basePins,...existing].map(p=>[p.id,currentLabel(p)]))
+    const byKey=new Map([...current.values()].map(p=>[pinIdentity(p),p]))
+    for(const item of list)if(item.matchedId){
+     const ref=current.get(item.matchedId)
+     if(!ref||!ref.photo||pinIdentity(ref)!==pinIdentity(item)||ref.photo!==pins.get(ref.id)?.photo){
+      stale=true;s.transaction.abort();return
+     }
+    }
     const stamp=Date.now()*1000
     for(const [index,item] of list.entries()){
-     const key=pinIdentity(item),old=byKey.get(key)
+     const key=pinIdentity(item),old=item.matchedId?current.get(item.matchedId):byKey.get(key)
      const p=old?{...old}:{...item,id:'u'+crypto.randomUUID(),count:0,boardIndex:stamp+index}
      if(own&&!p.count){p.count=1;p.last=ParkTrips.today();p.added=Date.now();collected++}
      if(!p.photo&&item.photo)p.photo=item.photo
@@ -989,13 +1068,13 @@ async function storeBoard(list,own,button){
    }
   })
   pins.clear()
-  for(const p of [...basePins,...existing.concat(changes).sort(boardOrder)])pins.set(p.id,p)
+  for(const p of [...basePins,...existing.concat(changes).sort(boardOrder)])pins.set(p.id,currentLabel(p))
   if(!button.isConnected||!panel.open)return
-  query=year=collection='';setName=list[0].set;tab='all';pageSize=60;editMode=false;undoPin=null
+  query=year=collection='';setName=(list.find(p=>!p.matchedId)||list[0]).set;tab='all';pageSize=60;editMode=false;undoPin=null
   pinShelf()
   $('pin-grid').insertAdjacentHTML('beforebegin',`<div role="status" id="board-saved" class="fd-saved">${changes.length?changes.length+' saved'+(own?' · '+collected+' newly collected':''):'Already in your gallery'} · ${list.length-changes.length} unchanged</div>`)
   fx()
- }catch{button.disabled=false;alert('Couldn’t save the set. Check free space and try again.')}
+ }catch{button.disabled=false;alert(stale?'A linked design changed in another window. Nothing was saved. Unlink it or reopen your gallery.':'Couldn’t save the set. Check free space and try again.')}
  finally{pending=false}
 }
 
@@ -1095,6 +1174,7 @@ function pinProvenance(p){
  return `<details class="fd-origin"><summary>${label} · Sources</summary>
   <p>${source?esc(entry.release)+' · '+esc(entry.theme)+' · '+esc(entry.id)+'<br>Open facts only. Photos are separate.':group?'This entry stays outside the open data file.':'Your personal case stays on this device.'}</p>
   ${refs.map((url,i)=>sourceLink(url,(i+1)+' · '+new URL(url).hostname)).join('')}
+  ${entry?btn('contribute:'+entry.id,'Suggest a name correction','fd-link'):''}
   ${btn('index','Browse the pin index','fd-link')}</details>`
 }
 function indexDownload(csv){
@@ -1110,6 +1190,128 @@ function indexDownload(csv){
  link.href=URL.createObjectURL(new Blob([body],{type:csv?'text/csv;charset=utf-8':'application/json'}))
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
+
+// Build proposals from an allowlist. Only an explicit user action copies
+// names from custom pins. Nothing here writes to a collection or sends data.
+function contributeView(target=''){
+ const entry=openEntries.get(target)
+ const ownSets=new Map()
+ if(!entry)for(const p of pins.values()){
+  if(!p.id.startsWith('u'))continue
+  if(!ownSets.has(p.set))ownSets.set(p.set,[])
+  ownSets.get(p.set).push(p.name)
+ }
+ const sets=[...ownSets]
+ show('pins',`${btn('index','‹ Open index','fd-link')}
+ <div class="fd-sky"><small>COLLECTOR NOTES</small><h2>${entry?'Suggest a correction':'Add a missing set'}</h2>
+ <p>${entry?'Help fix a design name.':'One release at a time, anywhere in the world.'}</p></div>
+ <form id="pin-proposal">
+ ${entry?`<div class="fd-saved"><strong>${esc(entry.name)}</strong><br>${esc(entry.theme)} · ${entry.year} · ${esc(entry.id)}</div>
+ <label>Corrected name<input name="proposed" required maxlength="120"></label>`:
+ `<label>Public series name<input required name="title" maxlength="100" placeholder="Name on the package"></label>
+ <div class="fd-line"><label>Release year<input name="year" type="number" min="1900" max="${new Date().getFullYear()+1}" inputmode="numeric" required></label>
+ <label>Region or store<input required name="region" maxlength="80" placeholder="Tokyo"></label></div>
+ <label>Release or theme<input name="theme" required maxlength="100" placeholder="Event, wave or collection"></label>
+ ${sets.length?`<details id="proposal-copy"><summary>Start with my added pins</summary>
+ <p>Choose a personal set. Only the design names will be added to the draft. Remove any private labels.</p>
+ <select aria-label="Choose a personal set" id="proposal-set">${options(sets.map(([key,v],i)=>[i,key+' · '+v.length]),0)}</select>
+ <button type="button" class="fd-alt" id="copy-names">Append names</button></details>`:''}
+ <label>Designs · one per line<textarea name="designs" required rows="4" maxlength="12100" placeholder="Include color or edition in each name if needed"></textarea></label>`}
+ <label>Public reference link<input type="url" required maxlength="650" name="link" autocapitalize="none" spellcheck="false" placeholder="https://"></label>
+ <p>Use a public product or release page. Leave out personal information and third-party descriptions. We remove link parameters and fragments.</p>
+ <button class="fd-main">Preview suggestion</button>
+ <div id="draft-error" role="alert"></div></form>
+ <section id="proposal-preview" hidden></section>`)
+ const form=$('pin-proposal'),preview=$('proposal-preview'),error=$('draft-error')
+ const input=name=>form.elements.namedItem(name)
+ const value=name=>input(name).value.trim().normalize('NFC')
+ const complain=(name,message)=>{error.textContent=message;input(name).focus()}
+ const describe=s=>s.length>0&&s.length<=120&&!/[\p{Cc}\p{Cf}<>@]|^[=+\-]|https?:|www\.|\d{7}/iu.test(s)
+ const canonical=s=>norm(s).replace(/[\s·'’_.-]+/g,' ').trim()
+ const copy=$('copy-names')
+ if(copy)copy.onclick=()=>{
+  const text=input('designs'),names=sets[Number($('proposal-set').value)][1]
+  if(names.length>100){error.textContent='More than 100 designs. Paste one release at a time.';return}
+  text.value=[...new Set([...text.value.split(/\r?\n/),...names].map(n=>n.trim()).filter(Boolean))].join('\n')
+  $('proposal-copy').open=false;text.focus()
+ }
+ form.onsubmit=e=>{
+  e.preventDefault()
+  error.textContent=''
+  const link=value('link')
+  let url
+  try{
+   url=new URL(link)
+   if(url.protocol!=='https:'||url.username||url.password||url.port||!url.hostname.includes('.')||
+    !/[a-z]/i.test(url.hostname.split('.').at(-1))||/\.(?:local|internal|localhost)$/i.test(url.hostname)||
+    /[@<>\\\s]/.test(decodeURIComponent(url.pathname)))throw Error()
+   url.hash=url.search=''
+   if(url.href.length>650)throw Error()
+  }catch{return complain('link','Use a public HTTPS page without personal information.')}
+  const proposal={format:'pin-suggestion-1',license:'CC0-1.0',kind:entry?'rename':'release',reference:url.href}
+  if(entry){
+   const name=value('proposed')
+   if(!describe(name)||name===entry.name)return complain('proposed','Enter a different public name with no private details.')
+   Object.assign(proposal,{id:entry.id,previous:entry.name,name})
+  }else{
+   for(const key of ['title','theme','region']){
+    const s=value(key)
+    if(!describe(s))return complain(key,'Check this field for a missing name or personal details.')
+    proposal[key]=s
+   }
+   const year=Number(value('year')),names=value('designs').split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
+   if(!names.length||names.length>100)return complain('designs','Include 1 to 100 designs from one release.')
+   const bad=names.findIndex(s=>!describe(s)||!canonical(s)||/^pin \d+$/i.test(s))
+   if(bad>=0)return complain('designs','Check design '+(bad+1)+'. Use a public name up to 120 characters, without contact details or placeholder numbers.')
+   const keys=names.map(canonical)
+   if(new Set(keys).size!==keys.length)return complain('designs','Some names repeat. Distinguish variants or remove duplicates.')
+   const match=openIndex.records.find(r=>r.year===year&&keys.includes(canonical(r.name)))
+   if(match)return complain('designs',match.name+' already has an entry that year. Remove it or specify a distinct variant.')
+   Object.assign(proposal,{year,names})
+  }
+  const raw=JSON.stringify(proposal,null,2)+'\n'
+  form.hidden=true;preview.hidden=false
+  preview.innerHTML=`<h3>Review before sharing</h3>
+   <p>Only the fields below go in the file. Check every name and the link for personal details.</p>
+   <div class="fd-saved">${entry?esc(entry.previous)+' → '+esc(proposal.name):`<b>${esc(proposal.title)} · ${proposal.year}</b><br>${esc(proposal.theme)} · ${esc(proposal.region)}<ol>${proposal.names.map(n=>'<li>'+esc(n)+'</li>').join('')}</ol>`}
+   <small>${esc(proposal.reference)}</small></div>
+   <details><summary>Exact file contents</summary><pre id="proposal-json"></pre></details>
+   <button class="fd-link" type="button" id="proposal-edit">‹ Edit details</button>
+   <label class="fd-permit"><input id="proposal-consent" type="checkbox"><span>I can contribute these facts and agree to release them under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a> for anyone to reuse. No photo rights are granted.</span></label>
+   <button id="proposal-save" class="fd-main" type="button" disabled>Save suggestion file</button>
+   <small>Nothing uploads. A saved file stays on your device.</small>
+   <div id="proposal-next" hidden><h3>Share for review</h3>
+   <p>The file is ready. You can send it yourself or paste its contents into a new public GitHub issue. Your GitHub account and anything you submit there will be public. Suggestions need review before they join the index.</p>
+   <button id="proposal-clipboard" type="button" class="fd-alt">Copy suggestion</button>
+   ${sourceLink('https://github.com/impostrophe/parking-lot-plate-hunt/issues/new','Open a blank public issue')}</div>
+   <div id="proposal-state" role="status"></div>`
+  $('proposal-json').textContent=raw
+  const permission=$('proposal-consent'),save=$('proposal-save'),next=$('proposal-next')
+  permission.onchange=()=>{
+   save.disabled=!permission.checked
+   if(!permission.checked)next.hidden=true
+  }
+  save.onclick=()=>{
+   if(!permission.checked)return
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}))
+   a.download='pin-suggestion.json'
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+   next.hidden=false;fx()
+  }
+  $('proposal-clipboard').onclick=async()=>{
+   if(!permission.checked)return
+   const message=$('proposal-state')
+   try{await navigator.clipboard.writeText(raw);message.textContent='Copied. Paste the text wherever you want to share it.'}
+   catch{message.textContent='Copy the text under Exact file contents instead.';$('proposal-json').parentElement.open=true}
+  }
+  $('proposal-edit').onclick=()=>{
+   preview.replaceChildren();preview.hidden=true;form.hidden=false;panel.scrollTop=0
+  }
+  panel.scrollTop=0
+ }
+}
+
 function indexView(){
  show('pins',`${galleryBack()}
  <div class="fd-sky"><small>FIELD NOTES</small><h2>Open pin index</h2>
@@ -1120,11 +1322,15 @@ function indexView(){
   const ids=[...new Set(designs.map(p=>p.id))]
   return btn('series:'+s.key,token(baseById.get(ids[0]))+'<span>'+esc(s.title)+'<small>'+ids.filter(id=>pins.get(id)?.count).length+' / '+ids.length+' found · '+designs[0].year+'</small></span>›','fd-pick-row')
  }).join('')}
+ ${btn('contribute','＋ Suggest a missing set','fd-main')}
+ <details class="fd-origin"><summary>Fix an existing name</summary><p>Choose a design to suggest a correction. Your collection stays unchanged.</p>
+ <select id="rename-design" aria-label="Design to correct">${options([['','Choose a design'],...[...openEntries.values()].map(p=>[p.id,p.name+' · '+p.year])],'')}</select></details>
  <div class="fd-line">${btn('jsonIndex','Save JSON','fd-alt')}${btn('csvIndex','Save CSV','fd-alt')}</div>
  <small>Only our original factual metadata is offered under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. The files exclude photos, private records and other gallery checklists.</small>
  <h3>Release guides</h3><p>Check a detail against a published flyer. These PDFs open online and may be large.</p>
  <div class="fd-tabs" id="guide-regions">${[['US','US'],['HK','Hong Kong'],['FR','Paris']].map(([id,title])=>`<button data-guide="${id}">${title}</button>`).join('')}</div>
  <div id="guide-rows"></div>`)
+ $('rename-design').onchange=e=>{if(e.target.value)contributeView(e.target.value)}
  const buttons=[...$('guide-regions').querySelectorAll('button')]
  for(const button of buttons)button.onclick=()=>{
   for(const b of buttons){b.classList.toggle('on',b===button);b.setAttribute('aria-pressed',String(b===button))}
@@ -1171,14 +1377,38 @@ function pinFeatures(canvas,fit=false){
  }
  return {data,flat:squares/196-(sum/196)**2<24}
 }
+const photoWeights=Float32Array.from({length:196},(_,i)=>1/(1+((i%14-6.5)**2+(Math.floor(i/14)-6.5)**2)/14))
 function pinDistance(a,b){
  let sum=0,w=0
- for(let y=0;y<14;y++)for(let x=0;x<14;x++){
-  const i=4*(x+y*14),weight=1/(1+((x-6.5)**2+(y-6.5)**2)/14)
+ for(let k=0;k<196;k++){
+  const i=4*k,weight=photoWeights[k]
   for(let j=0;j<3;j++)sum+=weight*Math.abs(a.data[i+j]-b.data[i+j])
   w+=weight
  }
  return sum/(3*w)
+}
+// Decode each gallery photo once for the entire board. Keep three candidates
+// per crop and discard descriptors when the comparison is finished.
+async function photoRanks(features,refs,stillHere,progress){
+ const best=features.map(()=>[])
+ for(const [i,p] of refs.entries()){
+  if(!stillHere())return null
+  if(i%20===0){
+   progress(i)
+   if(i)await new Promise(resolve=>setTimeout(resolve,0))
+  }
+  let g
+  try{g=pinFeatures(await photoCanvas(p.photo))}catch{continue}
+  if(g.flat)continue
+  for(const [k,f] of features.entries()){
+   if(!f||f.flat)continue
+   const d=pinDistance(f,g),list=best[k]
+   if(list.length===3&&list[2].d<=d)continue
+   list.push({p,d});list.sort((a,b)=>a.d-b.d)
+   if(list.length>3)list.pop()
+  }
+ }
+ return stillHere()?best:null
 }
 const lensPicker=(id,title)=>`<label class="fd-pick">${title}<input type="file" accept="image/*" id="${id}"></label>`
 function lensView(startPin=null){
@@ -1288,19 +1518,9 @@ function lensView(startPin=null){
   $('lens-save').disabled=f.flat
   if(f.flat){status.textContent='Too little detail to match. Try a clearer photo.';return}
   if(!refs.length){status.textContent='Add a known reference below. Save gallery photos to enable automatic matching.';return}
-  const scores=[]
   status.textContent='Looking through your gallery…'
-  for(const p of refs){
-   if(job!==seq||!work.isConnected||!panel.open)return
-   try{
-    const thumb=await photoCanvas(p.photo)
-    const g=pinFeatures(thumb)
-    if(!g.flat)scores.push({p,d:pinDistance(f,g)})
-   }catch{}
-  }
-  if(job!==seq||!work.isConnected||!panel.open)return
-  scores.sort((a,b)=>a.d-b.d)
-  const best=scores.slice(0,3)
+  const best=(await photoRanks([f],refs,()=>job===seq&&work.isConnected&&panel.open,n=>{status.textContent='Looking through your gallery… '+n+' / '+refs.length}))?.[0]
+  if(!best)return
   if(!best.length){status.textContent='No usable gallery photos yet.';return}
   status.textContent=best[0].d>40?'No close match. Check these possibilities or add your own reference.':'Closest gallery photos by color and layout. Tap to compare.'
   optionsBox.innerHTML=best.map(({p})=>`<button class="fd-match">${token(p)}<span>${esc(p.name)}</span></button>`).join('')
@@ -1354,6 +1574,7 @@ function action(key){
   case 'pinTab':tab=id;pageSize=60;pinGrid();break
   case 'more':pageSize+=60;pinGrid();break
   case 'index':indexView();break
+  case 'contribute':contributeView(id);break
   case 'jsonIndex':indexDownload(false);break
   case 'csvIndex':indexDownload(true);break
   case 'series':seriesView(id);break
@@ -1429,12 +1650,12 @@ panel.addEventListener('close',()=>{if(!panel.open){if($('lens-work'))panel.repl
 updateDock()
 window.addEventListener('hashchange',()=>{
  if(location.pathname!=='/explore')return
- if(location.hash.startsWith('#list=')||['#pins','#lens','#index'].includes(location.hash))openPins(location.hash.slice(1))
+ if(location.hash.startsWith('#list=')||['#pins','#lens','#index','#contribute'].includes(location.hash))openPins(location.hash.slice(1))
 })
 window.addEventListener('load',()=>{
  if(location.pathname==='/explore'||location.hash==='#menu'){
   const target=location.hash.slice(1)
-  if(target==='lens'||target==='index')openPins(target)
+  if(target==='lens'||target==='index'||target==='contribute')openPins(target)
   else if(target.startsWith('list='))openPins()
   else if(Object.hasOwn(titles,target))action(target)
   else place.click()

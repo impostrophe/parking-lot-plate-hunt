@@ -174,3 +174,26 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field [data-f=index]{overflow-wrap:anywhere}
 #field .fd-cosmos .fd-line h2 button[data-f=index]{font:inherit;background:transparent;white-space:normal;text-align:left;padding:0}
 #field .fd-cosmos .fd-line h2 button[data-f=index] small{display:block;color:#a4fbeb;font:650 11px system-ui;margin:0}
+#field #pin-proposal .fd-line label:first-child{flex:0 0 37%}
+#field #pin-proposal .fd-line label{align-self:flex-end}
+#field #proposal-json{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3ff;padding:10px;border-radius:12px;font:13px/1.4 monospace}
+#field #draft-error:not(:empty){color:#8f2544;background:#ffebee;padding:12px;margin:8px auto;border-radius:10px;overflow-wrap:anywhere}
+#field #proposal-preview ol{padding-left:24px}
+#field #proposal-preview small{color:#26446b}
+#field #proposal-preview .fd-saved small{color:#1d615e}
+#field #proposal-preview .fd-permit{display:flex;align-items:flex-start;gap:9px;padding:12px;background:#ebeffc;border-radius:12px;font-weight:550}
+#field #proposal-preview .fd-permit input{margin:0}
+#field #proposal-preview .fd-saved{overflow-wrap:anywhere}
+#field #proposal-preview [hidden],#field #pin-proposal[hidden]{display:none}
+#field .fd-origin select{max-width:100%}
+#field #proposal-preview h3{margin:18px 0 6px}
+#field #pin-proposal #proposal-copy{margin:12px 0}
+#field #pin-proposal #proposal-set{max-width:100%}
+#field #pin-proposal textarea{padding:10px 12px;line-height:1.45}
+#field #board-suggestions:not(:empty){font-size:14px;background:#e7f2ff;color:#234a77;border-radius:12px;padding:12px;margin:10px 0}
+#field .fd-pair{margin:0 0 12px 18px;border-left:2px solid #adc8ea;padding-left:9px}
+#field .fd-pair button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;background:#eaf1ff;border:1px solid #c0d3f5;margin-top:5px;padding:6px 9px;font-size:13px;overflow-wrap:anywhere}
+#field .fd-pair button[aria-pressed=true]{background:#dcf9ef;color:#006150;border-color:#00a485}
+#field .fd-pair button .fd-jewel{width:37px;height:37px;margin:0;flex:none}
+#field .fd-pair button span:nth-child(2){flex:1}
+#field .fd-pair button small{font-size:12px;margin:1px 0}

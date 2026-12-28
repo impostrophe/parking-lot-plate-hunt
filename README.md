@@ -24,7 +24,7 @@ We dedicate our original factual compilation in `dist/inventory.json` to the pub
 
 1. Tap **Scan board**. Photograph pins spaced apart on a plain, contrasting background. You can also start with a list of names.
 2. Check the boxes. Tap to add or remove one, or drag to frame a pin. Changing the contrast slider starts a fresh scan.
-3. Tap **Review**. Give your set a name. Keep the numbered labels or type the names you know. The scanner finds shapes and leaves identification to you. Pick **My case** for pins you own or **To find** for a hunt.
+3. Tap **Review**. Choose **Match against gallery photos** if you already have pictures. Look over the suggestions and tap **Link** for each design you recognize. Linked designs keep their set, photo and existing count. Pick **My case** to collect missing designs or **To find** to make a hunt. Give any new designs a set name. Keep the numbered labels or type your own.
 4. Tap **Share set**. Anyone with the link can read the set name, pin names, years and variants. Use a checklist file for large sets or to include cropped photos you can share. Recipients can preview it and tap **Add to gallery**. Matching year, set, name and variant preserves existing counts and photos.
 
 The scanner runs locally. Counts, personal notes and trade status stay out of checklists. **Import & backup** handles private pin backups with photos and permitted CSV imports. Save your trips separately.
@@ -54,6 +54,14 @@ Open the game link above in your regular browser. No account or download require
 - [Mac, Safari](https://support.apple.com/en-us/104996) — Share → Add to Dock → Add.
 
 **Before switching browsers, installing or clearing site data**, choose **Save trip file** in the copy that has your trips. Open the new copy and check your list. If it’s empty, choose **Open trip file** and select the saved file. Keep that backup private. Trips live in the browser or installed copy and don’t sync across devices.
+
+### Suggest a missing set or a correction
+
+Open [Suggest a missing set](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#contribute) and enter a single release of up to 100 designs. You can start with design names from your own additions. Replace numbered placeholders and any personal labels. For an existing name, use **Fix an existing name** in the [open index](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#index).
+
+Check the entire preview, including the reference link. Use your own factual descriptions and a public product or release page. The file includes the fields shown, with no photo, location history, device ID, collection counts or personal note fields. Only agree to CC0 if you can release this information for anyone to reuse.
+
+Saving the suggestion creates a file on your device. Nothing is sent automatically. If you want a public review, copy the suggestion and paste it into a [new issue](https://github.com/impostrophe/parking-lot-plate-hunt/issues/new). Your account name and everything you post there will be public. Never attach a personal backup. Suggestions undergo review before they appear in the index.
 
 ## Run the download
 
