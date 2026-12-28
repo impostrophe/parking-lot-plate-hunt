@@ -414,3 +414,23 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field .fd-sheet-row small,#field .fd-sheet-label small{margin:3px 0}
 #field #fd-preview .fd-line{margin-top:12px}
 #field #sheet-results{overflow-wrap:anywhere}
+
+#field .fd-compare[hidden],#field #lens-wipe [hidden],#field .fd-inspect button[hidden]{display:none}
+#field #lens-wipe{margin:4px auto 10px;scroll-margin:60px 0 18px;border-radius:20px;padding:9px;background:#102254;color:white}
+#field #lens-wipe .fd-line{margin:0 0 6px}
+#field #wipe-title{padding-left:5px;font-size:15px}
+#field #wipe-close{font-size:15px;color:#fff;background:#4364a5;border-radius:15px;min-height:40px;padding:6px 14px}
+#field #wipe-stage{position:relative;border-radius:13px;aspect-ratio:1;width:min(100%,48dvh);margin:auto;touch-action:pan-y;cursor:ew-resize;overflow:hidden;user-select:none;-webkit-user-select:none}
+#field #wipe-stage:focus-visible{outline:3px solid #90e9fe}
+#field #wipe-canvas{position:absolute;inset:0;width:100%;height:100%}
+#field #wipe-rule{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:white;box-shadow:0 0 3px #061536;pointer-events:none}
+#field #wipe-rule span{position:absolute;top:74%;left:50%;transform:translate(-50%,-50%);border-radius:30px;background:white;color:#052963;white-space:pre;padding:2px 8px 5px;font:900 18px/1 system-ui;box-shadow:0 2px 5px #0005}
+#field #wipe-crosshair{position:absolute;width:23px;height:23px;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px #17254f,inset 0 0 0 1px #17254f;border:2px solid white;border-radius:50%;pointer-events:none}
+#field #wipe-crosshair:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#11eaff;outline:1px solid #253367}
+#field #wipe-controls label{margin:6px 0 2px;color:#e9faff;font-size:12px}
+#field #wipe-controls label span{display:flex;justify-content:space-between;padding-inline:5px}
+#field #wipe-range{width:100%;height:32px;margin:0;padding:0;border:0;background:transparent;accent-color:#41dbfb}
+#field #wipe-steps{margin-top:12px}
+#field #wipe-tip{color:#d5e6ff;font-size:13px;line-height:1.35;margin:8px 4px 3px}
+#field #lens-wipe .fd-inspect button{padding:7px 5px;background:#33508d;color:white;font-size:14px}
+#field #lens-wipe #wipe-mark{background:#75e9f9;color:#082153}

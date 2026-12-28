@@ -83,7 +83,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v46'
+const offlineVersion='v47'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -253,7 +253,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.20 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.21 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -3329,6 +3329,224 @@ async function inspectionView(id){
  }catch{body.textContent=journalErr}
 }
 const lensPicker=(id,title)=>`<label class="fd-pick">${title}<input type="file" accept="image/*" id="${id}"></label>`
+// Two landmarks on each face define a uniform scale, a turn and a shift.
+// The source photos and the inspection entries are never rewritten.
+function matchLandmarks(points){
+ if(points.length!==4||points.some(p=>!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)))return null
+ const [a,b,c,d]=points
+ const dx=b.x-a.x,dy=b.y-a.y,u=d.x-c.x,v=d.y-c.y
+ const len=Math.hypot(dx,dy),base=Math.hypot(u,v)
+ if(Math.min(len,base)<.13||Math.max(len/base,base/len)>3.5)return null
+ const norm=base*base
+ const x=(dx*u+dy*v)/norm,y=(dy*u-dx*v)/norm
+ return [x,y,-y,x,a.x-x*c.x+y*c.y,a.y-y*c.x-x*c.y]
+}
+function planeRect(c){
+ const size=Math.max(c.width,c.height)
+ const w=c.width/size,h=c.height/size
+ return [(1-w)*.5,(1-h)*.5,w,h]
+}
+function lensWipe(frames,originals){
+ const sides=['front','back','edge']
+ const pane=document.createElement('div')
+ pane.id='lens-wipe'
+ pane.hidden=true
+ pane.innerHTML=`<div class="fd-line"><strong id="wipe-title">Compare</strong><button id="wipe-close" type="button" class="fd-link">Done</button></div>
+ <div id="wipe-stage" tabindex="0" aria-label="Tap a detail to magnify it or drag to compare" aria-describedby="wipe-tip">
+ <canvas width="800" height="800" id="wipe-canvas" aria-label="Photo comparison"></canvas>
+ <div id="wipe-rule" aria-hidden="true"><span>‹ ›</span></div>
+ <div id="wipe-crosshair" hidden></div>
+ </div>
+ <div id="wipe-controls">
+ <label><span><b>Your pin</b><b>Reference</b></span>
+ <input type="range" id="wipe-range" aria-label="Reveal your pin over the reference" min="0" max="100" value="50"></label>
+ <div class="fd-line fd-inspect"><button id="wipe-pair" type="button">Align by hand</button><button id="wipe-zoom" type="button">Zoom · 1×</button></div>
+ </div>
+ <div id="wipe-steps" hidden><div class="fd-line fd-inspect"><button id="wipe-prev" type="button">Cancel</button><button id="wipe-mark" type="button">Mark here</button></div></div>
+ <small id="wipe-tip" role="status"></small>`
+ const find=k=>pane.querySelector('#wipe-'+k)
+ const range=find('range'),canvas=find('canvas'),ctx=canvas.getContext('2d')
+ const stage=find('stage'),line=find('rule'),tip=find('tip'),cross=find('crosshair')
+ let at=-1,align=null,picking=false,points=[],marker,zoom=1,center,drag=null
+ const control=i=>$('swipe-'+sides[i/2])
+ const holder=i=>frames[i].parentNode
+ const inside=(c,p)=>{
+  const [x,y,w,h]=planeRect(c)
+  return p.x>=x&&p.x<=x+w&&p.y>=y&&p.y<=y+h
+ }
+ function paint(){
+  if(at<0)return
+  const cut=Number(range.value)/100
+  ctx.setTransform(canvas.width,0,0,canvas.height,0,0)
+  ctx.fillStyle='#142044';ctx.fillRect(0,0,1,1)
+  for(let i=0;i<2;i++){
+   if(picking&&i!==Math.floor(points.length/2))continue
+   ctx.save()
+   if(!picking){
+    ctx.beginPath()
+    ctx.rect(i?cut:0,0,i?1-cut:cut,1)
+    ctx.clip()
+    ctx.translate(.5,.5);ctx.scale(zoom,zoom);ctx.translate(-center.x,-center.y)
+    if(align&&i)ctx.transform(...align)
+   }
+   const c=picking||align?originals[at+i]:frames[at+i].firstElementChild
+   ctx.drawImage(c,...planeRect(c))
+   ctx.restore()
+  }
+  if(picking)points.slice(points.length<2?0:2).forEach((p,i)=>{
+   ctx.fillStyle='#1674e5';ctx.strokeStyle='#fff';ctx.lineWidth=.006
+   ctx.beginPath();ctx.arc(p.x,p.y,.035,0,2*Math.PI);ctx.fill();ctx.stroke()
+   ctx.fillStyle='#fff';ctx.font='bold 36px sans-serif';ctx.textAlign='center'
+   ctx.setTransform(1,0,0,1,0,0);ctx.fillText(i+1,p.x*800,p.y*800+12)
+   ctx.setTransform(800,0,0,800,0,0)
+  })
+  line.style.left=(cut*100)+'%'
+  line.hidden=picking||cut===0||cut===1
+  cross.hidden=!picking
+  if(picking){cross.style.left=marker.x*100+'%';cross.style.top=marker.y*100+'%'}
+  range.setAttribute('aria-valuetext',range.value+'% your pin, '+(100-range.value)+'% reference')
+ }
+ function centerAll(){
+  center={x:.5,y:.5};zoom=1
+  find('zoom').textContent='Zoom · 1×'
+ }
+ function update(){
+  find('steps').hidden=!picking;find('controls').hidden=picking
+  const side=['Fronts','Backs','Edges'][at/2]
+  stage.setAttribute('aria-label',picking?'Choose a point with the arrows, then press Enter':'Slide to compare. Tap to zoom.')
+  if(picking){
+   marker={x:.5,y:.5}
+   find('title').textContent=(points.length<2?'Your pin':'Reference')+' · '+(points.length%2+1)+' of 2'
+   tip.textContent=['Set the cross on a distinct detail on your pin.','Choose a second detail far from the first.','Mark the first detail again on the reference.','Mark the same second detail on the reference.'][points.length]
+   find('prev').textContent=points.length?'Back':'Cancel'
+  }else{
+   find('title').textContent=side+(align?' · Aligned by hand':'')
+   tip.textContent=(align?'Check that the details line up. ':'')+'Drag across the photo to compare. Tap a detail to zoom.'
+   find('pair').textContent=align?'Reset alignment':'Align by hand'
+  }
+  paint()
+ }
+ function close(focus=false){
+  if(at<0)return
+  const button=control(at)
+  holder(at).hidden=false
+  button.setAttribute('aria-pressed','false')
+  pane.hidden=true;pane.remove()
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,800,800)
+  at=-1;align=null;points=[];drag=null;picking=false
+  if(focus){button.focus({preventScroll:true});button.scrollIntoView({block:'nearest'})}
+ }
+ function sync(){
+  close()
+  for(let i=0;i<=4;i+=2)control(i).hidden=!(originals[i]&&originals[i+1])
+ }
+ for(let i=0;i<=4;i+=2){
+  const button=control(i)
+  button.onclick=()=>{
+   if(at===i){close();return}
+   if(!originals[i]||!originals[i+1])return
+   close()
+   at=i;range.value=50;centerAll()
+   const pair=holder(i)
+   pair.after(pane);pair.hidden=true;pane.hidden=false
+   button.setAttribute('aria-pressed','true')
+   update()
+   pane.scrollIntoView({block:'center'})
+   range.focus({preventScroll:true})
+   fx()
+  }
+ }
+ range.oninput=paint
+ find('close').onclick=()=>close(true)
+ find('pair').onclick=()=>{
+  centerAll()
+  if(align)align=null
+  else{picking=true;points=[]}
+  update()
+  if(picking)stage.focus({preventScroll:true})
+ }
+ find('prev').onclick=()=>{
+  if(points.length)points.pop()
+  else picking=false
+  update()
+  if(picking)stage.focus({preventScroll:true})
+ }
+ function mark(){
+  if(!picking||at<0)return
+  const image=originals[at+(points.length>=2?1:0)]
+  if(!inside(image,marker)){tip.textContent='Move the cross inside the photo.';return}
+  const first=points.at(-1)
+  if(points.length%2&&Math.hypot(marker.x-first.x,marker.y-first.y)<.13){
+   tip.textContent='Choose two details farther apart.';return
+  }
+  points.push(marker)
+  if(points.length===4){
+   align=matchLandmarks(points)
+   if(!align){points.pop();tip.textContent='Check the distance between the two details or take a closer photo.';return}
+   picking=false;range.value=50;fx()
+  }
+  update()
+  if(picking)stage.focus({preventScroll:true})
+  else range.focus({preventScroll:true})
+ }
+ find('mark').onclick=mark
+ const clamp=v=>Math.min(1,Math.max(0,v))
+ function zoomAt(pos){
+  const next=zoom===4?1:zoom*2
+  if(next===1)centerAll()
+  else{
+   const safe=v=>Math.max(.5/next,Math.min(1-.5/next,v))
+   center={x:safe(center.x+(pos.x-.5)/zoom),y:safe(center.y+(pos.y-.5)/zoom)}
+   zoom=next
+   find('zoom').textContent='Zoom · '+zoom+'×'
+  }
+  paint()
+ }
+ find('zoom').onclick=()=>zoomAt({x:.5,y:.5})
+ function position(e){
+  const rect=stage.getBoundingClientRect()
+  return {x:clamp((e.clientX-rect.left)/rect.width),y:clamp((e.clientY-rect.top)/rect.height)}
+ }
+ stage.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  drag={id:e.pointerId,start:position(e)}
+  stage.setPointerCapture(e.pointerId)
+ }
+ stage.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const pt=position(e)
+  if(!drag.moved&&Math.hypot(pt.x-drag.start.x,pt.y-drag.start.y)<.02)return
+  drag.moved=true
+  if(picking)marker=pt
+  else range.value=Math.round(pt.x*100)
+  paint()
+ }
+ stage.onpointerup=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const pt=position(e)
+  if(picking){marker=pt;paint()}
+  else if(!drag.moved)zoomAt(pt)
+  drag=null
+ }
+ stage.onpointercancel=stage.onlostpointercapture=()=>{drag=null}
+ stage.onkeydown=e=>{
+  if(e.key==='Escape'){e.preventDefault();close(true);return}
+  if(['Enter',' '].includes(e.key)){
+   e.preventDefault()
+   if(picking)mark();else zoomAt({x:.5,y:.5})
+   return
+  }
+  if(!['ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  const delta=(e.shiftKey?5:1)*(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)
+  if(picking){
+   const key=['ArrowLeft','ArrowRight'].includes(e.key)?'x':'y'
+   marker[key]=clamp(marker[key]+delta/100)
+  }else range.value=+range.value+delta
+  paint()
+ }
+ return {sync,close}
+}
 function lensView(startPin=null,resume=null,reference=null){
  const refs=allPins().filter(p=>p.photo)
  let seq=0
@@ -3351,6 +3569,7 @@ function lensView(startPin=null,resume=null,reference=null){
  ${lensPicker('lens-reference','Choose your own reference')}
  <div id="lens-tools" hidden>
  <div class="fd-line fd-inspect"><button id="align-fronts" type="button" aria-pressed="false">Line up fronts</button>
+ <button id="swipe-front" type="button" aria-pressed="false" hidden>Slide</button>
  <button id="lens-detail" type="button">Find a detail</button></div>
  <small id="aligned-fronts" role="status"></small>
  <small id="lens-difference" role="status"></small>
@@ -3361,12 +3580,13 @@ function lensView(startPin=null,resume=null,reference=null){
  <label><input id="lens-known" type="checkbox"> Reference has a verified origin</label>
  <div class="fd-compare" id="lens-backs"><div>Pin back</div><div>Reference back</div></div>
  <div class="fd-line">${lensPicker('lens-back','Add back')}${lensPicker('lens-refback','Add back reference')}</div>
- <button type="button" id="align-backs" aria-pressed="false" hidden>Line up backs</button>
+ <div class="fd-line fd-inspect"><button type="button" id="align-backs" aria-pressed="false" hidden>Line up backs</button>
+ <button type="button" id="swipe-back" aria-pressed="false" hidden>Slide backs</button></div>
  <small id="aligned-backs" role="status"></small>
  <details id="edge-tools" class="fd-origin"><summary>Compare edges</summary>
  <p>Photograph the same side at a low angle. Keep the edge in focus and match the orientation.</p>
  <div class="fd-compare" id="lens-edges"><div>Pin edge</div><div>Reference edge</div></div>
- <div class="fd-line">${lensPicker('lens-edge','Add edge')}${lensPicker('lens-refedge','Add edge reference')}</div></details>
+ <div class="fd-line">${lensPicker('lens-edge','Add edge')}${lensPicker('lens-refedge','Add edge reference')}</div><button type="button" id="swipe-edge" class="fd-alt" aria-pressed="false" hidden>Slide edges</button></details>
  <div id="lens-checks"></div><div id="lens-result" class="fd-saved" role="status"></div>
  <details id="keep-review" class="fd-origin"><summary>Keep inspection</summary>
  <p>A private record on this device. It won’t count as a find. Nothing is sent or used to train a model.</p>
@@ -3383,6 +3603,7 @@ function lensView(startPin=null,resume=null,reference=null){
  const info=$('lens-result'),checks=$('lens-checks'),zoom=$('lens-zoom'),known=$('lens-known')
  const frames=Array.from(panel.querySelectorAll('.fd-compare>div'))
  const originals=Array(6).fill(null),slotJobs=Array(6).fill(0)
+ const wipe=lensWipe(frames,originals)
  const title=$('review-title'),source=$('review-source'),notes=$('review-notes'),retain=$('review-photos')
  const saveReview=$('review-save'),result=$('review-saved')
  let design='',recording=false,loading=0
@@ -3457,6 +3678,7 @@ function lensView(startPin=null,resume=null,reference=null){
   reviewBoard([{photo:boardPhoto(image,320).toDataURL('image/jpeg',.87)}],true)
  }
  $('lens-detail').onclick=()=>{
+  wipe.close()
   const [a,b]=frames.slice(0,2).map(frame=>pinFeatures(frame.firstElementChild,true))
   const hint=$('lens-difference')
   if(a.flat||b.flat){hint.textContent='Too little detail. Check focus and light on both photos.';return}
@@ -3487,6 +3709,7 @@ function lensView(startPin=null,resume=null,reference=null){
   if(!preview)originals[n]=c
   c.setAttribute('aria-label',viewLabels[n])
   frames[n].replaceChildren(c)
+  wipe.sync()
   frames[n].onclick=e=>{
    const r=frames[n].getBoundingClientRect()
    const x=100*(e.clientX-r.left)/r.width,y=100*(e.clientY-r.top)/r.height
@@ -3535,13 +3758,14 @@ function lensView(startPin=null,resume=null,reference=null){
   const rows=Array.from(checks.querySelectorAll('select')).map(x=>x.value)
   const diff=labels.filter((v,i)=>rows[i]==='different')
   const missing=labels.filter((v,i)=>rows[i]!=='same')
-  info.textContent=diff.length?'Review differences in '+diff.join(', ')+'. Check the release, wear and possible variants.':!known.checked?'Insufficient evidence. Confirm the reference origin first.':!frames[2].firstElementChild||!frames[3].firstElementChild?'Insufficient evidence. Add both reverse photos to inspect the marks.':missing.length?'Still to check · '+missing.join(', '):'Your observations agree on all four details. Origin remains unverified.'
+  info.textContent=diff.length?'Review differences in '+diff.join(', ')+'. Check the release, wear and possible variants.':!known.checked?'Insufficient evidence. Confirm the reference origin first.':!frames[2].firstElementChild||!frames[3].firstElementChild?'Insufficient evidence. Add both reverse photos to inspect the marks.':missing.length?'Still to check · '+missing.join(', '):!originals[4]||!originals[5]?'Your notes agree. Add both edge photos to compare the finish. Origin remains unverified.':'Your observations agree on all four details. Origin remains unverified.'
  }
  zoom.oninput=()=>{for(const frame of frames)if(frame.firstElementChild)frame.firstElementChild.style.transform='scale('+zoom.value+')'}
  known.onchange=checks.onchange=verdict
  function resetReview(){
   known.checked=false;zoom.value='1'
   originals.fill(null,2)
+  wipe.sync()
   $('edge-tools').open=false
   $('keep-review').open=false;retain.checked=false;source.value=notes.value='';result.replaceChildren()
   saveReview.disabled=recording||loading
