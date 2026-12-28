@@ -16,7 +16,9 @@ Before leaving Wi-Fi, open **Menu → Settings** and scroll to **Offline copy**.
 
 ### Make your own pin checklist
 
-Open [Pins](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#pins) to browse 2,152 checklist entries across 27 release years, including partial sets. Tap a design in **All** to count a find. Use **Edit** for photos, display cases, wishes and trades. The built-in illustrations are visual cues.
+Open [Pins](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#pins) to browse 2,195 checklist entries across 27 release years, including partial sets. Tap a design in **All** to count a find. Use **Edit** for photos, display cases, wishes and trades. The built-in illustrations are visual cues.
+
+In the index, try **DLP juin 2024 Cendrillon**, **Stitch snacks December**, or **Main Attraction #1**. Opening a matching set puts the results first. The other designs stay available for quick taps. A release can be listed in two places and still share one count. Open **Edit** to see the dates we could confirm.
 
 Try **TDS 2017 Halloween Mickey** or **東京ディズニーシー ２０１７ ハロウィーン ミッキー**. Both find the same design. Search recognizes common park abbreviations, Japanese and Chinese terms and a selection of French and Spanish names. These shortcuts work in the gallery, open index, Lens and board review, even offline. Match names before counting a pin.
 
@@ -40,7 +42,7 @@ An inspection with your own front, back and edge pictures has an optional **Prep
 
 ### Use the open inventory
 
-[Browse the open index](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#index) or [download the JSON snapshot](https://plate-trip-roadbook.impostrophe.chatgpt.site/inventory.json). CSV is available from the index. The index covers 455 designs in 115 releases and links to 27 separate reference documents. Choose a place or search for a character, theme or year. Tap a set to collect. Check **Edit** for release details, sources and links to related finishes. **Help fill the gaps** shows known sets that still lack design-level details. Each record connects a permanent design ID to a release and a series. Join records to sources by matching `series` to the source `key`. Count unique IDs for designs. A design may be released more than once. For example, a Year of the Ox design sold in Hong Kong in 2020 and US parks in 2021 counts once in your case. Designs with separate collectible finishes have different IDs. Where known, `variantOf` identifies the corresponding earlier design.
+[Browse the open index](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#index) or [download the JSON snapshot](https://plate-trip-roadbook.impostrophe.chatgpt.site/inventory.json). CSV is available from the index. The index covers 498 designs in 126 releases and links to 27 separate reference documents. Choose a place or search for a character, theme or year. Tap a set to collect. Check **Edit** for release details, sources and links to related finishes. **Help fill the gaps** shows known sets that still lack design-level details. Each record connects a permanent design ID to a release and a series. Join records to sources by matching `series` to the source `key`. Count unique IDs for designs. A design may be released more than once. For example, a Year of the Ox design sold in Hong Kong in 2020 and US parks in 2021 counts once in your case. Designs with separate collectible finishes have different IDs. Where known, `variantOf` identifies the corresponding earlier design.
 
 Match `release` to `details[].release` for dated venue and edition information when available. Dates reflect the year or month a release was documented, which may differ from the anniversary printed on it. `expected` is the reported number of designs in a particular set. A missing or null value means the total is unconfirmed. `gaps` lists research leads and never increases your collection count.
 

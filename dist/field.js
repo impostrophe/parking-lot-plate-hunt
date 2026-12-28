@@ -83,7 +83,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v44'
+const offlineVersion='v45'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -253,7 +253,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.18 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.19 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -389,7 +389,7 @@ const shade=s=>colors[Array.from(s).reduce((a,b)=>a+b.charCodeAt(0),0)%colors.le
 function token(p){
  const id=['space','pirates','tea','smallworld','tiki','pan','carousel','dumbo','thunder','mansion','cruise','christmasfireworks'][Number(p.id?.split('_')[1])]
  const n=p.id?.startsWith('p2_')?PARKS.kingdom.items[id]?.art:null
- const art=n==null?(p.mark?esc(p.mark):stateArt(p)):`<i style="background-image:url(/art/kingdom${Math.floor(n/16)}.webp);background-position:${n%4*100/3}% ${Math.floor(n/4)%4*100/3}%"></i>`
+ const art=p.photo?'':n==null?(p.mark?esc(p.mark):treatBadge(p)||stateArt(p)):`<i style="background-image:url(/art/kingdom${Math.floor(n/16)}.webp);background-position:${n%4*100/3}% ${Math.floor(n/4)%4*100/3}%"></i>`
  return `<span class="fd-jewel" style="--gem:${shade(p.name)}" aria-hidden="true">${p.photo?'<img alt="" src="'+p.photo+'">':art}</span>`
 }
 const boardOrder=(a,b)=>(a.boardIndex||0)-(b.boardIndex||0)
@@ -425,6 +425,7 @@ async function openPins(destination=''){
 }
 const allPins=()=>Array.from(pins.values())
 // A set index keeps Gallery usable even with a large imported collection.
+let pinPriority=null
 let collection='',sortPins='catalog',summary,editMode=false,toolsOpen=false,winText=''
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
 const nameAliases=new Map()
@@ -505,14 +506,14 @@ function pinShelf(keep=false){
   requestAnimationFrame(update)
  }
  panel.querySelectorAll('.fd-orbs button').forEach((b,i)=>b.onclick=()=>{
-  setName=orbs[i][0];query=year=collection='';pageSize=60;pinShelf()
+  pinPriority=null;setName=orbs[i][0];query=year=collection='';pageSize=60;pinShelf()
  })
  const draw=()=>{pageSize=60;pinGrid()}
- $('pin-search').oninput=e=>{query=e.target.value;draw()}
- $('pin-year').onchange=e=>{year=e.target.value;draw()}
- $('pin-set').onchange=e=>{setName=e.target.value;pinShelf(true)}
- $('pin-collection').onchange=e=>{collection=e.target.value;draw()}
- $('pin-sort').onchange=e=>{sortPins=e.target.value;draw()}
+ $('pin-search').oninput=e=>{pinPriority=null;query=e.target.value;draw()}
+ $('pin-year').onchange=e=>{pinPriority=null;year=e.target.value;draw()}
+ $('pin-set').onchange=e=>{pinPriority=null;setName=e.target.value;pinShelf(true)}
+ $('pin-collection').onchange=e=>{pinPriority=null;collection=e.target.value;draw()}
+ $('pin-sort').onchange=e=>{pinPriority=null;sortPins=e.target.value;draw()}
  const strip=panel.querySelector('.fd-orbs')
  strip.scrollLeft=strip.querySelector('.chosen').offsetLeft-strip.offsetLeft-40
  pinGrid()
@@ -529,11 +530,15 @@ function pinGrid(){
  let list=filtered.filter(p=>tab==='all'||ownedBy(p)===(tab==='case'))
  const by={recent:(a,b)=>(b.added||0)-(a.added||0),name:(a,b)=>a.name.localeCompare(b.name),year:(a,b)=>(Number(b.year)||0)-(Number(a.year)||0)}
  if(by[sortPins])list.sort(by[sortPins])
+ if(pinPriority&&(pinPriority.set!==setName||collection!=='open'||query||year))pinPriority=null
+ const matches=pinPriority&&list.filter(p=>pinPriority.ids.has(p.id))
+ const focus=matches?.length&&matches.length<list.length
+ if(focus)list=matches.concat(list.filter(p=>!pinPriority.ids.has(p.id)))
  const gap=activeCoverage()
- const hint=editMode?'Choose a pin to edit':gap?found+' found · '+gap:found===filtered.length&&found?'✦ All shown pins found!':esc(setName||'Every collection')+' · '+found+' found'
+ const hint=editMode?'Choose a pin to edit':focus?(matches.length===1?'Match first':matches.length+' matches first')+' · '+found+' found':gap?found+' found · '+gap:found===filtered.length&&found?'✦ All shown pins found!':esc(setName||'Every collection')+' · '+found+' found'
  $('pin-grid').innerHTML=`<div class="fd-tabs">${[['todo','To find',filtered.length-found],['case','My case',found],['all','All',filtered.length]].map(([k,label,n])=>btn('pinTab:'+k,label+' '+n,k===tab?'on':'')).join('')}</div>
  <div class="fd-note" role="status">${undoPin?(gap?'Added · '+gap+' ':esc(winText||undoPin.name+' added')+' ')+btn('undoPin','Undo'):hint}${(year||setName||collection||query)&&!undoPin?btn('clearPins','Reset'):''}</div>
- <div class="fd-grid ${tab==='case'?'fd-display':''}">${list.slice(0,pageSize).map(p=>btn('pin:'+p.id,`${token(p)}<strong>${esc(galleryName(p))}</strong><small>${esc(pinCardLabel(p))} · ${esc(gallerySet(p))}</small>${p.count?'<em>✓ ×'+p.count+'</em>':''}${p.wish||p.trade?'<span class="fd-flag">'+(p.wish?'♥':'⇄')+'</span>':''}${p.count&&p.last?pinTime(p.last):''}`,p.count?'owned':'')).join('')}</div>
+ <div class="fd-grid ${tab==='case'?'fd-display':''}">${list.slice(0,pageSize).map(p=>btn('pin:'+p.id,`${token(p)}<strong>${esc(galleryName(p))}</strong><small>${esc(pinCardLabel(p))} · ${esc(gallerySet(p))}</small>${p.count?'<em>✓ ×'+p.count+'</em>':''}${p.wish||p.trade?'<span class="fd-flag">'+(p.wish?'♥':'⇄')+'</span>':''}${p.count&&p.last?pinTime(p.last):''}`,(p.count?'owned':'')+(focus&&pinPriority.ids.has(p.id)?' fd-query-match':''))).join('')}</div>
  ${list.length>pageSize?btn('more','Show more · '+(list.length-pageSize)+' left','fd-alt'):!list.length?'<p>No matches here. Try All or reset the filters.</p>':''}`
 }
 function files(){
@@ -866,7 +871,7 @@ async function previewPins(file){
  }catch{view.textContent='Check the CSV header and quotation marks, then try again.'}
 }
 function clearPins(){
- query=setName=year=collection='';tab='all';pageSize=60;editMode=false;undoPin=null;pinShelf()
+ pinPriority=null;query=setName=year=collection='';tab='all';pageSize=60;editMode=false;undoPin=null;pinShelf()
 }
 async function savePin(p,remove=false){
  if(pending)return false
@@ -1058,12 +1063,89 @@ function stateArt(p){
   const n=PARKS.kingdom.items[subject].art
   return `<i style="background-image:url(/art/kingdom${Math.floor(n/16)}.webp);background-position:${n%4*100/3}% ${Math.floor(n/4)%4*100/3}%"></i>`
  }
- const initials=galleryName(p).replace(/^#?\d+\s*[-·:]?\s*/,'').split(/\s+/).filter(s=>/^[a-z0-9]/i.test(s)).slice(0,2).map(s=>s[0]).join('').toUpperCase()
- const motif=[[/marathon|race|rundisney/i,'medal'],[/ear hat|character|ribbon/i,'heart'],[/millennium|milestone|anniversary|dreams/i,'star'],[/state|plate|parking|attraction|sign/i,'badge']].find(([re])=>re.test(p.set))?.[1]||'crest'
- const shape={heart:'M32 55 9 32C-7 14 17 -3 32 14 47 -3 71 14 55 32Z',medal:'M14 3H28L34 14 40 3H54L43 23A21 21 0 1 1 21 23Z',star:'M32 3 41 18 59 22 48 37 49 55 32 49 15 55 16 37 5 22 23 18Z',crest:'M32 4 56 13V33Q54 49 32 59 10 49 8 33V13Z',badge:'M3 18Q3 11 10 11H54Q61 11 61 18V46Q61 53 54 53H10Q3 53 3 46Z'}[motif]
- const y=motif==='medal'?45:38
- return '<svg class="fd-enamel" viewBox="0 0 64 64"><path d="'+shape+'"/><path d="'+shape+'" transform="translate(3 3) scale(.90625)" stroke-width="1"/><text x="32" y="'+y+'">'+esc(initials||'✦')+'</text></svg>'
+ return enamelMark(p)
 }
+// Original wayfinding marks. They never become photo inputs or source evidence.
+const brooch=(inside)=>'<svg aria-hidden="true" class="fd-enamel fd-brooch" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">'+inside+'</svg>'
+const jewelPath=(d,fill,stroke='#773d38',width=2)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round"/>'
+const jewelDot=(x,y,r,fill)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>'
+const morsel=(d,fill)=>jewelPath(d,fill,'#563242',2.6)
+const glaze=d=>jewelPath(d,'none','#fff5cf',3)
+const iced=d=>jewelPath(d,'#fff8d5','#b97739',2)
+const snackDrawings=[
+ // A gilded pretzel, popcorn tub, layered macaron and lollipop.
+ ()=>['#693633','#ffa33d','#ffd687'].map((color,i)=>jewelPath('M18 58C47 37 39 12 22 15 1 19 11 54 35 54S70 19 50 15C32 12 27 37 54 58','none',color,[15,10,3][i])).join('')+[[22,14],[49,36],[15,41],[31,55],[58,21]].map(x=>jewelDot(...x,2.2,'#fff8db')).join(''),
+ ()=>morsel('M13 25H59L52 63H20Z','#fa3953')+iced('M22 27H30L32 61H25ZM41 27H50L46 61H39Z')+morsel('M10 32Q2 19 15 18 12 5 27 12 37 0 43 12 57 6 55 19 68 19 61 32Z','#ffdd74')+glaze('M13 25Q17 19 20 23M31 16Q35 10 38 17M47 23Q52 18 56 24'),
+ ()=>morsel('M9 34C7 6 65 6 63 34L59 37H13Z','#ff6492')+iced('M15 36H57Q68 41 57 46H15Q4 41 15 36Z')+morsel('M10 45H62C60 65 12 65 10 45Z','#ea4287')+glaze('M19 25Q24 19 32 19'),
+ ()=>morsel('M33 41H40V65H33Z','#d6fffb')+morsel('M13 29A23 23 0 1 0 59 29A23 23 0 1 0 13 29','#fe446f')+jewelPath('M32 49C5 37 23 4 44 15 66 30 38 53 30 35Q26 24 39 27','none','#fff2c3',5),
+ // Waffle cone, glazed donut, shaved ice and pineapple swirl.
+ ()=>morsel('M15 30H57L36 66Z','#ffb544')+jewelPath('M25 38L41 53M44 39L31 51','none','#cf7339',3)+morsel('M12 33C6 0 64 0 60 33Q65 42 53 41 45 35 42 42L40 49Q33 53 31 43Q23 35 18 41 3 42 12 33','#7fe4cc')+glaze('M21 21Q24 15 34 15'),
+ ()=>morsel('M9 36A27 27 0 1 0 63 36A27 27 0 1 0 9 36M27 36A9 9 0 1 1 45 36A9 9 0 1 1 27 36','#f28a37')+morsel('M11 38C6 2 64 -1 61 36Q52 31 49 44C43 59 33 44 29 45Q19 54 11 38M27 33A9 9 0 1 1 45 33A9 9 0 1 1 27 33','#ff6394')+glaze('M19 25L24 21M38 14L42 17M50 23L55 26M22 34L25 38'),
+ ()=>morsel('M12 40Q7 10 36 10T60 40Z','#62e4f4')+jewelPath('M21 37Q25 10 32 15L33 36M38 33Q44 11 49 23L52 35','#ff7db4','none')+morsel('M6 34H66Q61 57 41 57L49 64H23L31 57Q11 57 6 34Z','#eb4278')+glaze('M19 41Q22 48 29 49'),
+ ()=>morsel('M12 44H60L53 63H19Z','#00c1aa')+morsel('M14 45C5 38 14 32 20 32Q13 26 27 20Q35 17 30 6Q54 9 48 23 60 25 56 34 67 38 59 45Z','#ffcc39')+glaze('M21 38Q39 39 50 32M27 27Q35 28 43 22'),
+ // Candy apple, churros, gingerbread and a mug of cocoa.
+ ()=>morsel('M34 26L43 5 49 8 40 26Z','#ffc85a')+morsel('M36 20C-1 4 6 64 29 62L36 60 42 62C66 64 71 5 36 20Z','#e63657')+morsel('M14 36C18 42 28 37 31 44Q38 51 44 41L59 37Q56 67 37 60 16 67 14 36Z','#8f4629')+glaze('M20 30Q22 22 28 25'),
+ ()=>morsel('M17 55L40 6 52 12 31 61ZM34 59L53 16 65 22 48 65Z','#eb8e34')+glaze('M25 54L44 14M43 57L56 24')+morsel('M8 41H31L28 60H11Z','#e34e67')+morsel('M7 42Q16 34 32 42Q20 49 7 42','#793a24'),
+ ()=>morsel('M27 29A13 13 0 1 1 45 29C66 20 68 39 48 41L54 55C56 64 46 68 41 60L36 53 30 61C25 69 14 63 18 54L24 41C4 38 7 21 27 29Z','#d88436')+glaze('M31 21Q36 27 41 21M16 29L14 36M56 29L58 36M22 51L30 55M43 55L51 51')+jewelDot(31,16,2,'#4a2841')+jewelDot(41,16,2,'#4a2841')+jewelDot(36,36,3,'#fffbea')+jewelDot(36,44,3,'#dd1747'),
+ ()=>jewelPath('M44 30C72 17 72 53 41 53','none','#834339',10)+jewelPath('M44 30C72 17 72 53 41 53','none','#ffb624',5)+morsel('M9 23H52L49 55Q32 65 14 55Z','#ed4466')+morsel('M10 23Q32 10 52 23Q32 34 10 23','#763323')+iced('M15 14H29V23H15ZM31 17L43 11 47 19 35 25Z')+glaze('M22 41H41M31 34V50M25 36L37 47M25 47L37 36')
+]
+const pinBite=snackDrawings.map(f=>f())
+const shellShapes={
+ cameo:'M5 36A31 31 0 1 0 67 36A31 31 0 1 0 5 36Z',
+ heart:'M36 65C24 55 5 44 5 27C5 6 24 2 36 16C48 2 67 6 67 27C67 44 48 55 36 65Z',
+ gem:'M19 7H53L68 24 60 48 36 66 12 48 4 24Z',
+ crest:'M6 16L36 5 66 16V35Q62 54 36 67Q10 54 6 35Z',
+ ticket:'M5 14H67V28A8 8 0 0 0 67 44V58H5V44A8 8 0 0 0 5 28Z',
+ medal:'M12 4H28L36 16 44 4H60L48 23A23 23 0 1 1 24 23Z',
+ star:'M36 3L47 19 68 25 55 43 56 63 36 56 16 63 17 43 4 25 25 19Z',
+ cloud:'M36 9C24 0 14 7 13 19C0 21 2 37 9 41C3 56 17 63 25 59Q36 73 47 59C55 63 69 56 63 41 70 37 72 21 59 19C58 7 48 0 36 9Z',
+ key:'M14 25A22 22 0 1 1 42 46V50H54V57H49V65H31V46Q14 41 14 25Z',
+ castle:'M7 61V25L15 11 23 25V31H27V17L36 3 45 17V31H49V25L57 11 65 25V61L36 66Z',
+ crown:'M9 54L4 16 24 28 36 7 48 28 68 16 63 54Q36 63 9 54Z',
+ book:'M5 12Q23 7 36 14 49 7 67 12V59Q51 56 36 63 21 56 5 59Z'
+}
+const glint=(x,y,r=5)=>'<g transform="translate('+x+' '+y+') scale('+(r/5)+')">'+jewelPath('M0 -6Q0 0 5 0 -0 0 0 6 0 0 -5 0 0 0 0 -6','#fff6bb','#fff6bb',1.7)+'</g>'
+const charmed=(shape,base,accent,inside)=>{
+ const path=shellShapes[shape]
+ const arc=shape==='medal'||shape==='castle'?'':jewelPath(shape==='key'?'M21 22Q23 13 33 10':shape==='crown'?'M10 24L12 35':shape==='ticket'||shape==='book'?'M12 20H26':shape==='heart'?'M12 26Q12 14 23 14':shape==='star'?'M16 28L26 25':shape==='crest'?'M13 21L29 15':shape==='gem'?'M14 24L23 13H36':'M15 26Q17 19 24 15','none','#fff9e5',2.5)
+ return jewelPath(path,base,'#633e35',5)+jewelPath(path,base,'#ffda78',3.5)+'<g transform="translate(4 4) scale(.89)">'+jewelPath(path,accent,'#fff1bc',1.4)+'</g>'+arc+inside
+}
+const pinSwatches=[
+ ['#a44bea','#6335bf'],['#03bee3','#096bbd'],['#fe6d8f','#ca2d6e'],['#22c999','#068477'],
+ ['#fc8f33','#c34e31'],['#7096fe','#3a46b0'],['#d563ca','#922b96'],['#14b8c3','#096784']
+]
+function treatBadge(p){
+ const snack=/^sn24_(\d\d)_([sat])$/.exec(p.id)
+ if(!snack)return ''
+ const piece=pinBite[Number(snack[1])-1]
+ if(!piece)return ''
+ if(snack[2]==='t')return brooch(piece+glint(55,14))
+ const blue=snack[2]==='s'
+ const within='<g transform="translate(11 12) scale(.69)">'+piece+'</g>'
+ return brooch(charmed(blue?'cloud':'heart',blue?'#40d8fb':'#ff91d6',blue?'#1864c7':'#cd277f',within+glint(56,25,3)+glint(17,40,2)))
+}
+function enamelMark(p){
+ const topic=galleryName(p)
+ const chunks=topic.split(/\s+·\s+/).filter(word=>!/^#?\d+$/.test(word))
+ const bit=s=>Array.from(s.replace(/[^\p{L}\p{N}]/gu,''))[0]||''
+ const last=chunks.at(-1)||topic
+ const lead=chunks.length>1?bit(chunks[0])+bit(last):last.replace(/^#?\d+\s*[-·:]?\s+/,'').split(/\s+/).filter(s=>!/^(&|and|the)$/i.test(s)).map(bit).join('')
+ const label=Array.from(lead.toUpperCase()).slice(0,2).join('')||'✦'
+ const group=p.set+' '+topic
+ const shape=[[/(?:mystery keys|friends keys|christmas keys)/i,'key'],[/marathon|race\b|rundisney|\b\dk\b/i,'medal'],
+  [/castle|palace/i,'castle'],[/princess|crown|royal/i,'crown'],[/ear hat|ribbon|love|valentine/i,'heart'],
+  [/millennium|milestone|anniversary|dreams/i,'star'],[/attraction|sign\b|park pass/i,'ticket'],
+  [/wisdom|story book|memoir/i,'book'],[/snack|sweet|food|dessert|candy|cupcake/i,'cloud']].find(([re])=>re.test(group))?.[1]
+ const seed=Array.from(p.id||topic).reduce((n,s)=>(Math.imul(n,31)+s.codePointAt(0))>>>0,19)
+ const motif=shape||['crest','gem','cameo','cloud','heart'][seed%5]
+ const tint=/^Minnie\b/i.test(topic)?2:/^Mickey\b/i.test(topic)?1:/^Donald\b/i.test(topic)?5:/^Daisy\b/i.test(topic)?6:(seed^(seed>>>9))&7
+ const [base,accent]=pinSwatches[tint]
+ const y=({key:25,medal:44,castle:45,crown:41,star:37,heart:34})[motif]||36
+ const letter='<text x="36" y="'+(y+7)+'">'+esc(label)+'</text>'
+ const spark=y>40?glint(36,y-16,3):glint(36,y+15,2.5)
+ return brooch(charmed(motif,base,accent,letter+spark+(motif==='key'?jewelDot(36,10,3,'#674021'):'')))
+}
+
 const raceGuide=()=>FieldData.races.find(r=>r.race===plans.race).programs
 const program=()=>raceGuide().find(g=>g.id===plans.program)||raceGuide()[0]
 let weekShown=null,sessionKey='',trailSearch='',booked=''
@@ -1907,7 +1989,19 @@ const venuesFor=d=>[d.venue,...(d.locations||[])]
 // panel counts, imports and published facts independent of search aliases.
 const foldPinText=s=>norm(String(s||'').normalize('NFKC')).normalize('NFC')
  .replace(/['’]/g,'').replace(/[.\-·・/,、，]+/g,' ').replace(/\s+/g,' ').trim()
+const pinMonths='january february march april may june july august september october november december'.split(' ')
+const monthTerms=date=>{
+ const n=Number(date.slice(5))
+ return n?pinMonths[n-1]+' '+n+'月':''
+}
 const pinVocabulary=[
+ ['january','janvier','enero'],['february','fevrier','febrero'],['march','mars','marzo'],
+ ['april','avril','abril'],['may','mai','mayo'],['june','juin','junio'],
+ ['july','juillet','julio'],['august','aout','agosto'],['september','septembre','septiembre'],
+ ['october','octobre','octubre'],['november','novembre','noviembre'],['december','decembre','diciembre'],
+ ['forky','fourchette','フォーキー'],['fauna','paquerette'],['merryweather','pimprenelle'],
+ ['princess','princesse','princesses','princesa','princesas','プリンセス','公主'],
+ 
  ['tokyo disneysea','tds','東京ディズニーシー','ディズニーシー','東京迪士尼海洋','东京迪士尼海洋','東京海洋迪士尼'],
  ['tokyo disneyland','tdl','東京ディズニーランド','東京迪士尼樂園','东京迪士尼乐园'],
  ['tokyo disney resort','tdr','東京ディズニーリゾート','東京迪士尼度假區','东京迪士尼度假区'],
@@ -1932,7 +2026,7 @@ const pinVocabulary=[
  ['daisy','daisy duck','デイジーダック','デイジー','黛絲','黛丝','黛西','pata daisy'],
  ['goofy','グーフィー','高飛','高飞','dingo','tribilin'],
  ['pluto','プルート','布魯托','布鲁托'],
- ['chip dale','chip and dale','chip & dale','チップとデール','チップ&デール','奇奇蒂蒂','奇奇與蒂蒂','奇奇和蒂蒂','tic et tac','chip y dale'],
+ ['chip dale','tic tac','chip and dale','chip & dale','チップとデール','チップ&デール','奇奇蒂蒂','奇奇與蒂蒂','奇奇和蒂蒂','tic et tac','chip y dale'],
  ['chip','チップ','奇奇'],['dale','デール','蒂蒂'],['clarice','クラリス','克莉絲','克莉丝'],
  ['max','マックス'],['figaro','フィガロ'],['duffy','ダッフィー','達菲','达菲'],
  ['shelliemay','shellie may','シェリーメイ','雪莉玫'],['gelatoni','ジェラトーニ','傑拉多尼','杰拉多尼'],
@@ -1981,7 +2075,7 @@ const aliasPattern=(()=>{
 const normalizePinTerms=text=>text.replace(aliasPattern,(_,east,previous,west)=>
  (previous||'')+' '+pinSynonyms.get(east||west)+' ').replace(/\s+/g,' ').trim()
 const pinTokens=input=>{
- const text=normalizePinTerms(foldPinText(input))
+ const text=normalizePinTerms(foldPinText(input).replace(/(\d{4})年(?=\d{1,2}月)/gu,'$1 '))
  const focused=text.replace(/ピンバッジ|ピンバッチ|徽章|胸針|胸针/gu,' ').replace(/\s+/g,' ').trim()
  return focused||text
 }
@@ -1994,16 +2088,22 @@ const pinSearchMemo=new WeakMap()
 function searchablePin(p){
  if(!pinSearchMemo.has(p)){
   const name=pinTokens(p.name)
-  const local=pinLookup([p.name,p.set,p.year,p.variant,p.board,...(previousNames.get(p.id)||[])].join(' '))
-  const terms=local+' '+(wordsForPin.get(p.id)||'')
+  const local=pinLookup([p.name,p.set,p.variant,p.board,...(previousNames.get(p.id)||[])].join(' '))
+  const terms=marketTerms.get(p.id)?.map(r=>local+' '+r.terms)||[local+' '+p.year]
   pinSearchMemo.set(p,{name,terms,notes:p.notes?pinLookup(p.notes):''})
  }
  return pinSearchMemo.get(p)
 }
+function includesTerm(text,word){
+ // #1 and 1月 should not also match #10 or 11月.
+ if(word[0]==='#'&&/^#\d+$/.test(word))return (text+' ').includes(word+' ')
+ if(word.endsWith('月')&&/^\d+月$/.test(word))return (' '+text).includes(' '+word)
+ return text.includes(word)
+}
 function pinMatch(p,words,notes=false){
  if(!words.length)return true
  const entry=searchablePin(p)
- return words.every(w=>entry.terms.includes(w)||notes&&entry.notes.includes(w))
+ return entry.terms.some(terms=>words.every(w=>includesTerm(terms,w)||notes&&includesTerm(entry.notes,w)))
 }
 const releaseNames={game:'Game prize',trade:'Trading',mystery:'Mystery',event:'Event',retail:'Retail',booster:'Booster',starter:'Starter set',subscription:'Subscription',cast:'Cast',gift:'Gift',promotion:'Promotion',archive:'Museum record'}
 for(const source of openIndex.sources)publicSources.set(source.key,{...source,ids:new Set(),places:new Set(),years:new Set(),details:new Map()})
@@ -2025,7 +2125,7 @@ for(const p of openIndex.records){
   families.get(p.variantOf).add(p.id)
  }
  const terms=pinLookup([p.name,p.theme,p.variant,p.year,s.title,...(p.aliases||[]),
-  ...(d?[releaseNames[d.channel],d.issued,...venuesFor(d),...(d.number?['#'+d.number,'#'+String(d.number).padStart(2,'0'),'series '+d.number]:[])]:[s.region])].join(' '))
+  ...(d?[releaseNames[d.channel],d.issued,monthTerms(d.issued),...venuesFor(d),...(d.number?['#'+d.number,'#'+String(d.number).padStart(2,'0'),'series '+d.number]:[])]:[s.region])].join(' '))
  if(!marketTerms.has(p.id))marketTerms.set(p.id,[])
  marketTerms.get(p.id).push({terms,places:d?venuesFor(d):[s.region]})
  wordsForPin.set(p.id,((wordsForPin.get(p.id)||'')+' '+terms).trim())
@@ -2036,13 +2136,18 @@ function pinCardLabel(p){
  const wave=editions.get(p.id)?.[0]
  return (wave?.number?'#'+wave.number+' · ':'')+(year&&!year.endsWith('s')?year:p.year)
 }
+function galleryTheme(p){
+ const s=publicSources.get(openEntries.get(p.id)?.series)
+ const prefix=s&&s.region+' · '
+ return prefix&&p.set.startsWith(prefix)?p.set.slice(prefix.length):p.set?.split(' · ').at(-1)
+}
 function gallerySet(p){
- const label=p.set.split(' · ').at(-1)
+ const label=galleryTheme(p)
  const yr=year&&!year.endsWith('s')?year:p.year
  return label.endsWith(' '+yr)?label.slice(0,-yr.length-1):label
 }
 const galleryName=p=>{
- const prefix=p.set?.split(' · ').at(-1)+' · '
+ const prefix=galleryTheme(p)+' · '
  return wordsForPin.has(p.id)&&p.name.startsWith(prefix)?p.name.slice(prefix.length):p.name
 }
 const yearMatches=(p,chosen)=>!chosen||[...(pinDates.get(p.id)||[p.year])].some(y=>y===chosen||chosen.endsWith('s')&&y.startsWith(chosen.slice(0,3)))
@@ -2216,6 +2321,9 @@ function contributeView(target=''){
 }
 
 const browse={q:'',place:'',limit:18}
+function matchesBrowse(id,words){
+ return marketTerms.get(id)?.some(row=>(!browse.place||row.places.includes(browse.place))&&words.every(word=>includesTerm(row.terms,word)))
+}
 function seriesResults(reset=false){
  if(reset)browse.limit=18
  const words=pinTokens(browse.q).split(' ').filter(Boolean)
@@ -2223,7 +2331,7 @@ function seriesResults(reset=false){
  for(const group of publicSources.values()){
   if(browse.place&&!group.places.has(browse.place))continue
   const ids=[...group.ids]
-  const first=ids.find(id=>marketTerms.get(id).some(row=>(!browse.place||row.places.includes(browse.place))&&words.every(word=>row.terms.includes(word))))
+  const first=ids.find(id=>matchesBrowse(id,words))
   if(!first)continue
   const n=ids.length,have=ids.filter(id=>pins.get(id)?.count).length
   const info=group.details.values().next().value
@@ -2299,7 +2407,7 @@ function indexView(){
   const q=pinTokens($('rename-search').value).split(' ').filter(Boolean)
   const rows=[]
   for(const p of openEntries.values()){
-   if(q.every(word=>wordsForPin.get(p.id).includes(word))){
+   if(marketTerms.get(p.id).some(row=>q.every(word=>includesTerm(row.terms,word)))){
     rows.push([p.id,p.name+' · '+p.year+' · '+publicSources.get(p.series).title])
     if(rows.length>50)break
    }
@@ -2321,7 +2429,11 @@ function seriesView(key){
  const entry=openIndex.records.find(p=>p.series===key)
  if(!entry)return
  tab='all';year=query='';collection='open';editMode=false;undoPin=null;pageSize=60
- setName=baseById.get(entry.id).set;pinShelf()
+ setName=baseById.get(entry.id).set
+ const words=pinTokens(browse.q).split(' ').filter(Boolean)
+ const ids=new Set([...publicSources.get(key).ids].filter(id=>matchesBrowse(id,words)))
+ pinPriority=ids.size&&ids.size<publicSources.get(key).ids.size?{set:setName,ids}:null
+ pinShelf()
 }
 
 // Private photo search. Downsample in memory and compare a spatial color grid

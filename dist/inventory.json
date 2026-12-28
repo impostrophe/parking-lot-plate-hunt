@@ -2,8 +2,8 @@
   "format": "field-notes-pins-1",
   "license": "CC0-1.0",
   "scope": "Our original factual metadata and arrangement only. No license to images, brands or external pages. Partial coverage.",
-  "designs": 455,
-  "releases": 115,
+  "designs": 498,
+  "releases": 126,
   "sources": [
     {
       "key": "mm22",
@@ -458,6 +458,86 @@
       ]
     },
     {
+      "key": "world-par-fairy-24",
+      "title": "Disneyland Paris · 32nd birthday castle",
+      "region": "Disneyland Paris",
+      "references": [
+        "https://d-emotion.org/pin-trading-avril-2024-disneyland-paris/",
+        "https://disneymouseketeer.com/disneyland-paris-april-2024-pin-release-schedule/"
+      ]
+    },
+    {
+      "key": "world-par-cost-24",
+      "title": "Disneyland Paris · Attraction costumes",
+      "region": "Disneyland Paris",
+      "references": [
+        "https://d-emotion.org/pin-trading-avril-2024-disneyland-paris/",
+        "https://www.laughingplace.com/w/disney-parks/disneyland-paris-april-2024-pin-release-schedule/",
+        "https://disneymouseketeer.com/disneyland-paris-april-2024-pin-release-schedule/"
+      ]
+    },
+    {
+      "key": "world-par-royal-1",
+      "title": "Disneyland Paris · Princesses · May 2024",
+      "region": "Disneyland Paris",
+      "references": [
+        "https://d-emotion.org/le-pin-trading-de-disneyland-paris-en-mai-2024/",
+        "https://www.disneycentral.de/kurzmitteilung/disney-pin-disneyland-paris-mai-2024/"
+      ]
+    },
+    {
+      "key": "world-par-royal-2",
+      "title": "Disneyland Paris · Princesses · June 2024",
+      "region": "Disneyland Paris",
+      "references": [
+        "https://d-emotion.org/pin-trading-disneyland-paris-juin-2024/",
+        "https://www.passiondlp.com/actus/arc052.php"
+      ]
+    },
+    {
+      "key": "world-par-toys-24",
+      "title": "Disneyland Paris · Toy Story · May singles",
+      "region": "Disneyland Paris",
+      "references": [
+        "https://d-emotion.org/le-pin-trading-de-disneyland-paris-en-mai-2024/",
+        "https://www.disneycentral.de/kurzmitteilung/disney-pin-disneyland-paris-mai-2024/"
+      ]
+    },
+    {
+      "key": "world-par-mother-24",
+      "title": "Disneyland Paris · Mother’s Day 2024",
+      "region": "Disneyland Paris",
+      "references": [
+        "https://d-emotion.org/le-pin-trading-de-disneyland-paris-en-mai-2024/",
+        "https://www.disneycentral.de/kurzmitteilung/disney-pin-disneyland-paris-mai-2024/"
+      ]
+    },
+    {
+      "key": "world-key-jan21",
+      "title": "Disney Store · Mystery keys · January 2021",
+      "region": "Disney Store",
+      "references": [
+        "https://disneypinsblog.com/disney-store-mystery-collectible-key-pin-set/",
+        "https://cdn-ssl.img.shopdisney.com/content/sd/document/Official_Disney_store_Key_Guide_051721_A3TB7F8WNP.pdf"
+      ]
+    },
+    {
+      "key": "world-key-dec21",
+      "title": "Disney Store · Mickey and friends keys",
+      "region": "Disney Store",
+      "references": [
+        "https://disneypinsblog.com/mickey-mouse-and-friends-collectible-key-mystery-pin-set/"
+      ]
+    },
+    {
+      "key": "world-key-sep21",
+      "title": "Disney Store · Nightmare Before Christmas keys",
+      "region": "Disney Store",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/the-nightmare-before-christmas-mystery-key-pin-set"
+      ]
+    },
+    {
       "key": "seq-wis19",
       "title": "Disney Wisdom",
       "region": "Disney Store",
@@ -545,6 +625,15 @@
       "id": "p2_0",
       "name": "Mickey · Space Mountain",
       "variant": "",
+      "release": "mm22-01-wdw",
+      "year": 2022,
+      "theme": "Space Mountain",
+      "series": "mm22"
+    },
+    {
+      "id": "p2_0",
+      "name": "Mickey · Space Mountain",
+      "variant": "",
       "release": "mm22-01",
       "year": 2022,
       "theme": "Space Mountain",
@@ -564,6 +653,15 @@
       "name": "Mickey · Mad Tea Party",
       "variant": "",
       "release": "mm22-03",
+      "year": 2022,
+      "theme": "Mad Tea Party",
+      "series": "mm22"
+    },
+    {
+      "id": "p2_2",
+      "name": "Mickey · Mad Tea Party",
+      "variant": "",
+      "release": "mm22-03-parks",
       "year": 2022,
       "theme": "Mad Tea Party",
       "series": "mm22"
@@ -4403,6 +4501,393 @@
       "series": "world-tdr-xmas21"
     },
     {
+      "id": "w_par-fairy-24_blue",
+      "name": "32nd birthday castle · Merryweather",
+      "variant": "",
+      "release": "par-fairy-24",
+      "year": 2024,
+      "theme": "Paris releases · 32nd birthday castle",
+      "series": "world-par-fairy-24"
+    },
+    {
+      "id": "w_par-fairy-24_green",
+      "name": "32nd birthday castle · Fauna",
+      "variant": "",
+      "release": "par-fairy-24",
+      "year": 2024,
+      "theme": "Paris releases · 32nd birthday castle",
+      "series": "world-par-fairy-24"
+    },
+    {
+      "id": "w_par-fairy-24_red",
+      "name": "32nd birthday castle · Flora",
+      "variant": "",
+      "release": "par-fairy-24",
+      "year": 2024,
+      "theme": "Paris releases · 32nd birthday castle",
+      "series": "world-par-fairy-24"
+    },
+    {
+      "id": "w_par-cost-24_train",
+      "name": "Attraction costumes · Chip and Dale · Big Thunder Mountain",
+      "variant": "",
+      "release": "par-cost-24",
+      "year": 2024,
+      "theme": "Paris releases · Attraction costumes",
+      "series": "world-par-cost-24"
+    },
+    {
+      "id": "w_par-cost-24_hotel",
+      "name": "Attraction costumes · Chip and Dale · Tower of Terror",
+      "variant": "",
+      "release": "par-cost-24",
+      "year": 2024,
+      "theme": "Paris releases · Attraction costumes",
+      "series": "world-par-cost-24"
+    },
+    {
+      "id": "w_par-cost-24_world",
+      "name": "Attraction costumes · Chip and Dale · Small World",
+      "variant": "",
+      "release": "par-cost-24",
+      "year": 2024,
+      "theme": "Paris releases · Attraction costumes",
+      "series": "world-par-cost-24"
+    },
+    {
+      "id": "w_par-cost-24_manor",
+      "name": "Attraction costumes · Chip and Dale · Phantom Manor",
+      "variant": "",
+      "release": "par-cost-24",
+      "year": 2024,
+      "theme": "Paris releases · Attraction costumes",
+      "series": "world-par-cost-24"
+    },
+    {
+      "id": "w_par-cost-24_pluto",
+      "name": "Attraction costumes · Pluto · Bellhop",
+      "variant": "",
+      "release": "par-cost-24",
+      "year": 2024,
+      "theme": "Paris releases · Attraction costumes",
+      "series": "world-par-cost-24"
+    },
+    {
+      "id": "w_par-cost-24_stitch",
+      "name": "Attraction costumes · Stitch · Tulips",
+      "variant": "",
+      "release": "par-cost-24",
+      "year": 2024,
+      "theme": "Paris releases · Attraction costumes",
+      "series": "world-par-cost-24"
+    },
+    {
+      "id": "w_par-cost-24_donald",
+      "name": "Attraction costumes · Donald · Phantom Manor",
+      "variant": "",
+      "release": "par-cost-24",
+      "year": 2024,
+      "theme": "Paris releases · Attraction costumes",
+      "series": "world-par-cost-24"
+    },
+    {
+      "id": "w_par-royal-1_ariel",
+      "name": "Princesses · May 2024 · Ariel",
+      "variant": "",
+      "release": "par-royal-1",
+      "year": 2024,
+      "theme": "Paris releases · Princesses · May 2024",
+      "series": "world-par-royal-1"
+    },
+    {
+      "id": "w_par-royal-1_belle",
+      "name": "Princesses · May 2024 · Belle",
+      "variant": "",
+      "release": "par-royal-1",
+      "year": 2024,
+      "theme": "Paris releases · Princesses · May 2024",
+      "series": "world-par-royal-1"
+    },
+    {
+      "id": "w_par-royal-1_tiana",
+      "name": "Princesses · May 2024 · Tiana",
+      "variant": "",
+      "release": "par-royal-1",
+      "year": 2024,
+      "theme": "Paris releases · Princesses · May 2024",
+      "series": "world-par-royal-1"
+    },
+    {
+      "id": "w_par-royal-1_rapunzel",
+      "name": "Princesses · May 2024 · Rapunzel",
+      "variant": "",
+      "release": "par-royal-1",
+      "year": 2024,
+      "theme": "Paris releases · Princesses · May 2024",
+      "series": "world-par-royal-1"
+    },
+    {
+      "id": "w_par-royal-1_mulan",
+      "name": "Princesses · May 2024 · Mulan",
+      "variant": "",
+      "release": "par-royal-1",
+      "year": 2024,
+      "theme": "Paris releases · Princesses · May 2024",
+      "series": "world-par-royal-1"
+    },
+    {
+      "id": "w_par-royal-2_jasmine",
+      "name": "Princesses · June 2024 · Jasmine",
+      "variant": "",
+      "release": "par-royal-2",
+      "year": 2024,
+      "theme": "Paris releases · Princesses · June 2024",
+      "series": "world-par-royal-2"
+    },
+    {
+      "id": "w_par-royal-2_pocahontas",
+      "name": "Princesses · June 2024 · Pocahontas",
+      "variant": "",
+      "release": "par-royal-2",
+      "year": 2024,
+      "theme": "Paris releases · Princesses · June 2024",
+      "series": "world-par-royal-2"
+    },
+    {
+      "id": "w_par-royal-2_cinderella",
+      "name": "Princesses · June 2024 · Cinderella",
+      "variant": "",
+      "release": "par-royal-2",
+      "year": 2024,
+      "theme": "Paris releases · Princesses · June 2024",
+      "series": "world-par-royal-2"
+    },
+    {
+      "id": "w_par-royal-2_snow",
+      "name": "Princesses · June 2024 · Snow White",
+      "variant": "",
+      "release": "par-royal-2",
+      "year": 2024,
+      "theme": "Paris releases · Princesses · June 2024",
+      "series": "world-par-royal-2"
+    },
+    {
+      "id": "w_par-royal-2_aurora",
+      "name": "Princesses · June 2024 · Aurora",
+      "variant": "",
+      "release": "par-royal-2",
+      "year": 2024,
+      "theme": "Paris releases · Princesses · June 2024",
+      "series": "world-par-royal-2"
+    },
+    {
+      "id": "w_par-toys-24_woody",
+      "name": "Toy Story · May singles · Woody",
+      "variant": "",
+      "release": "par-toys-24",
+      "year": 2024,
+      "theme": "Paris releases · Toy Story · May singles",
+      "series": "world-par-toys-24"
+    },
+    {
+      "id": "w_par-toys-24_jessie",
+      "name": "Toy Story · May singles · Jessie",
+      "variant": "",
+      "release": "par-toys-24",
+      "year": 2024,
+      "theme": "Paris releases · Toy Story · May singles",
+      "series": "world-par-toys-24"
+    },
+    {
+      "id": "w_par-toys-24_buzz",
+      "name": "Toy Story · May singles · Buzz Lightyear",
+      "variant": "",
+      "release": "par-toys-24",
+      "year": 2024,
+      "theme": "Paris releases · Toy Story · May singles",
+      "series": "world-par-toys-24"
+    },
+    {
+      "id": "w_par-toys-24_forky",
+      "name": "Toy Story · May singles · Forky",
+      "variant": "",
+      "release": "par-toys-24",
+      "year": 2024,
+      "theme": "Paris releases · Toy Story · May singles",
+      "series": "world-par-toys-24"
+    },
+    {
+      "id": "w_par-toys-24_spin",
+      "name": "Toy Story · May singles · Five-character spinner",
+      "variant": "",
+      "release": "par-toys-24",
+      "year": 2024,
+      "theme": "Paris releases · Toy Story · May singles",
+      "series": "world-par-toys-24"
+    },
+    {
+      "id": "w_par-mother-24_judy",
+      "name": "Mother’s Day 2024 · Judy and Bonnie Hopps",
+      "variant": "",
+      "release": "par-mother-24",
+      "year": 2024,
+      "theme": "Paris releases · Mother’s Day 2024",
+      "series": "world-par-mother-24"
+    },
+    {
+      "id": "w_key-jan21_donald",
+      "name": "Mystery keys · January 2021 · Donald Duck",
+      "variant": "",
+      "release": "key-jan21",
+      "year": 2021,
+      "theme": "Imagination keys · Mystery keys · January 2021",
+      "series": "world-key-jan21"
+    },
+    {
+      "id": "w_key-jan21_mickey",
+      "name": "Mystery keys · January 2021 · Mickey Mouse",
+      "variant": "",
+      "release": "key-jan21",
+      "year": 2021,
+      "theme": "Imagination keys · Mystery keys · January 2021",
+      "series": "world-key-jan21"
+    },
+    {
+      "id": "w_key-jan21_minnie",
+      "name": "Mystery keys · January 2021 · Minnie Mouse",
+      "variant": "",
+      "release": "key-jan21",
+      "year": 2021,
+      "theme": "Imagination keys · Mystery keys · January 2021",
+      "series": "world-key-jan21"
+    },
+    {
+      "id": "w_key-jan21_star",
+      "name": "Mystery keys · January 2021 · Star Wars",
+      "variant": "",
+      "release": "key-jan21",
+      "year": 2021,
+      "theme": "Imagination keys · Mystery keys · January 2021",
+      "series": "world-key-jan21"
+    },
+    {
+      "id": "w_key-jan21_tigger",
+      "name": "Mystery keys · January 2021 · Tigger",
+      "variant": "",
+      "release": "key-jan21",
+      "year": 2021,
+      "theme": "Imagination keys · Mystery keys · January 2021",
+      "series": "world-key-jan21"
+    },
+    {
+      "id": "w_key-jan21_woody",
+      "name": "Mystery keys · January 2021 · Toy Story 4 · Woody",
+      "variant": "",
+      "release": "key-jan21",
+      "year": 2021,
+      "theme": "Imagination keys · Mystery keys · January 2021",
+      "series": "world-key-jan21"
+    },
+    {
+      "id": "w_key-dec21_daisy",
+      "name": "Mickey and friends keys · Daisy Duck",
+      "variant": "",
+      "release": "key-dec21",
+      "year": 2021,
+      "theme": "Imagination keys · Mickey and friends keys",
+      "series": "world-key-dec21"
+    },
+    {
+      "id": "w_key-dec21_donald",
+      "name": "Mickey and friends keys · Donald Duck",
+      "variant": "",
+      "release": "key-dec21",
+      "year": 2021,
+      "theme": "Imagination keys · Mickey and friends keys",
+      "series": "world-key-dec21"
+    },
+    {
+      "id": "w_key-dec21_goofy",
+      "name": "Mickey and friends keys · Goofy",
+      "variant": "",
+      "release": "key-dec21",
+      "year": 2021,
+      "theme": "Imagination keys · Mickey and friends keys",
+      "series": "world-key-dec21"
+    },
+    {
+      "id": "w_key-dec21_mickey",
+      "name": "Mickey and friends keys · Mickey Mouse",
+      "variant": "",
+      "release": "key-dec21",
+      "year": 2021,
+      "theme": "Imagination keys · Mickey and friends keys",
+      "series": "world-key-dec21"
+    },
+    {
+      "id": "w_key-dec21_minnie",
+      "name": "Mickey and friends keys · Minnie Mouse",
+      "variant": "",
+      "release": "key-dec21",
+      "year": 2021,
+      "theme": "Imagination keys · Mickey and friends keys",
+      "series": "world-key-dec21"
+    },
+    {
+      "id": "w_key-dec21_pluto",
+      "name": "Mickey and friends keys · Pluto",
+      "variant": "",
+      "release": "key-dec21",
+      "year": 2021,
+      "theme": "Imagination keys · Mickey and friends keys",
+      "series": "world-key-dec21"
+    },
+    {
+      "id": "w_key-sep21_jack",
+      "name": "Nightmare Before Christmas keys · Jack Skellington",
+      "variant": "",
+      "release": "key-sep21",
+      "year": 2021,
+      "theme": "Imagination keys · Nightmare Before Christmas keys",
+      "series": "world-key-sep21"
+    },
+    {
+      "id": "w_key-sep21_lock",
+      "name": "Nightmare Before Christmas keys · Lock, Shock and Barrel",
+      "variant": "",
+      "release": "key-sep21",
+      "year": 2021,
+      "theme": "Imagination keys · Nightmare Before Christmas keys",
+      "series": "world-key-sep21"
+    },
+    {
+      "id": "w_key-sep21_mayor",
+      "name": "Nightmare Before Christmas keys · Mayor",
+      "variant": "",
+      "release": "key-sep21",
+      "year": 2021,
+      "theme": "Imagination keys · Nightmare Before Christmas keys",
+      "series": "world-key-sep21"
+    },
+    {
+      "id": "w_key-sep21_oogie",
+      "name": "Nightmare Before Christmas keys · Oogie Boogie",
+      "variant": "",
+      "release": "key-sep21",
+      "year": 2021,
+      "theme": "Imagination keys · Nightmare Before Christmas keys",
+      "series": "world-key-sep21"
+    },
+    {
+      "id": "w_key-sep21_sally",
+      "name": "Nightmare Before Christmas keys · Sally",
+      "variant": "",
+      "release": "key-sep21",
+      "year": 2021,
+      "theme": "Imagination keys · Nightmare Before Christmas keys",
+      "series": "world-key-sep21"
+    },
+    {
       "id": "s_wis19_01_lead",
       "name": "Dumbo · Portrait",
       "variant": "",
@@ -5332,6 +5817,372 @@
   ],
   "details": [
     {
+      "release": "mm22-01-wdw",
+      "venue": "Walt Disney World",
+      "issued": "2022-03",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 1,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/space-mountain-mickey-mouse-the-main-attraction-disney-pin/"
+      ]
+    },
+    {
+      "release": "mm22-01",
+      "venue": "Disney Store US",
+      "issued": "2022-04",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 1,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/space-mountain-mickey-mouse-the-main-attraction-disney-pin/",
+        "https://www.extramagicminutes.com/blog/mickey-mouse-the-main-attraction-shopdisney-collection"
+      ]
+    },
+    {
+      "release": "mm22-02",
+      "venue": "Disney Store US",
+      "issued": "2022-05",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 2,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/pirates-of-the-caribbean-mickey-mouse-the-main-attraction-disney-pin",
+        "https://www.extramagicminutes.com/blog/mickey-mouse-the-main-attraction-shopdisney-collection"
+      ]
+    },
+    {
+      "release": "mm22-03",
+      "venue": "Disney Store US",
+      "issued": "2022-05",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 3,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/mad-tea-party-mickey-mouse-the-main-attraction-disney-pin/",
+        "https://www.extramagicminutes.com/blog/mickey-mouse-the-main-attraction-shopdisney-collection"
+      ]
+    },
+    {
+      "release": "mm22-03-parks",
+      "venue": "US parks",
+      "issued": "2022-05",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 3,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/mad-tea-party-mickey-mouse-the-main-attraction-disney-pin/"
+      ],
+      "locations": [
+        "Disneyland Resort",
+        "Walt Disney World"
+      ]
+    },
+    {
+      "release": "mm22-04",
+      "venue": "Disney Store US",
+      "issued": "2022-06",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 4,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/its-a-small-world-mickey-mouse-the-main-attraction-disney-pin",
+        "https://www.extramagicminutes.com/blog/mickey-mouse-the-main-attraction-shopdisney-collection"
+      ]
+    },
+    {
+      "release": "mm22-05",
+      "venue": "Disney Store US",
+      "issued": "2022-07",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 5,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/enchanted-tiki-room-mickey-mouse-the-main-attraction-disney-pin/",
+        "https://www.extramagicminutes.com/blog/mickey-mouse-the-main-attraction-shopdisney-collection"
+      ]
+    },
+    {
+      "release": "mm22-06",
+      "venue": "Disney Store US",
+      "issued": "2022-07",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 6,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/peter-pans-flight-mickey-mouse-the-main-attraction-disney-pin",
+        "https://www.extramagicminutes.com/blog/mickey-mouse-the-main-attraction-shopdisney-collection"
+      ]
+    },
+    {
+      "release": "mm22-07",
+      "venue": "Disney Store US",
+      "issued": "2022-08",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 7,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/prince-charming-regal-carrousel-mickey-mouse-the-main-attraction-disney-pin",
+        "https://www.extramagicminutes.com/blog/mickey-mouse-the-main-attraction-shopdisney-collection"
+      ]
+    },
+    {
+      "release": "mm22-08",
+      "venue": "Disney Store US",
+      "issued": "2022-08",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 8,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/dumbo-the-flying-elephant-mickey-mouse-the-main-attraction-disney-pin/",
+        "https://www.extramagicminutes.com/blog/mickey-mouse-the-main-attraction-shopdisney-collection"
+      ]
+    },
+    {
+      "release": "mm22-09",
+      "venue": "Disney Store US",
+      "issued": "2022-10",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 9,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/big-thunder-mountain-railroad-mickey-mouse-the-main-attraction-disney-pin/",
+        "https://www.extramagicminutes.com/blog/mickey-mouse-the-main-attraction-shopdisney-collection"
+      ]
+    },
+    {
+      "release": "mm22-10",
+      "venue": "Disney Store US",
+      "issued": "2022-11",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 10,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/the-haunted-mansion-mickey-mouse-the-main-attraction-disney-pin",
+        "https://www.extramagicminutes.com/blog/mickey-mouse-the-main-attraction-shopdisney-collection"
+      ]
+    },
+    {
+      "release": "mm22-11",
+      "venue": "Disney Store US",
+      "issued": "2022-12",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 11,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/jungle-cruise-mickey-mouse-the-main-attraction-disney-pin",
+        "https://www.extramagicminutes.com/blog/mickey-mouse-the-main-attraction-shopdisney-collection"
+      ]
+    },
+    {
+      "release": "mm22-12",
+      "venue": "Disney Store US",
+      "issued": "2022-12",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 12,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/cinderella-castle-fireworks-mickey-mouse-the-main-attraction-disney-pin/",
+        "https://www.extramagicminutes.com/blog/mickey-mouse-the-main-attraction-shopdisney-collection"
+      ]
+    },
+    {
+      "release": "sn24-01",
+      "venue": "Disney Store US",
+      "issued": "2024-01",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 1,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/pretzel-stitch-attacks-snacks-disney-pin-set",
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-collection-series-shopdisney-2024"
+      ]
+    },
+    {
+      "release": "sn24-02",
+      "venue": "Disney Store US",
+      "issued": "2024-02",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 2,
+      "of": 12,
+      "references": [
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-popcorn-collection-series-2-shopdisney-2024",
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-collection-series-shopdisney-2024"
+      ]
+    },
+    {
+      "release": "sn24-03",
+      "venue": "Disney Store US",
+      "issued": "2024-03",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 3,
+      "of": 12,
+      "references": [
+        "https://extramagicminutes.squarespace.com/blog/stitch-attacks-snacks-macaron-collection-series-3-disney-store-2024",
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-collection-series-shopdisney-2024"
+      ]
+    },
+    {
+      "release": "sn24-04",
+      "venue": "Disney Store US",
+      "issued": "2024-04",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 4,
+      "of": 12,
+      "references": [
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-lollipop-collection-series-4-disney-store-2024",
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-collection-series-shopdisney-2024"
+      ]
+    },
+    {
+      "release": "sn24-05",
+      "venue": "Disney Store US",
+      "issued": "2024-05",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 5,
+      "of": 12,
+      "references": [
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-ice-cream-collection-series-5-disney-store-2024",
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-collection-series-shopdisney-2024"
+      ]
+    },
+    {
+      "release": "sn24-06",
+      "venue": "Disney Store US",
+      "issued": "2024-06",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 6,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/donut-stitch-attacks-snacks-disney-pin-set/",
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-collection-series-shopdisney-2024"
+      ]
+    },
+    {
+      "release": "sn24-07",
+      "venue": "Disney Store US",
+      "issued": "2024-07",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 7,
+      "of": 12,
+      "references": [
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-shaved-ice-collection-series-7-disney-store-2024",
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-collection-series-shopdisney-2024"
+      ]
+    },
+    {
+      "release": "sn24-08",
+      "venue": "Disney Store US",
+      "issued": "2024-08",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 8,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/pineapple-swirl-stitch-attacks-snacks-disney-pin-set/",
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-collection-series-shopdisney-2024"
+      ]
+    },
+    {
+      "release": "sn24-09",
+      "venue": "Disney Store US",
+      "issued": "2024-09",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 9,
+      "of": 12,
+      "references": [
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-candy-apple-collection-series-9-disney-store-2024",
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-collection-series-shopdisney-2024"
+      ]
+    },
+    {
+      "release": "sn24-10",
+      "venue": "Disney Store US",
+      "issued": "2024-10",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 10,
+      "of": 12,
+      "references": [
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-churro-collection-series-10-disney-store-2024",
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-collection-series-shopdisney-2024"
+      ]
+    },
+    {
+      "release": "sn24-11",
+      "venue": "Disney Store US",
+      "issued": "2024-11",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 11,
+      "of": 12,
+      "references": [
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-gingerbread-collection-series-11-disney-store-2024",
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-collection-series-shopdisney-2024"
+      ]
+    },
+    {
+      "release": "sn24-12",
+      "venue": "Disney Store US",
+      "issued": "2024-12",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 12,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/hot-chocolate-stitch-attacks-snacks-disney-pin-set",
+        "https://www.extramagicminutes.com/blog/stitch-attacks-snacks-collection-series-shopdisney-2024"
+      ]
+    },
+    {
       "release": "tds-abu-21",
       "venue": "Tokyo DisneySea",
       "issued": "2021-03",
@@ -5806,6 +6657,78 @@
         "Tokyo Disneyland",
         "Tokyo DisneySea"
       ]
+    },
+    {
+      "release": "par-fairy-24",
+      "venue": "Disneyland Paris",
+      "issued": "2024-04",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "par-cost-24",
+      "venue": "Disneyland Paris",
+      "issued": "2024-04",
+      "channel": "retail",
+      "expected": 7,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "par-royal-1",
+      "venue": "Disneyland Paris",
+      "issued": "2024-05",
+      "channel": "retail",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "par-royal-2",
+      "venue": "Disneyland Paris",
+      "issued": "2024-06",
+      "channel": "retail",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "par-toys-24",
+      "venue": "Disneyland Paris",
+      "issued": "2024-05",
+      "channel": "retail",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "par-mother-24",
+      "venue": "Disneyland Paris",
+      "issued": "2024-05",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "key-jan21",
+      "venue": "Disney Store",
+      "issued": "2021-01",
+      "channel": "mystery",
+      "expected": 6,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "key-dec21",
+      "venue": "Disney Store",
+      "issued": "2021-12",
+      "channel": "mystery",
+      "expected": 6,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "key-sep21",
+      "venue": "Disney Store",
+      "issued": "2021-09",
+      "channel": "mystery",
+      "expected": 6,
+      "checked": "2026-12-28"
     },
     {
       "release": "seq-wis19-01-us",
@@ -6292,6 +7215,14 @@
       "expected": null,
       "missing": "Confirm the chaser and cruise distribution",
       "reference": "https://wdwnt.com/2026/04/hidden-disney-pins-coming-to-disney-cruise-line-for-first-time/"
+    },
+    {
+      "region": "Disney Store",
+      "issued": "2021-09",
+      "title": "Nightmare Before Christmas keys",
+      "expected": 6,
+      "missing": "Identify the sixth key from the sealed mystery series",
+      "reference": "https://disneypinsblog.com/blogs/news/the-nightmare-before-christmas-mystery-key-pin-set"
     }
   ],
   "museum": {
