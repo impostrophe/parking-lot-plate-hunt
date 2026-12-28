@@ -83,7 +83,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v43'
+const offlineVersion='v44'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -253,7 +253,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.17 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.18 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -2338,10 +2338,8 @@ async function photoCanvas(uri){
 }
 function pinFeatures(canvas,fit=false){
  const preview=boardPhoto(canvas,180)
- const boxes=fit?[]:boardRegions(preview,65)
- const box=boxes[0]
- const useBox=boxes.length===1&&box.w*box.h>preview.width*preview.height*.08
- const patch=useBox?boardPhoto(preview,180,box):preview
+ const box=fit?null:pinWindow(preview)
+ const patch=box?boardPhoto(preview,180,box):preview
  const c=document.createElement('canvas')
  c.width=c.height=14
  const ctx=c.getContext('2d')
@@ -2354,12 +2352,48 @@ function pinFeatures(canvas,fit=false){
   const l=(data[i]+data[i+1]+data[i+2])/3
   sum+=l;squares+=l*l
  }
- const locate=useBox&&box.w<preview.width*.72&&box.h<preview.height*.72
- const profile=fit?null:pinProfile(canvas,locate?{
+ const profile=fit?null:pinProfile(canvas,box?{
   x:box.x*canvas.width/preview.width,y:box.y*canvas.height/preview.height,
   w:box.w*canvas.width/preview.width,h:box.h*canvas.height/preview.height
  }:null)
  return {data,flat:squares/196-(sum/196)**2<24,profile}
+}
+// Estimate the textured extent of one pin. Give weight to detail in
+// both directions so straight borders on a backing card have less effect.
+// This only sets the descriptor window. Saved pixels are untouched.
+function pinWindow(c){
+ const w=c.width,h=c.height
+ if(w<24||h<24)return null
+ const d=c.getContext('2d').getImageData(0,0,w,h).data
+ const xs=new Float32Array(w),ys=new Float32Array(h)
+ let weight=0
+ for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++){
+  const i=4*(w*y+x)
+  let dx=0,dy=0
+  for(let j=i;j<i+3;j++){
+   dx+=Math.abs(d[j+4]-d[j-4])
+   dy+=Math.abs(d[j+4*w]-d[j-4*w])
+  }
+  const v=Math.min(1,Math.max(0,(Math.min(dx,dy)-46)/115))
+  xs[x]+=v;ys[y]+=v;weight+=v
+ }
+ if(weight<38)return null
+ const trim=(a,back)=>{
+  let n=0
+  for(let k=0;k<a.length;k++){
+   const i=back?a.length-1-k:k
+   n+=a[i]
+   if(n>=weight*.022)return i
+  }
+  return 0
+ }
+ const x=trim(xs,false),y=trim(ys,false)
+ const width=trim(xs,true)+1-x,height=trim(ys,true)+1-y
+ const long=Math.max(width,height)
+ if(Math.min(width,height)<8||long<Math.min(w,h)*.2)return null
+ const pad=Math.round(long*.11)
+ const left=Math.max(0,x-pad),top=Math.max(0,y-pad)
+ return {x:left,y:top,w:Math.min(w,x+width+pad)-left,h:Math.min(h,y+height+pad)-top}
 }
 // The central edge mass is less sensitive to the background than the
 // outer frame. Recenter without clipping or altering the saved photograph.
@@ -2597,9 +2631,13 @@ function alignedPinPair(left,right){
  return {canvases,angle}
 }
 function nearPin(list){
- if(!list.length)return false
+ if(!list.length||!Number.isFinite(list[0].d))return false
  const d=list[0].d
- return d<=20||d<=35&&(list.length===1||list[1].d-d>=7)
+ // Without a runner-up there is no score gap to rely on. Even a close
+ // photograph can belong to a lookalike, so a tie never chooses a winner.
+ if(list.length===1)return d<=18
+ const gap=list[1].d-d
+ return d<=8&&gap>=3||d<=28&&gap>=9
 }
 // Inspections are private, separate from ownership and from the public index.
 // The list reads small records only. Images are retrieved one comparison at a time.
