@@ -10,6 +10,10 @@ Tap **Menu** for **Pins**, **Training**, **Parking** and **Settings**. Keep the 
 
 Before leaving Wi-Fi, open **Menu → Settings** and scroll to **Offline copy**. Look for **Ready offline**. If setup was interrupted, stay connected and use **Try again**. If a file is missing, use **Restore missing files**. These controls preserve your local trips, pin case and inspections. Live waits, external sources and some park information still need a connection.
 
+### Coming soon
+
+[Merch](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#merch) lets you try a shelf of six illustrated park finds. [Creators](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#creators) shows a spotlight, sample creators and a **You** card. Try a find or follow. Both previews reset when you leave. Nothing is posted or added to your real collection.
+
 ### Make your own pin checklist
 
 Open [Pins](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#pins) to browse 2,152 checklist entries across 27 release years, including partial sets. Tap a design in **All** to count a find. Use **Edit** for photos, display cases, wishes and trades. The built-in illustrations are visual cues.

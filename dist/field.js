@@ -43,12 +43,22 @@ const icons={
  settings:'M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm7 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z'
 }
 const icon=id=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[id]}"/></svg>`
-const titles={pins:'Pins',run:'Training',parking:'Parking',settings:'Settings'}
+const titles={pins:'Pins',run:'Training',parking:'Parking',settings:'Settings',merch:'Merch',creators:'Creators'}
 menu.querySelector('#where').textContent='Explore'
 const dock=document.createElement('div')
 dock.className='field-dock'
-dock.innerHTML=Object.keys(titles).map(k=>btn(k,icon(k)+titles[k])).join('')
+dock.innerHTML=['pins','run','parking','settings'].map(k=>btn(k,icon(k)+titles[k])).join('')
 menu.querySelector('.nearby-park').before(dock)
+const coming=document.createElement('div')
+coming.className='field-previews'
+coming.setAttribute('role','group')
+coming.setAttribute('aria-label','Coming soon')
+coming.innerHTML=`<span>Coming soon</span>
+ <button type="button" data-f="merch" aria-label="Merch preview">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H20L21 21H3ZM8 10V6A4 4 0 0 1 16 6V10"/></svg>Merch</button>
+ <button type="button" data-f="creators" aria-label="Creators preview">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2 21Q2 14 10 14T18 21M20 3V9M17 6H23"/></svg>Creators</button>`
+dock.after(coming)
 const updateDock=()=>{
  dock.querySelector('[data-f=parking]').classList.toggle('active',!!get('car',null))
  dock.querySelector('[data-f=run]').classList.toggle('active',!!workout)
@@ -73,7 +83,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v41'
+const offlineVersion='v42'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -243,7 +253,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.15 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.16 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -2954,11 +2964,138 @@ function lensView(startPin=null,resume=null,reference=null){
  }
 }
 
+// Preview artwork is drawn here so these small samples work offline too.
+function previewArt(key){
+ const sparkle=(x,y,r=1,color='#fff')=>`<path transform="translate(${x} ${y}) scale(${r})" fill="${color}" stroke="none" d="M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11Z"/>`
+ const star=`<path fill="#ffda74" stroke="#fff6d5" stroke-width="2" d="M0-13 4-5 13-4 6 2 8 11 0 7-8 11-6 2-13-4-4-5Z"/>`
+ const design={
+  bag:`<g transform="rotate(-8 60 58)">
+   <path fill="#6a3ab1" d="M30 49Q30 19 56 20Q83 19 88 49L94 86Q87 99 37 95L25 84Z"/>
+   <path fill="#fd6994" d="M31 50Q31 19 60 19Q89 19 89 51V85Q86 95 60 95T31 85Z"/>
+   <path fill="none" stroke="#fff5dc" d="M48 20V15Q49 8 59 8T71 15V20M38 54Q35 26 60 26Q84 26 82 53"/>
+   <rect x="36" y="59" width="49" height="29" rx="10" fill="#a488ff"/>
+   <path d="M38 69H83M76 69V75" stroke="#fff"/>
+   <g transform="translate(60 45) scale(.83)">${star}</g></g>`,
+  shirt:`<path fill="#249d99" d="M19 38 9 67 28 73 32 61 31 95Q59 103 89 95L88 61 92 73 111 67 101 38 75 24H45Z"/>
+   <path fill="#56e2bf" d="M22 31 9 58 29 66 33 53 32 88Q59 96 88 88L87 53 91 66 111 58 98 31 75 18Q60 31 45 18Z"/>
+   <path fill="#f9f5db" d="M43 20Q60 49 77 20L73 17Q60 24 47 17ZM32 77H88V84H32Z"/>
+   <path fill="#fc715b" d="M32 71H88V78H32Z"/>
+   <g transform="translate(61 53)">${star}</g>`,
+  mug:`<g transform="rotate(9 60 60)">
+   <path d="M86 40C123 32 116 82 83 77" fill="none" stroke-width="12"/>
+   <path d="M86 40C123 32 116 82 83 77" fill="none" stroke="#79e5ff" stroke-width="7"/>
+   <path fill="#4666db" d="M20 31 26 84Q58 103 87 84L92 31Z"/>
+   <path d="M27 44 32 78" stroke="#83bcff" stroke-width="5"/>
+   <ellipse cx="56" cy="31" rx="36" ry="10" fill="#acdeff"/>
+   <ellipse cx="56" cy="31" rx="28" ry="6" fill="#23418e" stroke="white" stroke-width="1.5"/>
+   <path fill="#ffdf85" stroke="none" d="M59 47A17 17 0 1 0 73 70A18 18 0 0 1 59 47"/>
+   ${sparkle(67,55,.8)}${sparkle(43,78,.5)}</g>`,
+  bucket:`<path d="M32 45C12 7 96-6 95 45" stroke-width="5" fill="none"/>
+   <path d="M25 47C9 38 17 20 32 26 29 15 47 12 54 20 63 7 82 15 80 26 100 16 105 44 90 47Z" fill="#fff2cb"/>
+   <path fill="none" stroke="#eca650" d="M37 33Q36 27 43 29M57 27Q64 23 67 29M76 36Q82 31 85 37"/>
+   <path fill="#ff5e61" d="M22 40H98L87 91Q58 102 33 91Z"/>
+   <path fill="#fffcdf" stroke="none" d="M35 42H46L50 94 41 92ZM75 42H86L78 92 69 94Z"/>
+   <rect x="19" y="39" width="82" height="9" rx="4" fill="#ffd173"/>
+   <g transform="translate(60 69) rotate(8)">${star}</g>`,
+  ears:`<g transform="rotate(-9 60 58)">
+   <circle cx="30" cy="38" r="23" fill="#2b468e"/><circle cx="90" cy="38" r="23" fill="#2b468e"/>
+   <path d="M32 93C9 29 109 25 88 93" fill="none" stroke-width="10"/>
+   <path d="M32 91C10 28 109 25 88 91" fill="none" stroke="#9185ff" stroke-width="5"/>
+   <path fill="#ff667e" d="M60 39Q26 8 32 45Q28 72 60 50Q94 72 88 44Q94 10 60 39Z"/>
+   <rect x="52" y="34" width="16" height="20" rx="6" fill="#ffb49b"/>
+   ${sparkle(18,32,.58)}${sparkle(93,27,.68)}${sparkle(100,42,.45)}</g>`,
+  plush:`<path d="M38 50C-1 12 31-8 49 38L68 37C83-9 111 7 83 49Z" fill="#fff1df"/>
+   <path d="M26 17 39 37M85 16 77 33" stroke="#ff9a9f" stroke-width="6"/>
+   <ellipse cx="60" cy="74" rx="26" ry="24" fill="#ffc9aa"/>
+   <ellipse cx="60" cy="48" rx="32" ry="25" fill="#fff1df"/>
+   <ellipse cx="36" cy="88" rx="14" ry="12" fill="#fff1df"/><ellipse cx="84" cy="88" rx="14" ry="12" fill="#fff1df"/>
+   <path d="M47 45V48M73 45V48" stroke-width="5"/>
+   <path d="M53 57Q60 64 67 57" fill="none"/><path d="M57 51H63L60 54Z" fill="#253460"/>
+   <path d="M33 53H40M80 53H87" stroke="#ffacaa" stroke-width="5"/>`,
+  creator:`<g transform="rotate(10 60 54)"><rect x="29" y="16" width="63" height="79" rx="13" fill="#7b43b3"/>
+   <rect x="23" y="11" width="63" height="79" rx="13" fill="#fff6ec"/>
+   <rect x="30" y="18" width="49" height="47" rx="9" fill="#fc7285"/>
+   <path d="M47 30 66 42 47 54Z" fill="white"/><path d="M35 76H64" stroke-width="5" stroke="#5678ed"/>
+   <g transform="translate(85 75) rotate(6) scale(1.4)">${star}</g></g>`
+ }
+ return `<svg viewBox="0 0 120 110" class="fd-sample-art" aria-hidden="true" focusable="false">
+ <ellipse cx="60" cy="97" rx="36" ry="6" fill="#223772" opacity=".13"/>
+ <g stroke="#1a305e" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">${design[key]}</g>
+ ${sparkle(16,80,.74,'#fff')}${sparkle(103,16,.9,'#fff')}</svg>`
+}
+const sampleHero=(key,title)=>`<div class="fd-preview-hero">
+ <div><small>COMING SOON</small><h2>${title}</h2></div>${previewArt(key)}</div>`
+function merchPreview(){
+ const samples=[
+  ['ears','Ear bands','Ears','#bbdfff'],['bag','Mini bags','Bags','#ffe4eb'],['plush','Plush toys','Plush','#c6f2eb'],
+  ['shirt','Park apparel','Apparel','#d8defd'],['bucket','Popcorn buckets','Buckets','#ffe5d0'],['mug','Cups & mugs','Drinkware','#dce9ff']
+ ]
+ show('merch',`${sampleHero('bag','A shelf for your park finds')}
+ <div class="fd-sample-top"><b>Try a collection</b><strong id="shelf-score" role="status">0 of 6</strong></div>
+ <p class="fd-preview-words">Tap a sample to add it to your shelf. Tap again to take it off.</p>
+ <div class="fd-samples">${samples.map(([key,name,label,color])=>
+  `<button type="button" aria-label="${name}" aria-pressed="false" style="--sample:${color}">
+    ${previewArt(key)}<span>${label}</span><i aria-hidden="true">✓</i></button>`).join('')}</div>
+ <small class="fd-preview-hint">Preview only. Your sample shelf resets when you leave.</small>
+ <button class="fd-preview-jump" data-f="pins">${icon('pins')}<span>Collecting pins?<small>Open your real pin case</small></span><b>›</b></button>`)
+ const all=Array.from(panel.querySelectorAll('.fd-samples button'))
+ for(const b of all)b.onclick=()=>{
+  const add=b.getAttribute('aria-pressed')!=='true'
+  b.setAttribute('aria-pressed',String(add))
+  const n=all.filter(it=>it.getAttribute('aria-pressed')==='true').length
+  $('shelf-score').textContent=n===all.length?'✦ Shelf complete!':n+' of '+all.length
+  fx(add,n===all.length?'full':add?'find':'')
+ }
+}
+const sampleCreators=[
+ ['FN','Disney Trip Field Notes','Pin collecting','How I compare two pins','I start with the release year, then check the edges and back against a copy with a known history.','#234ebe'],
+ ['Jo','Jo’s Snack Stops','Food','My festival snack draft','Each person picks one must-try snack. We put the booths in walking order and leave room for a surprise.','#b53559'],
+ ['Lu','Loop with Lu','Running','A loop before breakfast','I sketch a short loop from the resort first. If we have time for another lap, we’re already close to our room.','#077968'],
+ ['✦','Your creator card','Start with one tip','What would you tell a first-timer?','Pick one thing you know well. A favorite quiet corner, a great view or a small trick for a rainy day is enough to get started.','#763eb5']
+]
+function creatorsPreview(){
+ const following=new Set()
+ show('creators',`${sampleHero('creator','Find your park people')}
+ <p class="fd-preview-words">Anyone can share a tip. Popular guides can put new voices in the spotlight.</p>
+ <div class="fd-sample-picks" role="group" aria-label="Sample creator cards">
+  ${sampleCreators.map(([face,name,,,,color],i)=>`<button type="button" aria-label="${name}" aria-pressed="false" style="--ink:${color}">
+   <span>${face}</span>${['Field Notes','Jo','Lu','You'][i]}</button>`).join('')}
+ </div>
+ <div id="creator-card" aria-live="polite"></div>
+ <small class="fd-preview-hint">Sample profiles only. Follows reset when you leave. Nothing is posted.</small>`)
+ const picks=Array.from(panel.querySelectorAll('.fd-sample-picks button'))
+ function draw(i){
+  const [,name,topic,title,tip,color]=sampleCreators[i]
+  for(const [j,b] of picks.entries())b.setAttribute('aria-pressed',String(j===i))
+  $('creator-card').innerHTML=`<article style="--ink:${color}">
+   <small>${['✦ Spotlight','Discover','Discover','Open to everyone'][i]} · ${topic}</small>
+   <h2>${name}</h2><b>${title}</b><p>${tip}</p>
+   ${i===3?'<strong>Preview only · No profile created</strong>':'<button id="creator-follow" class="fd-main" type="button"></button>'}
+  </article>`
+  const follow=$('creator-follow')
+  if(follow){
+   const sync=()=>{
+    follow.setAttribute('aria-pressed',String(following.has(i)))
+    follow.textContent=following.has(i)?'✓ Following in preview':'+ Try following'
+   }
+   sync()
+   follow.onclick=()=>{
+    if(following.has(i))following.delete(i)
+    else following.add(i)
+    sync();fx(following.has(i),following.has(i)?'find':'')
+   }
+  }
+ }
+ for(const [i,b] of picks.entries())b.onclick=()=>{draw(i);fx(true,'copy')}
+ draw(0)
+}
 function action(key){
  const [op,id]=key.split(':')
  switch(op){
   case 'menu':panel.close();place.click();break
   case 'exit':panel.close();break
+  case 'merch':merchPreview();break
+  case 'creators':creatorsPreview();break
   case 'pins':openPins();break
   case 'settings':settings();break
   case 'default':case 'ry':customize(op==='ry',op==='default');break
@@ -3039,7 +3176,7 @@ function action(key){
   case 'discard':case 'finish':end(op==='finish');break
  }
 }
-dock.onclick=panel.onclick=e=>{
+coming.onclick=dock.onclick=panel.onclick=e=>{
  if(e.target.closest('[data-plates]'))override(true)
  const b=e.target.closest('[data-f]')
  if(b)action(b.dataset.f)
@@ -3058,6 +3195,7 @@ panel.addEventListener('close',()=>{if(!panel.open){if($('lens-work')||$('inspec
 updateDock()
 window.addEventListener('hashchange',()=>{
  if(location.pathname!=='/explore')return
+ if(['#creators','#merch'].includes(location.hash))return action(location.hash.slice(1))
  if(location.hash.startsWith('#list=')||['#pins','#lens','#index','#contribute','#inspections'].includes(location.hash))openPins(location.hash.slice(1))
 })
 window.addEventListener('load',()=>{
