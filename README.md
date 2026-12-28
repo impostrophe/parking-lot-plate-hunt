@@ -31,8 +31,8 @@ We dedicate our original factual compilation in `dist/inventory.json` to the pub
 ### Scan and share a board
 
 1. Tap **Scan board**. Photograph pins spaced apart on a plain, contrasting background. You can also start with a list of names.
-2. Check the boxes. Tap to add or remove one, or drag to frame a pin. Changing the contrast slider starts a fresh scan.
-3. Tap **Review**. Choose **Match against gallery photos** if you already have pictures. Look over the suggestions and tap **Link** for each design you recognize. Linked designs keep their set, photo and existing count. Pick **My case** to collect missing designs or **To find** to make a hunt. Give any new designs a set name. Keep the numbered labels or type your own.
+2. Check the numbered boxes. Tap to add or remove one, or drag to frame a pin. When a box covers two pins, choose **Split** and tap between them. Change the background or contrast in **Adjust scan**. Undo and Redo can restore your selections.
+3. Tap **Review**. Tap a thumbnail to enlarge a crop or find a design by name. Link it to add a first photo. You can return to **Adjust boxes** without losing names, skips and links on unchanged boxes. Choose **Match against gallery photos** if you already have pictures. Look over the suggestions and tap **Link** for each design you recognize. Linked designs keep their set, photo and existing count. Pick **My case** to collect missing designs or **To find** to make a hunt. Give any new designs a set name. Keep the numbered labels or type your own.
 4. Tap **Tools** and then **Share set**. Anyone with the link can read the set name, pin names, years and variants. Use a checklist file for large sets or to include cropped photos you can share. Recipients can preview it and tap **Add to gallery**. Matching year, set, name and variant preserves existing counts and photos.
 
 The scanner runs locally. Counts, personal notes and trade status stay out of checklists. **Tools → Import & backup** handles private pin backups with photos and permitted CSV imports. Save your trips separately.

@@ -268,3 +268,24 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
  #field .fd-cosmos .fd-line button{padding:4px 6px}
  #field .fd-cosmos .fd-line h2 button[data-f=index]{font-size:17px}
 }
+
+#field .fd-scan{gap:4px;margin:10px 0 0}
+#field .fd-scan button{flex:1;padding:6px 3px;background:#e5edff;font-size:14px}
+#field .fd-scan #board-split[aria-pressed=true]{background:#234abb;color:white}
+#field .fd-numbered{position:relative;flex:none}
+#field .fd-numbered>span:last-child{position:absolute;top:-1px;left:-3px;min-width:20px;border-radius:6px;background:#0b275f;color:white;text-align:center;font:700 12px/21px system-ui;padding:0 3px}
+#field #board-stage details{border-top:1px solid #ccd5ec}
+#field #board-help{margin:4px 0 12px;min-height:40px}
+#field #board-level{padding:0;accent-color:#234abb}
+#field .fd-numbered button{display:block;padding:0;background:none;border-radius:12px}
+#field .fd-numbered>span:last-child{pointer-events:none}
+#field .fd-crop{scroll-margin-top:56px}
+#field .fd-crop .fd-numbered img{border-radius:10px}
+#field #board-inspect{padding:4px 10px 9px;border:1px solid #c0d3f5;background:#eaf1ff;border-radius:15px;margin:0 0 10px}
+#field #board-inspect>img{display:block;object-fit:contain;width:100%;height:min(200px,29dvh);margin:0 auto 10px;background:#152450;border-radius:12px}
+#field #board-inspect .fd-pick-row{gap:8px;overflow-wrap:anywhere}
+#field #board-inspect .fd-jewel{flex:none;margin:0}
+#field #board-inspect small{margin:4px 0;font-size:12px}
+#field .fd-crop .fd-numbered .fd-jewel{border:0;border-radius:10px;background:#122051;box-shadow:0 2px 4px #13264a20}
+#field #board-form:has(#board-inspect) .fd-stick{position:static}
+#field .fd-candidates button{scroll-margin-bottom:88px}

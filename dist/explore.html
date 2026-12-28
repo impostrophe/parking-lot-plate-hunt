@@ -693,6 +693,27 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
  #field .fd-cosmos .fd-line button{padding:4px 6px}
  #field .fd-cosmos .fd-line h2 button[data-f=index]{font-size:17px}
 }
+
+#field .fd-scan{gap:4px;margin:10px 0 0}
+#field .fd-scan button{flex:1;padding:6px 3px;background:#e5edff;font-size:14px}
+#field .fd-scan #board-split[aria-pressed=true]{background:#234abb;color:white}
+#field .fd-numbered{position:relative;flex:none}
+#field .fd-numbered>span:last-child{position:absolute;top:-1px;left:-3px;min-width:20px;border-radius:6px;background:#0b275f;color:white;text-align:center;font:700 12px/21px system-ui;padding:0 3px}
+#field #board-stage details{border-top:1px solid #ccd5ec}
+#field #board-help{margin:4px 0 12px;min-height:40px}
+#field #board-level{padding:0;accent-color:#234abb}
+#field .fd-numbered button{display:block;padding:0;background:none;border-radius:12px}
+#field .fd-numbered>span:last-child{pointer-events:none}
+#field .fd-crop{scroll-margin-top:56px}
+#field .fd-crop .fd-numbered img{border-radius:10px}
+#field #board-inspect{padding:4px 10px 9px;border:1px solid #c0d3f5;background:#eaf1ff;border-radius:15px;margin:0 0 10px}
+#field #board-inspect>img{display:block;object-fit:contain;width:100%;height:min(200px,29dvh);margin:0 auto 10px;background:#152450;border-radius:12px}
+#field #board-inspect .fd-pick-row{gap:8px;overflow-wrap:anywhere}
+#field #board-inspect .fd-jewel{flex:none;margin:0}
+#field #board-inspect small{margin:4px 0;font-size:12px}
+#field .fd-crop .fd-numbered .fd-jewel{border:0;border-radius:10px;background:#122051;box-shadow:0 2px 4px #13264a20}
+#field #board-form:has(#board-inspect) .fd-stick{position:static}
+#field .fd-candidates button{scroll-margin-bottom:88px}
 </style>
   
   
@@ -2308,7 +2329,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.10 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.11 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -3082,7 +3103,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()})
 
 // Sample the outside edge of a plain board, then find connected areas of contrast.
 // Work on a reduced copy. Only selected thumbnails can reach IndexedDB.
-function boardRegions(canvas,threshold){
+function boardRegions(canvas,threshold,adaptive=false){
  const {width:w,height:h}=canvas,n=w*h
  const rgb=canvas.getContext('2d').getImageData(0,0,w,h).data
  const edges=[[],[],[]]
@@ -3090,7 +3111,16 @@ function boardRegions(canvas,threshold){
   for(let j=0;j<3;j++)edges[j].push(rgb[4*i+j])
  const [r,g,b]=edges.map(c=>c.sort((a,b)=>a-b)[c.length>>1])
  const mask=new Uint8Array(n),q=new Int32Array(n)
- for(let i=0;i<n;i++)mask[i]=((rgb[4*i]-r)**2+(rgb[4*i+1]-g)**2+(rgb[4*i+2]-b)**2)>threshold**2
+ const colors=adaptive?backing(rgb,w,h):[]
+ const limit=colors.length?(threshold*.7)**2:threshold**2
+ if(!colors.length)colors.push({r,g,b})
+ for(let i=0;i<n;i++){
+  const rr=rgb[4*i],gg=rgb[4*i+1],bb=rgb[4*i+2]
+  mask[i]=1
+  for(const c of colors){
+   if((rr-c.r)**2+(gg-c.g)**2+(bb-c.b)**2<=limit){mask[i]=0;break}
+  }
+ }
  const list=[]
  for(let i=0;i<n;i++){
   if(!mask[i])continue
@@ -3116,6 +3146,69 @@ function boardRegions(canvas,threshold){
  }
  return boxes.sort((a,b)=>a.y-b.y)
 }
+// Estimate the backing from repeated colors across the entire reduced image.
+// Frequency alone can accidentally pick a pin or the border of a frame.
+function backing(rgb,w,h){
+ const colors=new Map(),bins=8
+ let samples=0
+ for(let y=1;y<h-1;y+=3){
+  for(let x=1+(y%2);x<w-1;x+=3){
+   const i=4*(w*y+x),r=rgb[i],g=rgb[i+1],b=rgb[i+2]
+   const k=(r>>4)*256+(g>>4)*16+(b>>4)
+   const bin=Math.floor(y*bins/h)*bins+Math.floor(x*bins/w)
+   let entry=colors.get(k)
+   if(!entry){
+    entry={r:0,g:0,b:0,n:0,cells:new Set()}
+    colors.set(k,entry)
+   }
+   entry.r+=r;entry.g+=g;entry.b+=b;entry.n++;entry.cells.add(bin)
+   samples++
+  }
+ }
+ const modes=[]
+ for(const entry of colors.values()){
+  if(entry.n<samples*.0008||entry.cells.size<3)continue
+  entry.r/=entry.n;entry.g/=entry.n;entry.b/=entry.n
+  entry.weight=entry.n*Math.min(1,entry.cells.size/32)
+  modes.push(entry)
+ }
+ modes.sort((a,b)=>b.weight-a.weight)
+ const first=modes[0]
+ if(!first||first.cells.size<10||first.n<samples*.01)return []
+ const choices=[first]
+ // Sharp transitions (a shadow or seam) and smooth changes (glare) both
+ // shift brightness. Pool nearby histogram bins with the same color cast.
+ const levels=new Map()
+ for(const m of modes){
+  const dr=m.r-first.r,dg=m.g-first.g,db=m.b-first.b
+  if(Math.max(dr,dg,db)-Math.min(dr,dg,db)>28)continue
+  const key=Math.round((dr+dg+db)/90)
+  if(!key)continue
+  if(!levels.has(key))levels.set(key,{r:0,g:0,b:0,n:0,cells:new Set()})
+  const level=levels.get(key)
+  for(const k of ['r','g','b'])level[k]+=m[k]*m.n
+  level.n+=m.n
+  for(const cell of m.cells)level.cells.add(cell)
+ }
+ const sweep=[...levels.values()].filter(l=>l.n>=samples*.005&&l.cells.size>=7)
+ if(sweep.length<5){
+  for(const m of modes.slice(1)){
+   const dr=m.r-first.r,dg=m.g-first.g,db=m.b-first.b
+   if(m.n<samples*.009||m.cells.size<12||Math.max(dr,dg,db)-Math.min(dr,dg,db)>24)continue
+   if(choices.some(c=>(c.r-m.r)**2+(c.g-m.g)**2+(c.b-m.b)**2<25**2))continue
+   choices.push(m)
+   if(choices.length>=9)break
+  }
+  return choices
+ }
+ for(const l of sweep){
+  choices.push({r:l.r/l.n,g:l.g/l.n,b:l.b/l.n})
+ }
+ return choices
+}
+function scanPinBoard(canvas,threshold){
+ return boardRegions(canvas,threshold,true)
+}
 function inside(o,x,y){return x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h}
 function boardPhoto(image,max,box={x:0,y:0,w:image.width,h:image.height}){
  const c=document.createElement('canvas'),s=Math.min(1,max/Math.max(box.w,box.h))
@@ -3126,6 +3219,24 @@ function boardPhoto(image,max,box={x:0,y:0,w:image.width,h:image.height}){
  return c
 }
 const galleryBack=()=>btn('shelf','‹ Gallery','fd-link')
+function boundBox(b,w,h){
+ const x=Math.max(0,b.x),y=Math.max(0,b.y)
+ return {x,y,w:Math.min(w,b.x+b.w)-x,h:Math.min(h,b.y+b.h)-y}
+}
+// Establish rows first. A pairwise "same row" comparator isn't transitive.
+function boardOrderByRow(boxes){
+ const rows=[],cy=b=>b.y+b.h/2
+ for(const b of [...boxes].sort((a,b)=>cy(a)-cy(b)||a.x-b.x)){
+  let row=rows.at(-1)
+  if(!row||cy(b)-row.y>Math.min(b.h,row.h)*.48){
+   row={y:cy(b),h:b.h,boxes:[]}
+   rows.push(row)
+  }
+  const n=row.boxes.push(b)
+  row.y+=(cy(b)-row.y)/n;row.h+=(b.h-row.h)/n
+ }
+ return rows.flatMap(r=>r.boxes.sort((a,b)=>a.x-b.x||a.y-b.y))
+}
 function boardStudio(){
  show('pins',`${galleryBack()}<h2>Scan a pin board</h2>
  <p>Spread pins apart on a plain, contrasting background. Fill the frame and leave a little room around the edges. Your photo stays here.</p>
@@ -3147,30 +3258,73 @@ function boardStudio(){
   stage.textContent='Looking for pins…'
   try{
    const bmp=await createImageBitmap(file)
-   const source=boardPhoto(bmp,2200)
-   bmp.close()
+   if(!stage.isConnected||seq!==sequence){bmp.close();return}
+   let source
+   try{source=boardPhoto(bmp,2200)}finally{bmp.close()}
    if(!stage.isConnected||seq!==sequence)return
    const preview=boardPhoto(source,560)
-   stage.innerHTML=`<canvas id="board-canvas" aria-label="Pin selections"></canvas>
-    <div class="fd-line"><button id="board-clear">Clear</button><button id="board-next" class="fd-main"></button></div>
-    <p>Tap a box to remove it. Tap an empty spot to add one, or drag around a pin. The slider starts a fresh scan.</p>
-    <label>Contrast<input id="board-level" type="range" min="20" max="260" value="85"></label>`
+   stage.innerHTML=`<canvas id="board-canvas" aria-label="Detected pins. Tap to remove or add. Drag to draw a box."></canvas>
+    <div class="fd-line fd-scan"><button id="board-undo" disabled>Undo</button><button id="board-redo" disabled>Redo</button>
+    <button id="board-split" aria-pressed="false">Split</button><button id="board-clear">Clear</button></div>
+    <button id="board-next" class="fd-main"></button>
+    <small id="board-help"></small>
+    <details><summary>Adjust scan</summary>
+    <label>Background<select id="board-mode"><option value="auto">Auto lighting</option><option value="edges">Plain edges</option></select></label>
+    <label>Contrast<input id="board-level" type="range" min="20" max="260" value="85"></label>
+    <p>Changing the scan starts fresh. Undo brings back your boxes.</p></details>`
    const c=$('board-canvas'),ctx=c.getContext('2d'),next=$('board-next')
    c.width=preview.width;c.height=preview.height
-   let boxes=[],start
+   const back=$('board-undo'),forward=$('board-redo'),split=$('board-split'),level=$('board-level'),mode=$('board-mode')
+   const past=[],future=[],drafts=new WeakMap()
+   let boxes=[],start,splitting=false,formDraft,sliding=false,contrast=level.value,method=mode.value
+   function snapshot(){return {boxes:[...boxes],contrast,method}}
+   function record(){
+    past.push(snapshot())
+    if(past.length>50)past.shift()
+    future.length=0
+   }
+   function restore(from,to){
+    if(!from.length)return
+    to.push(snapshot())
+    const state=from.pop()
+    level.value=contrast=state.contrast;mode.value=method=state.method
+    boxes=state.boxes;start=null;sliding=splitting=false;paint()
+   }
    function paint(temp){
     ctx.drawImage(preview,0,0)
     ctx.lineWidth=Math.max(1,c.width/180)
-    for(const b of temp?[...boxes,temp]:boxes){
+    const size=Math.max(9,Math.round(Math.min(c.width,c.height)/24))
+    ctx.font='bold '+size+'px system-ui'
+    const sorted=boardOrderByRow(boxes)
+    for(const [i,b] of (temp?[...sorted,temp]:sorted).entries()){
      ctx.strokeStyle='#002759';ctx.strokeRect(b.x-1,b.y-1,b.w+2,b.h+2)
-     ctx.strokeStyle='#48ffce';ctx.strokeRect(b.x,b.y,b.w,b.h)
+     ctx.strokeStyle=splitting?'#ffce54':'#48ffce';ctx.strokeRect(b.x,b.y,b.w,b.h)
+     if(b===temp||Math.min(b.w,b.h)<size*1.55)continue
+     const label=String(i+1),width=Math.ceil(ctx.measureText(label).width)+5
+     ctx.fillStyle='#0b275f'
+     ctx.fillRect(b.x,b.y,width,size+3)
+     ctx.fillStyle='white';ctx.fillText(label,b.x+2,b.y+size)
     }
     next.textContent='Review '+boxes.length+(boxes.length===1?' pin':' pins')
     next.disabled=!boxes.length
+    back.disabled=!past.length;forward.disabled=!future.length
+    split.disabled=!boxes.length||boxes.length>=100
+    $('board-clear').disabled=!boxes.length
+    split.setAttribute('aria-pressed',String(splitting))
+    $('board-help').textContent=splitting?'Tap a box between two pins to divide it along its longer side.':boxes.length>=100?'100 boxes max. Remove a box or scan the next group separately.':'Tap to add or remove. Drag to draw a box. Use Split for touching pins.'
    }
-   const scan=()=>{boxes=boardRegions(preview,Number($('board-level').value));paint()}
-   $('board-level').oninput=scan
-   $('board-clear').onclick=()=>{boxes=[];paint()}
+   const scan=()=>{
+    contrast=level.value;method=mode.value;splitting=false
+    const found=(method==='auto'?scanPinBoard:boardRegions)(preview,Number(contrast))
+    boxes=found.map(b=>boundBox(b,c.width,c.height));paint()
+   }
+   level.oninput=()=>{if(!sliding)record();sliding=true;scan()}
+   level.onchange=()=>{sliding=false}
+   mode.onchange=()=>{record();scan()}
+   back.onclick=()=>restore(past,future)
+   forward.onclick=()=>restore(future,past)
+   split.onclick=()=>{splitting=!splitting;paint()}
+   $('board-clear').onclick=()=>{record();boxes=[];splitting=false;paint()}
    const point=e=>{
     const r=c.getBoundingClientRect()
     return [Math.min(c.width,Math.max(0,(e.clientX-r.left)*c.width/r.width)),Math.min(c.height,Math.max(0,(e.clientY-r.top)*c.height/r.height))]
@@ -3180,23 +3334,43 @@ function boardStudio(){
     return {x:Math.min(x,a),y:Math.min(y,b),w:Math.abs(a-x),h:Math.abs(b-y)}
    }
    c.onpointerdown=e=>{if(e.isPrimary){start=point(e);c.setPointerCapture(e.pointerId)}}
-   c.onpointermove=e=>{if(start&&e.isPrimary)paint(drag(e))}
+   c.onpointermove=e=>{if(start&&e.isPrimary&&!splitting)paint(drag(e))}
    c.onpointercancel=()=>{start=null;paint()}
    c.onpointerup=e=>{
     if(!start||!e.isPrimary)return
     const d=drag(e),[x,y]=start
     start=null
-    if(Math.min(d.w,d.h)>c.width*.023){if(boxes.length<100)boxes.push(d)}
-    else{
-     const i=boxes.findIndex(b=>inside(b,x,y)),s=Math.min(c.width,c.height)*.17
-     if(i>=0)boxes.splice(i,1)
-     else if(boxes.length<100)boxes.push({x:x-s/2,y:y-s/2,w:s,h:s})
+    const b=boxes.filter(o=>inside(o,x,y)).sort((a,b)=>a.w*a.h-b.w*b.h)[0]
+    if(splitting){
+     if(b&&boxes.length<100){
+      const axis=b.w>=b.h?'x':'y',side=axis==='x'?'w':'h'
+      const length=b[side],cut=Math.max(length*.22,Math.min(length*.78,(axis==='x'?x:y)-b[axis]))
+      if(Math.min(cut,length-cut)>=4){
+       record();boxes.splice(boxes.indexOf(b),1,{...b,[side]:cut},{...b,[axis]:b[axis]+cut,[side]:length-cut})
+       splitting=false
+      }
+     }
+    }else if(Math.min(d.w,d.h)>Math.max(4,c.width*.023)){
+     if(boxes.length<100){record();boxes.push(d)}
+    }else if(b){record();boxes.splice(boxes.indexOf(b),1)}
+    else if(boxes.length<100){
+     const sizes=boxes.map(o=>Math.max(o.w,o.h)).sort((a,b)=>a-b)
+     const s=sizes.length>=3?sizes[sizes.length>>1]:Math.min(c.width,c.height)*.17
+     record();boxes.push(boundBox({x:x-s/2,y:y-s/2,w:s,h:s},c.width,c.height))
     }
     paint()
    }
    next.onclick=()=>{
     const sx=source.width/c.width,sy=source.height/c.height
-    reviewBoard(boxes.sort((a,b)=>Math.abs(a.y+a.h/2-b.y-b.h/2)<Math.min(a.h,b.h)/2?a.x-b.x:a.y-b.y).map(b=>({photo:boardPhoto(source,320,{x:b.x*sx,y:b.y*sy,w:b.w*sx,h:b.h*sy}).toDataURL('image/jpeg',.87)})),true)
+    const sorted=boardOrderByRow(boxes)
+    const items=sorted.map(b=>({photo:boardPhoto(source,320,{x:b.x*sx,y:b.y*sy,w:b.w*sx,h:b.h*sy}).toDataURL('image/jpeg',.87)}))
+    const nodes=[...panel.children],top=panel.scrollTop
+    reviewBoard(items,true,{...formDraft,rows:sorted.map(b=>drafts.get(b)),adjust:state=>{
+     formDraft=state.form
+     sorted.forEach((b,i)=>drafts.set(b,state.rows[i]))
+     panel.replaceChildren(...nodes);panel.scrollTop=top;paint()
+     next.focus({preventScroll:true})
+    }})
    }
    scan()
    stage.scrollIntoView({block:'center'})
@@ -3204,14 +3378,28 @@ function boardStudio(){
  }
 }
 
+function pinNameResults(words){
+  const terms=words.join(' ')
+  const found=[]
+  for(const p of pins.values()){
+   const name=pinTokens(p.name)
+   const keys=wordsForPin.get(p.id)||''
+   const text=pinTokens([p.name,p.set,p.year,p.variant,p.board,...(previousNames.get(p.id)||[])].join(' '))
+   if(!words.every(w=>text.includes(w)||keys.includes(w)))continue
+   const priority=(name===terms?90:name.startsWith(terms)?50:0)+(p.wish?20:0)+(p.count?10:0)
+   found.push({p,priority})
+  }
+  found.sort((a,b)=>b.priority-a.priority)
+  return found
+}
 const pinIdentity=pinKey
-function reviewBoard(items,owned){
+function reviewBoard(items,owned,draft){
  let label='Board · '+ParkTrips.today(),n=1
  while(groups().groups.has(label))label='Board · '+ParkTrips.today()+' #'+(++n)
  const refs=items.some(item=>item.photo)?allPins().filter(p=>p.photo):[]
  const linked=new Map()
- show('pins',`${galleryBack()}<h2>${items.length} designs</h2>
- <p>Keep the numbered names or enter your own. Pick a catalog set to match designs by name and year.</p>
+ show('pins',`<div class="fd-line">${galleryBack()}${draft?'<button id="board-adjust" type="button">‹ Adjust boxes</button>':''}</div><h2>${items.length} ${items.length===1?'design':'designs'}</h2>
+ <p>${draft?'Tap a thumbnail to inspect it or link by name. A new photo fills an empty spot. Saved photos and counts stay intact.':'Keep the numbered names or enter your own. Pick a catalog set to match designs by name and year.'}</p>
  ${refs.length?'<button id="board-find" type="button" class="fd-alt">◉ Match against '+refs.length+' gallery photos</button><div id="board-suggestions" role="status"></div>':''}
  <form id="board-form">
  <label>Set name<input required maxlength="160" id="board-set" list="known-sets" value="${esc(label)}"></label>
@@ -3219,7 +3407,7 @@ function reviewBoard(items,owned){
  <div class="fd-line"><label>Year<input type="number" id="board-year" min="1900" max="2100" placeholder="Optional"></label>
  <label>Save to<select id="board-dest">${options([['case','My case'],['todo','To find']],owned?'case':'todo')}</select></label></div>
  <datalist id="known-designs"></datalist>
- ${items.map((p,i)=>`<div class="fd-line fd-crop">${p.photo?token({...p,name:String(i)}):i+1}<input list="known-designs" aria-label="Design ${i+1}" maxlength="160" value="${esc(p.name)}" placeholder="Pin ${String(i+1).padStart(2,'0')}"><button type="button" aria-label="Skip design ${i+1}">×</button></div>`).join('')}
+ ${items.map((p,i)=>`<div class="fd-line fd-crop">${p.photo?`<div class="fd-numbered"><button type="button" aria-label="Inspect or link pin ${i+1}" aria-expanded="false">${token({...p,name:String(i)})}</button><span>${i+1}</span></div>`:i+1}<input list="known-designs" aria-label="Design ${i+1}" maxlength="160" value="${esc(p.name)}" placeholder="Pin ${String(i+1).padStart(2,'0')}"><button type="button" aria-label="Skip design ${i+1}">×</button></div>`).join('')}
  <div class="fd-stick"><small id="board-hint" role="status"></small><button class="fd-main" id="board-save">Save pins</button></div></form>`)
  const form=$('board-form'),save=$('board-save'),rows=[...form.querySelectorAll('.fd-crop')]
  const known=new Map(allPins().map(p=>[pinIdentity(p),p]))
@@ -3229,7 +3417,7 @@ function reviewBoard(items,owned){
    const input=row.querySelector('input')
    if(row.classList.contains('skip'))return []
    const p=linked.get(i)
-   return p?[{name:p.name,set:p.set,year:p.year,variant:p.variant||'',matchedId:p.id}]:[{...items[i],name:input.value.trim()||input.placeholder,set,year}]
+   return p?[{name:p.name,set:p.set,year:p.year,variant:p.variant||'',matchedId:p.id,photo:items[i].photo}]:[{...items[i],name:input.value.trim()||input.placeholder,set,year}]
   })
  }
  function update(){
@@ -3245,12 +3433,127 @@ function reviewBoard(items,owned){
   $('known-designs').innerHTML=found.map(p=>`<option value="${esc(p.name)}"></option>`).join('')
   if(found.length&&new Set(found.map(p=>p.year)).size===1)$('board-year').value=found[0].year==='Unknown'?'':found[0].year
  }
- for(const [i,row] of rows.entries())row.querySelector('button').onclick=e=>{
+ for(const [i,row] of rows.entries())row.querySelector(':scope > button').onclick=e=>{
+  closeInspector()
   const skip=row.classList.toggle('skip')
   e.target.textContent=skip?'↶':'×';e.target.setAttribute('aria-label',(skip?'Restore design ':'Skip design ')+(i+1))
   row.querySelector('input').disabled=skip||linked.has(i)
+  const thumb=row.querySelector('.fd-numbered button')
+  if(thumb)thumb.disabled=skip
   if(row.nextElementSibling?.classList.contains('fd-pair'))row.nextElementSibling.hidden=skip
   update()
+ }
+ function closeInspector(){
+  const current=$('board-inspect')
+  if(!current)return
+  current.remove()
+  form.querySelector('.fd-numbered button[aria-expanded=true]')?.setAttribute('aria-expanded','false')
+ }
+ for(const [i,row] of rows.entries()){
+  const inspect=row.querySelector('.fd-numbered button')
+  if(!inspect)continue
+  inspect.onclick=()=>{
+   const wasOpen=inspect.getAttribute('aria-expanded')==='true'
+   closeInspector()
+   if(wasOpen||row.classList.contains('skip'))return
+   inspect.setAttribute('aria-expanded','true')
+   const box=document.createElement('div')
+   box.id='board-inspect'
+   box.innerHTML=`<div class="fd-line"><strong>Pin ${i+1}</strong><button type="button" class="fd-link">Done</button></div>
+    <img alt="Selected pin ${i+1}" src="${items[i].photo}">
+    <input type="search" placeholder="Find a design by name…" aria-label="Link to gallery by name" autocomplete="off">
+    <div class="fd-candidates" aria-live="polite"></div>`
+   const anchor=row.nextElementSibling?.classList.contains('fd-pair')?row.nextElementSibling:row
+   anchor.after(box)
+   const field=box.querySelector('input'),results=box.querySelector('.fd-candidates')
+   box.querySelector('button').onclick=()=>{closeInspector();inspect.focus({preventScroll:true});row.scrollIntoView({block:'center'})}
+   field.value=row.querySelector('input').value
+   field.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()}
+   field.oninput=()=>{
+    const words=pinTokens(field.value).split(' ').filter(Boolean)
+    if(document.activeElement===field)field.scrollIntoView({block:'center'})
+    results.replaceChildren()
+    if(!words.length)return
+    const found=pinNameResults(words)
+    const summary=document.createElement('small')
+    summary.textContent=!found.length?'No matches. Try fewer words.':found.length>12?'12 of '+found.length+' results. Add a year to narrow it down.':'Choose a design to link.'
+    results.append(summary)
+    for(const {p} of found.slice(0,12)){
+     const button=document.createElement('button')
+     button.type='button';button.className='fd-pick-row'
+     button.innerHTML=token(p)+'<span><strong>'+esc(p.name)+'</strong><small>'+esc(p.set)+' · '+esc(p.year)+(p.photo?' · Keeps saved photo':' · Adds photo')+'</small></span>'
+     button.onclick=()=>{
+      const input=row.querySelector('input')
+      if(!linked.has(i))input.dataset.manual=input.value
+      input.value=p.name;input.disabled=true
+      linked.set(i,p)
+      closeInspector();showChoices(i,[{p}]);update();fx()
+      row.scrollIntoView({block:'center'})
+      row.nextElementSibling.querySelector('button').focus({preventScroll:true})
+     }
+     results.append(button)
+    }
+   }
+   field.oninput()
+   row.scrollIntoView({block:'start'})
+  }
+ }
+ function showChoices(i,choices){
+   const row=rows[i],input=row.querySelector('input')
+   if(row.nextElementSibling?.classList.contains('fd-pair'))row.nextElementSibling.remove()
+   const pair=document.createElement('div')
+   pair.className='fd-pair';pair.hidden=row.classList.contains('skip')
+   row.after(pair)
+   for(const {p} of choices){
+    const option=document.createElement('button')
+    option.type='button'
+    const selected=linked.get(i)===p
+    option.setAttribute('aria-pressed',String(selected))
+    option.innerHTML=token(p)+'<span><strong>'+esc(p.name)+'</strong><small>'+esc(p.year)+' · '+esc(p.set)+(p.count?' · ×'+p.count:p.wish?' · Wishlist':'')+'</small></span><b>'+(selected?'Unlink':'Link')+'</b>'
+    option.onclick=()=>{
+     const active=linked.get(i)!==p
+     if(active)linked.set(i,p);else linked.delete(i)
+     for(const sibling of pair.children){
+      const chosen=sibling===option&&active
+      sibling.setAttribute('aria-pressed',String(chosen))
+      sibling.querySelector('b').textContent=chosen?'Unlink':'Link'
+     }
+     if(!input.disabled)input.dataset.manual=input.value
+     input.value=active?p.name:input.dataset.manual||''
+     input.disabled=active;update();fx(active)
+    }
+    pair.append(option)
+   }
+  }
+ if(draft){
+  if(draft.label!==undefined){
+   $('board-set').value=draft.label
+   $('board-set').dispatchEvent(new Event('input'))
+   $('board-year').value=draft.year
+   $('board-dest').value=draft.dest
+  }
+  for(const [i,entry] of draft.rows.entries()){
+   if(!entry)continue
+   const input=rows[i].querySelector('input')
+   input.value=entry.name
+   if(entry.link){
+    const p=pins.get(entry.link)
+    if(p){
+     linked.set(i,p)
+     input.dataset.manual=entry.name;input.value=p.name;input.disabled=true
+     showChoices(i,[{p}])
+    }
+   }
+   if(entry.skip)rows[i].querySelector(':scope > button').click()
+  }
+  $('board-adjust').onclick=()=>{
+   if(pending)return
+   draft.adjust({form:{label:$('board-set').value,year:$('board-year').value,dest:$('board-dest').value},
+    rows:rows.map((row,i)=>{
+     const input=row.querySelector('input')
+     return {name:linked.has(i)?input.dataset.manual||'':input.value,skip:row.classList.contains('skip'),link:linked.get(i)?.id}
+    })})
+  }
  }
  if(refs.length)$('board-find').onclick=async e=>{
   const button=e.currentTarget,status=$('board-suggestions')
@@ -3270,29 +3573,9 @@ function reviewBoard(items,owned){
    const choices=nearPin(candidates)?candidates.filter(s=>s.d<=35&&s.d<=candidates[0].d+10):[]
    if(!choices.length)continue
    count++
-   const row=rows[i],input=row.querySelector('input')
-   const pair=document.createElement('div')
-   pair.className='fd-pair';pair.hidden=row.classList.contains('skip')
-   row.after(pair)
-   for(const {p} of choices){
-    const option=document.createElement('button')
-    option.type='button'
-    option.setAttribute('aria-pressed','false')
-    option.innerHTML=token(p)+'<span><strong>'+esc(p.name)+'</strong><small>'+esc(p.year)+' · '+esc(p.set)+(p.count?' · ×'+p.count:p.wish?' · Wishlist':'')+'</small></span><b>Link</b>'
-    option.onclick=()=>{
-     const active=linked.get(i)!==p
-     if(active)linked.set(i,p);else linked.delete(i)
-     for(const sibling of pair.children){
-      const chosen=sibling===option&&active
-      sibling.setAttribute('aria-pressed',String(chosen))
-      sibling.querySelector('b').textContent=chosen?'Unlink':'Link'
-     }
-     if(!input.disabled)input.dataset.manual=input.value
-     input.value=active?p.name:input.dataset.manual||''
-     input.disabled=active;update();fx(active)
-    }
-    pair.append(option)
-   }
+   const previous=linked.get(i)
+   if(previous&&!choices.some(x=>x.p===previous))choices.unshift({p:previous})
+   showChoices(i,choices)
   }
   status.textContent=count?'Possible matches for '+count+' of '+items.length+'. Tap Link to use a saved design. Linked pins keep their own set and photo. Existing counts stay intact.':'No close matches. Check the crops and names before saving.'
  }
@@ -3314,7 +3597,7 @@ async function storeBoard(list,own,button){
     const byKey=new Map([...current.values()].map(p=>[pinIdentity(p),p]))
     for(const item of list)if(item.matchedId){
      const ref=current.get(item.matchedId)
-     if(!ref||!ref.photo||pinIdentity(ref)!==pinIdentity(item)||ref.photo!==pins.get(ref.id)?.photo){
+     if(!ref||pinIdentity(ref)!==pinIdentity(item)||ref.photo!==pins.get(ref.id)?.photo){
       stale=true;s.transaction.abort();return
      }
     }
@@ -4042,17 +4325,7 @@ function lensView(startPin=null){
  const search=()=>{
   const words=pinTokens(field.value).split(' ').filter(Boolean)
   if(!words.length){matches.replaceChildren();return}
-  const terms=words.join(' ')
-  const found=[]
-  for(const p of pins.values()){
-   const name=pinTokens(p.name)
-   const keys=wordsForPin.get(p.id)||''
-   const text=pinTokens([p.name,p.set,p.year,p.variant,p.board,...(previousNames.get(p.id)||[])].join(' '))
-   if(!words.every(w=>text.includes(w)||keys.includes(w)))continue
-   const priority=(name===terms?90:name.startsWith(terms)?50:0)+(p.wish?20:0)+(p.count?10:0)
-   found.push({p,priority})
-  }
-  found.sort((a,b)=>b.priority-a.priority)
+  const found=pinNameResults(words)
   matches.innerHTML=found.length?`<small>${found.length>12?'Showing 12 of '+found.length+'. Try a year or set name to narrow it down.':'Choose the design that you recognize.'}</small>`:'<p>No design found. Try fewer words or save a new pin below.</p>'
   for(const {p} of found.slice(0,12)){
    const button=document.createElement('button')
