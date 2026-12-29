@@ -83,7 +83,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v48'
+const offlineVersion='v49'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -253,7 +253,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.22 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.23 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -415,6 +415,7 @@ async function openPins(destination=''){
   for(const p of [...basePins,...records.sort(boardOrder)])pins.set(p.id,currentLabel(p))
   if(panel.open&&screen==='pins'){
    if(location.hash.startsWith('#list='))openBoardLink()
+   else if(destination.startsWith('pin='))designView(destination.slice(4))
    else if(destination==='index')indexView()
    else if(destination==='contribute')contributeView()
    else if(destination==='inspections')inspectionsView()
@@ -1369,6 +1370,59 @@ function treatBadge(p){
  const within='<g transform="translate(11 12) scale(.69)">'+piece+'</g>'
  return brooch(charmed(blue?'cloud':'heart',blue?'#40d8fb':'#ff91d6',blue?'#1864c7':'#cd277f',within+glint(56,25,3)+glint(17,40,2)))
 }
+// Visual shorthand for the open checklists, never a reference photo.
+const islandEmblem=id=>{
+ const ivory='#fff6d0',sky='#6bfcff',pink='#ff5878'
+ const line=(d,color=ivory,width=1.7)=>jewelPath(d,'none',color,width)
+ const fill=(d,color=ivory)=>jewelPath(d,color,'none',0)
+ switch(id){
+  case 'slide':return fill('M23 40Q27 22 42 28Q32 29 38 36Q41 40 48 34Q42 47 23 40',sky)+line('M25 38Q30 23 43 30Q31 32 39 38Q43 41 48 36')
+  case 'scuba':return fill('M25 31Q36 27 47 31L45 39Q42 46 36 37Q30 46 27 39Z',sky)+line('M25 31Q36 27 47 31L45 39Q42 46 36 37Q30 46 27 39Z')+line('M40 28Q44 19 45 29',ivory,2)
+  case 'musubi':return fill('M26 32H46V40Q46 43 42 43H30Q26 43 26 40Z')+fill('M26 35V33Q26 29 30 29H42Q46 29 46 33V35Z','#ff9d75')+fill('M33 29H39V43H33Z','#164d5a')
+  case 'button':return line('M26 36A10 10 0 1 0 46 36A10 10 0 1 0 26 36Z')+[[33,33],[39,33],[33,39],[39,39]].map(a=>jewelDot(...a,1.7,ivory)).join('')
+  case 'board':return fill('M27 44Q30 26 45 26Q45 41 27 44')+line('M31 40L42 29',pink,2)
+  case 'boat':return fill('M24 39H48L42 44H30ZM34 25V37H26Z')+fill('M36 26V37H45Z',sky)
+  case 'flower':return jewelDot(36,36,10,'#ffbf36')+glint(35,35,6)
+  case 'minnie':return fill('M27 44V34H25L36 26L47 34H45V44H39V37H33V44Z')
+  case 'rest':return line('M36 29L32 44M25 44H41')+fill('M24 34Q36 17 48 34Z')+fill('M30 34Q36 17 42 34Z',pink)
+ }
+}
+function seriesSymbol(p,seed){
+ const release=/^s_(dd23|haw25)_(\d\d)_(\w+)$/.exec(p.id)
+ const specific=release?.[1]==='dd23'?({tilt:3,tongue:6,startle:1,boo:0,nemo:4,edna:2,buzz:7})[release[3]]:undefined
+ const [light,dark]=pinSwatches[specific??((seed^(seed>>>9))&7)]
+ const metal=(path,fill)=>jewelPath(path,fill,'#5a332b',4.5)+jewelPath(path,fill,'#ffdb86',2.6)
+ const num=(x,y,n)=>'<text x="'+x+'" y="'+y+'">'+n+'</text>'
+ if(release){
+  const [,line,no,slot]=release
+  if(line==='dd23'){
+   // A film slate. The two-digit decade stays the same across each issue.
+   const slate='M9 24H63V56Q63 61 58 61H14Q9 61 9 56Z'
+   const top='M9 24V13H62V24Z'
+   const lift=slot==='tilt'||slot==='nemo'?-4:slot==='startle'||slot==='buzz'?-11:-8
+   const stripes='M18 14H25L19 23H12ZM33 14H40L34 23H27ZM48 14H55L49 23H42Z'
+   return brooch(metal(slate,dark)+jewelPath('M12 36V27H60V32H23Z',light,light,1)+
+    '<g transform="rotate('+lift+' 9 24)">'+metal(top,'#233866')+jewelPath(stripes,'#fffbde','none',0)+'</g>'+
+    jewelDot(15,29,2.4,'#fff9d7')+num(36,53,String((Number(no)*10+10)%100).padStart(2,'0'))+glint(55,39,3))
+  }
+  // Pair each illustrated book with a sealed envelope in the same color.
+  const [a,b]=pinSwatches[(Number(no)+1)%8]
+  if(slot==='extra')return brooch(metal('M6 17H66V58H6Z','#fff4c4')+
+   jewelPath('M7 57L28 34H44L65 57Z',a,b,1.8)+jewelPath('M7 18L36 44 65 18Z','#fffbdf','#bf7538',2)+
+   jewelDot(36,42,14,'#ffc560')+jewelDot(36,42,12.5,b)+num(36,48,+no)+glint(55,46,3))
+  return brooch(charmed('book',a,b,jewelPath('M36 20V55','none','#fff1bc',1.8)+
+   jewelPath('M48 13H56V30L52 26 48 30Z','#ff5c61','#ffe18c',1.5)+num(22,45,+no)+glint(48,42,5)))
+ }
+ if(/^w_aul-/.test(p.id)){
+  const petals=Array.from({length:5},(_,i)=>'<g transform="rotate('+i*72+' 36 36)">'+
+   metal('M35 39C18 36 13 11 27 7Q55 -4 47 23Z',p.id.endsWith('_flower')?'#fff9ee':light)+
+   jewelPath('M34 35Q24 22 34 13','none','#fff8c7',2.4)+'</g>').join('')
+  const subject=p.name.split(' · ').at(-1).replace(/\band\b/gi,'').trim()
+  const label=subject.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()
+  return brooch(petals+jewelDot(36,36,17,'#fff0ab')+jewelDot(36,36,15,dark)+(islandEmblem(p.id.split('_').at(-1))||'<g transform="translate(9 9) scale(.75)">'+num(36,43,esc(label))+'</g>'))
+ }
+ return ''
+}
 function enamelMark(p){
  const topic=galleryName(p)
  const chunks=topic.split(/\s+·\s+/).filter(word=>!/^#?\d+$/.test(word))
@@ -1382,6 +1436,8 @@ function enamelMark(p){
   [/millennium|milestone|anniversary|dreams/i,'star'],[/attraction|sign\b|park pass/i,'ticket'],
   [/wisdom|story book|memoir/i,'book'],[/snack|sweet|food|dessert|candy|cupcake/i,'cloud']].find(([re])=>re.test(group))?.[1]
  const seed=Array.from(p.id||topic).reduce((n,s)=>(Math.imul(n,31)+s.codePointAt(0))>>>0,19)
+ const custom=seriesSymbol(p,seed)
+ if(custom)return custom
  const motif=shape||['crest','gem','cameo','cloud','heart'][seed%5]
  const tint=/^Minnie\b/i.test(topic)?2:/^Mickey\b/i.test(topic)?1:/^Donald\b/i.test(topic)?5:/^Daisy\b/i.test(topic)?6:(seed^(seed>>>9))&7
  const [base,accent]=pinSwatches[tint]
@@ -2418,13 +2474,64 @@ function releaseHistory(p){
  ${entries.map(d=>`<small>${d.number?'#'+d.number+' of '+d.of+' · ':''}${esc(dateLabel(d.issued))} · ${esc((d.locations||[d.venue]).join(' & '))} · ${esc(releaseNames[d.channel])}${d.editionSize?' · LE '+d.editionSize.toLocaleString('en-US'):''}</small>`).join('')}
  ${siblings.map(id=>btn('relative:'+id,'See '+esc(pins.get(id).name)+' ›','fd-link')).join('')}</section>`
 }
+// These links identify one published fact. Never serialize a case record,
+// photo, other fragment, location parameter, note, count or editor draft.
+function linkForDesign(id){
+ if(!openEntries.has(id)||!baseById.has(id))return ''
+ return 'https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#pin='+encodeURIComponent(id)
+}
+function designActions(p){
+ const url=linkForDesign(p.id)
+ if(!url)return ''
+ return `<details class="fd-origin fd-design-share"><summary>Share this design</summary>
+  <p>Only the public design link. Your photos, notes and case stay here.</p>
+  <input id="design-url" aria-label="Public design link" readonly value="${esc(url)}">
+  <div class="fd-line">${btn('copyDesign:'+p.id,'Copy link','fd-alt')}${navigator.share?btn('sendDesign:'+p.id,'Share…','fd-main'):''}</div>
+  <small role="status" id="design-status"></small></details>`
+}
+async function sendDesign(op,id){
+ const url=linkForDesign(id)
+ const status=$('design-status'),input=$('design-url')
+ if(!status||!input||!url||input.value!==url)return
+ status.textContent=''
+ try{
+  if(op==='sendDesign'){
+   await navigator.share({title:openEntries.get(id).name,url})
+   return
+  }
+  await navigator.clipboard.writeText(url)
+  status.textContent='Link copied'
+ }catch(e){
+  if(e.name==='AbortError'||!input.isConnected)return
+  input.focus();input.select()
+  status.textContent='Select and copy this link.'
+ }
+}
+function designView(fragment){
+ let id
+ try{if(fragment.length<240)id=decodeURIComponent(fragment)}catch{}
+ const entry=openEntries.get(id),p=baseById.get(id)
+ if(!entry||!p)return show('pins',`<h2>Design unavailable</h2>
+  <p>This link may be incomplete or from a newer index. Try again online or look for the design by name.</p>
+  ${btn('index','Browse the index','fd-main')}`)
+ // Start in the matching set. Do not reuse stale filters or edit mode
+ // when a link opens in an existing tab.
+ prepareSeries(entry.series,id)
+ const n=pins.get(id)?.count||0
+ show('pins',`<div class="fd-feature fd-linked">${token(p)}
+  <small>OPEN PIN INDEX</small><h2>${esc(entry.name)}</h2>
+  <p>${esc(p.set)} · ${esc(p.year)}</p></div>
+  ${btn('getDesign:'+id,n?'＋ One more · '+n+' in my case':'＋ Add to my case','fd-main')}
+  <div class="fd-line">${btn('shelf','See this set','fd-link')}${btn('relative:'+id,'Edit or add a photo','fd-link')}</div>
+  ${pinProvenance(p)}`)
+}
 function pinProvenance(p){
  const entry=openEntries.get(p.id)
  const source=entry?publicSources.get(entry.series):null
  const group=source?null:FieldData.pins.find(g=>g.ids.includes(p.id))
  const label=source?'Open metadata':baseById.has(p.id)?'Gallery checklist':'On this device'
  const refs=source?[...new Set([...(editions.get(p.id)||[]).flatMap(d=>d.references||[]),...source.references])]: (group?[group.source,...(group.links||[])]:[])
- return `${releaseHistory(p)}<details class="fd-origin"><summary>${label} · Sources</summary>
+ return `${releaseHistory(p)}${designActions(p)}<details class="fd-origin"><summary>${label} · Sources</summary>
   <p>${source?esc(entry.release)+' · '+esc(entry.theme)+' · '+esc(entry.id)+'<br>Open facts only. Photos are separate.':group?'This entry stays outside the open data file.':'Your personal case stays on this device.'}</p>
   ${refs.map((url,i)=>sourceLink(url,(i+1)+' · '+new URL(url).hostname)).join('')}
   ${entry?btn('contribute:'+entry.id,'Suggest a name correction','fd-link'):''}
@@ -2674,14 +2781,17 @@ function indexView(){
  buttons[0].click()
 }
 function seriesView(key){
+ if(prepareSeries(key))pinShelf()
+}
+function prepareSeries(key,target){
  const entry=openIndex.records.find(p=>p.series===key)
  if(!entry)return
  tab='all';year=query='';collection='open';editMode=false;undoPin=null;pageSize=60
  setName=baseById.get(entry.id).set
  const words=pinTokens(browse.q).split(' ').filter(Boolean)
- const ids=new Set([...publicSources.get(key).ids].filter(id=>matchesBrowse(id,words)))
+ const ids=target?new Set([target]):new Set([...publicSources.get(key).ids].filter(id=>matchesBrowse(id,words)))
  pinPriority=ids.size&&ids.size<publicSources.get(key).ids.size?{set:setName,ids}:null
- pinShelf()
+ return true
 }
 
 // Private photo search. Downsample in memory and compare a spatial color grid
@@ -4097,6 +4207,8 @@ function action(key){
   case 'contribute':contributeView(id);break
   case 'jsonIndex':indexDownload(false);break
   case 'csvIndex':indexDownload(true);break
+  case 'copyDesign':case 'sendDesign':sendDesign(op,id);break
+  case 'getDesign':if(openEntries.has(id))countPin(pins.get(id),1);break
   case 'series':seriesView(id);break
   case 'relative':if(pins.has(id))pinEditor(pins.get(id));break
   case 'gap':{
@@ -4186,12 +4298,12 @@ updateDock()
 window.addEventListener('hashchange',()=>{
  if(location.pathname!=='/explore')return
  if(['#creators','#merch'].includes(location.hash))return action(location.hash.slice(1))
- if(location.hash.startsWith('#list=')||['#pins','#lens','#index','#contribute','#inspections'].includes(location.hash))openPins(location.hash.slice(1))
+ if(location.hash.startsWith('#pin=')||location.hash.startsWith('#list=')||['#pins','#lens','#index','#contribute','#inspections'].includes(location.hash))openPins(location.hash.slice(1))
 })
 window.addEventListener('load',()=>{
  if(location.pathname==='/explore'||location.hash==='#menu'){
   const target=location.hash.slice(1)
-  if(target==='lens'||target==='index'||target==='contribute'||target==='inspections')openPins(target)
+  if(target.startsWith('pin=')||target==='lens'||target==='index'||target==='contribute'||target==='inspections')openPins(target)
   else if(target.startsWith('list='))openPins()
   else if(Object.hasOwn(titles,target))action(target)
   else place.click()

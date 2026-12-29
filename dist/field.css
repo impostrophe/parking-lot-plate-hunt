@@ -438,3 +438,11 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field .fd-capture-tip{display:flex;align-items:center;gap:6px;border-radius:13px;margin:6px 0 9px;padding:7px 7px 7px 12px;background:#e2eefe;color:#173779;font-size:13px;line-height:1.35}
 #field .fd-capture-tip span{flex:1}
 #field .fd-capture-tip .fd-link{min-height:44px;font-size:13px;margin:0;color:#154dc1;background:#fff;border-radius:10px;padding:6px 10px}
+
+#field .fd-linked{padding:18px 12px 12px;margin-top:6px;background:radial-gradient(ellipse at 50% 15%,#fffbef 7%,#eefbff 50%,#f0edff);border-radius:24px}
+#field .fd-linked small{font-size:.74rem;letter-spacing:.12em;font-weight:800;color:#4842a9;display:block;margin-top:15px}
+#field .fd-linked h2{font-size:1.44rem;line-height:1.14;margin:6px auto;text-wrap:balance}
+#field .fd-linked p{margin:6px auto 2px}
+#field .fd-design-share input{width:100%;min-width:0;font-size:1rem}
+#field .fd-design-share .fd-line button{flex:1;min-width:0}
+#field .fd-design-share small{display:block;text-align:center}

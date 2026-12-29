@@ -2,8 +2,8 @@
   "format": "field-notes-pins-1",
   "license": "CC0-1.0",
   "scope": "Our original factual metadata and arrangement only. No license to images, brands or external pages. Partial coverage.",
-  "designs": 498,
-  "releases": 126,
+  "designs": 564,
+  "releases": 165,
   "sources": [
     {
       "key": "mm22",
@@ -538,6 +538,46 @@
       ]
     },
     {
+      "key": "world-aul-oh21",
+      "title": "Aulani · ʻOhana at the beach",
+      "region": "Aulani",
+      "references": [
+        "https://disneypinsblog.com/ohana-duffy-bear-pin-at-aulani-disney-resort/"
+      ]
+    },
+    {
+      "key": "world-aul-hall21",
+      "title": "Aulani · Halloween 2021",
+      "region": "Aulani",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/aulani-resort-halloween-2021-disney-pin"
+      ]
+    },
+    {
+      "key": "world-aul-wave22",
+      "title": "Aulani · Waves and rainbow 2022",
+      "region": "Aulani",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/aulani-2022-mickey-minnie-disney-pin"
+      ]
+    },
+    {
+      "key": "world-aul-open26",
+      "title": "Aulani · Summer 2026 finds",
+      "region": "Aulani",
+      "references": [
+        "https://disneypinsblog.com/new-aulani-disney-resort-pins-in-july-2026/"
+      ]
+    },
+    {
+      "key": "world-aul-lanyard26",
+      "title": "Aulani · Mickey and Friends starter lanyard",
+      "region": "Aulani",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/mickey-friends-pin-trading-starter-set-at-aulani-disney-resort"
+      ]
+    },
+    {
       "key": "seq-wis19",
       "title": "Disney Wisdom",
       "region": "Disney Store",
@@ -553,6 +593,32 @@
       "references": [
         "https://www.laughingplace.com/w/news/2021/08/02/stitch-crashes-disney-collection-shopdisney/",
         "https://allears.net/2022/01/22/the-final-stitch-crashes-disney-collection-has-landed-in-disney-world/"
+      ]
+    },
+    {
+      "key": "seq-dd23",
+      "title": "Disney100 · Decades",
+      "region": "Disney retail",
+      "references": [
+        "https://www.laughingplace.com/w/news/2023/02/02/disney100-decades-collection-shopdisney/"
+      ]
+    },
+    {
+      "key": "seq-cc20",
+      "title": "Disney Castle Collection",
+      "region": "Disney Store",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/disney-castle-collection-pin-series",
+        "https://www.laughingplace.com/w/articles/2021/11/22/shopdisney-disney-castle-collection/"
+      ]
+    },
+    {
+      "key": "seq-haw25",
+      "title": "Winnie the Pooh · Hundred Acre Wood",
+      "region": "Disney Store",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/winnie-the-pooh-and-christopher-robin-hundred-acre-wood-series-12-disney-pin-set",
+        "https://www.wdwinfo.com/disney-merchandise/new-2025-obsession-the-hundred-acre-wood-12-part-series/"
       ]
     },
     {
@@ -4888,6 +4954,150 @@
       "series": "world-key-sep21"
     },
     {
+      "id": "w_aul-oh21_duffy",
+      "name": "ʻOhana at the beach · Duffy Bear in tropical shorts",
+      "variant": "",
+      "release": "aul-oh21",
+      "year": 2021,
+      "theme": "Island friends · ʻOhana at the beach",
+      "series": "world-aul-oh21"
+    },
+    {
+      "id": "w_aul-hall21_mick",
+      "name": "Halloween 2021 · Mickey Mouse with a pineapple",
+      "variant": "",
+      "release": "aul-hall21",
+      "year": 2021,
+      "theme": "Island holidays · Halloween 2021",
+      "series": "world-aul-hall21"
+    },
+    {
+      "id": "w_aul-wave22_pair",
+      "name": "Waves and rainbow 2022 · Mickey and Minnie",
+      "variant": "",
+      "release": "aul-wave22",
+      "year": 2022,
+      "theme": "Annual resort pins · Waves and rainbow 2022",
+      "series": "world-aul-wave22"
+    },
+    {
+      "id": "w_aul-open26_button",
+      "name": "Summer 2026 finds · Duffy and Mickey button",
+      "variant": "",
+      "release": "aul-open26",
+      "year": 2026,
+      "theme": "Resort finds · Summer 2026 finds",
+      "series": "world-aul-open26"
+    },
+    {
+      "id": "w_aul-open26_flower",
+      "name": "Summer 2026 finds · White flower",
+      "variant": "",
+      "release": "aul-open26",
+      "year": 2026,
+      "theme": "Resort finds · Summer 2026 finds",
+      "series": "world-aul-open26"
+    },
+    {
+      "id": "w_aul-open26_board",
+      "name": "Summer 2026 finds · Mickey’s wooden surfboard",
+      "variant": "",
+      "release": "aul-open26",
+      "year": 2026,
+      "theme": "Resort finds · Summer 2026 finds",
+      "series": "world-aul-open26"
+    },
+    {
+      "id": "w_aul-open26_boat",
+      "name": "Summer 2026 finds · Stitch sailing",
+      "variant": "",
+      "release": "aul-open26",
+      "year": 2026,
+      "theme": "Resort finds · Summer 2026 finds",
+      "series": "world-aul-open26"
+    },
+    {
+      "id": "w_aul-open26_musubi",
+      "name": "Summer 2026 finds · Mickey musubi",
+      "variant": "",
+      "release": "aul-open26",
+      "year": 2026,
+      "theme": "Resort finds · Summer 2026 finds",
+      "series": "world-aul-open26"
+    },
+    {
+      "id": "w_aul-open26_slide",
+      "name": "Summer 2026 finds · Chip and Dale on a waterslide",
+      "variant": "",
+      "release": "aul-open26",
+      "year": 2026,
+      "theme": "Resort finds · Summer 2026 finds",
+      "series": "world-aul-open26"
+    },
+    {
+      "id": "w_aul-open26_scuba",
+      "name": "Summer 2026 finds · Chip and Dale diving",
+      "variant": "",
+      "release": "aul-open26",
+      "year": 2026,
+      "theme": "Resort finds · Summer 2026 finds",
+      "series": "world-aul-open26"
+    },
+    {
+      "id": "w_aul-open26_minnie",
+      "name": "Summer 2026 finds · Minnie Mouse at the resort",
+      "variant": "",
+      "release": "aul-open26",
+      "year": 2026,
+      "theme": "Resort finds · Summer 2026 finds",
+      "series": "world-aul-open26"
+    },
+    {
+      "id": "w_aul-open26_rest",
+      "name": "Summer 2026 finds · Minnie and Daisy relaxing",
+      "variant": "",
+      "release": "aul-open26",
+      "year": 2026,
+      "theme": "Resort finds · Summer 2026 finds",
+      "series": "world-aul-open26"
+    },
+    {
+      "id": "w_aul-lanyard26_donald",
+      "name": "Mickey and Friends starter lanyard · Donald Duck",
+      "variant": "",
+      "release": "aul-lanyard26",
+      "year": 2026,
+      "theme": "Trading starters · Mickey and Friends starter lanyard",
+      "series": "world-aul-lanyard26"
+    },
+    {
+      "id": "w_aul-lanyard26_goofy",
+      "name": "Mickey and Friends starter lanyard · Goofy",
+      "variant": "",
+      "release": "aul-lanyard26",
+      "year": 2026,
+      "theme": "Trading starters · Mickey and Friends starter lanyard",
+      "series": "world-aul-lanyard26"
+    },
+    {
+      "id": "w_aul-lanyard26_minnie",
+      "name": "Mickey and Friends starter lanyard · Minnie Mouse",
+      "variant": "",
+      "release": "aul-lanyard26",
+      "year": 2026,
+      "theme": "Trading starters · Mickey and Friends starter lanyard",
+      "series": "world-aul-lanyard26"
+    },
+    {
+      "id": "w_aul-lanyard26_mickey",
+      "name": "Mickey and Friends starter lanyard · Mickey Mouse",
+      "variant": "",
+      "release": "aul-lanyard26",
+      "year": 2026,
+      "theme": "Trading starters · Mickey and Friends starter lanyard",
+      "series": "world-aul-lanyard26"
+    },
+    {
       "id": "s_wis19_01_lead",
       "name": "Dumbo · Portrait",
       "variant": "",
@@ -5336,6 +5546,492 @@
       "year": 2022,
       "theme": "Stitch · Mulan",
       "series": "seq-sc21"
+    },
+    {
+      "id": "s_dd23_01_pin",
+      "name": "1920s · Steamboat Willie · Mickey Mouse",
+      "variant": "",
+      "release": "seq-dd23-01-us",
+      "year": 2023,
+      "theme": "1920s · Steamboat Willie",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_02_clarabelle",
+      "name": "1930s · Clarabelle Cow",
+      "variant": "",
+      "release": "seq-dd23-02-us",
+      "year": 2023,
+      "theme": "1930s",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_02_horace",
+      "name": "1930s · Horace Horsecollar",
+      "variant": "",
+      "release": "seq-dd23-02-us",
+      "year": 2023,
+      "theme": "1930s",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_03_pin",
+      "name": "1940s · Scrooge McDuck · Hinged",
+      "variant": "",
+      "release": "seq-dd23-03-us",
+      "year": 2023,
+      "theme": "1940s · Scrooge McDuck",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_04_pin",
+      "name": "1950s · Hold That Pose · Goofy and Humphrey Bear",
+      "variant": "",
+      "release": "seq-dd23-04-us",
+      "year": 2023,
+      "theme": "1950s · Hold That Pose",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_05_pin",
+      "name": "1960s · Wonderful World of Color · Ludwig Von Drake",
+      "variant": "",
+      "release": "seq-dd23-05-us",
+      "year": 2023,
+      "theme": "1960s · Wonderful World of Color",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_06_tilt",
+      "name": "1970s · Pete’s Dragon · Elliott tilting his head",
+      "variant": "",
+      "release": "seq-dd23-06-us",
+      "year": 2023,
+      "theme": "1970s · Pete’s Dragon",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_06_tongue",
+      "name": "1970s · Pete’s Dragon · Elliott sticking out his tongue",
+      "variant": "",
+      "release": "seq-dd23-06-us",
+      "year": 2023,
+      "theme": "1970s · Pete’s Dragon",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_06_startle",
+      "name": "1970s · Pete’s Dragon · Startled Elliott",
+      "variant": "",
+      "release": "seq-dd23-06-us",
+      "year": 2023,
+      "theme": "1970s · Pete’s Dragon",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_06_tilt",
+      "name": "1970s · Pete’s Dragon · Elliott tilting his head",
+      "variant": "",
+      "release": "seq-dd23-06-wdw",
+      "year": 2023,
+      "theme": "1970s · Pete’s Dragon",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_06_tongue",
+      "name": "1970s · Pete’s Dragon · Elliott sticking out his tongue",
+      "variant": "",
+      "release": "seq-dd23-06-wdw",
+      "year": 2023,
+      "theme": "1970s · Pete’s Dragon",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_06_startle",
+      "name": "1970s · Pete’s Dragon · Startled Elliott",
+      "variant": "",
+      "release": "seq-dd23-06-wdw",
+      "year": 2023,
+      "theme": "1970s · Pete’s Dragon",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_07_pin",
+      "name": "1980s · Who Framed Roger Rabbit · Roger Rabbit",
+      "variant": "",
+      "release": "seq-dd23-07-us",
+      "year": 2023,
+      "theme": "1980s · Who Framed Roger Rabbit",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_07_pin",
+      "name": "1980s · Who Framed Roger Rabbit · Roger Rabbit",
+      "variant": "",
+      "release": "seq-dd23-07-wdw",
+      "year": 2023,
+      "theme": "1980s · Who Framed Roger Rabbit",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_08_pin",
+      "name": "1990s · The Disney Afternoon · Diorama",
+      "variant": "",
+      "release": "seq-dd23-08-us",
+      "year": 2023,
+      "theme": "1990s · The Disney Afternoon",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_09_boo",
+      "name": "2000s · Pixar · Boo",
+      "variant": "",
+      "release": "seq-dd23-09-us",
+      "year": 2023,
+      "theme": "2000s · Pixar",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_09_nemo",
+      "name": "2000s · Pixar · Nemo",
+      "variant": "",
+      "release": "seq-dd23-09-us",
+      "year": 2023,
+      "theme": "2000s · Pixar",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_09_edna",
+      "name": "2000s · Pixar · Edna Mode",
+      "variant": "",
+      "release": "seq-dd23-09-us",
+      "year": 2023,
+      "theme": "2000s · Pixar",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_09_buzz",
+      "name": "2000s · Pixar · Buzz Lightyear",
+      "variant": "",
+      "release": "seq-dd23-09-us",
+      "year": 2023,
+      "theme": "2000s · Pixar",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_dd23_10_pin",
+      "name": "2010s · Marvel · The Avengers poster",
+      "variant": "",
+      "release": "seq-dd23-10-us",
+      "year": 2023,
+      "theme": "2010s · Marvel",
+      "series": "seq-dd23"
+    },
+    {
+      "id": "s_cc20_01_pin",
+      "name": "Cinderella Castle",
+      "variant": "",
+      "release": "seq-cc20-01-us",
+      "year": 2020,
+      "theme": "Cinderella Castle",
+      "series": "seq-cc20"
+    },
+    {
+      "id": "s_cc20_02_pin",
+      "name": "Frozen · Arendelle Castle",
+      "variant": "",
+      "release": "seq-cc20-02-us",
+      "year": 2020,
+      "theme": "Frozen · Arendelle Castle",
+      "series": "seq-cc20"
+    },
+    {
+      "id": "s_cc20_03_pin",
+      "name": "Mulan · Imperial Palace",
+      "variant": "",
+      "release": "seq-cc20-03-us",
+      "year": 2020,
+      "theme": "Mulan · Imperial Palace",
+      "series": "seq-cc20"
+    },
+    {
+      "id": "s_cc20_04_pin",
+      "name": "Snow White · The Queen’s Castle",
+      "variant": "",
+      "release": "seq-cc20-04-us",
+      "year": 2020,
+      "theme": "Snow White · The Queen’s Castle",
+      "series": "seq-cc20"
+    },
+    {
+      "id": "s_cc20_05_pin",
+      "name": "Tangled · Rapunzel’s Castle",
+      "variant": "",
+      "release": "seq-cc20-05-us",
+      "year": 2020,
+      "theme": "Tangled · Rapunzel’s Castle",
+      "series": "seq-cc20"
+    },
+    {
+      "id": "s_cc20_06_pin",
+      "name": "Aurora · Sleeping Beauty Castle",
+      "variant": "",
+      "release": "seq-cc20-06-us",
+      "year": 2021,
+      "theme": "Aurora · Sleeping Beauty Castle",
+      "series": "seq-cc20"
+    },
+    {
+      "id": "s_cc20_07_pin",
+      "name": "Jasmine · Agrabah Palace",
+      "variant": "",
+      "release": "seq-cc20-07-us",
+      "year": 2021,
+      "theme": "Jasmine · Agrabah Palace",
+      "series": "seq-cc20"
+    },
+    {
+      "id": "s_cc20_08_pin",
+      "name": "The Little Mermaid · Ariel’s Palace",
+      "variant": "",
+      "release": "seq-cc20-08-us",
+      "year": 2021,
+      "theme": "The Little Mermaid · Ariel’s Palace",
+      "series": "seq-cc20"
+    },
+    {
+      "id": "s_cc20_09_pin",
+      "name": "Brave · Merida’s Castle DunBroch",
+      "variant": "",
+      "release": "seq-cc20-09-us",
+      "year": 2021,
+      "theme": "Brave · Merida’s Castle DunBroch",
+      "series": "seq-cc20"
+    },
+    {
+      "id": "s_cc20_10_pin",
+      "name": "Belle · Beast’s Castle",
+      "variant": "",
+      "release": "seq-cc20-10-us",
+      "year": 2022,
+      "theme": "Belle · Beast’s Castle",
+      "series": "seq-cc20"
+    },
+    {
+      "id": "s_haw25_01_scene",
+      "name": "Pooh and Christopher Robin · Balloon · Scene",
+      "variant": "",
+      "release": "seq-haw25-01-us",
+      "year": 2025,
+      "theme": "Pooh and Christopher Robin · Balloon",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_01_extra",
+      "name": "Pooh and Christopher Robin · Balloon · Honey tree plan",
+      "variant": "",
+      "release": "seq-haw25-01-us",
+      "year": 2025,
+      "theme": "Pooh and Christopher Robin · Balloon",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_02_scene",
+      "name": "Pooh and Piglet · Scene",
+      "variant": "",
+      "release": "seq-haw25-02-us",
+      "year": 2025,
+      "theme": "Pooh and Piglet",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_02_extra",
+      "name": "Pooh and Piglet · Snowy woods note",
+      "variant": "",
+      "release": "seq-haw25-02-us",
+      "year": 2025,
+      "theme": "Pooh and Piglet",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_03_scene",
+      "name": "Pooh and Eeyore · Scene",
+      "variant": "",
+      "release": "seq-haw25-03-us",
+      "year": 2025,
+      "theme": "Pooh and Eeyore",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_03_extra",
+      "name": "Pooh and Eeyore · Missing tail note",
+      "variant": "",
+      "release": "seq-haw25-03-us",
+      "year": 2025,
+      "theme": "Pooh and Eeyore",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_04_scene",
+      "name": "Pooh and Owl · Scene",
+      "variant": "",
+      "release": "seq-haw25-04-us",
+      "year": 2025,
+      "theme": "Pooh and Owl",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_04_extra",
+      "name": "Pooh and Owl · Wisdom note",
+      "variant": "",
+      "release": "seq-haw25-04-us",
+      "year": 2025,
+      "theme": "Pooh and Owl",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_05_scene",
+      "name": "Pooh and Rabbit · Scene",
+      "variant": "",
+      "release": "seq-haw25-05-us",
+      "year": 2025,
+      "theme": "Pooh and Rabbit",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_05_extra",
+      "name": "Pooh and Rabbit · Visit note",
+      "variant": "",
+      "release": "seq-haw25-05-us",
+      "year": 2025,
+      "theme": "Pooh and Rabbit",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_06_scene",
+      "name": "Pooh and Woozle · Scene",
+      "variant": "",
+      "release": "seq-haw25-06-us",
+      "year": 2025,
+      "theme": "Pooh and Woozle",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_06_extra",
+      "name": "Pooh and Woozle · Woozles note",
+      "variant": "",
+      "release": "seq-haw25-06-us",
+      "year": 2025,
+      "theme": "Pooh and Woozle",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_07_scene",
+      "name": "Pooh and Roo · Scene",
+      "variant": "",
+      "release": "seq-haw25-07-us",
+      "year": 2025,
+      "theme": "Pooh and Roo",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_07_extra",
+      "name": "Pooh and Roo · Roo’s day note",
+      "variant": "",
+      "release": "seq-haw25-07-us",
+      "year": 2025,
+      "theme": "Pooh and Roo",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_08_scene",
+      "name": "Pooh and Kanga · Scene",
+      "variant": "",
+      "release": "seq-haw25-08-us",
+      "year": 2025,
+      "theme": "Pooh and Kanga",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_08_extra",
+      "name": "Pooh and Kanga · Floral note",
+      "variant": "",
+      "release": "seq-haw25-08-us",
+      "year": 2025,
+      "theme": "Pooh and Kanga",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_09_scene",
+      "name": "Pooh and Tigger · Scene",
+      "variant": "",
+      "release": "seq-haw25-09-us",
+      "year": 2025,
+      "theme": "Pooh and Tigger",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_09_extra",
+      "name": "Pooh and Tigger · Honey pot note",
+      "variant": "",
+      "release": "seq-haw25-09-us",
+      "year": 2025,
+      "theme": "Pooh and Tigger",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_10_scene",
+      "name": "Pooh and Lumpy · Scene",
+      "variant": "",
+      "release": "seq-haw25-10-us",
+      "year": 2025,
+      "theme": "Pooh and Lumpy",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_10_extra",
+      "name": "Pooh and Lumpy · Heffalump net note",
+      "variant": "",
+      "release": "seq-haw25-10-us",
+      "year": 2025,
+      "theme": "Pooh and Lumpy",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_11_scene",
+      "name": "Pooh and Gopher · Scene",
+      "variant": "",
+      "release": "seq-haw25-11-us",
+      "year": 2025,
+      "theme": "Pooh and Gopher",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_11_extra",
+      "name": "Pooh and Gopher · Helmet and lunch pail note",
+      "variant": "",
+      "release": "seq-haw25-11-us",
+      "year": 2025,
+      "theme": "Pooh and Gopher",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_12_scene",
+      "name": "Pooh and Christopher Robin · Party · Scene",
+      "variant": "",
+      "release": "seq-haw25-12-us",
+      "year": 2025,
+      "theme": "Pooh and Christopher Robin · Party",
+      "series": "seq-haw25"
+    },
+    {
+      "id": "s_haw25_12_extra",
+      "name": "Pooh and Christopher Robin · Party · Book cover",
+      "variant": "",
+      "release": "seq-haw25-12-us",
+      "year": 2025,
+      "theme": "Pooh and Christopher Robin · Party",
+      "series": "seq-haw25"
     },
     {
       "id": "f_fieldnotes_d_1363933485e9c6c81a907450",
@@ -6731,6 +7427,46 @@
       "checked": "2026-12-28"
     },
     {
+      "release": "aul-oh21",
+      "venue": "Aulani",
+      "issued": "2021-08",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "aul-hall21",
+      "venue": "Aulani",
+      "issued": "2021-08",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "aul-wave22",
+      "venue": "Aulani",
+      "issued": "2022-03",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "aul-open26",
+      "venue": "Aulani",
+      "issued": "2026-07",
+      "channel": "retail",
+      "expected": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "aul-lanyard26",
+      "venue": "Aulani",
+      "issued": "2026-09",
+      "channel": "retail",
+      "expected": 4,
+      "checked": "2026-12-28"
+    },
+    {
       "release": "seq-wis19-01-us",
       "venue": "Disney Store",
       "issued": "2019-01",
@@ -7078,6 +7814,454 @@
       "of": 12,
       "references": [
         "https://www.laughingplace.com/w/news/2021/08/02/stitch-crashes-disney-collection-shopdisney/"
+      ]
+    },
+    {
+      "release": "seq-dd23-01-us",
+      "venue": "Disney Store",
+      "issued": "2023-02",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 1,
+      "of": 10,
+      "references": [
+        "https://www.laughingplace.com/w/news/2023/02/13/disney100-decades-collection-1920s-mickey-mouse-shopdisney/"
+      ]
+    },
+    {
+      "release": "seq-dd23-02-us",
+      "venue": "Disney Store",
+      "issued": "2023-03",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "number": 2,
+      "of": 10,
+      "references": [
+        "https://www.laughingplace.com/w/news/2023/03/16/disney100-decades-collection-1930s-shopdisney/"
+      ]
+    },
+    {
+      "release": "seq-dd23-03-us",
+      "venue": "Disney Store",
+      "issued": "2023-04",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 3,
+      "of": 10,
+      "references": [
+        "https://www.laughingplace.com/w/news/2023/04/13/disney100-decades-collection-1940s-pinocchio-shopdisney/"
+      ]
+    },
+    {
+      "release": "seq-dd23-04-us",
+      "venue": "Disney Store",
+      "issued": "2023-05",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 4,
+      "of": 10,
+      "references": [
+        "https://www.laughingplace.com/w/news/2023/05/11/disney100-decades-collection-1950s-alice-in-wonderland-shopdisney/"
+      ]
+    },
+    {
+      "release": "seq-dd23-05-us",
+      "venue": "Disney Store",
+      "issued": "2023-06",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 5,
+      "of": 10,
+      "references": [
+        "https://www.laughingplace.com/w/news/2023/06/19/disney100-decades-collection-1960s-the-jungle-book-shopdisney-2/"
+      ]
+    },
+    {
+      "release": "seq-dd23-06-us",
+      "venue": "Disney Store",
+      "issued": "2023-07",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 6,
+      "of": 10,
+      "references": [
+        "https://www.laughingplace.com/w/news/2023/07/18/pin-tastic-tuesdays-disney100-haunted-mansion/",
+        "https://mickeyblog.com/2023/07/17/disney100-1970s-collection-available-now-at-shopdisney/"
+      ]
+    },
+    {
+      "release": "seq-dd23-06-wdw",
+      "venue": "Walt Disney World",
+      "issued": "2023-07",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 6,
+      "of": 10,
+      "references": [
+        "https://chipandco.com/new-disney100-petes-dragon-pin-set-spotted-at-magic-kingdom-533718/"
+      ]
+    },
+    {
+      "release": "seq-dd23-07-us",
+      "venue": "Disney Store",
+      "issued": "2023-08",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 7,
+      "of": 10,
+      "references": [
+        "https://disneypinsblog.com/who-framed-roger-rabbit-disney-100-decades-pin/",
+        "https://www.laughingplace.com/w/news/2023/02/02/disney100-decades-collection-shopdisney/"
+      ]
+    },
+    {
+      "release": "seq-dd23-07-wdw",
+      "venue": "Walt Disney World",
+      "issued": "2023-08",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 7,
+      "of": 10,
+      "references": [
+        "https://wdwnt.com/2023/08/ROBIN-HOOD-MAGICBAND-AND-ROGER-RABBIT-PIN-JOIN-DISNEY100-DECADES-COLLECTIONS-AT-WALT-DISNEY-WORLD/"
+      ]
+    },
+    {
+      "release": "seq-dd23-08-us",
+      "venue": "Disney Store",
+      "issued": "2023-09",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 8,
+      "of": 10,
+      "references": [
+        "https://www.laughingplace.com/w/merchandise/2023/09/18/disney100-decades-collection-1990s-shopdisney/"
+      ]
+    },
+    {
+      "release": "seq-dd23-09-us",
+      "venue": "Disney Store",
+      "issued": "2023-10",
+      "channel": "retail",
+      "expected": 4,
+      "checked": "2026-12-28",
+      "number": 9,
+      "of": 10,
+      "references": [
+        "https://www.laughingplace.com/w/disney-merchandise/disney100-decades-collection-2000s-shopdisney/",
+        "https://disneypinsblog.com/pixar-disney-100-decades-pin-set/"
+      ]
+    },
+    {
+      "release": "seq-dd23-10-us",
+      "venue": "Disney Store",
+      "issued": "2023-11",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 10,
+      "of": 10,
+      "references": [
+        "https://www.laughingplace.com/w/disney-merchandise/disney100-decades-collection-2010s-shopdisney/"
+      ]
+    },
+    {
+      "release": "seq-cc20-01-us",
+      "venue": "Disney Store",
+      "issued": "2020-04",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 1,
+      "of": 10,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/disney-castle-collection-pin-series"
+      ]
+    },
+    {
+      "release": "seq-cc20-02-us",
+      "venue": "Disney Store",
+      "issued": "2020-07",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 2,
+      "of": 10,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/frozen-disney-castle-collection-limited-release-pin-series-2"
+      ]
+    },
+    {
+      "release": "seq-cc20-03-us",
+      "venue": "Disney Store",
+      "issued": "2020-09",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 3,
+      "of": 10,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/mulan-imperial-palace-disney-castle-collection-limited-release-pin-series-3"
+      ]
+    },
+    {
+      "release": "seq-cc20-04-us",
+      "venue": "Disney Store",
+      "issued": "2020-11",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 4,
+      "of": 10,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/snow-white-disney-castle-collection-limited-release-pin-series-4",
+        "https://www.disneyfoodblog.com/2020/10/26/disneys-snow-white-castle-collection-merch-is-coming-soon-heres-when/"
+      ]
+    },
+    {
+      "release": "seq-cc20-05-us",
+      "venue": "Disney Store",
+      "issued": "2020-12",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 5,
+      "of": 10,
+      "references": [
+        "https://wdwnt.com/2020/11/shop-new-limited-edition-rapunzel-doll-and-castle-collection-coming-soon-to-shopdisney/",
+        "https://www.dismerchandise.com/2020/12/05/rapunzel-castle-pin-tangled-disney-castle-collection-limited-release-available-online/"
+      ]
+    },
+    {
+      "release": "seq-cc20-06-us",
+      "venue": "Disney Store",
+      "issued": "2021-03",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 6,
+      "of": 10,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/aurora-disney-castle-collection-limited-release-pin-series-6"
+      ]
+    },
+    {
+      "release": "seq-cc20-07-us",
+      "venue": "Disney Store",
+      "issued": "2021-04",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 7,
+      "of": 10,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/jasmine-disney-castle-collection-limited-release-pin-series-7"
+      ]
+    },
+    {
+      "release": "seq-cc20-08-us",
+      "venue": "Disney Store",
+      "issued": "2021-06",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 8,
+      "of": 10,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/ariels-palace-disney-castle-collection-limited-release-pin-series-8"
+      ]
+    },
+    {
+      "release": "seq-cc20-09-us",
+      "venue": "Disney Store",
+      "issued": "2021-12",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 9,
+      "of": 10,
+      "references": [
+        "https://www.dismerchandise.com/2021/12/06/merida-castle-pin-brave-disney-castle-collection-limited-release-is-available-online/",
+        "https://www.laughingplace.com/w/articles/2021/11/22/shopdisney-disney-castle-collection/"
+      ]
+    },
+    {
+      "release": "seq-cc20-10-us",
+      "venue": "Disney Store",
+      "issued": "2022-02",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 10,
+      "of": 10,
+      "references": [
+        "https://www.laughingplace.com/w/news/2022/02/17/beauty-and-the-beast-castle-disney-castle-collection/"
+      ]
+    },
+    {
+      "release": "seq-haw25-01-us",
+      "venue": "Disney Store",
+      "issued": "2025-01",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "number": 1,
+      "of": 12,
+      "references": [
+        "https://www.wdwinfo.com/disney-merchandise/new-2025-obsession-the-hundred-acre-wood-12-part-series/"
+      ]
+    },
+    {
+      "release": "seq-haw25-02-us",
+      "venue": "Disney Store",
+      "issued": "2025-02",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "number": 2,
+      "of": 12,
+      "references": [
+        "https://www.laughingplace.com/w/disney-merchandise/february-hundred-acre-wood-series-disney-store/"
+      ]
+    },
+    {
+      "release": "seq-haw25-03-us",
+      "venue": "Disney Store",
+      "issued": "2025-03",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "number": 3,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/winnie-the-pooh-and-eeyore-hundred-acre-wood-series-3-disney-pin-set/"
+      ]
+    },
+    {
+      "release": "seq-haw25-04-us",
+      "venue": "Disney Store",
+      "issued": "2025-04",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "number": 4,
+      "of": 12,
+      "references": [
+        "https://disneymouseketeer.com/disney-hundred-acre-wood-series-april-pin-set-released-today-at-disney-store/"
+      ]
+    },
+    {
+      "release": "seq-haw25-05-us",
+      "venue": "Disney Store",
+      "issued": "2025-05",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "number": 5,
+      "of": 12,
+      "references": [
+        "https://disneymouseketeer.com/disney-hundred-acre-wood-series-may-pin-set-released-today-at-disney-store/"
+      ]
+    },
+    {
+      "release": "seq-haw25-06-us",
+      "venue": "Disney Store",
+      "issued": "2025-06",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "number": 6,
+      "of": 12,
+      "references": [
+        "https://www.dismerchandise.com/2025/06/03/winnie-the-pooh-and-woozle-pin-set-hundred-acre-wood-series-june-has-hit-the-shelves/"
+      ]
+    },
+    {
+      "release": "seq-haw25-07-us",
+      "venue": "Disney Store",
+      "issued": "2025-07",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "number": 7,
+      "of": 12,
+      "references": [
+        "https://www.dismerchandise.com/2025/07/01/winnie-the-pooh-and-roo-pin-set-hundred-acre-wood-series-2-pc-july-here-now/"
+      ]
+    },
+    {
+      "release": "seq-haw25-08-us",
+      "venue": "Disney Store",
+      "issued": "2025-08",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "number": 8,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/winnie-the-pooh-and-kanga-hundred-acre-wood-series-8-disney-pin-set"
+      ]
+    },
+    {
+      "release": "seq-haw25-09-us",
+      "venue": "Disney Store",
+      "issued": "2025-09",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "number": 9,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/winnie-the-pooh-and-tigger-hundred-acre-wood-series-9-disney-pin-set/"
+      ]
+    },
+    {
+      "release": "seq-haw25-10-us",
+      "venue": "Disney Store",
+      "issued": "2025-10",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "number": 10,
+      "of": 12,
+      "references": [
+        "https://www.dismerchandise.com/2025/10/08/winnie-the-pooh-and-lumpy-pin-set-hundred-acre-wood-series-october-limited-release-has-hit-the-shelves/"
+      ]
+    },
+    {
+      "release": "seq-haw25-11-us",
+      "venue": "Disney Store",
+      "issued": "2025-11",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "number": 11,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/winnie-the-pooh-and-gopher-hundred-acre-wood-series-11-disney-pin-set"
+      ]
+    },
+    {
+      "release": "seq-haw25-12-us",
+      "venue": "Disney Store",
+      "issued": "2025-12",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28",
+      "number": 12,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/winnie-the-pooh-and-christopher-robin-hundred-acre-wood-series-12-disney-pin-set"
       ]
     },
     {
