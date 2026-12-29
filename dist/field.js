@@ -89,7 +89,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v58'
+const offlineVersion='v59'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -259,7 +259,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.32 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.33 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -3465,9 +3465,9 @@ function prepareSeries(key,target){
 
 // Private photo search. Downsample in memory and compare a spatial color grid
 // to the user's own references. Distances rank options, never certify a pin.
-async function pinImage(file){
+async function pinImage(file,max=1050){
  const bmp=await createImageBitmap(file)
- try{return boardPhoto(bmp,1050)}finally{bmp.close()}
+ try{return boardPhoto(bmp,max)}finally{bmp.close()}
 }
 async function photoCanvas(uri){
  const img=new Image()
@@ -4389,6 +4389,113 @@ async function searchInspectionPhotos(query,valid,progress){
  }
  return {results,usable,seen}
 }
+// Keep the wider view in this Lens session only. Every crop starts from
+// the same pixels, even after the user has already tried a tight frame.
+function framePicker(isPaired,busy,commit){
+ const trigger=$('frame-open'),editor=$('frame-editor'),area=$('frame-area'),range=$('frame-scale')
+ const apply=$('frame-apply'),reset=$('frame-reset'),tip=$('frame-tip')
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
+ let full,preview,w,h,chosen,box,drag
+ const render=()=>{
+  const ctx=area.getContext('2d')
+  const x=box.x/w*area.width,y=box.y/h*area.height,bw=box.w/w*area.width,bh=box.h/h*area.height
+  const line=Math.max(1,area.width/Math.max(area.clientWidth,1))
+  ctx.drawImage(preview,0,0)
+  ctx.save()
+  ctx.fillStyle='rgba(5,16,49,.64)'
+  ctx.beginPath();ctx.rect(0,0,area.width,area.height);ctx.rect(x,y,bw,bh);ctx.fill('evenodd')
+  ctx.strokeStyle='#132c62';ctx.lineWidth=line*3;ctx.strokeRect(x,y,bw,bh)
+  ctx.strokeStyle='#5ef5ed';ctx.lineWidth=line*1.8;ctx.strokeRect(x,y,bw,bh)
+  ctx.fillStyle='#fff'
+  for(const u of [x,x+bw])for(const v of [y,y+bh])ctx.fillRect(u-line*3,v-line*3,line*6,line*6)
+  ctx.restore()
+  $('frame-size').value=Math.round(box.w)+' × '+Math.round(box.h)+' px'
+  range.value=100*Math.max(box.w/w,box.h/h)
+  range.setAttribute('aria-valuetext',$('frame-size').value)
+  tip.textContent=Math.min(box.w,box.h)<72?'A larger box or closer shot can reveal more detail.':isPaired()?'Keeps the reference and notes. Check the front details again.':'Search and save just this area. Your original file stays intact.'
+ }
+ const setBox=(cx,cy,bw,bh)=>{
+  bw=clamp(bw,Math.min(32,w),w);bh=clamp(bh,Math.min(32,h),h)
+  box={x:clamp(cx-bw/2,0,w-bw),y:clamp(cy-bh/2,0,h-bh),w:bw,h:bh}
+  render()
+ }
+ const point=e=>{
+  const r=area.getBoundingClientRect()
+  return {x:w*clamp((e.clientX-r.left)/r.width,0,1),y:h*clamp((e.clientY-r.top)/r.height,0,1)}
+ }
+ area.onpointerdown=e=>{
+  if(drag||e.button!==0)return
+  e.preventDefault()
+  area.setPointerCapture(e.pointerId)
+  drag={...point(e),id:e.pointerId,original:box,sx:e.clientX,sy:e.clientY}
+ }
+ const move=(e,end)=>{
+  if(drag?.id!==e.pointerId)return
+  const {x,y}=point(e)
+  if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>7)drag.draw=true
+  if(drag.draw)setBox((x+drag.x)/2,(y+drag.y)/2,Math.abs(x-drag.x),Math.abs(y-drag.y))
+  else if(end)setBox(x,y,box.w,box.h)
+  if(end)drag=null
+ }
+ area.onpointermove=e=>move(e,false)
+ area.onpointerup=e=>move(e,true)
+ area.onlostpointercapture=area.onpointercancel=e=>{
+  if(drag?.id===e.pointerId){box=drag.original;drag=null;render()}
+ }
+ area.onkeydown=e=>{
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+  if(!d)return
+  e.preventDefault()
+  const step=e.shiftKey?1:Math.ceil(Math.min(w,h)/36)
+  setBox(box.x+box.w/2+d[0]*step,box.y+box.h/2+d[1]*step,box.w,box.h)
+ }
+ range.oninput=()=>{
+  const scale=(+range.value/100)/Math.max(box.w/w,box.h/h)
+  setBox(box.x+box.w/2,box.y+box.h/2,box.w*scale,box.h*scale)
+ }
+ function close(focus=true){
+  drag=null;preview=null
+  editor.hidden=true;trigger.hidden=false
+  trigger.setAttribute('aria-expanded','false')
+  area.width=area.height=1
+  if(focus){trigger.focus({preventScroll:true});trigger.scrollIntoView({block:'center'})}
+ }
+ function badge(c){
+  const thumb=trigger.querySelector('canvas'),ctx=thumb.getContext('2d')
+  const s=48/Math.max(c.width,c.height)
+  ctx.clearRect(0,0,48,48)
+  ctx.drawImage(c,(48-c.width*s)/2,(48-c.height*s)/2,c.width*s,c.height*s)
+  trigger.querySelector('span').textContent=chosen?'Adjust crop':'Isolate one pin'
+ }
+ trigger.onclick=()=>{
+  if(!full||busy())return
+  preview=boardPhoto(full,880)
+  area.width=preview.width;area.height=preview.height
+  editor.hidden=false
+  trigger.hidden=true;trigger.setAttribute('aria-expanded','true')
+  reset.hidden=!chosen
+  apply.textContent=isPaired()?'Update comparison':'Search this area'
+  const side=Math.min(w,h)*.58
+  box=chosen||{x:(w-side)/2,y:(h-side)/2,w:side,h:side}
+  render()
+  area.focus({preventScroll:true});editor.scrollIntoView({block:'start'})
+ }
+ $('frame-cancel').onclick=()=>close()
+ editor.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}}
+ const use=next=>{
+  if(busy()||!full)return
+  const canvas=boardPhoto(full,1050,next||undefined)
+  if(next&&pinFeatures(canvas).flat){tip.textContent='Too little detail. Include more of the pin.';return}
+  chosen=next
+  badge(canvas);close();commit(canvas)
+ }
+ apply.onclick=()=>use(box)
+ reset.onclick=()=>use(null)
+ return (original,current)=>{
+  full=original;w=full.width;h=full.height;chosen=null
+  close(false);badge(current)
+ }
+}
 function lensView(startPin=null,resume=null,reference=null){
  const refs=allPins().filter(p=>p.photo)
  let seq=0
@@ -4397,6 +4504,16 @@ function lensView(startPin=null,resume=null,reference=null){
  <p>Fill the frame with one pin in even light. Photos stay on your device and disappear when you leave unless you save one.</p>
  ${reference?`<aside id="lens-reuse"><div class="fd-line"><img src="${reference.images[1]}" alt=""><span>Reference · ${esc(reference.entry.title)}</span>${btn('lens','Clear','fd-link')}</div><small>Take a new front photo to start. Recheck the origin before marking it verified.</small></aside>`:''}
  ${lensPicker('lens-front','Photograph or choose a pin')}
+ <button id="frame-open" type="button" hidden aria-expanded="false" aria-controls="frame-editor"><canvas width="48" height="48" aria-hidden="true"></canvas><span>Isolate one pin</span><b aria-hidden="true">›</b></button>
+ <section id="frame-editor" hidden aria-label="Isolate a pin">
+  <small id="frame-help">Tap a pin or drag a box around it. Leave a little room at the edges.</small>
+  <canvas id="frame-area" tabindex="0" aria-label="Photo area. Use arrow keys to move the box." aria-describedby="frame-help frame-size"></canvas>
+  <label for="frame-scale" class="fd-line">Box size <output id="frame-size"></output></label>
+  <input id="frame-scale" type="range" min="0" max="100" value="50">
+  <small id="frame-tip"></small>
+  <button id="frame-apply" type="button" class="fd-main">Search this area</button>
+  <div class="fd-line"><button type="button" id="frame-cancel" class="fd-link">Cancel</button><button type="button" class="fd-link" id="frame-reset">Full photo</button></div>
+ </section>
  <button class="fd-link" type="button" data-f="bulkPhotos" id="lens-bulk"${resume||reference?' hidden':''}>Link multiple gallery photos ›</button>
  <div id="capture-0" role="status" hidden></div>
  <div id="lens-note" role="status"></div>
@@ -4574,7 +4691,7 @@ function lensView(startPin=null,resume=null,reference=null){
   if(!title.value.trim()){result.textContent='Give this inspection a title.';title.focus();return}
   const entry={id:crypto.randomUUID(),created:Date.now(),title:title.value.trim(),notes:notes.value.trim(),source:source.value.trim(),
    design,known:known.checked,checks:Array.from(checks.querySelectorAll('select'),x=>x.value),withPhotos:retain.checked}
-  recording=saveReview.disabled=true
+  recording=saveReview.disabled=true;frameReady()
   const revision=seq
   try{
    const images=entry.withPhotos?originals.map(c=>c?boardPhoto(c,960).toDataURL('image/jpeg',.88):null):null
@@ -4583,7 +4700,7 @@ function lensView(startPin=null,resume=null,reference=null){
    fx(true,'copy')
    result.innerHTML=`<p>Saved on this device${images?' with photos':' without photos'}. Counts unchanged.</p>${btn('inspection:'+entry.id,'View inspection ›','fd-link')}`
   }catch{result.textContent=journalErr;saveReview.disabled=false}
-  finally{recording=false;if(revision!==seq&&!loading)saveReview.disabled=false}
+  finally{recording=false;frameReady()}
  }
  const manual=$('lens-search'),field=$('lens-term'),matches=$('lens-choices')
  const closeSearch=()=>{
@@ -4792,17 +4909,55 @@ function lensView(startPin=null,resume=null,reference=null){
   }
   if(startPin?.photo&&job===seq){const c=await photoCanvas(startPin.photo);if(job===seq&&work.isConnected)compare(c,startPin)}
  }
+ const frameButton=$('frame-open')
+ function frameReady(){
+  frameButton.disabled=!!(loading||recording)
+  saveReview.disabled=!!loading||recording||!!result.querySelector('button')
+ }
+ const framePhoto=framePicker(()=>!!originals[1],()=>loading||recording,async canvas=>{
+  const job=++seq
+  loading++;frameReady()
+  try{
+   if(!originals[1]){
+    await match(canvas,job)
+   }else{
+    // Keep the pair, notes, back and edge evidence. Only the evaluated
+    // front changed. Alignment, differences and search rankings are stale.
+    wipe.close();reviewChanged();clearRecall();closeSearch()
+    const flat=pinFeatures(canvas).flat
+    manual.hidden=flat;$('lens-save').disabled=flat
+    recall.hidden=true
+    optionsBox.replaceChildren()
+    resetAlignment(0)
+    fill(0,canvas)
+    if(!flat)offerRecall()
+    $('lens-difference').textContent=''
+    zoom.value='1';zoom.oninput()
+    for(const box of checks.querySelectorAll('select'))if(+box.dataset.evidence<2)box.value=''
+    verdict()
+    if(!resume)$('lens-none').hidden=false
+    status.textContent='Front updated. Check the front details again.'
+    $('lens-selection').scrollIntoView({block:'start'})
+   }
+   if(job===seq&&work.isConnected)fx()
+  }catch{if(job===seq&&work.isConnected)status.textContent='Couldn’t compare this area. Try a different crop.'}
+  finally{loading--;frameReady()}
+ })
  for(const [i,id] of ['lens-front','lens-reference','lens-back','lens-refback','lens-edge','lens-refedge'].entries()){
   $(id).onchange=async e=>{
    const file=e.target.files[0]
    if(!file)return
    e.target.value=''
    const job=i<2?++seq:seq,token=++slotJobs[i]
-   loading++;saveReview.disabled=true
+   loading++;frameReady()
    try{
-    const c=await pinImage(file)
+    const c=await pinImage(file,i===0?2200:1050)
     if(job!==seq||token!==slotJobs[i]||!work.isConnected||!panel.open)return
-    if(i===0)await match(c,job)
+    if(i===0){
+     const current=boardPhoto(c,1050)
+     framePhoto(c,current)
+     await match(current,job)
+    }
     else if(i===1){
      reference=null;$('lens-reuse')?.remove()
      panel.querySelectorAll('#lens-options button,#inspect-options button').forEach(b=>b.setAttribute('aria-pressed','false'))
@@ -4816,7 +4971,7 @@ function lensView(startPin=null,resume=null,reference=null){
      verdict()
     }
    }catch{if(job===seq&&token===slotJobs[i])status.textContent='Couldn’t read that photo. Try a smaller JPEG or PNG.'}
-   finally{loading--;saveReview.disabled=!!loading||recording||!!result.querySelector('button')}
+   finally{loading--;frameReady()}
   }
  }
  if(resume){

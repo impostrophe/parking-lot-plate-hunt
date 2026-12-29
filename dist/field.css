@@ -497,3 +497,15 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
  #field #board-deck .fd-deck-meta{margin-top:6px}
  #field #board-deck small{font-size:12px}
 }
+
+#field #frame-open:not([hidden]){display:flex;align-items:center;gap:12px;width:100%;background:white;color:#16419e;text-align:left;padding:6px 12px 6px 6px;margin:8px 0;border:1px solid #c6d5f2;border-radius:15px}
+#field #frame-open canvas{flex:none;width:48px;height:48px;border-radius:10px;background:#112750}
+#field #frame-open b{margin-left:auto;font-size:21px}
+#field #frame-editor{border:1px solid #c7d5ef;background:white;padding:10px 12px;border-radius:16px;scroll-margin-top:64px}
+#field #frame-editor[hidden],#field #frame-editor:not([hidden])~:is(#capture-0,#lens-work,#lens-note){display:none}
+#field #frame-area{display:block;margin:9px auto 6px;max-width:100%;max-height:min(36vh,355px);touch-action:none;cursor:crosshair}
+#field #frame-scale{display:block;box-sizing:border-box;width:100%;margin:5px 0 7px;height:42px;padding:0;accent-color:#305bdb}
+#field #frame-size{font-size:12px;color:#355895}
+#field #frame-editor .fd-line{margin:0}
+#field #frame-editor button{margin:2px 0;min-height:42px}
+#field #frame-tip{margin-top:0}
