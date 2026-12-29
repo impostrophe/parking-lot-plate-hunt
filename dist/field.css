@@ -523,3 +523,28 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field .fd-proof-detail{text-align:center;padding-top:10px}
 #field .fd-proof-detail canvas{display:block;max-height:37vh;max-width:100%;margin:10px auto;border-radius:10px}
 #field .fd-proof-detail button{min-height:42px;width:100%}
+
+.field-dock{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.field-dock button{font-size:clamp(10px,2.8vw,13px);padding:7px 1px;min-width:0}
+.field-dock button[data-f=magnets]{background:#ffe3ef;color:#a62263}
+#field .mag-head{border-radius:20px;padding:15px;color:white;background:linear-gradient(125deg,#203293,#7032bc 65%,#bd3689)}
+#field .mag-head h2,#field .mag-head small{color:white;margin:0}
+#field .mag-head select{width:auto;max-width:44%;font-size:14px;margin:0}
+#field .mag-head progress{width:100%;accent-color:#52edc2;height:12px}
+#field.fd-magnets .fd-tabs button{font-size:13px;padding:4px}
+#field .mag-info{text-align:center;font-size:14px;min-height:45px;align-content:center;position:sticky;top:50px;background:#f7f9ff;z-index:2;border-radius:14px}
+#field .mag-info button{font-size:13px;padding:6px}
+#field .mag-grid,#field .offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#field .mag-grid button{position:relative;border:2px solid #dae2f3;border-radius:18px;background:white;display:flex;align-items:center;flex-direction:column;padding:19px 4px 9px;font-size:15px;color:#172958}
+#field .mag-grid button.has{border:3px solid #059872;background:#e3fff4}
+#field .mag-grid em,#field .mag-grid button>small:first-of-type:not(:last-child){position:absolute;top:3px;left:6px;font:700 12px system-ui;color:#00664c;margin:0}
+#field .mag-grid button>small:first-of-type:not(:last-child){left:auto;right:6px}
+#field .mag-grid small{font-size:12px;margin:4px 0 0;line-height:1.2}
+.mag-disc{width:84px;height:84px;margin:2px auto 9px;display:grid;place-content:center;border-radius:50%;border:4px solid white;box-shadow:0 0 0 2px var(--ink),0 5px 9px #12204538;background:radial-gradient(circle at 33% 15%,#ffffff59,transparent 54%),repeating-conic-gradient(from 0deg,#fff2 0 13deg,transparent 13deg 26deg),var(--ink);color:white;text-shadow:0 2px 1px #14256a66}
+.mag-disc b{font:900 33px/1.15 system-ui}
+.mag-disc i{font:800 11px/1.6 system-ui}
+#field .offer-grid{max-height:40vh;overflow:auto}
+#field .offer-grid label{font-size:13px;overflow-wrap:anywhere}
+@media(min-width:450px){#field .mag-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+@media(max-width:390px){.filters button,#field .fd-tabs button{font-size:12px;padding-inline:2px;letter-spacing:-.25px}.filters .count{font-size:11px}}

@@ -1,4 +1,10 @@
-# Parking Lot Plate Hunt
+# Field Notes · Collector
+
+[Passholder magnets](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#magnets) includes 33 selected Walt Disney World designs with illustrated markers. Tap in All or To Collect. In Collected, tap again to adjust a count. These lifetime totals stay on this device. Use Backup & coverage to save or merge a magnet file separately.
+
+In Pins → Tools, try 11 Starbucks tumbler checklists with 76 entries. Preview each set before adding it. For a photo proposal choose Share set, select a set and open Offer photos for the catalog. Choose only your own images and inspect the design names. Saving an offer creates a local review file. Nothing is submitted, licensed or used for training.
+
+The name changed from Parking Lot Plate Hunt. The installation address, existing trip storage keys and backup format stay the same.
 
 [**Open Explore**](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore) · [Pins](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#pins) · [Training](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#run) · [Parking](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#parking)
 
@@ -6,7 +12,7 @@
 
 If you see the old menu, use the Explore link in the browser where you keep your trips. It loads the current interface directly and checks for an offline update. Keep it open online while the offline copy updates. Reopen your installed app. Keep your site data. An installed copy may use separate storage. Back up trips and pins separately before moving browsers or devices.
 
-Tap **Menu** for **Pins**, **Training**, **Parking** and **Settings**. Keep the defaults or try **Ry** to follow your location at launch and on return, with rides first at parks. Manual destination picks pause following until you tap **Current location**. To keep a spot, check the sign and save the section yourself. Device coordinates stay out of saved records. Approximate landmark and parking data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+Tap **Menu** for **Pins**, **Magnets**, **Training**, **Parking** and **Settings**. Keep the defaults or try **Ry** to follow your location at launch and on return, with rides first at parks. Manual destination picks pause following until you tap **Current location**. To keep a spot, check the sign and save the section yourself. Device coordinates stay out of saved records. Approximate landmark and parking data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
 Before leaving Wi-Fi, open **Menu → Settings** and scroll to **Offline copy**. Look for **Ready offline**. If setup was interrupted, stay connected and use **Try again**. If a file is missing, use **Restore missing files**. These controls preserve your local trips, pin case and inspections. Live waits, external sources and some park information still need a connection.
 

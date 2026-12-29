@@ -150,7 +150,7 @@ window.ParkTrips=(()=>{
   if(!Object.hasOwn(catalogs,id))return null
   return id==='kingdom'?'/park-day':'/park-day?place='+id
  }
- const places=[['plates','Parking Lot Plate Hunt','/'],...Object.entries(PARKS).map(([id,p])=>[id,p.name,parkURL(id)])]
+ const places=[['plates','Plate collection','/'],...Object.entries(PARKS).map(([id,p])=>[id,p.name,parkURL(id)])]
  const requested=new URLSearchParams(location.search).get('place')
  const park=parkURL(requested)?requested:'kingdom'
  const dialog=document.createElement('dialog')
@@ -182,7 +182,7 @@ window.ParkTrips=(()=>{
    const id=el.dataset.progress
    if(id==='plates'){
     const count=plateTrip?.spotted?.length||0
-    el.textContent=count+' spotted'
+    el.textContent=count+' collected'
    }else{
     const done=trip?.[id]?.done||[]
     const total=Object.keys(catalogs[id]).length+['done','later','list'].reduce((n,k)=>n+(trip?.[id]?.[k]||[]).filter(x=>!Object.hasOwn(catalogs[id],x.id)).length,0)

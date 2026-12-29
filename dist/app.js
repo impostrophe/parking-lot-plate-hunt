@@ -270,7 +270,7 @@
     face.append(artwork);
     const stamp = document.createElement('span');
     stamp.className = 'plate-stamp';
-    stamp.textContent = '✓ Spotted';
+    stamp.textContent = '✓ Collected';
     face.append(stamp);
     slot.append(face);
     burst(face);
@@ -323,7 +323,7 @@
     if (saved) return saved;
     selected = ParkTrips.dailyId();
     if (!preview || preview.id !== selected) {
-      preview = {id:selected, name:new Date(activeDay + 'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})+' hunt', start:activeDay, end:'', spotted:[]};
+      preview = {id:selected, name:new Date(activeDay + 'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})+' collection', start:activeDay, end:'', spotted:[]};
     }
     return preview;
   }
@@ -408,12 +408,12 @@
     if (plate) {
       hint.textContent = current().spotted.includes(plate.code)
         ? 'Seen ' + plate.name + ' again? Tap to add one.'
-        : 'Spotted ' + plate.name + '? Tap its plate.';
+        : 'Collected ' + plate.name + '? Tap its plate.';
       return;
     }
-    hint.textContent = view === 'found' ? 'Tap a plate to spot it again or send it back.'
-      : view === 'all' ? 'One tap per sighting. ✓ means spotted this trip.'
-      : 'Tap to spot. Counts and days cover all trips.';
+    hint.textContent = view === 'found' ? 'Tap a plate to collect it again or send it back.'
+      : view === 'all' ? 'One tap per plate. ✓ means collected this trip.'
+      : 'Tap to collect. Counts and days cover all trips.';
   }
   function clearLink() {
     if (!linkedPlate) return;
@@ -426,14 +426,14 @@
   function render() {
     const t = current();
     const stats = lifetimeStats();
-    const showSpotted = view === 'found';
+    const showCollected = view === 'found';
     $('edit').hidden = t === preview && !trips.includes(t);
     const found = new Set(t.spotted);
     const count = countSpotted(states, found);
     const pool = visiblePlates();
     const collected = countSpotted(pool, found);
     const daily = t.id === ParkTrips.dailyId();
-    $('trip-name').textContent = daily && !trips.includes(t) ? 'Today’s hunt' : t.name;
+    $('trip-name').textContent = daily && !trips.includes(t) ? 'Today’s collection' : t.name;
     $('trip-status').textContent = daily ? 'Resets at midnight' : 'Saved trip';
     $('trip-date').textContent = formatDates(t);
     $('total').textContent = count;
@@ -449,7 +449,7 @@
       $(tab).setAttribute('aria-pressed', String(tab === view));
     }
     showInstruction();
-    const matches = pool.filter(p => view === 'all' || found.has(p.code) === showSpotted || collecting.has(p.code));
+    const matches = pool.filter(p => view === 'all' || found.has(p.code) === showCollected || collecting.has(p.code));
     const grid = $('plates');
     const existing = new Map(Array.from(grid.querySelectorAll('button'), b => [b.dataset.code, b]));
     const buttons = matches.map(p => {
@@ -493,8 +493,8 @@
       }
       const checked = view === 'all' && found.has(p.code);
       b.classList.toggle('checked', checked);
-      b.setAttribute('aria-label', (showSpotted ? 'Manage sightings of ' : checked ? 'Spot again, ' : 'Spot ') + p.name +
-        (checked ? ', spotted this trip' : '') + ', seen ' + (total === 1 ? 'once' : total + ' times') + ' across all trips, ' + age);
+      b.setAttribute('aria-label', (showCollected ? 'Manage collection of ' : checked ? 'Collect again, ' : 'Collect ') + p.name +
+        (checked ? ', collected this trip' : '') + ', seen ' + (total === 1 ? 'once' : total + ' times') + ' across all trips, ' + age);
       return b;
     });
     // Keep a plate in its own grid cell while another find is animating.
@@ -505,12 +505,12 @@
     });
     $('empty').hidden = !!buttons.length;
     if (!buttons.length) {
-      const title = showSpotted ? 'Your first plate goes here' : 'All ' + pool.length + ' plates spotted!';
-      const detail = showSpotted ? 'Choose a plate in To spot to add it to this trip.' : !showForeign ? 'You’ve found every state and D.C. Show foreign plates to find more.' : 'Your collection is complete. Start a new trip whenever you’re ready.';
+      const title = showCollected ? 'Your first plate goes here' : 'All ' + pool.length + ' plates collected!';
+      const detail = showCollected ? 'Choose a plate in To Collect to add it to this trip.' : !showForeign ? 'You’ve found every state and D.C. Show foreign plates to find more.' : 'Your collection is complete. Start a new trip whenever you’re ready.';
       $('empty').innerHTML = '<h3>' + title + '</h3><p>' + detail + '</p>';
       const action = document.createElement('button');
       action.className = 'btn primary';
-      if (showSpotted) {
+      if (showCollected) {
         action.textContent = 'See plates to spot';
         action.onclick = () => switchView('missing');
       } else if (!showForeign) {
@@ -546,7 +546,7 @@
     void playChime('bling');
     clearToast();
     pickArt.replaceChildren(b.querySelector('.reference-plate').cloneNode(true));
-    picker.setAttribute('aria-label', plate.name + ' spotted this trip');
+    picker.setAttribute('aria-label', plate.name + ' collected this trip');
     $('spot-again').onclick = () => choose(true);
     $('send-back').onclick = () => choose(false);
     picker.showModal();
@@ -634,7 +634,7 @@
       const before = sightings(t, code);
       if (t.id !== trip.id || JSON.stringify(before) !== JSON.stringify(prior)) {
         render();
-        notify('Sightings changed. Please tap the plate again.');
+        notify('Collection changed. Please tap the plate again.');
         return;
       }
       recordSighting(b, plate, t, before, add, keyboard);
@@ -646,7 +646,7 @@
     // Flying prizes still occupy cells but cannot be focused. Count only
     // actionable plates so fast Enter presses don't jump over the next one.
     const focusAt = Array.from($('plates').querySelectorAll('button')).indexOf(b);
-    const alreadySpotted = t.spotted.includes(code);
+    const alreadyCollected = t.spotted.includes(code);
     if (view === 'missing') liftPlate(b);
     const after = add ? [...before, {id:crypto.randomUUID(), date:today()}]
       : before.map(event => ({...event, lifetimeOnly:true}));
@@ -656,15 +656,15 @@
     }
     setSightings(t, code, after);
     save(); render();
-    if (add && view === 'all') cheerInPlace(b, alreadySpotted);
+    if (add && view === 'all') cheerInPlace(b, alreadyCollected);
     const isBonus = plate.group !== 'state';
     const category = isBonus ? visibleBonuses() : states;
     const count = countSpotted(category, new Set(t.spotted));
-    void playChime(!add ? 'remove' : alreadySpotted ? 'repeat' : 'find', count, category.length, collecting.has(code));
+    void playChime(!add ? 'remove' : alreadyCollected ? 'repeat' : 'find', count, category.length, collecting.has(code));
     const percent = Math.round(100 * count / category.length);
     const progressMessage = isBonus ? percent + '% of bonuses' : percent + '% complete';
-    const message = !add ? plate.name + ' · Back in To Spot'
-      : alreadySpotted ? plate.name + ' · ×' + lifetimeStats().get(code).total + ' all time'
+    const message = !add ? plate.name + ' · Back in To Collect'
+      : alreadyCollected ? plate.name + ' · ×' + lifetimeStats().get(code).total + ' all time'
       : plate.name + ' · ' + progressMessage;
     notify(message, () => {
       clearFlights();
@@ -682,7 +682,7 @@
       }
       render();
       if (feedback.keyboard) feedback.focus($('plates').querySelector('[data-code="'+code+'"]') || $(view));
-      if (!unchanged) notify('Sightings changed. Please check this plate again.');
+      if (!unchanged) notify('Collection changed. Please check this plate again.');
       else feedback.announce($('storage-warning').hidden ? plate.name + ' · Last change undone' : 'Unsaved · Keep this tab open');
     });
     if (keyboard || feedback.keyboard) {
@@ -1029,7 +1029,7 @@
       status.textContent = message;
       reveal(status);
     }
-    const emptyBackup = 'Spot a plate or save a park stop before making your first backup.';
+    const emptyBackup = 'Collect a plate or save a park stop before making your first backup.';
     if (!trips.length && !store.blocked) {
       section.querySelector('.export-trips').disabled = true;
       status.textContent = emptyBackup;
@@ -1060,7 +1060,7 @@
       if (!file) return;
       let incoming;
       try { incoming = unpackTripFile(await file.text()); }
-      catch { transferError('Choose a trip file saved by Plate Hunt.'); input.value = ''; return; }
+      catch { transferError('Choose a trip file saved by Collector.'); input.value = ''; return; }
       if (!sheet.open || !input.isConnected) return;
       refreshData();
       if (store.blocked) {
@@ -1135,16 +1135,16 @@
     const note = document.createElement('p');
     note.className = 'dialog-note';
     if (!$('storage-warning').hidden) note.textContent = $('storage-warning').textContent;
-    else if (returnToPark) note.textContent = 'Your park plan stays on its trip when the daily plate hunt resets.';
-    else note.textContent = (trips.some(t=>t.id===ParkTrips.dailyId()) ? '' : 'Spot a plate to save today’s hunt. ') +
-      'A fresh hunt starts at local midnight. Past trips and lifetime counts stay in this browser on this device.';
+    else if (returnToPark) note.textContent = 'Your park plan stays on its trip when the daily plate collection resets.';
+    else note.textContent = (trips.some(t=>t.id===ParkTrips.dailyId()) ? '' : 'Collect a plate to save today’s collection. ') +
+      'A fresh collection starts at local midnight. Past trips and lifetime counts stay in this browser on this device.';
     const list = document.createElement('div');
     list.className = 'trip-list';
     const active = returnToPark ? ParkTrips.selected() : current().id;
     if (!returnToPark && active !== ParkTrips.dailyId()) {
       const resume = document.createElement('button');
       resume.className = 'btn primary dialog-action';
-      resume.textContent = 'Back to today’s hunt';
+      resume.textContent = 'Back to today’s collection';
       resume.onclick = () => {
         refreshData(); chooseTrip(ParkTrips.dailyId(),false); sheet.close();
         switchView('missing'); window.scrollTo(0,0);

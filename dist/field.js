@@ -42,18 +42,18 @@ const fx=(up=true,cue='')=>{
 }
 const btn=(key,title,cls='')=>`<button type="button" data-f="${key}" class="${cls}">${title}</button>`
 const options=(data,active)=>data.map(([v,label])=>`<option value="${esc(v)}" ${String(v)===String(active)?'selected':''}>${esc(label)}</option>`).join('')
-const icons={
+const icons={magnets:'M4 4h5v9a3 3 0 0 0 6 0V4h5v9a8 8 0 0 1-16 0ZM4 9h5M15 9h5',
  pins:'M12 22 2 9l4-6h12l4 6zM2 9h20M8 9l4 13 4-13-4-6z',
  run:'M9 2h6m-3 0v3m7 1 2-2M12 9v5l3 1M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z',
  parking:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2Zm5 14V7h3a3 3 0 1 1 0 6h-3',
  settings:'M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm7 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z'
 }
 const icon=id=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[id]}"/></svg>`
-const titles={pins:'Pins',run:'Training',parking:'Parking',settings:'Settings',merch:'Merch',creators:'Creators'}
+const titles={magnets:'Magnets',pins:'Pins',run:'Training',parking:'Parking',settings:'Settings',merch:'Merch',creators:'Creators'}
 menu.querySelector('#where').textContent='Explore'
 const dock=document.createElement('div')
 dock.className='field-dock'
-dock.innerHTML=['pins','run','parking','settings'].map(k=>btn(k,icon(k)+titles[k])).join('')
+dock.innerHTML=['pins','magnets','run','parking','settings'].map(k=>btn(k,icon(k)+titles[k])).join('')
 menu.querySelector('.nearby-park').before(dock)
 const coming=document.createElement('div')
 coming.className='field-previews'
@@ -89,7 +89,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v61'
+const offlineVersion='v62'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -259,7 +259,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.35 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Collector 1.36 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -479,6 +479,7 @@ function pinShelf(keep=false){
  <button type="button" id="pin-options" aria-controls="pin-tools" aria-label="Tools, filters, sharing and backup" aria-expanded="${toolsOpen}">${icon('settings')} Tools</button>
  ${btn('manage',editMode?'Done':'Edit','fd-link')}</div>
  <div id="pin-tools"${toolsOpen?'':' hidden'}>
+ <button type="button" class="fd-alt" data-f="cups">Starbucks · 11 new checklists ›</button>
  <div class="fd-line fd-sub"><select aria-label="Release year or decade" id="pin-year">${options([['','Any year'],...[...eras,...years].map(y=>[y,y])],year)}</select>
  <select id="pin-sort" aria-label="Sort pins">${options([['catalog','Set order'],['recent','Last added'],['name','A to Z'],['year','Newest year']],sortPins)}</select></div>
  <div class="fd-line fd-sub"><select aria-label="Pin set" id="pin-set">${options([['','All '+sets.size+' sets'],...[...sets.keys()].sort().map(s=>[s,s])],setName)}</select>
@@ -545,7 +546,7 @@ function pinGrid(){
  const completed=tab==='todo'&&!list.length&&found>1&&collection==='open'&&setName&&!query&&!year&&
   publicSources.get(openEntries.get(filtered[0]?.id)?.series)?.finishable
  const hint=editMode?'Choose a pin to edit':focus?(matches.length===1?'Match first':matches.length+' matches first')+' · '+found+' found':gap?found+' found · '+gap:found===filtered.length&&found?'✦ All shown pins found!':esc(setName||'Every collection')+' · '+found+' found'
- $('pin-grid').innerHTML=`<div class="fd-tabs">${[['todo','To find',filtered.length-found],['case','My case',found],['all','All',filtered.length]].map(([k,label,n])=>btn('pinTab:'+k,label+' '+n,k===tab?'on':'')).join('')}</div>
+ $('pin-grid').innerHTML=`<div class="fd-tabs">${[['todo','To Collect',filtered.length-found],['case','Collected',found],['all','All',filtered.length]].map(([k,label,n])=>btn('pinTab:'+k,label+' '+n,k===tab?'on':'')).join('')}</div>
  <div class="fd-note" role="status">${undoPin?(gap?'Added · '+gap+' ':esc(winText||undoPin.name+' added')+' ')+btn('undoPin','Undo'):hint}${(year||setName||collection||query)&&!undoPin?btn('clearPins','Reset'):''}</div>
  <div class="fd-grid ${tab==='case'?'fd-display':''}">${list.slice(0,pageSize).map(p=>btn('pin:'+p.id,`${token(p)}<strong>${esc(galleryName(p))}</strong><small>${esc(pinCardLabel(p))} · ${esc(gallerySet(p))}</small>${p.count?'<em>✓ ×'+p.count+'</em>':''}${p.wish||p.trade?'<span class="fd-flag">'+(p.wish?'♥':'⇄')+'</span>':''}${p.count&&p.last?pinTime(p.last):''}`,(p.count?'owned':'')+(focus&&pinPriority.ids.has(p.id)?' fd-query-match':''))).join('')}</div>
  ${list.length>pageSize?btn('more','Show more · '+(list.length-pageSize)+' left','fd-alt'):completed?`<div class="fd-finished"><span aria-hidden="true">✦</span><h3>Set complete!</h3>
@@ -1074,7 +1075,7 @@ async function previewPins(file){
   const select=(title,key,choices,pick)=>`<label>${esc(title)}<select id="sheet-${key}" data-column="${key}">${options(choices,String(pick))}</select></label>`
   const choices=[['-1','Skip'],...headers.map((h,i)=>[String(i),(i+1)+' · '+(h.slice(0,45)||'Unnamed')])]
   view.innerHTML=`<div class="fd-saved"><strong>${rows.length.toLocaleString()} rows</strong> · ${sep==='\t'?'Tab':sep===','?'Comma':'Semicolon'} separated<small>Review on this device. No links or images are fetched.</small></div>
-  <div class="fd-sheet-pair">${select('Pin name','name',choices,mapping.name)}${select(blank,'default',[['0','To find'],['1','I own one']],0)}</div>
+  <div class="fd-sheet-pair">${select('Pin name','name',choices,mapping.name)}${select(blank,'default',[['0','To Collect'],['1','I own one']],0)}</div>
   <details class="fd-origin"><summary>Match columns</summary>
   <div class="fd-sheet-pair">${Object.entries(importColumns).filter(([k])=>k!=='name').map(([key,[title]])=>select(title,key,choices,mapping[key])).join('')}</div>
   <small>Map only Field Notes IDs. Leave other IDs out. Count or Owned takes priority over the blank-count setting. Use YYYY-MM-DD for Last found.</small></details>
@@ -1089,7 +1090,7 @@ async function previewPins(file){
     const label=items.length+' ready · '+skips.length+' skipped'
     output.innerHTML=`<div class="fd-sheet-label"><strong>${label}</strong>
     <small>${known} gallery matches · ${items.length-known} new · ${owned} owned · ${wishes} wishes</small></div>
-    ${items.slice(0,3).map(p=>`<div class="fd-sheet-row"><strong>${esc(p.name)}</strong><small>${esc(p.set)} · ${esc(p.year)} · ${p.count?'×'+p.count:'To find'}${p.wish?' · Wish':''}</small></div>`).join('')}
+    ${items.slice(0,3).map(p=>`<div class="fd-sheet-row"><strong>${esc(p.name)}</strong><small>${esc(p.set)} · ${esc(p.year)} · ${p.count?'×'+p.count:'To Collect'}${p.wish?' · Wish':''}</small></div>`).join('')}
     ${skips.length?`<details class="fd-origin"><summary>Why rows were skipped</summary>
     ${[...reasons].map(([reason,n])=>`<small>${n} · ${esc(reason)}</small>`).join('')}
     <button type="button" class="fd-link" id="sheet-report">Save row numbers and reasons</button></details>`:''}
@@ -2251,7 +2252,7 @@ function groupBoardPins(records){
  return groups
 }
 function boardPinLabel(p){
- return [baseById.has(p.id)?'Catalog':'Personal',p.board,p.variant,p.count?'×'+p.count:p.wish?'Wishlist':'To find',p.photo?'Has photo':'',p.notes?.slice(0,56)].filter(Boolean).join(' · ')
+ return [baseById.has(p.id)?'Catalog':'Personal',p.board,p.variant,p.count?'×'+p.count:p.wish?'Wishlist':'To Collect',p.photo?'Has photo':'',p.notes?.slice(0,56)].filter(Boolean).join(' · ')
 }
 function reviewBoard(items,owned,draft){
  let label='Board · '+ParkTrips.today(),n=1
@@ -2266,7 +2267,7 @@ function reviewBoard(items,owned,draft){
  <label>Set name<input required maxlength="160" id="board-set" list="known-sets" value="${esc(label)}"></label>
  <datalist id="known-sets">${[...groups().groups.keys()].map(s=>`<option value="${esc(s)}"></option>`).join('')}</datalist>
  <div class="fd-line"><label>Year<input type="number" id="board-year" min="1900" max="2100" placeholder="Optional"></label>
- <label>Save to<select id="board-dest">${options([['case','My case'],['todo','To find']],owned?'case':'todo')}</select></label></div>
+ <label>Save to<select id="board-dest">${options([['case','My case'],['todo','To Collect']],owned?'case':'todo')}</select></label></div>
  <datalist id="known-designs"></datalist>
  ${items.map((p,i)=>`<div class="fd-line fd-crop">${p.photo?`<div class="fd-numbered"><button type="button" aria-label="Inspect or link pin ${i+1}" aria-expanded="false">${token({...p,name:String(i)})}</button><span>${i+1}</span></div>`:i+1}<input list="known-designs" aria-label="Design ${i+1}" maxlength="160" value="${esc(p.name)}" placeholder="Pin ${String(i+1).padStart(2,'0')}"><button type="button" aria-label="Skip design ${i+1}">×</button></div>`).join('')}
  <details id="board-pause" class="fd-origin"><summary>Save for later</summary>
@@ -2788,6 +2789,7 @@ function shareBoard(){
     try{await navigator.clipboard.writeText(url);button.textContent='Copied ✓'}catch{input.focus();input.select();button.textContent='Select & copy'}
    }
   }
+  photoOffer(actions,designs)
   $('send-file').onclick=()=>{
    const content=$('with-crops')?.checked?JSON.stringify({...data,items:data.items.map((v,i)=>designs[i].photo?[...v,designs[i].photo]:v)}):raw
    const blob=new Blob([content],{type:'application/json'})
@@ -2830,7 +2832,7 @@ function receiveBoard(data,photos){
  const items=[...list.values()],matches=[...list.keys()].filter(k=>known.has(k)).length
  show('pins',`${galleryBack()}<h2>${esc(data.set)}</h2>
  <div class="fd-saved">${list.size-matches} new · ${matches} already listed</div>
- <p>New designs go to To find. Your counts and photos stay as they are.</p>
+ <p>New designs go to To Collect. Your counts and photos stay as they are.</p>
  ${skippedPhoto||items.some(p=>p.photo&&known.get(pinIdentity(p))?.length>1)?'<p role="status">Some names appear more than once. Photos for those entries will be skipped.</p>':''}
  <button class="fd-main" id="accept-list">Add to gallery</button>
  ${items.slice(0,100).map(p=>`<div class="fd-line fd-crop">${token(p)}<div>${esc(p.name)}<small>${esc(p.year)} ${esc(p.variant)}</small></div></div>`).join('')}
@@ -5258,6 +5260,142 @@ function creatorsPreview(){
  for(const [i,b] of picks.entries())b.onclick=()=>{draw(i);fx(true,'copy')}
  draw(0)
 }
+// Stable mnemonic keys keep returning magnet designs together across trips.
+const magnets=`26-dapper|Dapper Mickey|Renewal|★
+26-kermit|Kermit|Summer|♫
+26-toys|Woody & Buzz|Passholder Days|✧
+26-zoo|Nick & Judy|Animal Kingdom|♥
+25-crush|Crush|Animal Kingdom|≈
+25-mal|Maleficent|Passholder Days|♛
+25-ray|Ray|Festival of the Arts|✧
+24-duo|Timon & Pumbaa|Animal Kingdom|☀
+24-stitch|Stitch|Passholder Days|✿
+24-hei|Hei Hei|Festival of the Arts|☀
+23-oswald|Oswald|Disney100|100
+23-fig|Figment|Summer|✧
+23-dumbo|Dumbo|Festival of the Arts|★
+22-minnie|Minnie|Mail delivery|♥
+22-orange|Orange Bird|Disney Springs|☀
+22-fifty|Mickey & Minnie|50th anniversary|50
+20-tink|Tinker Bell|Welcome back|✧
+20-spike|Donald & Spike|Flower & Garden|✿
+20-art|Mickey|Festival of the Arts|♫
+19-dale|Dale|Festival of the Holidays|❄
+19-chip|Chip|Festival of the Holidays|❄
+19-remy|Remy|Food & Wine|♨
+19-chef|Chef Minnie|Food & Wine|♨
+19-simba|Simba|Animal Kingdom|☀
+19-daisy|Daisy|Flower & Garden|✿
+19-pluto|Pluto|Flower & Garden|✿
+19-fig|Figment|Festival of the Arts|♫
+18-goofy|Goofy|Holidays|❄
+18-chef|Chef Mickey|Food & Wine|♨
+18-donald|Donald|Summer|☀
+18-minnie|Minnie|Flower & Garden|✿
+18-mickey|Mickey|Flower & Garden|✿
+17-mickey|Mickey|Holidays|❄`.split('\n').map(row=>row.split('|'))
+const magRead=()=>get('magnets',{})
+const validMag=r=>r&&Number.isSafeInteger(r.count)&&r.count>0&&r.count<=999999&&typeof r.day==='string'&&/^\d{4}-\d\d-\d\d$/.test(r.day)&&Number.isFinite(Date.parse(r.day))
+let magTab=2,magYear='',magUndo=null,magChoice=''
+function magnetShelf(keep=false){
+ const book=magRead(),today=ParkTrips.today()
+ const group=magnets.filter(([k])=>k.startsWith(magYear))
+ const have=group.filter(([k])=>validMag(book[k])).length
+ const palette=['#0e806d','#086ab6','#7138bc','#ba306d','#c64931','#324ec0']
+ const choice=magnets.find(([k])=>k===magChoice)
+ const grid=group.filter(([k])=>magTab===2||Number(!!validMag(book[k]))===magTab)
+ show('magnets',`<div class="mag-head"><small>WALT DISNEY WORLD</small><h2>Passholder magnets</h2>
+ <div class="fd-line"><strong>${have} of ${group.length} collected</strong><select id="mag-year" aria-label="Magnet year">${options([['','All years'],...[...new Set(magnets.map(([k])=>k.slice(0,2)))].map(y=>[y,'20'+y])],magYear)}</select></div>
+ <progress value="${have}" max="${group.length}"></progress></div>
+ <div class="fd-tabs">${['To Collect','Collected','All'].map((s,i)=>btn('magTab:'+i,s,i===magTab?'on':'')).join('')}</div>
+ <div class="mag-info" role="status">${choice?'<strong>'+esc(choice[1])+'</strong><div class="fd-line">'+btn('magPlus','＋ One more','fd-main')+btn('magMinus','− One','fd-alt')+btn('magCancel','Cancel','fd-link')+'</div>':magUndo?esc(magUndo.label)+' '+btn('magUndo','Undo','fd-link'):'Tap to collect · Saved across trips'}</div>
+ <div class="mag-grid">${grid.map(([k,name,event,mark])=>{
+  const r=validMag(book[k])?book[k]:null
+  const age=r?Math.max(0,Math.round((Date.parse(today)-Date.parse(r.day))/86400000)):0
+  const color=palette[magnets.findIndex(m=>m[0]===k)%palette.length]
+  return `<button type="button" data-f="mag:${k}" class="${r?'has':''}" style="--ink:${color}">${r?'<em>✓ ×'+r.count+'</em><small>'+(age?age+'d':'Today')+'</small>':''}
+  <span class="mag-disc" aria-hidden="true"><b>${mark}</b><i>AP · 20${k.slice(0,2)}</i></span>
+  <strong>${esc(name)}</strong><small>20${k.slice(0,2)} · ${esc(event)}</small></button>`
+ }).join('')}</div>
+ ${grid.length?'':'<p>'+ (magTab?'Collect a magnet to see it here.':'All collected for this selection!')+'</p>'}
+ <details class="fd-origin"><summary>Backup &amp; coverage</summary><p>Selected releases. Returning designs share a count. Symbols are illustrations. Back up separately from trips.</p>
+ <button id="mag-copy" class="fd-alt">Save magnets</button><label class="fd-pick">Import magnets<input type="file" id="mag-file" accept=".json"></label>
+ <small>Import keeps the higher count and latest date for each design.</small>
+ <a target="_blank" rel="noreferrer" href="https://floridasunadventures.com/disney-passholder-magnets/">Release guide ↗</a></details>`,keep)
+ $('mag-year').onchange=e=>{magYear=e.target.value;magChoice='';magnetShelf()}
+ $('mag-copy').onclick=()=>collectorFile('collector-magnets.json',{format:'magnets-1',items:magRead()})
+ $('mag-file').onchange=async e=>{
+  try{
+   const f=e.target.files[0]
+   if(!f||f.size>100000)throw Error()
+   const data=JSON.parse(await f.text()),next=magRead()
+   if(data.format!=='magnets-1'||!data.items||typeof data.items!=='object'||Array.isArray(data.items))throw Error()
+   for(const [key,r] of Object.entries(data.items)){
+    if(!magnets.some(m=>m[0]===key)||!validMag(r))throw Error()
+    next[key]={count:Math.max(r.count,next[key]?.count||0),day:next[key]?.day>r.day?next[key].day:r.day}
+   }
+   if(put('magnets',next)&&screen==='magnets'){magUndo=null;magChoice='';magnetShelf();fx()}
+  }catch{alert('Choose an original Collector magnet backup.')}
+ }
+}
+function collectorFile(name,data){
+ const a=document.createElement('a')
+ a.download=name;a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function magnetAction(op,id){
+ if(op==='magnets'){magChoice='';magUndo=null;magnetShelf();return}
+ if(op==='magTab'){magTab=Number(id);magChoice='';magnetShelf();return}
+ if(op==='magCancel'){magChoice='';magnetShelf(true);return}
+ const book=magRead(),k=op==='magUndo'?magUndo?.k:id||magChoice
+ if(!k)return
+ const old=book[k],name=magnets.find(r=>r[0]===k)[1]
+ if(op==='mag'&&magTab===1){magChoice=k;magnetShelf(true);fx(true,'copy');panel.querySelector('.mag-info').scrollIntoView({block:'center'});return}
+ if(op==='magUndo'){
+  if(JSON.stringify(old)!==magUndo.after){alert('Collection changed. Check the current count.');magUndo=null;magnetShelf(true);return}
+  if(magUndo.old)book[k]=magUndo.old;else delete book[k]
+  if(put('magnets',book)){magUndo=null;fx(false);magnetShelf(true)}
+  return
+ }
+ const up=op!=='magMinus',count=(old?.count||0)+(up?1:-1)
+ if(count<0||count>999999)return
+ if(count)book[k]={count,day:up?ParkTrips.today():old.day};else delete book[k]
+ if(!put('magnets',book))return
+ magChoice=''
+ magUndo={k,old,after:JSON.stringify(book[k]),label:name+(count?' ×'+count:' removed')}
+ fx(up,up?old?'copy':'find':'remove');magnetShelf(true)
+ const disc=panel.querySelector('[data-f="mag:'+k+'"] .mag-disc')
+ if(disc&&!matchMedia('(prefers-reduced-motion: reduce)').matches)disc.animate([{transform:'rotate(-18deg) scale(.72)'},{transform:'rotate(8deg) scale(1.13)'},{transform:'none'}],{duration:380})
+}
+window.addEventListener('storage',e=>{if(e.key==='field.magnets'&&screen==='magnets'&&panel.open){magChoice='';magUndo=null;magnetShelf(true)}})
+
+const cupSets=[["Starbucks · Magic Kingdom 2025", [["Castle turrets", "2025", ""], ["Orange Bird", "2025", ""], ["Dumbo", "2025", ""], ["Space Mountain", "2025", ""], ["Monorail", "2025", ""], ["Small World", "2025", ""], ["Mansion bat post", "2025", ""], ["Big Thunder", "2025", ""]]], ["Starbucks · EPCOT 2025", [["Spaceship Earth", "2025", ""], ["Figment", "2025", ""], ["Showcase skyline", "2025", ""], ["Seas gull", "2025", ""], ["Mission SPACE rocket", "2025", ""], ["Test Track", "2025", ""], ["Remy", "2025", ""]]], ["Starbucks · Hollywood Studios 2025", [["Tower of Terror", "2025", ""], ["Mickey globe", "2025", ""], ["Coaster limo", "2025", ""], ["Gertie", "2025", ""], ["Falcon and saber", "2025", ""], ["Pizza Planet alien", "2025", ""], ["Lightning McQueen", "2025", ""], ["Liberty Piggy", "2025", ""]]], ["Starbucks · Animal Kingdom 2025", [["Tree of Life", "2025", ""], ["Everest", "2025", ""], ["Safari truck and giraffe", "2025", ""], ["Simba drawing", "2025", ""], ["Otter", "2025", ""], ["Meerkat and binoculars", "2025", ""], ["Carnotaurus", "2025", ""]]], ["Starbucks · Disneyland 2025", [["Sleeping Beauty Castle", "2025", ""], ["Small World", "2025", ""], ["José", "2025", ""], ["Tea cups", "2025", ""], ["Leota", "2025", ""], ["Matterhorn yeti", "2025", ""], ["Jungle Cruise", "2025", ""], ["Zurg target", "2025", ""]]], ["Starbucks · California Adventure 2025", [["Carthay Circle", "2025", ""], ["Pixar Pier", "2025", ""], ["Baymax gate", "2025", ""], ["Sebastian", "2025", ""], ["Cars Land", "2025", ""], ["Grizzly River", "2025", ""], ["Trolley", "2025", ""], ["Mike and Sulley", "2025", ""]]], ["Starbucks · Magic Kingdom 2026", [["Leota", "2026", ""], ["Jungle boat", "2026", ""], ["Tea cup", "2026", ""], ["Clock face", "2026", ""], ["Tiki bird", "2026", ""], ["TRON cycle", "2026", ""]]], ["Starbucks · EPCOT 2026", [["Five rings", "2026", ""], ["Soarin’", "2026", ""], ["Journey of Water", "2026", ""], ["The Seas", "2026", ""], ["Olaf", "2026", ""], ["World Showcase", "2026", ""]]], ["Starbucks · Animal Kingdom 2026", [["Elephants", "2026", ""], ["Safari gear", "2026", ""], ["Banshee and island", "2026", ""], ["Kevin", "2026", ""], ["Pride Lands", "2026", ""], ["Nemo", "2026", ""]]], ["Starbucks · Disneyland 2026", [["Dumbo", "2026", ""], ["Batuu night", "2026", ""], ["Space Mountain", "2026", ""], ["Small World", "2026", ""], ["Mansion gargoyle", "2026", ""], ["Mr. Toad", "2026", ""]]], ["Starbucks · California Adventure 2026", [["Soarin’", "2026", ""], ["Cozy Cone", "2026", ""], ["Raft", "2026", ""], ["Incredicoaster", "2026", ""], ["World of Color", "2026", ""], ["Waffle and churros", "2026", ""]]]]
+function cupView(){
+ show('pins',`${galleryBack()}<h2>Starbucks tumblers</h2>
+ <p>76 mystery pins · Preview a set to add its designs to To Collect. Two 2025 checklists are partial.</p>
+ ${cupSets.map(([set,items],i)=>btn('cup:'+i,esc(set.replace('Starbucks · ',''))+' · '+items.length+' ›','fd-alt')).join('')}
+ <p>Based on release reporting from <a href="https://wdwnt.com/2025/04/walt-disney-world-and-disneyland-resort-starbucks-tumblers-with-mystery-pin-packs-available-online/" rel="noreferrer" target="_blank">WDW News Today</a>. No photos included.</p>`)
+}
+function photoOffer(node,designs){
+ const photos=designs.filter(p=>p.photo)
+ if(!photos.length)return
+ node.insertAdjacentHTML('beforeend',`<details id="photo-offer" class="fd-origin"><summary>Offer photos for the catalog</summary><p>Choose your own photos. Check each for private details. Only the selected photos, names, sets, years and public design IDs go in this review file.</p>
+ <div class="offer-grid">${photos.map((p,i)=>`<label>${token(p)}<input type="checkbox" value="${i}">${esc(p.name)}</label>`).join('')}</div>
+ <label><input type="checkbox" id="offer-owner"> I took these photos and want them reviewed for public display.</label>
+ <small>No upload, publication or training. Separate permission is required before use.</small>
+ <button type="button" class="fd-alt" disabled>Save private offer</button></details>`)
+ const wrap=$('photo-offer'),b=wrap.querySelector('button')
+ const selected=()=>[...wrap.querySelectorAll('.offer-grid input:checked')].map(el=>photos[+el.value])
+ wrap.onchange=()=>{b.disabled=!$('offer-owner').checked||!selected().length;b.textContent='Save private offer · '+selected().length}
+ wrap.ontoggle=()=>{if(!wrap.open){wrap.querySelectorAll('input').forEach(el=>el.checked=false);wrap.onchange()}}
+ b.onclick=()=>{
+  if(!wrap.open||!$('offer-owner').checked||!selected().length)return
+  const items=selected().map(p=>({name:p.name,set:p.set,year:p.year,design:openEntries.has(p.id)?p.id:null,photo:p.photo}))
+  if(items.reduce((n,p)=>n+p.photo.length,0)>23000000)return alert('Select fewer photos per file.')
+  collectorFile('private-photo-offer.json',{format:'photo-offer-1',code:crypto.randomUUID(),purpose:'display-review-only',training:false,items})
+ }
+}
+
 function action(key){
  const [op,id]=key.split(':')
  switch(op){
@@ -5265,6 +5403,9 @@ function action(key){
   case 'exit':panel.close();break
   case 'merch':merchPreview();break
   case 'creators':creatorsPreview();break
+  case 'magnets':case 'mag':case 'magTab':case 'magPlus':case 'magMinus':case 'magUndo':case 'magCancel':magnetAction(op,id);break
+  case 'cups':cupView();break
+  case 'cup':{const [set,items]=cupSets[+id];receiveBoard({format:'pin-list-1',set,items},false);break}
   case 'pins':openPins();break
   case 'settings':settings();break
   case 'default':case 'ry':customize(op==='ry',op==='default');break
@@ -5372,7 +5513,7 @@ panel.addEventListener('close',()=>{if(!panel.open){if($('lens-work')||$('inspec
 updateDock()
 window.addEventListener('hashchange',()=>{
  if(location.pathname!=='/explore')return
- if(['#creators','#merch'].includes(location.hash))return action(location.hash.slice(1))
+ if(['#creators','#merch','#magnets'].includes(location.hash))return action(location.hash.slice(1))
  if(location.hash.startsWith('#pin=')||location.hash.startsWith('#list=')||['#pins','#lens','#index','#contribute','#inspections'].includes(location.hash))openPins(location.hash.slice(1))
 })
 window.addEventListener('load',()=>{

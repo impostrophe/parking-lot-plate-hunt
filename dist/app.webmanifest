@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Parking Lot Plate Hunt",
-  "short_name": "Plate Hunt",
-  "description": "Spot license plates in Disney parking lots and keep a collection for each trip.",
+  "name": "Collector",
+  "short_name": "Collector",
+  "description": "Collect license plates in Disney parking lots and keep a collection for each trip.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
