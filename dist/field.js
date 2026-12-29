@@ -83,7 +83,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v50'
+const offlineVersion='v51'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -253,7 +253,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.24 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.25 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -468,7 +468,7 @@ function pinShelf(keep=false){
  const orbs=[['',{n:pins.size,first:{name:'Sky',mark:'✧'},have:summary.count}],...favorites]
  const oldTop=panel.scrollTop
  show('pins',`<div class="fd-cosmos"><div class="fd-line"><h2>${btn('index','Index<small>'+openIndex.designs.toLocaleString()+' pins ›</small>')}</h2>${btn('lens','◉ Lens')}${btn('scan','Scan board')}${btn('newpin','＋ Add')}</div>
- <div class="fd-orbs">${orbs.map(([s,g],i)=>btn('orb:'+i,token(g.first)+'<b>'+esc(s?s.split(' · ').at(-1):'Every set')+'</b><small>'+g.have+' / '+Math.max(g.n,s&&setSizes.get(s)||0)+'</small>',setName===s?'chosen':'')).join('')}</div></div>
+ <div class="fd-orbs">${orbs.map(([s,g],i)=>btn('orb:'+i,token(g.first)+'<b>'+esc(s?s.split(' · ').at(-1):'Every set')+'</b><small>'+(uncertainSets.has(s)?g.have+' found':g.have+' / '+Math.max(g.n,s&&setSizes.get(s)||0))+'</small>',setName===s?'chosen':'')).join('')}</div></div>
  <div class="fd-line fd-filter"><input type="search" aria-label="Search pins" id="pin-search" value="${esc(query)}" placeholder="Find a pin…">
  <button type="button" id="pin-options" aria-controls="pin-tools" aria-label="Tools, filters, sharing and backup" aria-expanded="${toolsOpen}">${icon('settings')} Tools</button>
  ${btn('manage',editMode?'Done':'Edit','fd-link')}</div>
@@ -536,11 +536,15 @@ function pinGrid(){
  const focus=matches?.length&&matches.length<list.length
  if(focus)list=matches.concat(list.filter(p=>!pinPriority.ids.has(p.id)))
  const gap=activeCoverage()
+ const completed=tab==='todo'&&!list.length&&found>1&&collection==='open'&&setName&&!query&&!year&&
+  publicSources.get(openEntries.get(filtered[0]?.id)?.series)?.finishable
  const hint=editMode?'Choose a pin to edit':focus?(matches.length===1?'Match first':matches.length+' matches first')+' · '+found+' found':gap?found+' found · '+gap:found===filtered.length&&found?'✦ All shown pins found!':esc(setName||'Every collection')+' · '+found+' found'
  $('pin-grid').innerHTML=`<div class="fd-tabs">${[['todo','To find',filtered.length-found],['case','My case',found],['all','All',filtered.length]].map(([k,label,n])=>btn('pinTab:'+k,label+' '+n,k===tab?'on':'')).join('')}</div>
  <div class="fd-note" role="status">${undoPin?(gap?'Added · '+gap+' ':esc(winText||undoPin.name+' added')+' ')+btn('undoPin','Undo'):hint}${(year||setName||collection||query)&&!undoPin?btn('clearPins','Reset'):''}</div>
  <div class="fd-grid ${tab==='case'?'fd-display':''}">${list.slice(0,pageSize).map(p=>btn('pin:'+p.id,`${token(p)}<strong>${esc(galleryName(p))}</strong><small>${esc(pinCardLabel(p))} · ${esc(gallerySet(p))}</small>${p.count?'<em>✓ ×'+p.count+'</em>':''}${p.wish||p.trade?'<span class="fd-flag">'+(p.wish?'♥':'⇄')+'</span>':''}${p.count&&p.last?pinTime(p.last):''}`,(p.count?'owned':'')+(focus&&pinPriority.ids.has(p.id)?' fd-query-match':''))).join('')}</div>
- ${list.length>pageSize?btn('more','Show more · '+(list.length-pageSize)+' left','fd-alt'):!list.length?'<p>No matches here. Try All or reset the filters.</p>':''}`
+ ${list.length>pageSize?btn('more','Show more · '+(list.length-pageSize)+' left','fd-alt'):completed?`<div class="fd-finished"><span aria-hidden="true">✦</span><h3>Set complete!</h3>
+ <p>${esc(setName)} · ${found} of ${filtered.length}</p>
+ ${btn('pinTab:case','See your set','fd-main')}${btn('index','Find another set ›','fd-link')}</div>`:gap&&tab==='todo'&&!list.length?`<p>All listed designs found. This checklist is still growing.</p>${btn('index','Browse sets ›','fd-link')}`:!list.length?'<p>No matches here. Try All or reset the filters.</p>':''}`
 }
 function files(){
  show('pins',`${btn('shelf','‹ Gallery','fd-link')}<h2>Bring your collection</h2>
@@ -2508,11 +2512,19 @@ const pinVocabulary=[
  ['christmas','クリスマス','聖誕節','圣诞节','聖誕','圣诞','noel','navidad'],
  ['easter','イースター','復活節','复活节','paques','pascua'],
  ['summer','夏祭り','サマー','夏季','verano'],['pirate','パイレーツ','海賊','海盗','海盜','pirata'],
- ['ghost','ゴースト','おばけ','幽靈','幽灵','fantome','fantasma'],
+ ['pumpkin lanterns','かぼランタン'],['ghost','こわがりおばけちゃん','ゴースト','おばけ','幽靈','幽灵','fantome','fantasma'],
  ['castle','お城','城堡','chateau','castillo'],['ornament','オーナメント'],['tiki room','魅惑のチキルーム'],
  ['rainy day','雨の日','雨天'],['starlight','スターライト'],['villain','ヴィランズ','反派','mechant','villano'],
  ['anniversary','周年','anniversaire','aniversario'],['balloon','バルーン','氣球','气球','globo'],
  ['popcorn','ポップコーン','爆米花','palomitas'],['soft serve','ソフトクリーム','軟雪糕','软冰淇淋'],
+ ['lantern','ランタン','燈籠','灯笼'],['candy','キャンディー','糖果','bonbon','caramelo'],
+ ['duffy bear','ダッフィー ベア'],['genie','ジーニー','精灵','genio'],
+ ['year of wish','ザ イヤー オブ ウィッシュ'],['spring voyage','スプリングヴォヤッジ','スプリング ヴォヤッジ'],
+ ['time to shine','タイム トゥ シャイン'],['fruit','フルーツ','水果','fruta'],
+ ['watermelon','スイカ','西瓜','pastèque','sandía'],['banana','バナナ','香蕉','banane','plátano'],
+ ['hades','ハデス','哈迪斯'],['evil queen','ウィックドウィッチ','王妃','reina malvada'],
+ ['disney store uk','disney store united kingdom','disney store britain','英国迪士尼商店'],
+ ['jars','bocaux','tarros'],['alice in wonderland','ふしぎの国のアリス','alice au pays des merveilles','alicia en el pais de las maravillas'],
  ['pumpkin','かぼちゃ','カボチャ','南瓜','citrouille','calabaza']
 ]
 const pinSynonyms=new Map()
@@ -2582,6 +2594,13 @@ for(const p of openIndex.records){
  if(!marketTerms.has(p.id))marketTerms.set(p.id,[])
  marketTerms.get(p.id).push({terms,places:d?venuesFor(d):[s.region]})
  wordsForPin.set(p.id,((wordsForPin.get(p.id)||'')+' '+terms).trim())
+}
+// Only offer a finish shortcut when each constituent release is accounted for.
+const releaseCounts=new Map()
+for(const row of openIndex.records)releaseCounts.set(row.release,(releaseCounts.get(row.release)||0)+1)
+for(const group of publicSources.values()){
+ const details=[...group.details.values()]
+ group.finishable=group.ids.size>1&&details.length>0&&details.every(d=>d.expected===releaseCounts.get(d.release))
 }
 const uncertainSets=new Set([...publicSources.values()].filter(s=>[...s.details.values()].some(d=>d.expected===null)).map(s=>s.title))
 const setSizes=new Map([...publicSources.values()].map(s=>[baseById.get(s.ids.values().next().value)?.set,Math.max(s.ids.size,...[...s.details.values()].map(d=>d.expected||0))]))
@@ -2825,6 +2844,24 @@ function contributeView(target=''){
 }
 
 const browse={q:'',place:'',limit:18}
+function finishSuggestion(){
+ const node=$('index-close')
+ const picks=[]
+ for(const group of publicSources.values()){
+  if(!group.finishable)continue
+  const missing=[...group.ids].filter(id=>!pins.get(id)?.count)
+  const have=group.ids.size-missing.length
+  if(have&&missing.length&&missing.length<=3&&have>=missing.length)picks.push({group,missing,have})
+ }
+ picks.sort((a,b)=>a.missing.length-b.missing.length||b.have-a.have)
+ node.replaceChildren()
+ if(!picks.length)return
+ const {group,missing,have}=picks[0]
+ const p=pins.get(missing[0])
+ const label=missing.length===1?galleryName(p):galleryTheme(p)
+ node.innerHTML=btn('finishSet:'+group.key,
+  token(p)+'<span><small>'+missing.length+' left · '+have+' of '+group.ids.size+' found</small><strong>'+esc(label)+'</strong><b>Finish this set ›</b></span>','fd-finish')
+}
 function matchesBrowse(id,words){
  return marketTerms.get(id)?.some(row=>(!browse.place||row.places.includes(browse.place))&&words.every(word=>includesTerm(row.terms,word)))
 }
@@ -2852,7 +2889,7 @@ function seriesResults(reset=false){
   const active=!!have&&have<goal
   const done=have===n&&!partial
   const button=btn('series:'+group.key,token(pins.get(first))+`<span><small>${esc(line.join(' · '))}</small><strong>${esc(title)}</strong>
-   <small>${esc(subtitle)}</small></span><b class="fd-tally${done?' full':''}" aria-label="${have} of ${goal} found">${done?'✓ ':''}${have}/${goal}</b>`,'fd-pick-row fd-world-row')
+   <small>${esc(subtitle)}</small></span><b class="fd-tally${done?' full':''}" aria-label="${info?.expected===null?have+' found':have+' of '+goal+' found'}">${done?'✓ ':''}${info?.expected===null?have+' found':have+'/'+goal}</b>`,'fd-pick-row fd-world-row')
   items.push({button,active,done,date:years.at(-1),have})
  }
  items.sort((a,b)=>b.active-a.active||a.done-b.done||b.have-a.have||b.date-a.date)
@@ -2867,6 +2904,7 @@ function seriesResults(reset=false){
  }
  $('index-reset').hidden=!(browse.q||browse.place)
  $('index-place').parentNode.classList.toggle('selected-place',!!browse.place)
+ $('index-close').hidden=!!(browse.q||browse.place)
 }
 function museumSection(){
  const museum=openIndex.museum
@@ -2889,6 +2927,7 @@ function indexView(){
  <div class="fd-index-search"><input type="search" id="index-query" aria-label="Search the open pin index" placeholder="Try TDS, ミッキー or 2017" autocomplete="off" value="${esc(browse.q)}">
  <select id="index-place" aria-label="Filter by place">${options([['','All places'],...locations.map(v=>[v,v])],browse.place)}</select></div>
  <div class="fd-line fd-index-count"><small role="status" id="index-count"></small><button type="button" id="index-reset" hidden>Reset</button></div>
+ <div id="index-close"></div>
  <div id="index-results"></div>
  <details class="fd-origin" id="index-gaps"><summary>Help fill the gaps</summary>
  <p>These sets still need details. You can prepare a suggestion without sharing your personal collection.</p>
@@ -2906,6 +2945,7 @@ function indexView(){
  <h3>Release guides</h3><p>Check a detail against a published flyer. These PDFs open online and may be large.</p>
  <div class="fd-tabs" id="guide-regions">${[['US','US'],['HK','Hong Kong'],['FR','Paris']].map(([id,title])=>`<button data-guide="${id}">${title}</button>`).join('')}</div>
  <div id="guide-rows"></div>`)
+ finishSuggestion()
  $('index-query').oninput=e=>{browse.q=e.target.value;seriesResults(true)}
  $('index-place').onchange=e=>{browse.place=e.target.value;seriesResults(true)}
  $('index-reset').onclick=()=>{browse.q=browse.place=$('index-place').value=$('index-query').value='';seriesResults(true)}
@@ -4339,6 +4379,9 @@ function action(key){
   case 'csvIndex':indexDownload(true);break
   case 'copyDesign':case 'sendDesign':sendDesign(op,id);break
   case 'getDesign':if(openEntries.has(id))countPin(pins.get(id),1);break
+  case 'finishSet':
+   if(publicSources.get(id)?.finishable&&prepareSeries(id)){tab='todo';pinPriority=null;pinShelf()}
+   break
   case 'series':seriesView(id);break
   case 'relative':if(pins.has(id))pinEditor(pins.get(id));break
   case 'gap':{

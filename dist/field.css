@@ -453,3 +453,13 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field #board-pause{border-top:1px solid #c7def3;margin:10px 0}
 #field #board-pause summary{padding:8px 2px}
 #field #draft-status:empty{display:none}
+
+#field .fd-finish{display:flex;align-items:center;gap:12px;text-align:left;background:linear-gradient(118deg,#e4faf9,#eee9ff 92%);border:1px solid #aaafea;border-radius:20px;margin:0 0 10px;padding:12px 14px;width:100%;color:#17285c}
+#field .fd-finish>.fd-jewel{flex:none;margin:0;width:54px;height:54px}
+#field .fd-finish strong{display:block;font-weight:780;font-size:16px;overflow-wrap:anywhere;line-height:1.22}
+#field .fd-finish small{display:block;margin:0 0 3px;color:#255780;font-size:12px;font-weight:700}
+#field .fd-finish b{display:block;margin-top:3px;font-size:13px;color:#4e22aa}
+#field .fd-finished{border-radius:24px;margin:12px 0 0;padding:22px 12px;background:radial-gradient(ellipse at top,#fffce6,#e2f8ff 60%,#eeeaff);text-align:center}
+#field .fd-finished>span{display:inline-block;color:#6544dd;font-size:42px;line-height:1;text-shadow:-21px -8px #1edbc7,20px -6px #fd6192}
+#field .fd-finished h3{font:800 1.55rem Georgia,serif;margin:5px auto}
+#field .fd-finished p{overflow-wrap:anywhere;margin:4px auto 12px}

@@ -2,8 +2,8 @@
   "format": "field-notes-pins-1",
   "license": "CC0-1.0",
   "scope": "Our original factual metadata and arrangement only. No license to images, brands or external pages. Partial coverage.",
-  "designs": 564,
-  "releases": 165,
+  "designs": 633,
+  "releases": 188,
   "sources": [
     {
       "key": "mm22",
@@ -578,6 +578,95 @@
       ]
     },
     {
+      "key": "world-tds-spring14",
+      "title": "Tokyo DisneySea · Spring Voyage 2014",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-13572/"
+      ]
+    },
+    {
+      "key": "world-tds-xmas14",
+      "title": "Tokyo DisneySea · Color of Christmas 2014",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-28006/"
+      ]
+    },
+    {
+      "key": "world-tds-easter15",
+      "title": "Tokyo DisneySea · Fashionable Easter 2015",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-38765/"
+      ]
+    },
+    {
+      "key": "world-tds-fruit15",
+      "title": "Tokyo DisneySea · Tropical fruit 2015",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-44357/"
+      ]
+    },
+    {
+      "key": "world-tds-xmas15",
+      "title": "Tokyo DisneySea · Christmas Wish 2015",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-52533/"
+      ]
+    },
+    {
+      "key": "world-tds-ann13",
+      "title": "Tokyo DisneySea · 30th anniversary game prizes",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-2462/"
+      ]
+    },
+    {
+      "key": "world-tds-villains15",
+      "title": "Tokyo DisneySea · Halloween costumes 2015",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-47865/"
+      ]
+    },
+    {
+      "key": "world-tds-fruit16",
+      "title": "Tokyo DisneySea · Tropical fruit 2016",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-67868/"
+      ]
+    },
+    {
+      "key": "world-tds-time21",
+      "title": "Tokyo DisneySea · 20th anniversary · Time to Shine",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-213606/"
+      ]
+    },
+    {
+      "key": "world-tdr-pump26",
+      "title": "Tokyo Disney Resort · Halloween ghost and lantern 2026",
+      "region": "Tokyo Disney Resort",
+      "references": [
+        "https://mezzomiki.jp/post-341713/",
+        "https://mezzomiki.jp/post-341274/"
+      ]
+    },
+    {
+      "key": "world-tds-fan17",
+      "title": "Tokyo DisneySea · 15th anniversary Wish Crystals",
+      "region": "Tokyo DisneySea",
+      "references": [
+        "https://mezzomiki.jp/post-79827/"
+      ]
+    },
+    {
       "key": "seq-wis19",
       "title": "Disney Wisdom",
       "region": "Disney Store",
@@ -619,6 +708,15 @@
       "references": [
         "https://disneypinsblog.com/blogs/news/winnie-the-pooh-and-christopher-robin-hundred-acre-wood-series-12-disney-pin-set",
         "https://www.wdwinfo.com/disney-merchandise/new-2025-obsession-the-hundred-acre-wood-12-part-series/"
+      ]
+    },
+    {
+      "key": "seq-mc24",
+      "title": "Disney Magical Collections · Jars",
+      "region": "Disney Store Europe",
+      "references": [
+        "https://www.disneyphile.fr/pin-tastic-tuesdays-2024-la-belle-et-le-clochard-winnie-encanto/",
+        "https://disneypinsblog.com/blogs/news/tagged/disney-store-uk"
       ]
     },
     {
@@ -5098,6 +5196,519 @@
       "series": "world-aul-lanyard26"
     },
     {
+      "id": "w_tds-spring14_mickey",
+      "name": "Spring Voyage 2014 · Mickey",
+      "variant": "",
+      "release": "tds-spring14",
+      "year": 2014,
+      "theme": "Abu’s Bazaar · Spring Voyage 2014",
+      "series": "world-tds-spring14"
+    },
+    {
+      "id": "w_tds-spring14_minnie",
+      "name": "Spring Voyage 2014 · Minnie",
+      "variant": "",
+      "release": "tds-spring14",
+      "year": 2014,
+      "theme": "Abu’s Bazaar · Spring Voyage 2014",
+      "series": "world-tds-spring14"
+    },
+    {
+      "id": "w_tds-spring14_pluto",
+      "name": "Spring Voyage 2014 · Pluto",
+      "variant": "",
+      "release": "tds-spring14",
+      "year": 2014,
+      "theme": "Abu’s Bazaar · Spring Voyage 2014",
+      "series": "world-tds-spring14"
+    },
+    {
+      "id": "w_tds-spring14_stitch",
+      "name": "Spring Voyage 2014 · Stitch",
+      "variant": "",
+      "release": "tds-spring14",
+      "year": 2014,
+      "theme": "Abu’s Bazaar · Spring Voyage 2014",
+      "series": "world-tds-spring14"
+    },
+    {
+      "id": "w_tds-spring14_angel",
+      "name": "Spring Voyage 2014 · Angel",
+      "variant": "",
+      "release": "tds-spring14",
+      "year": 2014,
+      "theme": "Abu’s Bazaar · Spring Voyage 2014",
+      "series": "world-tds-spring14"
+    },
+    {
+      "id": "w_tds-xmas14_mickey",
+      "name": "Color of Christmas 2014 · Mickey",
+      "variant": "",
+      "release": "tds-xmas14",
+      "year": 2014,
+      "theme": "Abu’s Bazaar · Color of Christmas 2014",
+      "series": "world-tds-xmas14"
+    },
+    {
+      "id": "w_tds-xmas14_minnie",
+      "name": "Color of Christmas 2014 · Minnie",
+      "variant": "",
+      "release": "tds-xmas14",
+      "year": 2014,
+      "theme": "Abu’s Bazaar · Color of Christmas 2014",
+      "series": "world-tds-xmas14"
+    },
+    {
+      "id": "w_tds-xmas14_donald",
+      "name": "Color of Christmas 2014 · Donald",
+      "variant": "",
+      "release": "tds-xmas14",
+      "year": 2014,
+      "theme": "Abu’s Bazaar · Color of Christmas 2014",
+      "series": "world-tds-xmas14"
+    },
+    {
+      "id": "w_tds-xmas14_daisy",
+      "name": "Color of Christmas 2014 · Daisy",
+      "variant": "",
+      "release": "tds-xmas14",
+      "year": 2014,
+      "theme": "Abu’s Bazaar · Color of Christmas 2014",
+      "series": "world-tds-xmas14"
+    },
+    {
+      "id": "w_tds-xmas14_pluto",
+      "name": "Color of Christmas 2014 · Pluto",
+      "variant": "",
+      "release": "tds-xmas14",
+      "year": 2014,
+      "theme": "Abu’s Bazaar · Color of Christmas 2014",
+      "series": "world-tds-xmas14"
+    },
+    {
+      "id": "w_tds-easter15_mickey",
+      "name": "Fashionable Easter 2015 · Mickey",
+      "variant": "",
+      "release": "tds-easter15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Fashionable Easter 2015",
+      "series": "world-tds-easter15"
+    },
+    {
+      "id": "w_tds-easter15_minnie",
+      "name": "Fashionable Easter 2015 · Minnie",
+      "variant": "",
+      "release": "tds-easter15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Fashionable Easter 2015",
+      "series": "world-tds-easter15"
+    },
+    {
+      "id": "w_tds-easter15_donald",
+      "name": "Fashionable Easter 2015 · Donald",
+      "variant": "",
+      "release": "tds-easter15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Fashionable Easter 2015",
+      "series": "world-tds-easter15"
+    },
+    {
+      "id": "w_tds-easter15_daisy",
+      "name": "Fashionable Easter 2015 · Daisy",
+      "variant": "",
+      "release": "tds-easter15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Fashionable Easter 2015",
+      "series": "world-tds-easter15"
+    },
+    {
+      "id": "w_tds-easter15_goofy",
+      "name": "Fashionable Easter 2015 · Goofy",
+      "variant": "",
+      "release": "tds-easter15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Fashionable Easter 2015",
+      "series": "world-tds-easter15"
+    },
+    {
+      "id": "w_tds-fruit15_mickey",
+      "name": "Tropical fruit 2015 · Mickey · Watermelon",
+      "variant": "",
+      "release": "tds-fruit15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Tropical fruit 2015",
+      "series": "world-tds-fruit15"
+    },
+    {
+      "id": "w_tds-fruit15_minnie",
+      "name": "Tropical fruit 2015 · Minnie · Orange",
+      "variant": "",
+      "release": "tds-fruit15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Tropical fruit 2015",
+      "series": "world-tds-fruit15"
+    },
+    {
+      "id": "w_tds-fruit15_stitch",
+      "name": "Tropical fruit 2015 · Stitch · Lemon",
+      "variant": "",
+      "release": "tds-fruit15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Tropical fruit 2015",
+      "series": "world-tds-fruit15"
+    },
+    {
+      "id": "w_tds-fruit15_angel",
+      "name": "Tropical fruit 2015 · Angel · Strawberry",
+      "variant": "",
+      "release": "tds-fruit15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Tropical fruit 2015",
+      "series": "world-tds-fruit15"
+    },
+    {
+      "id": "w_tds-fruit15_genie",
+      "name": "Tropical fruit 2015 · Genie · Pear",
+      "variant": "",
+      "release": "tds-fruit15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Tropical fruit 2015",
+      "series": "world-tds-fruit15"
+    },
+    {
+      "id": "w_tds-xmas15_mickey",
+      "name": "Christmas Wish 2015 · Mickey",
+      "variant": "",
+      "release": "tds-xmas15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Christmas Wish 2015",
+      "series": "world-tds-xmas15"
+    },
+    {
+      "id": "w_tds-xmas15_minnie",
+      "name": "Christmas Wish 2015 · Minnie",
+      "variant": "",
+      "release": "tds-xmas15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Christmas Wish 2015",
+      "series": "world-tds-xmas15"
+    },
+    {
+      "id": "w_tds-xmas15_goofy",
+      "name": "Christmas Wish 2015 · Goofy",
+      "variant": "",
+      "release": "tds-xmas15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Christmas Wish 2015",
+      "series": "world-tds-xmas15"
+    },
+    {
+      "id": "w_tds-xmas15_chip",
+      "name": "Christmas Wish 2015 · Chip",
+      "variant": "",
+      "release": "tds-xmas15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Christmas Wish 2015",
+      "series": "world-tds-xmas15"
+    },
+    {
+      "id": "w_tds-xmas15_dale",
+      "name": "Christmas Wish 2015 · Dale",
+      "variant": "",
+      "release": "tds-xmas15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Christmas Wish 2015",
+      "series": "world-tds-xmas15"
+    },
+    {
+      "id": "w_tds-ann13_mickey",
+      "name": "30th anniversary game prizes · Mickey",
+      "variant": "",
+      "release": "tds-ann13",
+      "year": 2013,
+      "theme": "Abu’s Bazaar · 30th anniversary game prizes",
+      "series": "world-tds-ann13"
+    },
+    {
+      "id": "w_tds-ann13_minnie",
+      "name": "30th anniversary game prizes · Minnie",
+      "variant": "",
+      "release": "tds-ann13",
+      "year": 2013,
+      "theme": "Abu’s Bazaar · 30th anniversary game prizes",
+      "series": "world-tds-ann13"
+    },
+    {
+      "id": "w_tds-ann13_donald",
+      "name": "30th anniversary game prizes · Donald",
+      "variant": "",
+      "release": "tds-ann13",
+      "year": 2013,
+      "theme": "Abu’s Bazaar · 30th anniversary game prizes",
+      "series": "world-tds-ann13"
+    },
+    {
+      "id": "w_tds-ann13_daisy",
+      "name": "30th anniversary game prizes · Daisy",
+      "variant": "",
+      "release": "tds-ann13",
+      "year": 2013,
+      "theme": "Abu’s Bazaar · 30th anniversary game prizes",
+      "series": "world-tds-ann13"
+    },
+    {
+      "id": "w_tds-ann13_goofy",
+      "name": "30th anniversary game prizes · Goofy",
+      "variant": "",
+      "release": "tds-ann13",
+      "year": 2013,
+      "theme": "Abu’s Bazaar · 30th anniversary game prizes",
+      "series": "world-tds-ann13"
+    },
+    {
+      "id": "w_tds-villains15_mickey",
+      "name": "Halloween costumes 2015 · Mickey · Captain Hook",
+      "variant": "",
+      "release": "tds-villains15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Halloween costumes 2015",
+      "series": "world-tds-villains15"
+    },
+    {
+      "id": "w_tds-villains15_minnie",
+      "name": "Halloween costumes 2015 · Minnie · Evil Queen",
+      "variant": "",
+      "release": "tds-villains15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Halloween costumes 2015",
+      "series": "world-tds-villains15"
+    },
+    {
+      "id": "w_tds-villains15_donald",
+      "name": "Halloween costumes 2015 · Donald · Hades",
+      "variant": "",
+      "release": "tds-villains15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Halloween costumes 2015",
+      "series": "world-tds-villains15"
+    },
+    {
+      "id": "w_tds-villains15_daisy",
+      "name": "Halloween costumes 2015 · Daisy · Ursula",
+      "variant": "",
+      "release": "tds-villains15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Halloween costumes 2015",
+      "series": "world-tds-villains15"
+    },
+    {
+      "id": "w_tds-villains15_goofy",
+      "name": "Halloween costumes 2015 · Goofy · Jafar",
+      "variant": "",
+      "release": "tds-villains15",
+      "year": 2015,
+      "theme": "Abu’s Bazaar · Halloween costumes 2015",
+      "series": "world-tds-villains15"
+    },
+    {
+      "id": "w_tds-fruit16_mickey",
+      "name": "Tropical fruit 2016 · Mickey · Banana",
+      "variant": "",
+      "release": "tds-fruit16",
+      "year": 2016,
+      "theme": "Abu’s Bazaar · Tropical fruit 2016",
+      "series": "world-tds-fruit16"
+    },
+    {
+      "id": "w_tds-fruit16_minnie",
+      "name": "Tropical fruit 2016 · Minnie · Raspberry",
+      "variant": "",
+      "release": "tds-fruit16",
+      "year": 2016,
+      "theme": "Abu’s Bazaar · Tropical fruit 2016",
+      "series": "world-tds-fruit16"
+    },
+    {
+      "id": "w_tds-fruit16_chip",
+      "name": "Tropical fruit 2016 · Chip · Watermelon",
+      "variant": "",
+      "release": "tds-fruit16",
+      "year": 2016,
+      "theme": "Abu’s Bazaar · Tropical fruit 2016",
+      "series": "world-tds-fruit16"
+    },
+    {
+      "id": "w_tds-fruit16_dale",
+      "name": "Tropical fruit 2016 · Dale · Orange",
+      "variant": "",
+      "release": "tds-fruit16",
+      "year": 2016,
+      "theme": "Abu’s Bazaar · Tropical fruit 2016",
+      "series": "world-tds-fruit16"
+    },
+    {
+      "id": "w_tds-fruit16_clarice",
+      "name": "Tropical fruit 2016 · Clarice",
+      "variant": "",
+      "release": "tds-fruit16",
+      "year": 2016,
+      "theme": "Abu’s Bazaar · Tropical fruit 2016",
+      "series": "world-tds-fruit16"
+    },
+    {
+      "id": "w_tds-time21_mickey",
+      "name": "20th anniversary · Time to Shine · Mickey",
+      "variant": "",
+      "release": "tds-time21",
+      "year": 2021,
+      "theme": "Abu’s Bazaar · 20th anniversary · Time to Shine",
+      "series": "world-tds-time21"
+    },
+    {
+      "id": "w_tds-time21_minnie",
+      "name": "20th anniversary · Time to Shine · Minnie",
+      "variant": "",
+      "release": "tds-time21",
+      "year": 2021,
+      "theme": "Abu’s Bazaar · 20th anniversary · Time to Shine",
+      "series": "world-tds-time21"
+    },
+    {
+      "id": "w_tds-time21_donald",
+      "name": "20th anniversary · Time to Shine · Donald",
+      "variant": "",
+      "release": "tds-time21",
+      "year": 2021,
+      "theme": "Abu’s Bazaar · 20th anniversary · Time to Shine",
+      "series": "world-tds-time21"
+    },
+    {
+      "id": "w_tds-time21_pluto",
+      "name": "20th anniversary · Time to Shine · Pluto",
+      "variant": "",
+      "release": "tds-time21",
+      "year": 2021,
+      "theme": "Abu’s Bazaar · 20th anniversary · Time to Shine",
+      "series": "world-tds-time21"
+    },
+    {
+      "id": "w_tds-time21_goofy",
+      "name": "20th anniversary · Time to Shine · Goofy",
+      "variant": "",
+      "release": "tds-time21",
+      "year": 2021,
+      "theme": "Abu’s Bazaar · 20th anniversary · Time to Shine",
+      "series": "world-tds-time21"
+    },
+    {
+      "id": "w_tdr-pump26_balloon",
+      "name": "Halloween ghost and lantern 2026 · Ghost with a balloon",
+      "variant": "",
+      "release": "tdr-pump26",
+      "year": 2026,
+      "theme": "Jungle Carnival and Abu’s Bazaar · Halloween ghost and lantern 2026",
+      "series": "world-tdr-pump26"
+    },
+    {
+      "id": "w_tdr-pump26_heart",
+      "name": "Halloween ghost and lantern 2026 · Ghost and lantern · Heart",
+      "variant": "",
+      "release": "tdr-pump26",
+      "year": 2026,
+      "theme": "Jungle Carnival and Abu’s Bazaar · Halloween ghost and lantern 2026",
+      "series": "world-tdr-pump26"
+    },
+    {
+      "id": "w_tdr-pump26_candy",
+      "name": "Halloween ghost and lantern 2026 · Ghost and lantern · Candy",
+      "variant": "",
+      "release": "tdr-pump26",
+      "year": 2026,
+      "theme": "Jungle Carnival and Abu’s Bazaar · Halloween ghost and lantern 2026",
+      "series": "world-tdr-pump26"
+    },
+    {
+      "id": "w_tdr-pump26_hat",
+      "name": "Halloween ghost and lantern 2026 · Ghost in an ear hat",
+      "variant": "",
+      "release": "tdr-pump26",
+      "year": 2026,
+      "theme": "Jungle Carnival and Abu’s Bazaar · Halloween ghost and lantern 2026",
+      "series": "world-tdr-pump26"
+    },
+    {
+      "id": "w_tdr-pump26_pumpkin",
+      "name": "Halloween ghost and lantern 2026 · Pumpkin lanterns",
+      "variant": "",
+      "release": "tdr-pump26",
+      "year": 2026,
+      "theme": "Jungle Carnival and Abu’s Bazaar · Halloween ghost and lantern 2026",
+      "series": "world-tdr-pump26"
+    },
+    {
+      "id": "w_tds-fan17_mickey",
+      "name": "15th anniversary Wish Crystals · Mickey · Clear",
+      "variant": "",
+      "release": "tds-fan17",
+      "year": 2017,
+      "theme": "Funderful Disney · 15th anniversary Wish Crystals",
+      "series": "world-tds-fan17"
+    },
+    {
+      "id": "w_tds-fan17_mimi",
+      "name": "15th anniversary Wish Crystals · Minnie · Red",
+      "variant": "",
+      "release": "tds-fan17",
+      "year": 2017,
+      "theme": "Funderful Disney · 15th anniversary Wish Crystals",
+      "series": "world-tds-fan17"
+    },
+    {
+      "id": "w_tds-fan17_goofy",
+      "name": "15th anniversary Wish Crystals · Goofy · Green",
+      "variant": "",
+      "release": "tds-fan17",
+      "year": 2017,
+      "theme": "Funderful Disney · 15th anniversary Wish Crystals",
+      "series": "world-tds-fan17"
+    },
+    {
+      "id": "w_tds-fan17_daisy",
+      "name": "15th anniversary Wish Crystals · Daisy · Purple",
+      "variant": "",
+      "release": "tds-fan17",
+      "year": 2017,
+      "theme": "Funderful Disney · 15th anniversary Wish Crystals",
+      "series": "world-tds-fan17"
+    },
+    {
+      "id": "w_tds-fan17_donald",
+      "name": "15th anniversary Wish Crystals · Donald · Blue",
+      "variant": "",
+      "release": "tds-fan17",
+      "year": 2017,
+      "theme": "Funderful Disney · 15th anniversary Wish Crystals",
+      "series": "world-tds-fan17"
+    },
+    {
+      "id": "w_tds-fan17_pluto",
+      "name": "15th anniversary Wish Crystals · Pluto · Orange",
+      "variant": "",
+      "release": "tds-fan17",
+      "year": 2017,
+      "theme": "Funderful Disney · 15th anniversary Wish Crystals",
+      "series": "world-tds-fan17"
+    },
+    {
+      "id": "w_tds-fan17_duo",
+      "name": "15th anniversary Wish Crystals · Chip and Dale · Yellow",
+      "variant": "",
+      "release": "tds-fan17",
+      "year": 2017,
+      "theme": "Funderful Disney · 15th anniversary Wish Crystals",
+      "series": "world-tds-fan17"
+    },
+    {
       "id": "s_wis19_01_lead",
       "name": "Dumbo · Portrait",
       "variant": "",
@@ -6032,6 +6643,114 @@
       "year": 2025,
       "theme": "Pooh and Christopher Robin · Party",
       "series": "seq-haw25"
+    },
+    {
+      "id": "s_mc24_01_pin",
+      "name": "Chip and Dale",
+      "variant": "",
+      "release": "seq-mc24-01-eu",
+      "year": 2024,
+      "theme": "Chip and Dale",
+      "series": "seq-mc24"
+    },
+    {
+      "id": "s_mc24_02_pin",
+      "name": "The Little Mermaid",
+      "variant": "",
+      "release": "seq-mc24-02-eu",
+      "year": 2024,
+      "theme": "The Little Mermaid",
+      "series": "seq-mc24"
+    },
+    {
+      "id": "s_mc24_03_pin",
+      "name": "Up · Dug",
+      "variant": "",
+      "release": "seq-mc24-03-eu",
+      "year": 2024,
+      "theme": "Up · Dug",
+      "series": "seq-mc24"
+    },
+    {
+      "id": "s_mc24_04_pin",
+      "name": "Beauty and the Beast · Belle and Chip",
+      "variant": "",
+      "release": "seq-mc24-04-eu",
+      "year": 2024,
+      "theme": "Beauty and the Beast · Belle and Chip",
+      "series": "seq-mc24"
+    },
+    {
+      "id": "s_mc24_05_pin",
+      "name": "The Lion King · Timon and Pumbaa",
+      "variant": "",
+      "release": "seq-mc24-05-eu",
+      "year": 2024,
+      "theme": "The Lion King · Timon and Pumbaa",
+      "series": "seq-mc24"
+    },
+    {
+      "id": "s_mc24_06_pin",
+      "name": "Pocahontas · Meeko and Percy",
+      "variant": "",
+      "release": "seq-mc24-06-eu",
+      "year": 2024,
+      "theme": "Pocahontas · Meeko and Percy",
+      "series": "seq-mc24"
+    },
+    {
+      "id": "s_mc24_07_pin",
+      "name": "Aladdin · Abu",
+      "variant": "",
+      "release": "seq-mc24-07-eu",
+      "year": 2024,
+      "theme": "Aladdin · Abu",
+      "series": "seq-mc24"
+    },
+    {
+      "id": "s_mc24_08_pin",
+      "name": "Alice in Wonderland · Queen of Hearts",
+      "variant": "",
+      "release": "seq-mc24-08-eu",
+      "year": 2024,
+      "theme": "Alice in Wonderland · Queen of Hearts",
+      "series": "seq-mc24"
+    },
+    {
+      "id": "s_mc24_09_pin",
+      "name": "Snow White · Dopey",
+      "variant": "",
+      "release": "seq-mc24-09-eu",
+      "year": 2024,
+      "theme": "Snow White · Dopey",
+      "series": "seq-mc24"
+    },
+    {
+      "id": "s_mc24_10_pin",
+      "name": "Incredibles 2 · Jack-Jack and raccoon",
+      "variant": "",
+      "release": "seq-mc24-10-eu",
+      "year": 2024,
+      "theme": "Incredibles 2 · Jack-Jack and raccoon",
+      "series": "seq-mc24"
+    },
+    {
+      "id": "s_mc24_11_pin",
+      "name": "Ratatouille · Remy and Emile",
+      "variant": "",
+      "release": "seq-mc24-11-eu",
+      "year": 2024,
+      "theme": "Ratatouille · Remy and Emile",
+      "series": "seq-mc24"
+    },
+    {
+      "id": "s_mc24_12_pin",
+      "name": "Wreck-It Ralph · Vanellope",
+      "variant": "",
+      "release": "seq-mc24-12-eu",
+      "year": 2024,
+      "theme": "Wreck-It Ralph · Vanellope",
+      "series": "seq-mc24"
     },
     {
       "id": "f_fieldnotes_d_1363933485e9c6c81a907450",
@@ -7467,6 +8186,98 @@
       "checked": "2026-12-28"
     },
     {
+      "release": "tds-spring14",
+      "venue": "Tokyo DisneySea",
+      "issued": "2014",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-xmas14",
+      "venue": "Tokyo DisneySea",
+      "issued": "2014",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-easter15",
+      "venue": "Tokyo DisneySea",
+      "issued": "2015-04",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-fruit15",
+      "venue": "Tokyo DisneySea",
+      "issued": "2015-07",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-xmas15",
+      "venue": "Tokyo DisneySea",
+      "issued": "2015-11",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-ann13",
+      "venue": "Tokyo DisneySea",
+      "issued": "2013-07",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-villains15",
+      "venue": "Tokyo DisneySea",
+      "issued": "2015-09",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-fruit16",
+      "venue": "Tokyo DisneySea",
+      "issued": "2016-07",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tds-time21",
+      "venue": "Tokyo DisneySea",
+      "issued": "2021-09",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "tdr-pump26",
+      "venue": "Tokyo Disney Resort",
+      "issued": "2026-09",
+      "channel": "game",
+      "expected": 5,
+      "checked": "2026-12-28",
+      "locations": [
+        "Tokyo Disneyland",
+        "Tokyo DisneySea"
+      ]
+    },
+    {
+      "release": "tds-fan17",
+      "venue": "Tokyo DisneySea",
+      "issued": "2017-01",
+      "channel": "retail",
+      "expected": 7,
+      "checked": "2026-12-28"
+    },
+    {
       "release": "seq-wis19-01-us",
       "venue": "Disney Store",
       "issued": "2019-01",
@@ -8262,6 +9073,213 @@
       "of": 12,
       "references": [
         "https://disneypinsblog.com/blogs/news/winnie-the-pooh-and-christopher-robin-hundred-acre-wood-series-12-disney-pin-set"
+      ]
+    },
+    {
+      "release": "seq-mc24-01-eu",
+      "venue": "Disney Store Europe",
+      "issued": "2024-01",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 1,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/chip-n-dale-disney-magical-collections-pin-at-shopdisney-europe/",
+        "https://www.disneyphile.fr/pin-tastic-tuesdays-2024-la-belle-et-le-clochard-winnie-encanto/"
+      ],
+      "locations": [
+        "Disney Store UK",
+        "Disney Store Europe"
+      ]
+    },
+    {
+      "release": "seq-mc24-02-eu",
+      "venue": "Disney Store Europe",
+      "issued": "2024-02",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 2,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/the-little-mermaid-disney-magical-collections-pin-at-shopdisney-uk-europe"
+      ],
+      "locations": [
+        "Disney Store UK",
+        "Disney Store Europe"
+      ]
+    },
+    {
+      "release": "seq-mc24-03-eu",
+      "venue": "Disney Store Europe",
+      "issued": "2024-03",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 3,
+      "of": 12,
+      "references": [
+        "https://www.disneystore.co.uk/dug-limited-edition-pin-up-438017623835.html"
+      ],
+      "locations": [
+        "Disney Store UK",
+        "Disney Store Europe"
+      ]
+    },
+    {
+      "release": "seq-mc24-04-eu",
+      "venue": "Disney Store Europe",
+      "issued": "2024-04",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 4,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/tag/beauty-and-the-beast-disney-pins/page/2/"
+      ],
+      "locations": [
+        "Disney Store UK",
+        "Disney Store Europe"
+      ]
+    },
+    {
+      "release": "seq-mc24-05-eu",
+      "venue": "Disney Store Europe",
+      "issued": "2024-05",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 5,
+      "of": 12,
+      "references": [
+        "https://www.pintradingdb.com/pin/56695"
+      ],
+      "locations": [
+        "Disney Store UK",
+        "Disney Store Europe"
+      ]
+    },
+    {
+      "release": "seq-mc24-06-eu",
+      "venue": "Disney Store Europe",
+      "issued": "2024-06",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 6,
+      "of": 12,
+      "references": [
+        "https://www.disneystore.co.uk/meeko-and-percy-disney-magical-collections-limited-edition-pin-pocahontas-438017783140.html",
+        "https://disneypinsblog.com/blogs/news/tagged/disney-store-uk"
+      ],
+      "locations": [
+        "Disney Store UK",
+        "Disney Store Europe"
+      ]
+    },
+    {
+      "release": "seq-mc24-07-eu",
+      "venue": "Disney Store Europe",
+      "issued": "2024",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 7,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/tagged/disney-store-uk"
+      ],
+      "locations": [
+        "Disney Store UK",
+        "Disney Store Europe"
+      ]
+    },
+    {
+      "release": "seq-mc24-08-eu",
+      "venue": "Disney Store Europe",
+      "issued": "2024-08",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 8,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/tagged/disney-store-uk"
+      ],
+      "locations": [
+        "Disney Store UK",
+        "Disney Store Europe"
+      ]
+    },
+    {
+      "release": "seq-mc24-09-eu",
+      "venue": "Disney Store Europe",
+      "issued": "2024",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 9,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/tagged/disney-store-uk"
+      ],
+      "locations": [
+        "Disney Store UK",
+        "Disney Store Europe"
+      ]
+    },
+    {
+      "release": "seq-mc24-10-eu",
+      "venue": "Disney Store Europe",
+      "issued": "2024-10",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 10,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/tagged/disney-store-uk"
+      ],
+      "locations": [
+        "Disney Store UK",
+        "Disney Store Europe"
+      ]
+    },
+    {
+      "release": "seq-mc24-11-eu",
+      "venue": "Disney Store Europe",
+      "issued": "2024-11",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 11,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/remy-and-emile-disney-magical-collections-pin-at-disney-store-uk-europe"
+      ],
+      "locations": [
+        "Disney Store UK",
+        "Disney Store Europe"
+      ]
+    },
+    {
+      "release": "seq-mc24-12-eu",
+      "venue": "Disney Store Europe",
+      "issued": "2024-12",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "number": 12,
+      "of": 12,
+      "references": [
+        "https://www.disneystore.co.uk/vanellope-disney-magical-collections-limited-edition-pin-wreck-it-ralph-438018038645.html",
+        "https://disneypinsblog.com/blogs/news/tagged/disney-store-uk"
+      ],
+      "locations": [
+        "Disney Store UK",
+        "Disney Store Europe"
       ]
     },
     {
