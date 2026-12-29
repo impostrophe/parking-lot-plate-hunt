@@ -204,12 +204,12 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field #pin-proposal #proposal-set{max-width:100%}
 #field #pin-proposal textarea{padding:10px 12px;line-height:1.45}
 #field #board-suggestions:not(:empty){font-size:14px;background:#e7f2ff;color:#234a77;border-radius:12px;padding:12px;margin:10px 0}
-#field .fd-pair{margin:0 0 12px 18px;border-left:2px solid #adc8ea;padding-left:9px}
-#field .fd-pair button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;background:#eaf1ff;border:1px solid #c0d3f5;margin-top:5px;padding:6px 9px;font-size:13px;overflow-wrap:anywhere}
-#field .fd-pair button[aria-pressed=true]{background:#dcf9ef;color:#006150;border-color:#00a485}
-#field .fd-pair button .fd-jewel{width:37px;height:37px;margin:0;flex:none}
-#field .fd-pair button span:nth-child(2){flex:1}
-#field .fd-pair button small{font-size:12px;margin:1px 0}
+#field :is(.fd-pair,.fd-resolve){margin:0 0 12px 18px;border-left:2px solid #adc8ea;padding-left:9px}
+#field :is(.fd-pair,.fd-resolve) button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;background:#eaf1ff;border:1px solid #c0d3f5;margin-top:5px;padding:6px 9px;font-size:13px;overflow-wrap:anywhere}
+#field :is(.fd-pair,.fd-resolve) button[aria-pressed=true]{background:#dcf9ef;color:#006150;border-color:#00a485}
+#field :is(.fd-pair,.fd-resolve) button .fd-jewel{width:37px;height:37px;margin:0;flex:none}
+#field :is(.fd-pair,.fd-resolve) button span:nth-child(2){flex:1}
+#field :is(.fd-pair,.fd-resolve) button small{font-size:12px;margin:1px 0}
 #field .fd-world{margin:0 0 13px;background:radial-gradient(ellipse 99px 99px at 96% -5%,#77ffe144 40%,transparent 41%),radial-gradient(circle at 80% 20%,#fff6 .9px,transparent 1.5px) 0 0/23px 25px,linear-gradient(116deg,#102b60,#2451a6 63%,#9443b6);padding:15px 18px}
 #field .fd-index-search{display:grid;grid-template-columns:1fr 42%;gap:7px}
 #field .fd-index-search>*{min-width:0;margin:0;height:44px;padding:0 9px}

@@ -89,7 +89,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v57'
+const offlineVersion='v58'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -259,7 +259,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.31 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.32 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -2015,7 +2015,8 @@ async function resumeDraft(prior){
  // Never rely on imported or dangling links. The user can relink to a current design.
  let lost=0
  const state=rows.map(r=>{
-  if(!r.link||pins.has(r.link)&&r.identity===pinIdentity(pins.get(r.link)))return {name:r.name,link:r.link}
+  const pin=pins.get(r.link)
+  if(!r.link||pin&&(r.identity===pinIdentity(pin)||previousNames.get(pin.id)?.some(name=>r.identity===JSON.stringify([pin.year,pin.set,name,pin.variant].map(norm)))))return {name:r.name,link:r.link}
   lost++
   return {name:r.name}
  })
@@ -2217,6 +2218,21 @@ function pinNameResults(words){
   return found
 }
 const pinIdentity=pinKey
+
+// A checklist key can describe several separate records. Never let the
+// order returned by IndexedDB decide which photo or count gets changed.
+function groupBoardPins(records){
+ const groups=new Map()
+ for(const p of records){
+  const key=pinIdentity(p)
+  if(!groups.has(key))groups.set(key,[])
+  groups.get(key).push(p)
+ }
+ return groups
+}
+function boardPinLabel(p){
+ return [baseById.has(p.id)?'Catalog':'Personal',p.board,p.variant,p.count?'×'+p.count:p.wish?'Wishlist':'To find',p.photo?'Has photo':'',p.notes?.slice(0,56)].filter(Boolean).join(' · ')
+}
 function reviewBoard(items,owned,draft){
  let label='Board · '+ParkTrips.today(),n=1
  while(groups().groups.has(label))label='Board · '+ParkTrips.today()+' #'+(++n)
@@ -2237,24 +2253,90 @@ function reviewBoard(items,owned,draft){
  <p>${items[0].photo?'Keeps selected crops, names and links on this device. The original board and skipped pins are left out. Finish adjusting the boxes before you leave.':'Keeps selected names on this device. Skipped pins are left out.'} Drafts stay out of backups.</p>
  <button id="draft-save" type="button" class="fd-alt">${draft?.prior?'Update draft':'Keep a draft'}</button>
  <small id="draft-result" role="status"></small></details>
- <div class="fd-stick"><small id="board-hint" role="status"></small><button class="fd-main" id="board-save">Save pins</button></div></form>`)
+ <div class="fd-stick"><small id="board-hint" role="status"></small><button id="board-jump" type="button" class="fd-link" hidden></button><button class="fd-main" id="board-save">Save pins</button></div></form>`)
  const form=$('board-form'),save=$('board-save'),rows=[...form.querySelectorAll('.fd-crop')]
- const known=new Map(allPins().map(p=>[pinIdentity(p),p]))
+ const known=groupBoardPins(allPins()),conflicts=new Map(),duplicates=new WeakMap()
+ function resolve(i,choices){
+  const prior=conflicts.get(i)
+  if(prior&&prior.choices!==choices){prior.box.remove();conflicts.delete(i)}
+  if(!choices||prior?.choices===choices)return
+  const row=rows[i],box=document.createElement('section')
+  box.className='fd-resolve'
+  box.innerHTML='<strong>Which pin is #'+(i+1)+'?</strong><small>Choose a match or change the name.</small>'
+  conflicts.set(i,{box,choices})
+  if(!duplicates.has(choices)){
+   const labels=new Map()
+   for(const p of choices){
+    const label=boardPinLabel(p)
+    labels.set(label,(labels.get(label)||0)+1)
+   }
+   duplicates.set(choices,labels)
+  }
+  const labels=duplicates.get(choices)
+  const appendChoice=p=>{
+   const label=boardPinLabel(p)
+   const detail=labels.get(label)>1?' · '+(baseById.has(p.id)?p.id:'…'+p.id.slice(-8)):''
+   const option=document.createElement('button')
+   option.type='button'
+   option.innerHTML=token(p)+'<span><strong>'+esc(p.name)+'</strong><small>'+esc(label+detail)+'</small></span><b>Link</b>'
+   option.onclick=()=>{
+    closeInspector()
+    const input=row.querySelector('input')
+    input.dataset.manual=input.value
+    input.value=p.name;input.disabled=true
+    linked.set(i,p)
+    showChoices(i,[{p}])
+    update();fx()
+    row.nextElementSibling.querySelector('button').focus({preventScroll:true})
+    row.scrollIntoView({block:'center'})
+   }
+   box.append(option)
+  }
+  let start=0
+  function page(){
+   box.querySelectorAll('button').forEach(el=>el.remove())
+   choices.slice(start,start+5).forEach(appendChoice)
+   if(choices.length>5){
+    const more=document.createElement('button')
+    more.type='button'
+    more.textContent=start+5<choices.length?'Next matches · '+(choices.length-start-5)+' left':'Back to first matches'
+    more.onclick=()=>{
+     start=start+5<choices.length?start+5:0
+     page();box.querySelector('button').focus()
+    }
+    box.append(more)
+   }
+  }
+  page()
+  const anchor=row.nextElementSibling?.classList.contains('fd-pair')?row.nextElementSibling:row
+  anchor.after(box)
+ }
  function read(){
   const set=$('board-set').value.trim(),year=$('board-year').value||'Unknown'
   return rows.flatMap((row,i)=>{
    const input=row.querySelector('input')
-   if(row.classList.contains('skip'))return []
+   if(row.classList.contains('skip')){resolve(i);return []}
    const p=linked.get(i)
-   return p?[{name:p.name,set:p.set,year:p.year,variant:p.variant||'',matchedId:p.id,photo:items[i].photo}]:[{...items[i],name:input.value.trim()||input.placeholder,set,year}]
+   const item=p?{name:p.name,set:p.set,year:p.year,variant:p.variant||'',matchedId:p.id,photo:items[i].photo}:{...items[i],name:input.value.trim()||input.placeholder,set,year}
+   const candidates=!p&&known.get(pinIdentity(item))
+   resolve(i,candidates?.length>1?candidates:undefined)
+   return [item]
   })
  }
+ const jump=$('board-jump')
+ jump.onclick=()=>{
+  const target=form.querySelector('.fd-resolve')
+  if(target){target.scrollIntoView({block:'center'});target.querySelector('button').focus({preventScroll:true})}
+ }
  function update(){
-  const list=read(),keys=new Set(list.map(pinIdentity)),matches=[...keys].filter(k=>known.has(k)).length
+  const list=read(),keys=new Set(list.map(p=>p.matchedId||known.get(pinIdentity(p))?.[0].id||pinIdentity(p)))
+  const matches=list.filter(p=>known.has(pinIdentity(p))).length
   const allLinked=list.length>0&&list.every(p=>p.matchedId)
   $('board-set').disabled=$('board-year').disabled=allLinked
-  save.disabled=!list.length||keys.size!==list.length||list.some(p=>!p.set)
-  $('board-hint').textContent=keys.size!==list.length?'Rename, unlink or skip repeated designs.':keys.size+' selected · '+matches+' already listed'
+  save.disabled=!list.length||keys.size!==list.length||list.some(p=>!p.set)||conflicts.size>0
+  jump.hidden=!conflicts.size
+  jump.textContent=conflicts.size===1?'Choose a match ›':'Choose matches ('+conflicts.size+') ›'
+  $('board-hint').textContent=conflicts.size?'':keys.size!==list.length?'Rename, unlink or skip repeated designs.':keys.size+' selected · '+matches+' already listed'
   save.textContent='Save to '+$('board-dest').selectedOptions[0].text
   $('draft-save').disabled=!list.length
  }
@@ -2339,7 +2421,7 @@ function reviewBoard(items,owned,draft){
     option.type='button'
     const selected=linked.get(i)===p
     option.setAttribute('aria-pressed',String(selected))
-    option.innerHTML=token(p)+'<span><strong>'+esc(p.name)+'</strong><small>'+esc(p.year)+' · '+esc(p.set)+(p.count?' · ×'+p.count:p.wish?' · Wishlist':'')+'</small></span><b>'+(selected?'Unlink':'Link')+'</b>'
+    option.innerHTML=token(p)+'<span><strong>'+esc(p.name)+'</strong><small>'+esc(p.year)+' · '+esc(p.set)+(known.get(pinIdentity(p))?.length>1?' · '+esc(boardPinLabel(p)):p.count?' · ×'+p.count:p.wish?' · Wishlist':'')+'</small></span><b>'+(selected?'Unlink':'Link')+'</b>'
     option.onclick=()=>{
      const active=linked.get(i)!==p
      if(active)linked.set(i,p);else linked.delete(i)
@@ -2613,22 +2695,34 @@ async function storeBoard(list,own,button,prior){
    req.onsuccess=()=>{
     existing=req.result
     const current=new Map([...basePins,...existing].map(p=>[p.id,currentLabel(p)]))
-    const byKey=new Map([...current.values()].map(p=>[pinIdentity(p),p]))
-    for(const item of list)if(item.matchedId){
-     const ref=current.get(item.matchedId)
-     if(!ref||pinIdentity(ref)!==pinIdentity(item)||ref.photo!==pins.get(ref.id)?.photo){
-      stale=true;s.transaction.abort();return
+    const byKey=groupBoardPins(current.values()),priorKeys=groupBoardPins(pins.values())
+    for(const item of list){
+     const key=pinIdentity(item)
+     if(item.matchedId){
+      const ref=current.get(item.matchedId)
+      if(!ref||pinIdentity(ref)!==key||ref.photo!==pins.get(ref.id)?.photo){
+       stale=true;s.transaction.abort();return
+      }
+     }else{
+      const before=priorKeys.get(key)||[],now=byKey.get(key)||[]
+      if(before.length!==now.length||now.some(p=>!pins.has(p.id)||pinIdentity(pins.get(p.id))!==key||p.photo!==pins.get(p.id).photo)){
+       stale=true;s.transaction.abort();return
+      }
      }
     }
     const stamp=Date.now()*1000
     for(const [index,item] of list.entries()){
-     const key=pinIdentity(item),old=item.matchedId?current.get(item.matchedId):byKey.get(key)
+     const key=pinIdentity(item),candidates=byKey.get(key)
+     // Shared lists cannot identify a person's intended copy. When several
+     // are already present, keep every existing photo and skip that row.
+     if(!item.matchedId&&candidates?.length>1)continue
+     const old=item.matchedId?current.get(item.matchedId):candidates?.[0]
      const p=old?{...old}:{...item,id:'u'+crypto.randomUUID(),count:0,boardIndex:stamp+index}
      if(own&&!p.count){p.count=1;p.last=ParkTrips.today();p.added=Date.now();collected++}
      if(!p.photo&&item.photo)p.photo=item.photo
      if(p.count===undefined)p.count=0
      if(old&&old.count===p.count&&old.photo===p.photo)continue
-     changes.push(p);byKey.set(key,p);s.put(p)
+     changes.push(p);if(!old)byKey.set(key,[p]);s.put(p)
     }
    }
   })
@@ -2697,7 +2791,8 @@ function shareBoard(){
 function receiveBoard(data,photos){
  const valid=(s,n)=>typeof s==='string'&&s.trim().length&&s.length<=n&&!/[\x00-\x1f]/.test(s)
  if(data?.format!=='pin-list-1'||!valid(data.set,160)||!Array.isArray(data.items)||!data.items.length||data.items.length>5000)throw Error()
- const list=new Map(),known=new Set(allPins().map(pinIdentity))
+ const list=new Map(),known=groupBoardPins(allPins())
+ let skippedPhoto=false
  for(const row of data.items){
   if(!Array.isArray(row)||row.length<3||row.length>4)throw Error()
   const [name,year,variant,photo]=row
@@ -2707,12 +2802,16 @@ function receiveBoard(data,photos){
    if(!photos||typeof photo!=='string'||photo.length>600000||!/^data:image\/jpeg;base64,\/9j\/[a-zA-Z0-9+/=]+$/.test(photo))throw Error()
    p.photo=photo
   }
-  list.set(pinIdentity(p),p)
+  const key=pinIdentity(p),prior=list.get(key)
+  if(prior){
+   if(prior.photo!==p.photo){delete prior.photo;skippedPhoto=true}
+  }else list.set(key,p)
  }
  const items=[...list.values()],matches=[...list.keys()].filter(k=>known.has(k)).length
  show('pins',`${galleryBack()}<h2>${esc(data.set)}</h2>
  <div class="fd-saved">${list.size-matches} new · ${matches} already listed</div>
  <p>New designs go to To find. Your counts and photos stay as they are.</p>
+ ${skippedPhoto||items.some(p=>p.photo&&known.get(pinIdentity(p))?.length>1)?'<p role="status">Some names appear more than once. Photos for those entries will be skipped.</p>':''}
  <button class="fd-main" id="accept-list">Add to gallery</button>
  ${items.slice(0,100).map(p=>`<div class="fd-line fd-crop">${token(p)}<div>${esc(p.name)}<small>${esc(p.year)} ${esc(p.variant)}</small></div></div>`).join('')}
  ${list.size>100?'<p>Plus '+(list.size-100)+' more</p>':''}`)

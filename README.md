@@ -148,3 +148,5 @@ Choose **Help fill the gaps** in the open index to add names to a partial checkl
 ### Review a board photo
 
 Choose **Scan board**, check your boxes and match the selected crops against your own gallery photos. When there are suggestions, choose **Review pairs**. **Line up** adjusts only the comparison. **Originals** switches back. Link one at a time or choose **Later** and revisit just those pairs at the end. Undo and Back work before saving. A pin already linked to another crop is marked. Use **Back to board** to check the names and destination, then save. Existing gallery counts and reference photos are preserved. Similarity cannot establish authenticity.
+
+When two entries have the same name, set, year and finish, **Choose a match** jumps to the first decision. Check the case, photo or notes, then tap **Link**. You can change your mind with **Unlink**, rename a design or skip it. A shared file leaves ambiguous photos out. If another window changes a match, reopen the gallery and review the board again.
