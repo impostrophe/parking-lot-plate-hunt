@@ -30,6 +30,8 @@ Use **Tools** for year, set, collection and sort order, as well as sharing and b
 
 ### Keep a private inspection
 
+In **Keep inspection**, photos start off. Check **Include photos** to review each side. Tap a back or edge to leave it out of the saved inspection and its backup. Both fronts are needed to reopen a comparison. You can always save just notes. A repeated-photo prompt asks you to check similar pictures. It cannot confirm that several views came from the same pin.
+
 In Lens, photograph the front and choose a reference. Add reverse photos and open **Compare edges** for two more views. Good lighting, a matching release and a documented reference matter. Use **Keep inspection** to record your observations, source and title without changing the pin count. Photos are optional and off by default. When selected, the app keeps reduced copies of the original views on this device. Keep only pictures you have permission to save.
 
 Lens may suggest a retake if a front, back or edge appears dim, washed out, very small or hard to focus on. Tap **Replace** for that picture or continue comparing. A clear photo can still show the wrong release or a replica. These on-device hints have no effect on ownership or reference status.

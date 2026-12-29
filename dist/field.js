@@ -89,7 +89,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v60'
+const offlineVersion='v61'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -259,7 +259,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.34 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.35 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -4519,6 +4519,116 @@ function framePicker(isPaired,busy,commit){
   close(false);badge(current)
  }
 }
+// Similar pixels are a prompt to check for an accidental repeat. They cannot
+// establish which physical specimen was in a photo or who took it.
+const inspectionPixels=new WeakMap()
+function proofPixels(c){
+ if(inspectionPixels.has(c))return inspectionPixels.get(c)
+ const tile=document.createElement('canvas')
+ tile.width=tile.height=32
+ const g=tile.getContext('2d')
+ g.imageSmoothingQuality='high'
+ g.drawImage(c,0,0,32,32)
+ const data=g.getImageData(0,0,32,32).data
+ inspectionPixels.set(c,data)
+ return data
+}
+function repeatedView(a,b){
+ if(Math.abs(Math.log((a.width/a.height)/(b.width/b.height)))>.02)return false
+ const pa=proofPixels(a),pb=proofPixels(b)
+ let sum=0,large=0
+ for(let i=0;i<pa.length;i+=4){
+  const diff=Math.abs(pa[i]-pb[i])+Math.abs(pa[i+1]-pb[i+1])+Math.abs(pa[i+2]-pb[i+2])
+  sum+=diff
+  if(diff>36)large++
+ }
+ return sum<1024*3*2.4&&large<18
+}
+function inspectionProof(originals,retain,changed){
+ const target=$('proof-sheet'),omitted=new Set()
+ const names=['Your front','Reference front','Your back','Reference back','Your edge','Reference edge']
+ const kept=i=>originals[i]&&!omitted.has(i)
+ function paint(active=-1){
+  target.replaceChildren()
+  target.hidden=!retain.checked
+  if(target.hidden)return
+  const selected=originals.filter((c,i)=>kept(i))
+  const repeats=[]
+  const grid=document.createElement('div')
+  grid.className='fd-proof-grid'
+  const note=document.createElement('small')
+  note.setAttribute('role','status')
+  const detail=document.createElement('div')
+  detail.className='fd-proof-detail'
+  const columns=['Your pin','Reference']
+  for(const [n,name] of columns.entries()){
+   const side=document.createElement('section')
+   const title=document.createElement('strong')
+   title.textContent=name
+   side.append(title)
+   for(const i of [n,n+2,n+4]){
+    const c=originals[i]
+    if(!c){
+     if(originals[i^1]){
+      const empty=document.createElement('div')
+      empty.className='missing';empty.textContent=i<4?'No back':'No edge';side.append(empty)
+     }
+     continue
+    }
+    const el=document.createElement('button')
+    el.type='button'
+    el.dataset.proof=i
+    el.setAttribute('aria-label','Review '+names[i].toLowerCase()+(kept(i)?'':' · left out'))
+    el.setAttribute('aria-expanded',String(active===i))
+    el.className=kept(i)?'':'excluded'
+    el.append(boardPhoto(c,140),document.createTextNode(['Front','Back','Edge'][i>>1]+(kept(i)?'':' · Out')))
+    el.onclick=()=>{
+     if(active===i){paint();target.querySelector('[data-proof="'+i+'"]').focus();return}
+     paint(i)
+     const close=$('proof-close')
+     close.focus({preventScroll:true})
+     close.parentElement.scrollIntoView({block:'center'})
+    }
+    side.append(el)
+    if(kept(i))for(let j=0;j<i;j++)if(kept(j)&&repeatedView(c,originals[j])){
+     repeats.push(names[j]+' and '+names[i].toLowerCase())
+     break
+    }
+   }
+   grid.append(side)
+  }
+  note.textContent=selected.length+' photos selected. Review each side of the same pin. Both fronts stay together.'
+  target.append(note,grid)
+  if(repeats.length){
+   const tip=document.createElement('small')
+   tip.className='fd-proof-alert';tip.setAttribute('role','status')
+   tip.textContent='Check for a repeated photo · '+repeats.join(' · ')
+   target.append(tip)
+  }
+  if(active<0||!originals[active])return
+  const name=document.createElement('strong')
+  name.textContent=names[active]+(kept(active)?'':' · Left out')
+  const preview=boardPhoto(originals[active],650)
+  preview.setAttribute('aria-label',names[active])
+  detail.append(name,preview)
+  if(active>=2){
+   const toggle=document.createElement('button')
+   toggle.id='proof-change';toggle.type='button';toggle.className='fd-alt'
+   toggle.textContent=kept(active)?'Leave out of saved copy':'Include in saved copy'
+   toggle.onclick=()=>{
+    if(omitted.has(active))omitted.delete(active);else omitted.add(active)
+    changed();paint(active);$('proof-change').focus()
+   }
+   detail.append(toggle)
+  }
+  const close=document.createElement('button')
+  close.className='fd-link';close.id='proof-close';close.type='button';close.textContent='Done'
+  close.onclick=()=>{paint();target.querySelector('[data-proof="'+active+'"]').focus()}
+  detail.append(close);target.append(detail)
+ }
+ retain.addEventListener('change',()=>paint())
+ return {kept,reset:()=>{omitted.clear();paint()},paint:()=>paint()}
+}
 function lensView(startPin=null,resume=null,reference=null){
  const refs=allPins().filter(p=>p.photo)
  let seq=0
@@ -4581,7 +4691,8 @@ function lensView(startPin=null,resume=null,reference=null){
  <label>Title<input type="text" id="review-title" maxlength="160" autocomplete="off" placeholder="Pin name or description"></label>
  <label>Reference source<input type="text" id="review-source" maxlength="300" autocomplete="off" placeholder="Release, shop or receipt"></label>
  <label>Observations<textarea id="review-notes" maxlength="1200" rows="3" placeholder="What stood out?"></textarea></label>
- <label><input type="checkbox" id="review-photos"> Include these photos in this inspection</label>
+ <label><input type="checkbox" id="review-photos"> Include photos in this inspection</label>
+ <div id="proof-sheet" hidden></div>
  <small>Keep only photos you can save. With photos, you can reopen the comparison. Use the separate inspection backup to move these records.</small>
  <button type="button" id="review-save" class="fd-main">Save inspection</button>
  <div id="review-saved" role="status"></div></details></div>
@@ -4708,6 +4819,7 @@ function lensView(startPin=null,resume=null,reference=null){
   result.replaceChildren()
   saveReview.disabled=recording||loading
  }
+ const proof=inspectionProof(originals,retain,reviewChanged)
  for(const el of [title,source,notes,retain,known,checks])el.addEventListener('input',reviewChanged)
  saveReview.onclick=async()=>{
   if(!originals[0]||!originals[1]||recording||loading)return
@@ -4717,7 +4829,7 @@ function lensView(startPin=null,resume=null,reference=null){
   recording=saveReview.disabled=true;frameReady()
   const revision=seq
   try{
-   const images=entry.withPhotos?originals.map(c=>c?boardPhoto(c,960).toDataURL('image/jpeg',.88):null):null
+   const images=entry.withPhotos?originals.map((c,i)=>proof.kept(i)?boardPhoto(c,960).toDataURL('image/jpeg',.88):null):null
    await journalAdd([{entry,images}])
    if(!result.isConnected||revision!==seq)return
    fx(true,'copy')
@@ -4802,7 +4914,7 @@ function lensView(startPin=null,resume=null,reference=null){
   hint.textContent='Zoomed to a color difference. Angle, wear and glare can change the result.'
  }
  const fill=(n,c,preview=false)=>{
-  if(!preview){originals[n]=c;refreshHints()}
+  if(!preview){originals[n]=c;refreshHints();proof.paint()}
   c.setAttribute('aria-label',viewLabels[n])
   frames[n].replaceChildren(c)
   wipe.sync()
@@ -4864,7 +4976,7 @@ function lensView(startPin=null,resume=null,reference=null){
   originals.fill(null,2)
   wipe.sync();refreshHints()
   $('edge-tools').open=false
-  $('keep-review').open=false;retain.checked=false;source.value=notes.value='';result.replaceChildren()
+  $('keep-review').open=false;retain.checked=false;proof.reset();source.value=notes.value='';result.replaceChildren()
   saveReview.disabled=recording||loading
   resetAlignment(2,false);$('align-backs').hidden=true
   $('lens-difference').textContent=''
