@@ -140,3 +140,7 @@ Two windows that share the same browser storage can both tap the same pin. Each 
 ### Searching by edition or year
 
 Try **HKDL LE 300**, **香港華特迪士尼生日** or **Paint the Night**. Edition search uses the documented print run. Unknown sizes stay out. The Hong Kong birthday retrospective spans 2005 through 2017. The 2005 name tag was cast-only and no pin was issued in 2006. The dated cakes and letter medals are original navigation symbols.
+
+### Help improve the pin index
+
+Choose **Help fill the gaps** in the open index to add names to a partial checklist. Under **Edit → Open metadata · Sources** on a design, suggest a corrected name, another release of the same pin, or a separately collectible finish. Reissues share the same count. Finishes have their own count. Use a public release link and your own wording. Preview the file and check the terms. Saving a suggestion leaves it on your device. Only share it if you want to submit it for review. No inventory change happens until a maintainer verifies the evidence and permission.

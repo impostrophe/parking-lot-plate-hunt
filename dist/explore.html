@@ -2463,7 +2463,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v54'
+const offlineVersion='v55'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -2633,7 +2633,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.28 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.29 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -5065,7 +5065,7 @@ function pinMatch(p,words,notes=false){
  const entry=searchablePin(p)
  return entry.terms.some(terms=>words.every(w=>includesTerm(terms,w)||notes&&includesTerm(entry.notes,w)))
 }
-const releaseNames={game:'Game prize',trade:'Trading',mystery:'Mystery',event:'Event',retail:'Retail',booster:'Booster',starter:'Starter set',subscription:'Subscription',cast:'Cast',gift:'Gift',promotion:'Promotion',archive:'Museum record'}
+const releaseNames={unconfirmed:'Release',game:'Game prize',trade:'Trading',mystery:'Mystery',event:'Event',retail:'Retail',booster:'Booster',starter:'Starter set',subscription:'Subscription',cast:'Cast',gift:'Gift',promotion:'Promotion',archive:'Museum record'}
 for(const source of openIndex.sources)publicSources.set(source.key,{...source,ids:new Set(),places:new Set(),years:new Set(),details:new Map()})
 for(const p of openIndex.records){
  const s=publicSources.get(p.series),d=detailsByRelease.get(p.release)
@@ -5201,7 +5201,10 @@ function pinProvenance(p){
  return `${releaseHistory(p)}${designActions(p)}<details class="fd-origin"><summary>${label} · Sources</summary>
   <p>${source?esc(entry.release)+' · '+esc(entry.theme)+' · '+esc(entry.id)+'<br>Open facts only. Photos are separate.':group?'This entry stays outside the open data file.':'Your personal case stays on this device.'}</p>
   ${refs.map((url,i)=>sourceLink(url,(i+1)+' · '+new URL(url).hostname)).join('')}
-  ${entry?btn('contribute:'+entry.id,'Suggest a name correction','fd-link'):''}
+  ${entry?btn('contribute:'+entry.id,'Suggest a name correction','fd-link')+
+   btn('appearance:'+entry.id,'Report another release','fd-link')+
+   btn('variant:'+(entry.variantOf||entry.id),'Suggest a different finish','fd-link')+
+   (editions.get(p.id)||[]).filter(roomInRelease).map(d=>btn('extend:'+d.release,'Add missing pins · '+esc(d.issued),'fd-link')).join(''):''}
   ${btn('index','Browse the pin index','fd-link')}</details>`
 }
 function indexDownload(csv){
@@ -5220,21 +5223,55 @@ function indexDownload(csv){
 
 // Build proposals from an allowlist. Only an explicit user action copies
 // names from custom pins. Nothing here writes to a collection or sends data.
-function contributeView(target=''){
- const entry=openEntries.get(target)
+function roomInRelease(d){
+ const have=releaseCounts.get(d.release)||0
+ return have>0&&have<=500&&(d.expected===null||d.expected>have)
+}
+function openCalls(){
+ const choices=[]
+ for(const [release,d] of detailsByRelease){
+  if(!roomInRelease(d))continue
+  const row=openIndex.records.find(e=>e.release===release)
+  const s=publicSources.get(row.series)
+  const n=releaseCounts.get(release)
+  choices.push([release,s.title+' · '+row.year+' · '+n+(d.expected?' of '+d.expected:'')+' listed'])
+ }
+ return choices.length?`<label>Add to a partial checklist<select id="missing-set">${options(choices,choices[0][0])}</select></label>
+ <button type="button" id="add-missing" class="fd-alt">Suggest missing pins</button>`:''
+}
+function contributeView(target='',action=''){
+ const partial=action==='extend'?detailsByRelease.get(target):null
+ const entry=partial?null:openEntries.get(target)
+ const variation=action==='variant',related=action==='appearance'||variation
+ if(action==='extend'&&(!partial||!roomInRelease(partial))||related&&!entry)return
+ const known=partial?openIndex.records.filter(p=>p.release===target):[]
+ const series=partial?publicSources.get(known[0].series):null
+ const slots=partial?.expected?partial.expected-known.length:null
+ const heading=partial?'Add missing pins':variation?'A different finish':related?'Another release':entry?'Suggest a correction':'Add a missing set'
+ const intro=partial?'Help complete this checklist.':variation?'A distinct collectible gets its own count.':related?'Same design and finish, another place or year. One shared count.':entry?'Help fix a design name.':'One release at a time, anywhere in the world.'
+ const base=entry?openEntries.get(entry.variantOf)||entry:null
+ if(variation&&base!==entry)return
  const ownSets=new Map()
- if(!entry)for(const p of pins.values()){
+ if(!entry&&!partial)for(const p of pins.values()){
   if(!p.id.startsWith('u'))continue
   if(!ownSets.has(p.set))ownSets.set(p.set,[])
   ownSets.get(p.set).push(p.name)
  }
  const sets=[...ownSets]
  show('pins',`${btn('index','‹ Open index','fd-link')}
- <div class="fd-sky"><small>COLLECTOR NOTES</small><h2>${entry?'Suggest a correction':'Add a missing set'}</h2>
- <p>${entry?'Help fix a design name.':'One release at a time, anywhere in the world.'}</p></div>
+ <div class="fd-sky"><small>COLLECTOR NOTES</small><h2>${heading}</h2>
+ <p>${intro}</p></div>
  <form id="pin-proposal">
- ${entry?`<div class="fd-saved"><strong>${esc(entry.name)}</strong><br>${esc(entry.theme)} · ${entry.year} · ${esc(entry.id)}</div>
- <label>Corrected name<input name="proposed" required maxlength="120"></label>`:
+ ${partial?`<div class="fd-saved"><strong>${esc(series.title)}</strong><br>${esc(partial.issued)} · ${slots?slots+' open spot'+(slots===1?'':'s'):known.length+' listed'}</div>
+ <details class="fd-origin"><summary>Already listed · ${known.length}</summary><ul>${known.map(row=>'<li>'+esc(row.name)+'</li>').join('')}</ul></details>
+ <label>Missing designs · one per line<textarea name="designs" required rows="4" maxlength="12100" placeholder="Use complete public names"></textarea></label>`:
+ entry?`<div class="fd-saved"><strong>${esc(entry.name)}</strong><br>${esc(entry.theme)} · ${entry.year} · ${esc(entry.id)}</div>
+ ${related?`${variation?'<label>Different finish or color<input name="variant" required maxlength="48" placeholder="For example, Rose gold"></label>':''}
+ <label>Region or store<input name="venue" maxlength="80" required placeholder="Hong Kong Disneyland"></label>
+ <div class="fd-line"><label>Release date<input name="issued" maxlength="7" placeholder="YYYY or YYYY-MM" required></label>
+ <label>Source<select name="channel" required>${options(['retail','trade','cast','event','game','mystery','booster','promotion','gift','subscription'].map(k=>[k,releaseNames[k]]),'retail')}</select></label></div>
+ <details class="fd-origin"><summary>Existing releases</summary>${releaseHistory(pins.get(entry.id))}</details>`:
+ '<label>Corrected name<input name="proposed" required maxlength="120"></label>'}`:
  `<label>Public series name<input required name="title" maxlength="100" placeholder="Name on the package"></label>
  <div class="fd-line"><label>Release year<input name="year" type="number" min="1900" max="${new Date().getFullYear()+1}" inputmode="numeric" required></label>
  <label>Region or store<input required name="region" maxlength="80" placeholder="Tokyo"></label></div>
@@ -5271,22 +5308,35 @@ function contributeView(target=''){
    url=new URL(link)
    if(url.protocol!=='https:'||url.username||url.password||url.port||!url.hostname.includes('.')||
     !/[a-z]/i.test(url.hostname.split('.').at(-1))||/\.(?:local|internal|localhost)$/i.test(url.hostname)||
-    /[@<>\\\s]/.test(decodeURIComponent(url.pathname)))throw Error()
+    /[@<>\\\s\p{Cc}\p{Cf}]/u.test(decodeURIComponent(url.pathname)))throw Error()
    url.hash=url.search=''
    if(url.href.length>650)throw Error()
   }catch{return complain('link','Use a public HTTPS page without personal information.')}
-  const proposal={format:'pin-suggestion-1',license:'CC0-1.0',kind:entry?'rename':'release',reference:url.href}
-  if(entry){
+  const proposal={format:'pin-suggestion-1',license:'CC0-1.0',kind:action||(entry?'rename':'release'),reference:url.href}
+  if(related){
+   const issued=value('issued'),venue=value('venue'),channel=value('channel'),year=Number(issued.slice(0,4))
+   if(!describe(venue)||!canonical(venue))return complain('venue','Enter a public place or store name.')
+   if(!/^(?:19|20)\d\d(?:-(?:0[1-9]|1[012]))?$/.test(issued)||issued>new Date().toISOString().slice(0,7))return complain('issued','Enter a past or current release year or month.')
+   Object.assign(proposal,{id:entry.id,previous:entry.name,issued,venue,channel})
+   const previous=editions.get(entry.id)||[]
+   if(variation){
+    const variant=value('variant')
+    if(!describe(variant)||!canonical(variant)||variant.length+entry.name.length+3>160||variant.length+publicSources.get(entry.series).title.length+3>160)return complain('variant','Use a short, specific description of the finish.')
+    if(year<Math.min(...previous.map(d=>Number(d.issued.slice(0,4))),entry.year))return complain('issued','This predates the original. Check the release.')
+    if(openIndex.records.some(p=>(p.variantOf===entry.id||p.id===entry.id)&&p.variant&&canonical(p.variant)===canonical(variant)))return complain('variant','This finish is already listed.')
+    proposal.variant=variant
+   }else if(previous.some(d=>d.issued.startsWith(String(year))&&venuesFor(d).some(v=>canonical(v)===canonical(venue))))return complain('venue','Already listed for this year and place. Check the releases below.')
+  }else if(entry){
    const name=value('proposed')
    if(!describe(name)||name===entry.name)return complain('proposed','Enter a different public name with no private details.')
    Object.assign(proposal,{id:entry.id,previous:entry.name,name})
   }else{
-   for(const key of ['title','theme','region']){
+   if(!partial)for(const key of ['title','theme','region']){
     const s=value(key)
     if(!describe(s))return complain(key,'Check this field for a missing name or personal details.')
     proposal[key]=s
    }
-   const year=Number(value('year')),names=value('designs').split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
+   const year=partial?known[0].year:Number(value('year')),names=value('designs').split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
    if(!names.length||names.length>100)return complain('designs','Include 1 to 100 designs from one release.')
    const bad=names.findIndex(s=>!describe(s)||!canonical(s)||/^pin \d+$/i.test(s))
    if(bad>=0)return complain('designs','Check design '+(bad+1)+'. Use a public name up to 120 characters, without contact details or placeholder numbers.')
@@ -5294,13 +5344,23 @@ function contributeView(target=''){
    if(new Set(keys).size!==keys.length)return complain('designs','Some names repeat. Distinguish variants or remove duplicates.')
    const match=openIndex.records.find(r=>r.year===year&&keys.includes(canonical(r.name)))
    if(match)return complain('designs',match.name+' already has an entry that year. Remove it or specify a distinct variant.')
+   if(partial){
+    if(slots&&names.length>slots)return complain('designs','Only '+slots+' open spot'+(slots===1?'':'s')+' in this release.')
+    const short=name=>canonical(name.split(' · ').at(-1))
+    const parts=new Set(known.flatMap(row=>[row.name,...(row.aliases||[])]).map(short))
+    for(const name of names){
+     if(parts.has(short(name)))return complain('designs','A matching name is already listed. Check the existing designs.')
+     parts.add(short(name))
+    }
+    Object.assign(proposal,{series:series.key,release:target,known:known.map(p=>p.id).sort()})
+   }
    Object.assign(proposal,{year,names})
   }
   const raw=JSON.stringify(proposal,null,2)+'\n'
   form.hidden=true;preview.hidden=false
   preview.innerHTML=`<h3>Review before sharing</h3>
    <p>Only the fields below go in the file. Check every name and the link for personal details.</p>
-   <div class="fd-saved">${entry?esc(entry.previous)+' → '+esc(proposal.name):`<b>${esc(proposal.title)} · ${proposal.year}</b><br>${esc(proposal.theme)} · ${esc(proposal.region)}<ol>${proposal.names.map(n=>'<li>'+esc(n)+'</li>').join('')}</ol>`}
+   <div class="fd-saved">${related?`<b>${esc(proposal.previous)}</b><br>${variation?'New finish · '+esc(proposal.variant):'Same pin'}<br>${esc(proposal.venue)} · ${esc(proposal.issued)} · ${esc(releaseNames[proposal.channel])}<br>`:entry?esc(proposal.previous)+' → '+esc(proposal.name)+'<br>':`<b>${esc(series?.title||proposal.title)} · ${proposal.year}</b><br>${partial?'Missing designs':esc(proposal.theme)+' · '+esc(proposal.region)}<ol>${proposal.names.map(n=>'<li>'+esc(n)+'</li>').join('')}</ol>`}
    <small>${esc(proposal.reference)}</small></div>
    <details><summary>Exact file contents</summary><pre id="proposal-json"></pre></details>
    <button class="fd-link" type="button" id="proposal-edit">‹ Edit details</button>
@@ -5426,6 +5486,7 @@ function indexView(){
  <div id="index-close"></div>
  <div id="index-results"></div>
  <details class="fd-origin" id="index-gaps"><summary>Help fill the gaps</summary>
+ ${openCalls()}
  <p>These sets still need details. You can prepare a suggestion without sharing your personal collection.</p>
  ${(openIndex.gaps||[]).map((g,i)=>`<div class="fd-guide"><small>${esc(g.region)} · ${esc(g.issued)}${g.expected?' · '+g.expected+' designs':''}</small>
  ${sourceLink(g.reference,g.title)}<p>${esc(g.missing)}.</p>${btn('gap:'+i,'Add details','fd-link')}</div>`).join('')}</details>
@@ -5442,6 +5503,7 @@ function indexView(){
  <div class="fd-tabs" id="guide-regions">${[['US','US'],['HK','Hong Kong'],['FR','Paris']].map(([id,title])=>`<button data-guide="${id}">${title}</button>`).join('')}</div>
  <div id="guide-rows"></div>`)
  finishSuggestion()
+ if($('add-missing'))$('add-missing').onclick=()=>contributeView($('missing-set').value,'extend')
  $('index-query').oninput=e=>{browse.q=e.target.value;seriesResults(true)}
  $('index-place').onchange=e=>{browse.place=e.target.value;seriesResults(true)}
  $('index-reset').onclick=()=>{browse.q=browse.place=$('index-place').value=$('index-query').value='';seriesResults(true)}
@@ -7004,6 +7066,7 @@ function action(key){
   case 'pinTab':tab=id;pageSize=60;pinGrid();break
   case 'more':pageSize+=60;pinGrid();break
   case 'index':indexView();break
+  case 'extend':case 'appearance':case 'variant':contributeView(id,op);break
   case 'contribute':contributeView(id);break
   case 'jsonIndex':indexDownload(false);break
   case 'csvIndex':indexDownload(true);break
