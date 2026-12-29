@@ -287,7 +287,7 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field #board-inspect .fd-jewel{flex:none;margin:0}
 #field #board-inspect small{margin:4px 0;font-size:12px}
 #field .fd-crop .fd-numbered .fd-jewel{border:0;border-radius:10px;background:#122051;box-shadow:0 2px 4px #13264a20}
-#field #board-form:has(#board-inspect) .fd-stick{position:static}
+#field #board-form:has(#board-inspect,#board-pause[open]) .fd-stick{position:static}
 #field .fd-candidates button{scroll-margin-bottom:88px}
 
 #field #journal-cards .fd-pick-row{justify-content:space-between;gap:9px;margin:0 0 7px;overflow-wrap:anywhere}
@@ -446,3 +446,10 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field .fd-design-share input{width:100%;min-width:0;font-size:1rem}
 #field .fd-design-share .fd-line button{flex:1;min-width:0}
 #field .fd-design-share small{display:block;text-align:center}
+
+#field .fd-draft .fd-alt{flex:1;min-width:0;text-align:left;padding-left:12px;overflow-wrap:anywhere}
+#field .fd-draft .fd-link{max-width:96px;white-space:normal}
+#field .fd-draft small{display:block;font-size:13px;font-weight:600;margin-top:3px}
+#field #board-pause{border-top:1px solid #c7def3;margin:10px 0}
+#field #board-pause summary{padding:8px 2px}
+#field #draft-status:empty{display:none}

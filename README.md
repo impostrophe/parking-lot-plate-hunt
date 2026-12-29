@@ -118,3 +118,9 @@ From [Disney Trip Field Notes](https://disneytripfieldnotes.com/). An independen
 Tap Edit, pick a design in the open index, then expand **Share this design**. Copy the link or use your phone’s share sheet. The [design page](https://plate-trip-roadbook.impostrophe.chatgpt.site/explore#pin=s_dd23_06_tongue) opens on the public site. It uses the published design ID. Your notes, cases, photos, counts and wishes stay on your device. Opening the link never adds a pin. Tap to collect it or see its whole set.
 
 The film slates show the decade. Matching books and envelopes pair the Hundred Acre Wood scenes and companions by issue number. These small illustrations are for navigation and never used as reference photos.
+
+### Pause a board review
+
+Open Pins → Scan board. After you review the boxes, use **Save for later** to keep selected crops, draft names and any links in this browser. The full board image, skipped rows and other case details are excluded. The same control works with a typed list. Finish adjusting the boxes before pausing.
+
+Return to Scan board on the same device to resume or discard. Saving the pins removes the draft after the gallery transaction succeeds. Drafts are temporary local work and are excluded from backups. Finish them before transferring your collection or clearing site storage.

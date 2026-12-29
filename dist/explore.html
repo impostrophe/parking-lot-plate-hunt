@@ -712,7 +712,7 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field #board-inspect .fd-jewel{flex:none;margin:0}
 #field #board-inspect small{margin:4px 0;font-size:12px}
 #field .fd-crop .fd-numbered .fd-jewel{border:0;border-radius:10px;background:#122051;box-shadow:0 2px 4px #13264a20}
-#field #board-form:has(#board-inspect) .fd-stick{position:static}
+#field #board-form:has(#board-inspect,#board-pause[open]) .fd-stick{position:static}
 #field .fd-candidates button{scroll-margin-bottom:88px}
 
 #field #journal-cards .fd-pick-row{justify-content:space-between;gap:9px;margin:0 0 7px;overflow-wrap:anywhere}
@@ -871,6 +871,13 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field .fd-design-share input{width:100%;min-width:0;font-size:1rem}
 #field .fd-design-share .fd-line button{flex:1;min-width:0}
 #field .fd-design-share small{display:block;text-align:center}
+
+#field .fd-draft .fd-alt{flex:1;min-width:0;text-align:left;padding-left:12px;overflow-wrap:anywhere}
+#field .fd-draft .fd-link{max-width:96px;white-space:normal}
+#field .fd-draft small{display:block;font-size:13px;font-weight:600;margin-top:3px}
+#field #board-pause{border-top:1px solid #c7def3;margin:10px 0}
+#field #board-pause summary{padding:8px 2px}
+#field #draft-status:empty{display:none}
 </style>
   
   
@@ -2433,7 +2440,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v49'
+const offlineVersion='v50'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -2603,7 +2610,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.23 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.24 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -4162,14 +4169,128 @@ function boardOrderByRow(boxes){
  }
  return rows.flatMap(r=>r.boxes.sort((a,b)=>a.x-b.x||a.y-b.y))
 }
-function boardStudio(){
+// Separate crop drafts and inspection photos from collected designs.
+// Reading a list never has to decode every image in the database.
+function privatePhotoStore(name){
+ let connection
+ return async (mode,operation)=>{
+  if(!connection)connection=new Promise((resolve,reject)=>{
+   const req=indexedDB.open(name,1)
+   req.onupgradeneeded=()=>{
+    req.result.createObjectStore('entries',{keyPath:'id'})
+    req.result.createObjectStore('images')
+   }
+   req.onerror=()=>{connection=null;reject(req.error)}
+   req.onsuccess=()=>{
+    const conn=req.result
+    conn.onversionchange=()=>{conn.close();connection=null}
+    conn.onclose=()=>{connection=null}
+    resolve(conn)
+   }
+  })
+  const db=await connection
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction(['entries','images'],mode)
+   let read
+   tx.onabort=()=>reject(tx.error||Error('Cancelled'))
+   tx.oncomplete=()=>resolve(read?.())
+   try{read=operation(tx.objectStore('entries'),tx.objectStore('images'))}
+   catch(e){tx.abort();reject(e)}
+  })
+ }
+}
+const draftTx=privatePhotoStore('field-pin-drafts')
+const draftList=()=>draftTx('readonly',s=>{
+ const req=s.getAll()
+ return ()=>req.result.sort((a,b)=>b.updated-a.updated)
+})
+const versionConflict='This draft changed in another window. Reopen Scan board for the latest copy.'
+function draftChange(prior,body=null){
+ const id=prior?.id||crypto.randomUUID()
+ const record=body&&{id,revision:crypto.randomUUID(),updated:Date.now(),label:body.label,n:body.rows.length,photos:!!body.items[0].photo}
+ return draftTx('readwrite',(s,images)=>{
+  const get=s.get(id)
+  let ok=false
+  get.onsuccess=()=>{
+   if(prior?!get.result||get.result.revision!==prior.revision:get.result)return
+   if(body){s.put(record);images.put(body,id)}
+   else{s.delete(id);images.delete(id)}
+   ok=true
+  }
+  return ()=>ok&&(record||true)
+ })
+}
+async function resumeDraft(prior){
+ const saved=await draftTx('readonly',(s,images)=>{
+  const a=s.get(prior.id),b=images.get(prior.id)
+  return ()=>a.result?.revision===prior.revision&&b.result
+ })
+ if(!saved)return false
+ const clean=(s,max)=>typeof s==='string'&&s.length<=max
+ const {label,year,dest,items,rows}=saved
+ if(!clean(label,160)||!clean(year,4)||!['case','todo'].includes(dest)||!Array.isArray(items)||!Array.isArray(rows)||
+   items.length!==rows.length||!items.length||rows.length>(prior.photos?100:300)||
+   !items.every(item=>prior.photos?clean(item.photo,400000)&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(item.photo):item.photo===undefined)||
+   !rows.every(r=>clean(r.name,160)&&(!r.link||clean(r.link,160))))throw Error('Check the draft')
+ // Never rely on imported or dangling links. The user can relink to a current design.
+ let lost=0
+ const state=rows.map(r=>{
+  if(!r.link||pins.has(r.link)&&r.identity===pinIdentity(pins.get(r.link)))return {name:r.name,link:r.link}
+  lost++
+  return {name:r.name}
+ })
+ return {items:items.map(p=>p.photo?{photo:p.photo}:{}),draft:{label,year,dest,rows:state,lost,prior}}
+}
+async function showDrafts(node){
+ const notice=$('draft-status')
+ try{
+  const records=await draftList()
+  if(!node.isConnected)return
+  node.replaceChildren()
+  if(!records.length)return
+  node.innerHTML='<h3>Continue a review</h3>'
+  for(const r of records){
+   const row=document.createElement('div')
+   row.className='fd-line fd-draft'
+   row.innerHTML=`<button type="button" class="fd-alt"><strong>${esc(r.label||'Untitled board')}</strong>
+   <small>${esc(r.n)} ${r.photos?'crops':'names'} · ${esc(new Date(r.updated).toLocaleDateString())}</small></button>
+   <button type="button" class="fd-link">Discard</button>`
+   const [go,remove]=row.querySelectorAll('button')
+   const fail=()=>{notice.textContent='Couldn’t open this draft. Check device storage.'}
+   go.onclick=async()=>{
+    try{
+     const resumed=await resumeDraft(r)
+     if(!row.isConnected||!panel.open)return
+     if(!resumed){notice.textContent=versionConflict;showDrafts(node);return}
+     reviewBoard(resumed.items,resumed.draft.dest==='case',resumed.draft)
+    }catch{fail()}
+   }
+   remove.onclick=async()=>{
+    if(!row.isConnected)return
+    if(remove.textContent==='Discard'){
+     remove.textContent='Discard now?'
+     setTimeout(()=>{remove.textContent='Discard'},5000)
+     return
+    }
+    try{
+     notice.textContent=await draftChange(r)?'Draft discarded. Your case is unchanged.':versionConflict
+     showDrafts(node)
+    }catch{notice.textContent='Couldn’t remove this draft.'}
+   }
+   node.append(row)
+  }
+ }catch{if(notice?.isConnected)notice.textContent='Drafts unavailable. You can still scan and save pins.'}
+}
+function boardStudio(notice=''){
  show('pins',`${galleryBack()}<h2>Scan a pin board</h2>
+ <small id="draft-status" role="status">${esc(notice)}</small><div id="draft-list"></div>
  <p>Spread pins apart on a plain, contrasting background. Fill the frame and leave a little room around the edges. Your photo stays here.</p>
  <label class="fd-pick">Choose a photo or take one<input type="file" accept="image/*" id="board-file"></label>
  <div id="board-stage" role="status"></div>
  <details><summary>Start with a list instead</summary>
  <label>One design per line<textarea id="board-list" rows="5" placeholder="Monorail&#10;Castle&#10;Fireworks"></textarea></label>
  <button id="board-paste" class="fd-alt">Review names</button></details>`)
+ showDrafts($('draft-list'))
  const stage=$('board-stage')
  $('board-paste').onclick=()=>{
   const names=$('board-list').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
@@ -4321,8 +4442,9 @@ function reviewBoard(items,owned,draft){
  while(groups().groups.has(label))label='Board · '+ParkTrips.today()+' #'+(++n)
  const refs=items.some(item=>item.photo)?allPins().filter(p=>p.photo):[]
  const linked=new Map()
- show('pins',`<div class="fd-line">${galleryBack()}${draft?'<button id="board-adjust" type="button">‹ Adjust boxes</button>':''}</div><h2>${items.length} ${items.length===1?'design':'designs'}</h2>
- <p>${draft?'Tap a thumbnail to inspect it or link by name. A new photo fills an empty spot. Saved photos and counts stay intact.':'Keep the numbered names or enter your own. Pick a catalog set to match designs by name and year.'}</p>
+ show('pins',`<div class="fd-line">${galleryBack()}${draft?.adjust?'<button id="board-adjust" type="button">‹ Adjust boxes</button>':''}</div><h2>${items.length} ${items.length===1?'design':'designs'}</h2>
+ ${draft?.lost?'<p role="alert">'+draft.lost+(draft.lost===1?' link changed or disappeared.':' links changed or disappeared.')+' Check the names or link again before saving.</p>':''}
+ <p>${items[0].photo?'Tap a thumbnail to inspect it or link by name. A new photo fills an empty spot. Saved photos and counts stay intact.':'Keep the numbered names or enter your own. Pick a catalog set to match designs by name and year.'}</p>
  ${refs.length?'<button id="board-find" type="button" class="fd-alt">◉ Match against '+refs.length+' gallery photos</button><div id="board-suggestions" role="status"></div>':''}
  <form id="board-form">
  <label>Set name<input required maxlength="160" id="board-set" list="known-sets" value="${esc(label)}"></label>
@@ -4331,6 +4453,10 @@ function reviewBoard(items,owned,draft){
  <label>Save to<select id="board-dest">${options([['case','My case'],['todo','To find']],owned?'case':'todo')}</select></label></div>
  <datalist id="known-designs"></datalist>
  ${items.map((p,i)=>`<div class="fd-line fd-crop">${p.photo?`<div class="fd-numbered"><button type="button" aria-label="Inspect or link pin ${i+1}" aria-expanded="false">${token({...p,name:String(i)})}</button><span>${i+1}</span></div>`:i+1}<input list="known-designs" aria-label="Design ${i+1}" maxlength="160" value="${esc(p.name)}" placeholder="Pin ${String(i+1).padStart(2,'0')}"><button type="button" aria-label="Skip design ${i+1}">×</button></div>`).join('')}
+ <details id="board-pause" class="fd-origin"><summary>Save for later</summary>
+ <p>${items[0].photo?'Keeps selected crops, names and links on this device. The original board and skipped pins are left out. Finish adjusting the boxes before you leave.':'Keeps selected names on this device. Skipped pins are left out.'} Drafts stay out of backups.</p>
+ <button id="draft-save" type="button" class="fd-alt">${draft?.prior?'Update draft':'Keep a draft'}</button>
+ <small id="draft-result" role="status"></small></details>
  <div class="fd-stick"><small id="board-hint" role="status"></small><button class="fd-main" id="board-save">Save pins</button></div></form>`)
  const form=$('board-form'),save=$('board-save'),rows=[...form.querySelectorAll('.fd-crop')]
  const known=new Map(allPins().map(p=>[pinIdentity(p),p]))
@@ -4350,6 +4476,7 @@ function reviewBoard(items,owned,draft){
   save.disabled=!list.length||keys.size!==list.length||list.some(p=>!p.set)
   $('board-hint').textContent=keys.size!==list.length?'Rename, unlink or skip repeated designs.':keys.size+' selected · '+matches+' already listed'
   save.textContent='Save to '+$('board-dest').selectedOptions[0].text
+  $('draft-save').disabled=!list.length
  }
  $('board-set').oninput=e=>{
   const found=allPins().filter(p=>norm(p.set)===norm(e.target.value))
@@ -4469,7 +4596,7 @@ function reviewBoard(items,owned,draft){
    }
    if(entry.skip)rows[i].querySelector(':scope > button').click()
   }
-  $('board-adjust').onclick=()=>{
+  if(draft.adjust)$('board-adjust').onclick=()=>{
    if(pending)return
    draft.adjust({form:{label:$('board-set').value,year:$('board-year').value,dest:$('board-dest').value},
     rows:rows.map((row,i)=>{
@@ -4502,16 +4629,45 @@ function reviewBoard(items,owned,draft){
   }
   status.textContent=count?'Possible matches for '+count+' of '+items.length+'. Tap Link to use a saved design. Linked pins keep their own set and photo. Existing counts stay intact.':'No close matches. Check the crops and names before saving.'
  }
+ $('board-pause').ontoggle=e=>{
+  if(e.currentTarget.open)e.currentTarget.scrollIntoView({block:'center'})
+ }
+ $('draft-save').onclick=async e=>{
+  const button=e.currentTarget,status=$('draft-result')
+  if(pending||!form.isConnected)return
+  const kept=[],state=[]
+  for(const [i,row] of rows.entries()){
+   if(row.classList.contains('skip'))continue
+   const input=row.querySelector('input'),p=linked.get(i)
+   const name=p?input.dataset.manual||'':input.value
+   state.push({name:name||input.placeholder,...(p?{link:p.id,identity:pinIdentity(p)}:{})})
+   kept.push(items[i].photo?{photo:items[i].photo}:{})
+  }
+  if(!kept.length)return
+  const body={label:$('board-set').value,year:$('board-year').value,dest:$('board-dest').value,items:kept,rows:state}
+  pending=true
+  button.disabled=true
+  try{
+   const result=await draftChange(draft?.prior,body)
+   if(!form.isConnected||!panel.open)return
+   if(!result){status.textContent=versionConflict;return}
+   fx();boardStudio('Draft saved here. Nothing added to your case.')
+  }catch{status.textContent='Draft not saved. Check free space and try again.'}
+  finally{pending=false;button.disabled=false}
+ }
  form.oninput=update;update()
- form.onsubmit=e=>{e.preventDefault();if(!save.disabled)storeBoard(read(),$('board-dest').value==='case',save)}
+ form.onsubmit=e=>{e.preventDefault();if(!save.disabled)storeBoard(read(),$('board-dest').value==='case',save,draft?.prior)}
 }
 // Merge inside a single read-write transaction, including the duplicate check.
 // A second tab or a repeated import must never bump a count or replace a photo.
-async function storeBoard(list,own,button){
+async function storeBoard(list,own,button,prior){
  if(pending)return
  pending=true;button.disabled=true
- let changes=[],existing=[],collected=0,stale=false
+ let changes=[],existing=[],collected=0,stale=false,retained=false
  try{
+  if(prior&&!(await draftList()).some(r=>r.id===prior.id&&r.revision===prior.revision)){
+   button.disabled=false;alert(versionConflict);return
+  }
   await transact('readwrite',s=>{
    const req=s.getAll()
    req.onsuccess=()=>{
@@ -4538,10 +4694,13 @@ async function storeBoard(list,own,button){
   })
   pins.clear()
   for(const p of [...basePins,...existing.concat(changes).sort(boardOrder)])pins.set(p.id,currentLabel(p))
+  if(prior){
+   try{retained=!await draftChange(prior)}catch{retained=true}
+  }
   if(!button.isConnected||!panel.open)return
   query=year=collection='';setName=(list.find(p=>!p.matchedId)||list[0]).set;tab='all';pageSize=60;editMode=false;undoPin=null
   pinShelf()
-  $('pin-grid').insertAdjacentHTML('beforebegin',`<div role="status" id="board-saved" class="fd-saved">${changes.length?changes.length+' saved'+(own?' · '+collected+' newly collected':''):'Already in your gallery'} · ${list.length-changes.length} unchanged</div>`)
+  $('pin-grid').insertAdjacentHTML('beforebegin',`<div role="status" id="board-saved" class="fd-saved">${changes.length?changes.length+' saved'+(own?' · '+collected+' newly collected':''):'Already in your gallery'} · ${list.length-changes.length} unchanged${retained?' · Check saved drafts':''}</div>`)
   fx()
  }catch{button.disabled=false;alert(stale?'A linked design changed in another window. Nothing was saved. Unlink it or reopen your gallery.':'Couldn’t save the set. Check free space and try again.')}
  finally{pending=false}
@@ -5464,30 +5623,8 @@ function nearPin(list){
 const reviewLabels=['Design and edition','Enamel and outlines','Back stamp and pattern','Post and edge finish']
 const viewLabels=['Pin','Reference','Pin reverse','Reference reverse','Pin edge','Reference edge']
 const reviewChoices={'':'Not checked',same:'Matches',different:'Differs'}
-let journalDB
-async function journalTx(mode,operation){
- if(!journalDB)journalDB=await new Promise((resolve,reject)=>{
-  const req=indexedDB.open('field-pin-inspections',1)
-  req.onupgradeneeded=()=>{
-   req.result.createObjectStore('entries',{keyPath:'id'})
-   req.result.createObjectStore('images')
-  }
-  req.onerror=()=>reject(req.error)
-  req.onsuccess=()=>{
-   const conn=req.result
-   conn.onversionchange=()=>{conn.close();journalDB=null}
-   resolve(conn)
-  }
- })
- return new Promise((resolve,reject)=>{
-  const tx=journalDB.transaction(['entries','images'],mode)
-  let read
-  tx.onabort=()=>reject(tx.error||Error('Cancelled'))
-  tx.oncomplete=()=>resolve(read?.())
-  try{read=operation(tx.objectStore('entries'),tx.objectStore('images'))}
-  catch(e){tx.abort();reject(e)}
- })
-}
+const journalTx=privatePhotoStore('field-pin-inspections')
+
 function journalList(){
  return journalTx('readonly',s=>{
   const q=s.getAll()
