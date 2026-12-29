@@ -144,3 +144,7 @@ Try **HKDL LE 300**, **香港華特迪士尼生日** or **Paint the Night**. Edi
 ### Help improve the pin index
 
 Choose **Help fill the gaps** in the open index to add names to a partial checklist. Under **Edit → Open metadata · Sources** on a design, suggest a corrected name, another release of the same pin, or a separately collectible finish. Reissues share the same count. Finishes have their own count. Use a public release link and your own wording. Preview the file and check the terms. Saving a suggestion leaves it on your device. Only share it if you want to submit it for review. No inventory change happens until a maintainer verifies the evidence and permission.
+
+### Review a board photo
+
+Choose **Scan board**, check your boxes and match the selected crops against your own gallery photos. When there are suggestions, choose **Review pairs**. **Line up** adjusts only the comparison. **Originals** switches back. Link one at a time or choose **Later** and revisit just those pairs at the end. Undo and Back work before saving. A pin already linked to another crop is marked. Use **Back to board** to check the names and destination, then save. Existing gallery counts and reference photos are preserved. Similarity cannot establish authenticity.

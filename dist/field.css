@@ -470,3 +470,30 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field #inspect-options span{min-width:0;overflow-wrap:anywhere}
 #field #inspect-options small{display:block;font-size:13px;margin:3px 0 0}
 #field #inspect-status:empty{display:none}
+
+/* Review one pair at a time. Keep the original form unmodified in the dialog. */
+#field .fd-content[hidden]{display:none}
+#field #board-deck{padding-top:3px;overflow-wrap:anywhere;text-align:center}
+#field #board-deck button{min-height:44px;touch-action:manipulation}
+#field #board-deck button:disabled{opacity:.48}
+#field #board-deck .fd-line{gap:5px}
+#field #board-deck progress{display:block;width:100%;height:6px;appearance:none;border:none;border-radius:10px;background:#dce6ff;margin:0 0 9px;overflow:hidden}
+#field #board-deck progress::-webkit-progress-bar{background:#dce6ff}
+#field #board-deck progress::-webkit-progress-value{background:linear-gradient(90deg,#6359ef,#1674dc,#0ca99b)}
+#field #board-deck progress::-moz-progress-bar{background:#0772c6}
+#field #deck-step{font-size:15px;outline:none}
+#field #board-deck .fd-deck-images{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#field #board-deck figure{margin:0;min-width:0;background:#14264e;border-radius:15px;overflow:hidden}
+#field #board-deck figcaption{font-size:13px;font-weight:750;line-height:1.45;background:#24428e;color:white;padding:4px}
+#field #board-deck figure+figure figcaption{background:#007670}
+#field #board-deck img{display:block;width:100%;height:auto;aspect-ratio:1;max-height:27dvh;object-fit:contain}
+#field #board-deck small{margin:4px 0;font-size:13px;line-height:1.3}
+#field #board-deck .fd-deck-meta{margin:10px auto 0;font-size:18px;line-height:1.15}
+#field .fd-deck-tools .fd-alt{margin:3px auto;width:auto;flex:1;font-size:14px;padding:5px}
+#field .fd-deck-tools .fd-link{font-size:14px;min-width:52px}
+#field #board-deck :focus-visible:not(#deck-step){outline:3px solid #1349c8;outline-offset:2px}
+@media(max-height:650px){
+ #field #board-deck img{max-height:21dvh}
+ #field #board-deck .fd-deck-meta{margin-top:6px}
+ #field #board-deck small{font-size:12px}
+}

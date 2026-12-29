@@ -895,6 +895,33 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field #inspect-options span{min-width:0;overflow-wrap:anywhere}
 #field #inspect-options small{display:block;font-size:13px;margin:3px 0 0}
 #field #inspect-status:empty{display:none}
+
+/* Review one pair at a time. Keep the original form unmodified in the dialog. */
+#field .fd-content[hidden]{display:none}
+#field #board-deck{padding-top:3px;overflow-wrap:anywhere;text-align:center}
+#field #board-deck button{min-height:44px;touch-action:manipulation}
+#field #board-deck button:disabled{opacity:.48}
+#field #board-deck .fd-line{gap:5px}
+#field #board-deck progress{display:block;width:100%;height:6px;appearance:none;border:none;border-radius:10px;background:#dce6ff;margin:0 0 9px;overflow:hidden}
+#field #board-deck progress::-webkit-progress-bar{background:#dce6ff}
+#field #board-deck progress::-webkit-progress-value{background:linear-gradient(90deg,#6359ef,#1674dc,#0ca99b)}
+#field #board-deck progress::-moz-progress-bar{background:#0772c6}
+#field #deck-step{font-size:15px;outline:none}
+#field #board-deck .fd-deck-images{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#field #board-deck figure{margin:0;min-width:0;background:#14264e;border-radius:15px;overflow:hidden}
+#field #board-deck figcaption{font-size:13px;font-weight:750;line-height:1.45;background:#24428e;color:white;padding:4px}
+#field #board-deck figure+figure figcaption{background:#007670}
+#field #board-deck img{display:block;width:100%;height:auto;aspect-ratio:1;max-height:27dvh;object-fit:contain}
+#field #board-deck small{margin:4px 0;font-size:13px;line-height:1.3}
+#field #board-deck .fd-deck-meta{margin:10px auto 0;font-size:18px;line-height:1.15}
+#field .fd-deck-tools .fd-alt{margin:3px auto;width:auto;flex:1;font-size:14px;padding:5px}
+#field .fd-deck-tools .fd-link{font-size:14px;min-width:52px}
+#field #board-deck :focus-visible:not(#deck-step){outline:3px solid #1349c8;outline-offset:2px}
+@media(max-height:650px){
+ #field #board-deck img{max-height:21dvh}
+ #field #board-deck .fd-deck-meta{margin-top:6px}
+ #field #board-deck small{font-size:12px}
+}
 </style>
   
   
@@ -2463,7 +2490,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v55'
+const offlineVersion='v56'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -2633,7 +2660,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.29 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.30 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -4725,6 +4752,158 @@ function reviewBoard(items,owned,draft){
     })})
   }
  }
+ // Compare photos only on request. Each decision uses the same edit state
+ // as the list below. No count, photo or link is written until Save pins.
+ const proposed=new Map()
+ function comparisonCards(){
+  const originalOrder=[...proposed.keys()].filter(i=>!rows[i].classList.contains('skip'))
+  let order=originalOrder
+  const launcher=$('board-review')
+  if(!order.length){$('board-suggestions').textContent='All suggestions are skipped. Restore a pin to compare it.';return}
+  closeInspector()
+  const content=form.closest('.fd-content'),top=panel.scrollTop
+  const card=document.createElement('section')
+  card.id='board-deck'
+  card.className='fd-content'
+  card.setAttribute('aria-label','Compare possible gallery matches')
+  content.hidden=true
+  panel.append(card)
+  function leave(){
+   card.remove();content.hidden=false
+   panel.scrollTop=top
+   launcher.textContent='Review again · '+originalOrder.filter(i=>linked.has(i)).length+' linked'
+   launcher.focus({preventScroll:true})
+  }
+  let at=0,which=0
+  const undo=[],later=new Set()
+  function apply(i,choice){
+   const link=linked.get(i)
+   if(link===choice)return
+   const input=rows[i].querySelector('input')
+   if(choice){
+    if(!link)input.dataset.manual=input.value
+    linked.set(i,choice)
+    input.value=choice.name;input.disabled=true
+   }else{
+    linked.delete(i)
+    input.value=input.dataset.manual||'';input.disabled=false
+   }
+   const choices=proposed.get(i)
+   showChoices(i,choice&&!choices.some(x=>x.p===choice)?[{p:choice},...choices]:choices)
+   update()
+  }
+  const taken=p=>[...linked].find(([i,q])=>i!==order[at]&&!rows[i].classList.contains('skip')&&q.id===p.id)?.[0]
+  function go(n){
+   at=n;which=0
+   const i=order[at]
+   if(i!==undefined){
+    const choices=proposed.get(i),current=linked.get(i)
+    if(current?.photo&&!choices.some(x=>x.p===current))choices.unshift({p:current})
+    const first=choices.findIndex(x=>x.p.photo&&x.p===current)
+    which=first<0?0:first
+   }
+   render()
+  }
+  function render(swap=false){
+   // Drop delayed decoding work when the user moves to a different pair.
+   const done=at>=order.length,n=originalOrder.filter(i=>linked.has(i)).length
+   const summary=done?'Review complete':'Match '+(at+1)+' of '+order.length
+   const step=done?order.length:at
+   const head=`<div class="fd-line"><button type="button" class="fd-link" id="deck-leave">‹ Board</button>
+    <strong id="deck-step" tabindex="-1">${summary}</strong>
+    <button type="button" class="fd-link" id="deck-undo" ${undo.length?'':'disabled'}>Undo</button></div>
+    <progress max="${order.length}" value="${step}" aria-label="Pairs reviewed"></progress>`
+   if(done){
+    card.innerHTML=head+`<div class="fd-sky"><small>MATCH REVIEW</small><h2>${n} of ${originalOrder.length} linked</h2>
+     <p>${later.size?'You left '+later.size+' for later. ':''}Return to the board to check your choices and save.</p></div>
+     ${later.size?`<button type="button" id="deck-later" class="fd-alt">Revisit ${later.size} left for later</button>`:''}
+     <button type="button" id="deck-done" class="fd-main">Back to board</button>
+     <button type="button" id="deck-again" class="fd-alt">Review again</button>`
+    if($('deck-later'))$('deck-later').onclick=()=>{order=originalOrder.filter(i=>later.has(i));go(0)}
+    $('deck-done').onclick=leave
+    $('deck-again').onclick=()=>{order=originalOrder;go(0)}
+   }else{
+    const i=order[at],choices=proposed.get(i),pick=choices[which].p
+    const other=taken(pick),conflict=other!==undefined
+    const selected=linked.get(i),same=selected===pick
+    const note=conflict?'Already linked to pin '+(other+1)+'.':same?'Linked to this design.':
+      selected?'Currently linked to '+selected.name+'.':'Your saved photo will stay in place.'
+    card.innerHTML=head+`<div class="fd-deck-images">
+     <figure><figcaption>Board · ${i+1}</figcaption><img alt="Pin ${i+1} from your board"></figure>
+     <figure><figcaption>Gallery</figcaption><img alt="Saved photo of ${esc(pick.name)}"></figure>
+    </div>
+    <div class="fd-deck-meta"><strong>${esc(galleryName(pick))}</strong>
+     <small>${esc(pick.set)}${pick.year&&pick.year!=='Unknown'?' · '+esc(pick.year):''}</small></div>
+    <div class="fd-line fd-deck-tools">
+     <button type="button" id="deck-align" class="fd-alt" aria-pressed="false">Line up</button>
+     ${choices.length>1?`<button type="button" class="fd-alt" id="deck-option">Option ${which+1} of ${choices.length} ›</button>`:''}
+    </div>
+    <small id="deck-status" role="status">${esc(note)}</small>
+    <button type="button" id="deck-link" class="fd-main" ${conflict?'disabled':''}>${same?'Keep link':selected?'Change link':'Link'}${at+1===order.length?' & finish':' & next'}</button>
+    <div class="fd-line fd-deck-tools">
+     <button type="button" class="fd-link" id="deck-prev" ${at?'':'disabled'}>‹ Back</button>
+     <button type="button" class="fd-alt" id="deck-pass">${selected?'Unlink':'No link'}</button>
+     <button type="button" class="fd-link" id="deck-next">Later ›</button>
+    </div>
+    <small>Compare designs only. Save from the board.</small>`
+    const photos=[items[i].photo,pick.photo]
+    const pictures=[...card.querySelectorAll('img')]
+    const originals=()=>pictures.forEach((pic,j)=>pic.src=photos[j])
+    originals()
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     const frames=card.querySelector('.fd-deck-images')
+     frames.animate?.([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:150})
+    }
+    $('deck-align').onclick=async e=>{
+     const button=e.currentTarget
+     if(button.getAttribute('aria-pressed')==='true'){
+      originals()
+      button.setAttribute('aria-pressed','false');button.textContent='Line up'
+      return
+     }
+     button.disabled=true
+     try{
+      const frames=await Promise.all(photos.map(photo=>photoCanvas(photo)))
+      if(!button.isConnected||!panel.open)return
+      const pair=alignedPinPair(...frames)
+      if(!pair)throw Error('No detail')
+      pictures.forEach((pic,j)=>pic.src=pair.canvases[j].toDataURL('image/jpeg',.88))
+      button.textContent='Originals'
+      button.setAttribute('aria-pressed','true')
+     }catch{
+      if(button.isConnected){
+       originals();button.textContent='Can’t align'
+      }
+     }finally{button.disabled=false}
+    }
+    if($('deck-option'))$('deck-option').onclick=()=>{which=(which+1)%choices.length;render(true)}
+    const choose=choice=>{
+     if(choice&&taken(choice)!==undefined)return
+     undo.push({at,i,which,order,old:linked.get(i),deferred:later.has(i)})
+     later.delete(i)
+     apply(i,choice)
+     fx(!!choice,choice?at===order.length-1?'full':'copy':'back')
+     go(at+1)
+    }
+    $('deck-link').onclick=()=>choose(pick)
+    $('deck-pass').onclick=()=>choose(null)
+    $('deck-next').onclick=()=>{later.add(i);go(at+1)}
+    $('deck-prev').onclick=()=>{if(at)go(at-1)}
+   }
+   $('deck-leave').onclick=leave
+   $('deck-undo').onclick=()=>{
+    const last=undo.pop()
+    if(!last)return
+    at=last.at;which=last.which;order=last.order
+    if(last.deferred)later.add(last.i);else later.delete(last.i)
+    apply(last.i,last.old)
+    fx(false,'back');render()
+   }
+   panel.scrollTop=0
+   $(swap?'deck-option':'deck-step').focus({preventScroll:true})
+  }
+  go(0)
+ }
  if(refs.length)$('board-find').onclick=async e=>{
   const button=e.currentTarget,status=$('board-suggestions')
   button.disabled=true
@@ -4743,9 +4922,17 @@ function reviewBoard(items,owned,draft){
    const choices=nearPin(candidates)?candidates.filter(s=>s.d<=35&&s.d<=candidates[0].d+10):[]
    if(!choices.length)continue
    count++
+   proposed.set(i,choices.slice())
    const previous=linked.get(i)
    if(previous&&!choices.some(x=>x.p===previous))choices.unshift({p:previous})
    showChoices(i,choices)
+  }
+  if(count){
+   const review=document.createElement('button')
+   review.id='board-review';review.type='button';review.className='fd-main'
+   review.textContent='Review '+count+(count===1?' pair':' pairs')+' ›'
+   review.onclick=comparisonCards
+   status.after(review)
   }
   status.textContent=count?'Possible matches for '+count+' of '+items.length+'. Tap Link to use a saved design. Linked pins keep their own set and photo. Existing counts stay intact.':'No close matches. Check the crops and names before saving.'
  }
