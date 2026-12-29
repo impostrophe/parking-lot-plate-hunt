@@ -128,3 +128,7 @@ Return to Scan board on the same device to resume or discard. Saving the pins re
 ### Finish a set
 
 Open Index to see a suggested set when you're at least halfway there with one to three designs left. Tap **Finish this set** to see just the missing pins. The shortcut skips partial checklists. You can undo the last tap or open the completed display case. A single design available in both Tokyo parks counts once.
+
+### Search saved references
+
+In **Lens**, choose a new pin photo. If you've kept inspection photos on this device, choose **Look through saved references** to search the reference fronts. Similarity helps locate a design and cannot establish authenticity. Choosing a result brings in its available reference views and source, preserves the current pin photos and starts a fresh review. Old notes, origin decisions, observations and photo retention settings stay with the previous inspection.

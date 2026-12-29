@@ -463,3 +463,10 @@ header .kicker+.fd-launch{position:absolute;right:12px;top:7px;min-height:32px;p
 #field .fd-finished>span{display:inline-block;color:#6544dd;font-size:42px;line-height:1;text-shadow:-21px -8px #1edbc7,20px -6px #fd6192}
 #field .fd-finished h3{font:800 1.55rem Georgia,serif;margin:5px auto}
 #field .fd-finished p{overflow-wrap:anywhere;margin:4px auto 12px}
+
+#field #inspect-options .fd-pick-row{margin:6px 0;border:1.5px solid #c7d8f4}
+#field #inspect-options .fd-pick-row[aria-pressed=true]{border:1.5px solid #17967b;background:#e0f9ee}
+#field #inspect-options img{flex:none;width:55px;height:55px;border-radius:12px;object-fit:contain;background:#edf3fd}
+#field #inspect-options span{min-width:0;overflow-wrap:anywhere}
+#field #inspect-options small{display:block;font-size:13px;margin:3px 0 0}
+#field #inspect-status:empty{display:none}
