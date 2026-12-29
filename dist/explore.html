@@ -2389,12 +2389,18 @@ panel.setAttribute('aria-labelledby','field-name')
 document.body.append(panel)
 let screen='',beeper
 let twinkle=0
-const fx=(up=true,cue='')=>{
+function activateAudio(){
  try{
   if(localStorage.getItem('plate-trip.sound.v1')==='off')return
   beeper??=new (window.AudioContext||window.webkitAudioContext)()
-  beeper.resume().catch(()=>{})
-  const ctx=beeper
+  if(beeper.state!=='running')beeper.resume().catch(()=>{})
+  return beeper
+ }catch{}
+}
+const fx=(up=true,cue='')=>{
+ try{
+  const ctx=activateAudio()
+  if(!ctx)return
   const colors={find:[[740,1109,1480],[830,1245,1660],[690,1035,1380]],copy:[[698,1047],[784,1176]],full:[[523,1046,1568,2092]],back:[[660,440]]}
   const bank=colors[cue]
   const tones=bank?bank[twinkle++%bank.length]:up?[659,988,1318]:[587,440]
@@ -2457,7 +2463,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v52'
+const offlineVersion='v53'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -2627,7 +2633,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.26 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.27 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -3496,17 +3502,75 @@ async function previewPins(file){
 function clearPins(){
  pinPriority=null;query=setName=year=collection='';tab='all';pageSize=60;editMode=false;undoPin=null;pinShelf()
 }
-async function savePin(p,remove=false){
- if(pending)return false
+// The object store is authoritative. Two app windows can each have stale
+// counts even when the shelf they were opened from looked identical.
+const samePinState=(a,b)=>a===b||!!a&&!!b&&
+ [...new Set([...Object.keys(a),...Object.keys(b)])].every(key=>Object.is(a[key],b[key]))
+function pinNotice(text,button){
+ if(!panel.open||screen!=='pins')return
+ $('pin-conflict')?.remove()
+ const node=document.createElement('div')
+ node.className='fd-saved';node.id='pin-conflict';node.setAttribute('role','status')
+ node.textContent=text
+ if(button){
+  const go=document.createElement('button')
+  go.type='button';go.className='fd-link';go.textContent='Load saved version'
+  go.onclick=button;node.append(go)
+ }
+ const target=$('pin-form')?.querySelector('button')||$('lens-attach')||$('pin-grid')
+ if(target)target.before(node);else panel.querySelector('.fd-content').prepend(node)
+ node.scrollIntoView({block:'nearest'})
+}
+async function changeOne(id,resolve){
+ if(pending)return
  pending=true
+ let before,after
  try{
-  if(!remove&&p.count===undefined)p={...p,count:0}
-  await transact('readwrite',s=>remove?s.delete(p.id):s.put(p))
-  if(remove)pins.delete(p.id)
-  else pins.set(p.id,p)
-  return true
- }catch{alert('Could not save this pin. Check browser storage.');return false}
+  await transact('readwrite',store=>{
+   const q=store.get(id)
+   q.onsuccess=()=>{
+    before=q.result?currentLabel(q.result):baseById.get(id)
+    after=resolve(before)
+    if(after===undefined)return
+    if(after===null)store.delete(id)
+    else store.put(after)
+   }
+  })
+  const latest=after===undefined?before:after
+  if(latest)pins.set(id,latest)
+  else pins.delete(id)
+  return {before,after}
+ }catch{alert('Could not save this pin. Check browser storage.')}
  finally{pending=false}
+}
+async function savePin(p,remove=false,expected=pins.get(p.id)){
+ const item=p.count===undefined?{...p,count:0}:p
+ const saved=await changeOne(p.id,current=>samePinState(current,expected)?(remove?null:item):undefined)
+ if(!saved)return false
+ if(saved.after!==undefined)return true
+ pinNotice('This pin changed in another window. Nothing was overwritten. ',()=>{
+  const current=pins.get(p.id)
+  if(current)pinEditor(current);else openPins()
+ })
+ return false
+}
+function undoOne(){
+ activateAudio()
+ const undo=undoPin
+ if(!undo)return
+ const commit=async()=>{
+  if(undo!==undoPin)return
+  const old=undo.previous
+  const result=await changeOne(old.id,now=>samePinState(now,undo.applied)?
+   old.count===undefined?{...old,count:0}:old:undefined)
+  if(!result||undoPin!==undo)return
+  undoPin=null
+  if($('pin-grid')&&panel.open)pinShelf(true)
+  if(result.after===undefined){
+   pinNotice('This pin changed in another window. Kept the newer version.')
+  }else fx(false,'back')
+ }
+ pinQueue=pinQueue.then(commit,commit)
 }
 function celebratePin(origin,cue){
  if(!origin||cue==='back'||matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return
@@ -3531,22 +3595,40 @@ function celebratePin(origin,cue){
 }
 let pinQueue=Promise.resolve()
 function countPin(p,n,extra={}){
+ // Unlock during the gesture, before IndexedDB waits on other windows.
+ activateAudio()
  const grid=$('pin-grid')
  const origin=grid?.querySelector('[data-f="pin:'+p.id+'"] .fd-jewel')?.getBoundingClientRect()
  const source=panel.querySelector('.fd-content')
  const commit=async()=>{
-  const previous=pins.get(p.id)
-  if(!previous||n<0&&!previous.count)return
-  if(n>0&&previous.count===Number.MAX_SAFE_INTEGER)return alert('The saved count is already at its limit.')
-  const count=(previous.count||0)+n
-  const group=(grid&&summary||groups()).groups.get(previous.set)
+  let problem=''
+  const outcome=await changeOne(p.id,current=>{
+   if(!current||p.id.startsWith('u')&&(current.set!==p.set||current.name!==p.name||current.year!==p.year)){
+    problem='This design was removed or renamed in another window. Nothing added.';return
+   }
+   if(extra.photo&&current.photo&&current.photo!==extra.photo){
+    problem='A photo was added in another window. Your current photo wasn’t saved.';return
+   }
+   if(n<0&&!current.count){problem='The count is already zero.';return}
+   if(n>0&&current.count===Number.MAX_SAFE_INTEGER){problem='The saved count is already at its limit.';return}
+   return {...current,...extra,count:(current.count||0)+n,
+    added:n>0?Date.now():current.added,last:n>0?ParkTrips.today():current.last}
+  })
+  if(!outcome)return
+  const {before:previous,after:record}=outcome
+  if(!record){
+   undoPin=null
+   if($('pin-grid')&&panel.open)pinShelf(true)
+   pinNotice(problem,()=>openPins())
+   return
+  }
+  const count=record.count
+  const group=count===1&&n>0?groups().groups.get(previous.set):null
   const total=Math.max(group?.n||0,setSizes.get(previous.set)||0)
-  const complete=count===1&&n>0&&total>1&&group.have+1===total&&!uncertainSets.has(previous.set)
+  const complete=total>1&&group&&group.have===total&&!uncertainSets.has(previous.set)
   const cue=n<0?'back':complete?'full':previous.count?'copy':'find'
   fx(n>0,cue)
-  const record={...previous,...extra,count,added:n>0?Date.now():previous.added,last:n>0?ParkTrips.today():previous.last}
-  if(!await savePin(record))return
-  undoPin=n>0?previous:null
+  undoPin=n>0?{name:previous.name,previous,applied:record}:null
   winText=complete?'✦ All '+total+' listed pins found!':galleryName(previous)+(count>1?' ×'+count:' added')
   if(!panel.open||screen!=='pins'||!source?.isConnected&&!(grid&&$('pin-grid')))return
   pinShelf(!!$('pin-grid'))
@@ -3602,7 +3684,7 @@ function pinEditor(p){
     item.photo=c.toDataURL('image/jpeg',.84)
    }catch{return alert('Try a JPEG or PNG photo.')}
   }
-  if(await savePin(item)){editMode=false;collection='';setName=item.set;year=query='';undoPin=null;tab='all';fx();pinShelf()}
+  if(await savePin(item,false,p||undefined)){editMode=false;collection='';setName=item.set;year=query='';undoPin=null;tab='all';fx();pinShelf()}
  }
 }
 function exportPins(){
@@ -6510,7 +6592,7 @@ function lensView(startPin=null,resume=null,reference=null){
      seq++
      year=query=collection='';tab='all';editMode=false;pageSize=60;setName=p.set
      if(add){await countPin(p,1,extra);return}
-     if(!await savePin({...p,...extra}))return
+     if(!await savePin({...p,...extra},false,p))return
      if(!matches.isConnected||!panel.open)return
      undoPin=null;fx();pinShelf()
      $('pin-grid').insertAdjacentHTML('beforebegin','<div id="reference-saved" class="fd-saved" role="status">Photo saved · Count unchanged</div>')
@@ -6918,8 +7000,8 @@ function action(key){
   }
   case 'again':countPin(selectedPin,1);break
   case 'minus':countPin(selectedPin,-1);break
-  case 'pinRewind':case 'undoPin':if(undoPin)savePin(undoPin).then(ok=>{if(ok){undoPin=null;if($('pin-grid'))pinShelf(true);fx(false,'back')}});break
-  case 'deletePin':if(confirm('Delete this pin, photo and count?'))savePin(selectedPin,true).then(ok=>{if(ok){undoPin=null;pinShelf()}});break
+  case 'pinRewind':case 'undoPin':undoOne();break
+  case 'deletePin':if(confirm('Delete this pin, photo and count?'))savePin(selectedPin,true,selectedPin).then(ok=>{if(ok){undoPin=null;pinShelf()}});break
   case 'files':files();break
   case 'bulkPhotos':bulkPhotos();break
   case 'clearPins':clearPins();break

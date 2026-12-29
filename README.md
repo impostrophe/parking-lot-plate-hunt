@@ -132,3 +132,7 @@ Open Index to see a suggested set when you're at least halfway there with one to
 ### Search saved references
 
 In **Lens**, choose a new pin photo. If you've kept inspection photos on this device, choose **Look through saved references** to search the reference fronts. Similarity helps locate a design and cannot establish authenticity. Choosing a result brings in its available reference views and source, preserves the current pin photos and starts a fresh review. Old notes, origin decisions, observations and photo retention settings stay with the previous inspection.
+
+### Collecting in more than one window
+
+Two windows that share the same browser storage can both tap the same pin. Each find counts. Reopen Pins to refresh the other window. If a saved pin changes while you edit, copy any notes you want to keep before choosing **Load saved version**. Undo also checks for newer changes. Separate browsers or devices still need an export to move a collection.
