@@ -2,8 +2,8 @@
   "format": "field-notes-pins-1",
   "license": "CC0-1.0",
   "scope": "Our original factual metadata and arrangement only. No license to images, brands or external pages. Partial coverage.",
-  "designs": 768,
-  "releases": 229,
+  "designs": 803,
+  "releases": 235,
   "sources": [
     {
       "key": "mm22",
@@ -798,6 +798,16 @@
       ]
     },
     {
+      "key": "world-wdw-blind21",
+      "title": "WDW 50th · Mystery",
+      "region": "Walt Disney World",
+      "references": [
+        "https://www.magicalearscollectibles.com/disney-mystery-pin-pack--walt-disney-world-50th-anniversary--2-pc.html",
+        "https://parkscollectibles.com/products/disney-pin-wdw-50th-anniversary-mystery-box-2-random-pins-sealed",
+        "https://www.disneypinforum.com/threads/2021-pin-discussion.75165/page-47"
+      ]
+    },
+    {
       "key": "world-hk-bday",
       "title": "Hong Kong Disneyland · Walt’s birthday 2005–2017",
       "region": "Hong Kong Disneyland",
@@ -868,6 +878,21 @@
         "https://www.wdw-magazine.com/minnie-mouse-the-main-attraction-merch/",
         "https://www.laughingplace.com/w/news/2020/10/16/shopdisney-2020-minnie-mouse-the-main-attraction-collection/",
         "https://allears.net/2020/01/15/disneys-upcoming-main-attraction-collection-to-include-a-must-have-pin-portfolio/"
+      ]
+    },
+    {
+      "key": "world-d23-resort21",
+      "title": "WDW 50th · D23",
+      "region": "D23",
+      "references": [
+        "https://www.disneyfoodblog.com/2020/12/30/exclusive-retro-disney-collectibles-coming-for-2021-d23-gold-members/",
+        "https://www.laughingplace.com/w/articles/2021/12/15/top-10-pin-releases-2021/",
+        "https://wdwnt.com/2021/07/d23-to-release-four-gold-member-exclusive-pin-sets-celebrating-walt-disney-worlds-50th-anniversary/",
+        "https://mickeyblog.com/2021/07/28/new-pin-set-tributes-disneys-magic-kingdom-park/",
+        "https://wdwnt.com/2021/09/d23-reveals-limited-edition-the-vacation-kingdom-of-the-world-pin-set-featuring-goofy-dreamfinder-rizzo-the-rat-and-more/",
+        "https://mickeyblog.com/2021/10/06/the-vacation-kingdom-of-the-world-pin-set-now-available-for-d23-gold-members/",
+        "https://wdwnt.com/2021/10/NEW-D23-EXCLUSIVE-GALACTIC-JOURNEYS-PIN-SET-CELEBRATING-50-YEARS-OF-WALT-DISNEY-WORLD/",
+        "https://wdwnt.com/2021/10/final-limited-edition-d23-50th-anniversary-pin-set-celebrates-mickey-mouse/"
       ]
     },
     {
@@ -6634,6 +6659,96 @@
       "series": "world-mk-crest21"
     },
     {
+      "id": "cab052bb2398655d9",
+      "name": "Park favorites · Small World · Child in a tiki mask",
+      "variant": "",
+      "release": "wdw-blind21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Park favorites",
+      "series": "world-wdw-blind21"
+    },
+    {
+      "id": "c2cb158888212d2fd",
+      "name": "Park favorites · MuppetVision · Waldo",
+      "variant": "",
+      "release": "wdw-blind21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Park favorites",
+      "series": "world-wdw-blind21"
+    },
+    {
+      "id": "ce55665cf9a485965",
+      "name": "Park favorites · CommuniCore · SMRT-1",
+      "variant": "",
+      "release": "wdw-blind21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Park favorites",
+      "series": "world-wdw-blind21"
+    },
+    {
+      "id": "c2b9a6065b458bd09",
+      "name": "Park favorites · Kitchen Kabaret · Mr. Dairy Goodz",
+      "variant": "",
+      "release": "wdw-blind21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Park favorites",
+      "series": "world-wdw-blind21"
+    },
+    {
+      "id": "c7ca29f015244a82b",
+      "name": "Park favorites · Haunted Mansion · Madame Leota",
+      "variant": "",
+      "release": "wdw-blind21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Park favorites",
+      "series": "world-wdw-blind21"
+    },
+    {
+      "id": "c58c1074a33bf5f70",
+      "name": "Park favorites · Country Bear Jamboree · Big Al",
+      "variant": "",
+      "release": "wdw-blind21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Park favorites",
+      "series": "world-wdw-blind21"
+    },
+    {
+      "id": "c218b005a8568b4de",
+      "name": "Park favorites · Imagination · Figment",
+      "variant": "",
+      "release": "wdw-blind21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Park favorites",
+      "series": "world-wdw-blind21"
+    },
+    {
+      "id": "c1845c60656bc4127",
+      "name": "Park favorites · Mad Tea Party · Alice",
+      "variant": "",
+      "release": "wdw-blind21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Park favorites",
+      "series": "world-wdw-blind21"
+    },
+    {
+      "id": "c6c4a8d3889cfe358",
+      "name": "Park favorites · Sunshine Tree Terrace · Orange Bird",
+      "variant": "",
+      "release": "wdw-blind21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Park favorites",
+      "series": "world-wdw-blind21"
+    },
+    {
+      "id": "cd181e930b75a07e2",
+      "name": "Park favorites · Ratatouille · Remy",
+      "variant": "",
+      "release": "wdw-blind21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Park favorites",
+      "series": "world-wdw-blind21"
+    },
+    {
       "id": "w_hk-bday-2005_pin",
       "name": "2005 · Mickey · Name tag",
       "variant": "",
@@ -8117,6 +8232,231 @@
       "year": 2020,
       "theme": "Collector portfolio",
       "series": "seq-ma20"
+    },
+    {
+      "id": "c970a7982e827127c",
+      "name": "Gold member gift · Star Tours · Captain R3-X",
+      "variant": "",
+      "release": "d23-gold21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Gold member gift",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "c0da776619d3bdba0",
+      "name": "Gold member gift · Everest · Yeti",
+      "variant": "",
+      "release": "d23-gold21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Gold member gift",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "c87bb6014aa3bf99f",
+      "name": "Gold member gift · Country Bear Jamboree · Henry",
+      "variant": "",
+      "release": "d23-gold21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Gold member gift",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "ced85a029500aca25",
+      "name": "Gold member gift · Imagination · Figment",
+      "variant": "",
+      "release": "d23-gold21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Gold member gift",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "c3ca06d83f2671035",
+      "name": "Gold member gift · Orange Bird · Resort logo",
+      "variant": "",
+      "release": "d23-gold21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Gold member gift",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "cea6e4ebf8a78019d",
+      "name": "Magic Kingdom · Pirates · Peg Leg Parrot",
+      "variant": "",
+      "release": "d23-kingdom21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Magic Kingdom",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "c313a8611db0297ab",
+      "name": "Magic Kingdom · 20,000 Leagues · Sea serpent",
+      "variant": "",
+      "release": "d23-kingdom21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Magic Kingdom",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "c52d1d10de73fd9bd",
+      "name": "Magic Kingdom · Country Bear Jamboree · Bubbles",
+      "variant": "",
+      "release": "d23-kingdom21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Magic Kingdom",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "c0bb97071b19322de",
+      "name": "Magic Kingdom · Mickey Mouse Revue · Maestro",
+      "variant": "",
+      "release": "d23-kingdom21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Magic Kingdom",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "cc98bffc49a95c70c",
+      "name": "Magic Kingdom · Mr. Toad’s Wild Ride · Red demon",
+      "variant": "",
+      "release": "d23-kingdom21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Magic Kingdom",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "c0f450b5eecc31fe1",
+      "name": "Vacation Kingdom · TriceraTop Spin · Triceratops",
+      "variant": "",
+      "release": "d23-vacation21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Vacation Kingdom",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "cc618d66cfbec2e2d",
+      "name": "Vacation Kingdom · MuppetVision · Rizzo",
+      "variant": "",
+      "release": "d23-vacation21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Vacation Kingdom",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "cd4f3bfada6f67d1b",
+      "name": "Vacation Kingdom · Imagination · Dreamfinder",
+      "variant": "",
+      "release": "d23-vacation21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Vacation Kingdom",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "c1f66c366570c0a82",
+      "name": "Vacation Kingdom · Polynesian Resort · Tiki",
+      "variant": "",
+      "release": "d23-vacation21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Vacation Kingdom",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "c37293877bdacca76",
+      "name": "Vacation Kingdom · River Country · Goofy",
+      "variant": "",
+      "release": "d23-vacation21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Vacation Kingdom",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "c187dd58f103b65d1",
+      "name": "Galactic Journeys · Timekeeper · Nine-Eye",
+      "variant": "",
+      "release": "d23-galactic21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Galactic Journeys",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "c0195b95641bf5dc7",
+      "name": "Galactic Journeys · Galaxy’s Edge · Dok-Ondar",
+      "variant": "",
+      "release": "d23-galactic21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Galactic Journeys",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "cb8bba3ee666b1ff8",
+      "name": "Galactic Journeys · Na’vi River Journey · Shaman of Songs",
+      "variant": "",
+      "release": "d23-galactic21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Galactic Journeys",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "c20149360ba967cdb",
+      "name": "Galactic Journeys · Alien Encounter · Skippy",
+      "variant": "",
+      "release": "d23-galactic21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Galactic Journeys",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "c27d546b0f0a3570d",
+      "name": "Galactic Journeys · CommuniCore · SMRT-1",
+      "variant": "",
+      "release": "d23-galactic21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · Galactic Journeys",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "cd7c05bbc79b4edd8",
+      "name": "All Started by a Mouse · Runaway Railway · Mickey, Minnie and Chuuby",
+      "variant": "",
+      "release": "d23-mouse21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · All Started by a Mouse",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "c04263a6cb1b97e4e",
+      "name": "All Started by a Mouse · SpectroMagic · Magician Mickey",
+      "variant": "",
+      "release": "d23-mouse21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · All Started by a Mouse",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "cc77836292b7b2bac",
+      "name": "All Started by a Mouse · Hollywood Studios · Director Mickey",
+      "variant": "",
+      "release": "d23-mouse21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · All Started by a Mouse",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "c3f51ee7bcbf3c738",
+      "name": "All Started by a Mouse · Living Seas · Scuba Mickey",
+      "variant": "",
+      "release": "d23-mouse21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · All Started by a Mouse",
+      "series": "world-d23-resort21"
+    },
+    {
+      "id": "cf11b733720f3663d",
+      "name": "All Started by a Mouse · EPCOT · Space Mickey",
+      "variant": "",
+      "release": "d23-mouse21",
+      "year": 2021,
+      "theme": "Walt Disney World 50th · All Started by a Mouse",
+      "series": "world-d23-resort21"
     },
     {
       "id": "f_fieldnotes_d_1363933485e9c6c81a907450",
@@ -9780,6 +10120,14 @@
       "editionSize": 2000
     },
     {
+      "release": "wdw-blind21",
+      "venue": "Walt Disney World",
+      "issued": "2021-09",
+      "channel": "mystery",
+      "expected": 10,
+      "checked": "2026-12-28"
+    },
+    {
       "release": "hk-bday-2005",
       "venue": "Hong Kong Disneyland",
       "issued": "2005",
@@ -11103,6 +11451,70 @@
         "https://allears.net/2020/01/15/disneys-upcoming-main-attraction-collection-to-include-a-must-have-pin-portfolio/",
         "https://www.disneyfoodblog.com/2020/01/14/check-this-out-minnie-mouse-the-main-attraction-collection-will-include-special-items-for-pin-collectors/"
       ]
+    },
+    {
+      "release": "d23-gold21",
+      "venue": "D23",
+      "issued": "2021",
+      "channel": "gift",
+      "expected": 5,
+      "checked": "2026-12-28",
+      "references": [
+        "https://www.disneyfoodblog.com/2020/12/30/exclusive-retro-disney-collectibles-coming-for-2021-d23-gold-members/",
+        "https://www.laughingplace.com/w/articles/2021/12/15/top-10-pin-releases-2021/"
+      ]
+    },
+    {
+      "release": "d23-kingdom21",
+      "venue": "D23",
+      "issued": "2021-08",
+      "channel": "retail",
+      "expected": 5,
+      "checked": "2026-12-28",
+      "references": [
+        "https://wdwnt.com/2021/07/d23-to-release-four-gold-member-exclusive-pin-sets-celebrating-walt-disney-worlds-50th-anniversary/",
+        "https://mickeyblog.com/2021/07/28/new-pin-set-tributes-disneys-magic-kingdom-park/"
+      ],
+      "editionSize": 2500
+    },
+    {
+      "release": "d23-vacation21",
+      "venue": "D23",
+      "issued": "2021-09",
+      "channel": "retail",
+      "expected": 5,
+      "checked": "2026-12-28",
+      "references": [
+        "https://wdwnt.com/2021/09/d23-reveals-limited-edition-the-vacation-kingdom-of-the-world-pin-set-featuring-goofy-dreamfinder-rizzo-the-rat-and-more/",
+        "https://mickeyblog.com/2021/10/06/the-vacation-kingdom-of-the-world-pin-set-now-available-for-d23-gold-members/"
+      ],
+      "editionSize": 2500
+    },
+    {
+      "release": "d23-galactic21",
+      "venue": "D23",
+      "issued": "2021-10",
+      "channel": "retail",
+      "expected": 5,
+      "checked": "2026-12-28",
+      "references": [
+        "https://wdwnt.com/2021/10/NEW-D23-EXCLUSIVE-GALACTIC-JOURNEYS-PIN-SET-CELEBRATING-50-YEARS-OF-WALT-DISNEY-WORLD/",
+        "https://www.laughingplace.com/w/articles/2021/12/15/top-10-pin-releases-2021/"
+      ],
+      "editionSize": 2500
+    },
+    {
+      "release": "d23-mouse21",
+      "venue": "D23",
+      "issued": "2021-11",
+      "channel": "retail",
+      "expected": 5,
+      "checked": "2026-12-28",
+      "references": [
+        "https://www.laughingplace.com/w/articles/2021/12/15/top-10-pin-releases-2021/",
+        "https://wdwnt.com/2021/10/final-limited-edition-d23-50th-anniversary-pin-set-celebrates-mickey-mouse/"
+      ],
+      "editionSize": 2500
     },
     {
       "release": "f_fieldnotes_r_d2fe6f27114732fe1413f6d1",

@@ -89,7 +89,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v59'
+const offlineVersion='v60'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -259,7 +259,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.33 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.34 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -1478,10 +1478,30 @@ const islandEmblem=id=>{
 function parkKeepsake(p){
  const entry=openEntries.get(p.id)
  const series=entry?.series
- if(series!=='seq-ma20'&&series!=='world-mk-crest21')return ''
+ const anniversary=series==='world-d23-resort21'||series==='world-wdw-blind21'
+ if(!anniversary&&series!=='seq-ma20'&&series!=='world-mk-crest21')return ''
  const outline=(d,c)=>jewelPath(d,c,'#633542',5)+jewelPath(d,c,'#ffdb92',2.7)
  const trim=(d,c='#fff7d5',n=2)=>jewelPath(d,'none',c,n)
  const badge=(x,y,s,label)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><text x="0" y="7">'+esc(label)+'</text></g>'
+ if(anniversary){
+  const shapes={
+   'd23-gold21':'M17 29H55V37H17ZM21 37V51H51V37M36 28V52M35 28C8 27 27 3 35 28C64 24 42 5 35 28',
+   'd23-kingdom21':'M18 51V33H26V39H30V25L36 14L42 25V39H46V33H54V51H41V46Q36 38 31 46V51ZM18 29L22 22L26 29ZM46 29L50 22L54 29Z',
+   'd23-vacation21':'M13 38H60M24 37A12 12 0 0 1 48 37M36 20V15M21 33L15 31M50 33L56 31M25 25L21 20M47 25L51 20M19 45Q25 41 31 45T43 45T55 45M26 51H46',
+   'd23-galactic21':'M51 35A15 15 0 1 1 21 35A15 15 0 1 1 51 35M22 35C-6 62 78 28 51 27M25 40L47 31',
+   'd23-mouse21':'M18 30H54V52H18ZM17 24L51 15L53 21L18 30ZM25 23L31 27M34 20L41 24M31 35L42 41L31 47Z',
+   'wdw-blind21':'M26 28C26 13 47 15 47 27C47 36 36 32 36 41M36 48V50'
+  }
+  const key=entry.release
+  const paletteIndex=Array.from(p.id).reduce((hash,ch)=>(hash*23+ch.charCodeAt(0))&7,0)
+  const [light,dark]=pinSwatches[paletteIndex]
+  const subject=p.name.split(' · ').at(-1)
+  const letters=({'Space Mickey':'SP','Scuba Mickey':'SC','SMRT-1':'S1'})[subject]||subject.split(/[ -]/).filter(s=>s&&s!=='and'&&s!=='of').map(s=>s[0]).join('').slice(0,3)
+  return brooch(outline('M36 4L44 9L55 10L60 20L66 29L63 41L61 49L50 57H21L11 49L9 41L6 29L12 20L17 10L28 9Z',dark)+
+   jewelPath('M36 7L43 24L61 25L47 35L52 51L36 42L20 51L25 35L11 25L29 24Z',light,'none',0)+
+   trim(shapes[key],'#282060',5)+trim(shapes[key],'#fff1c6',2.7)+glint(20,18,4)+
+   outline('M12 49Q36 55 60 49L55 64Q36 69 17 64Z',dark)+badge(36,58,.64,letters))
+ }
  if(series==='world-mk-crest21'){
   const title=galleryName(p).replace(/^Walt Disney World /,'')
   const letters=title.split(' ').filter(s=>!['the','of','a'].includes(s.toLowerCase())).map(s=>s[0]).join('').slice(0,3)
@@ -3028,12 +3048,15 @@ function galleryTheme(p){
  return prefix&&p.set.startsWith(prefix)?p.set.slice(prefix.length):p.set?.split(' · ').at(-1)
 }
 function gallerySet(p){
- const label=seriesTerms(galleryTheme(p))
+ const series=openEntries.get(p.id)?.series
+ const label=series==='world-d23-resort21'||series==='world-wdw-blind21'?p.name.split(' · ')[0]:seriesTerms(galleryTheme(p))
  const yr=year&&!year.endsWith('s')?year:p.year
  return label.endsWith(' '+yr)?label.slice(0,-yr.length-1):label
 }
 const galleryName=p=>{
  if(p.id?.startsWith('w_hk-bday-'))return p.name.replace(/^\d{4} · /,'')
+ const series=openEntries.get(p.id)?.series
+ if(series==='world-d23-resort21'||series==='world-wdw-blind21')return p.name.split(' · ').slice(1).join(' · ')
  const prefix=galleryTheme(p)+' · '
  return wordsForPin.has(p.id)&&p.name.startsWith(prefix)?p.name.slice(prefix.length):p.name
 }
