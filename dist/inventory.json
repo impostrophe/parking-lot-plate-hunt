@@ -2,8 +2,8 @@
   "format": "field-notes-pins-1",
   "license": "CC0-1.0",
   "scope": "Our original factual metadata and arrangement only. No license to images, brands or external pages. Partial coverage.",
-  "designs": 711,
-  "releases": 215,
+  "designs": 768,
+  "releases": 229,
   "sources": [
     {
       "key": "mm22",
@@ -789,6 +789,15 @@
       ]
     },
     {
+      "key": "world-mk-crest21",
+      "title": "WDW 50th · Attraction crests",
+      "region": "Walt Disney World",
+      "references": [
+        "https://disneypinsblog.com/blogs/news/attraction-crests-walt-disney-world-50th-anniversary-pin-series",
+        "https://wdwnt.com/2021/10/photos-all-twenty-opening-day-attractions-pins-for-the-50th-anniversary-at-magic-kingdom/"
+      ]
+    },
+    {
       "key": "world-hk-bday",
       "title": "Hong Kong Disneyland · Walt’s birthday 2005–2017",
       "region": "Hong Kong Disneyland",
@@ -849,6 +858,16 @@
       "references": [
         "https://www.disneyphile.fr/pin-tastic-tuesdays-2024-la-belle-et-le-clochard-winnie-encanto/",
         "https://disneypinsblog.com/blogs/news/tagged/disney-store-uk"
+      ]
+    },
+    {
+      "key": "seq-ma20",
+      "title": "Minnie · The Main Attraction",
+      "region": "Disney Store",
+      "references": [
+        "https://www.wdw-magazine.com/minnie-mouse-the-main-attraction-merch/",
+        "https://www.laughingplace.com/w/news/2020/10/16/shopdisney-2020-minnie-mouse-the-main-attraction-collection/",
+        "https://allears.net/2020/01/15/disneys-upcoming-main-attraction-collection-to-include-a-must-have-pin-portfolio/"
       ]
     },
     {
@@ -6435,6 +6454,186 @@
       "series": "world-hk-lny14-toys"
     },
     {
+      "id": "cc825d04d5d55898e",
+      "name": "Attraction crests · Cinderella’s Golden Carrousel",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "cf5f8ef4c5db66f2c",
+      "name": "Attraction crests · Country Bear Jamboree",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "c5c77b5747585821a",
+      "name": "Attraction crests · Dumbo the Flying Elephant",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "ca07d7ee21c1ff67c",
+      "name": "Attraction crests · Frontier Shootin’ Gallery",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "c61a68e6a42cbdf21",
+      "name": "Attraction crests · Grand Prix Raceway",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "ca76334509b78fe23",
+      "name": "Attraction crests · Hall of Presidents",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "cbc9f9ee280ab9f65",
+      "name": "Attraction crests · Haunted Mansion",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "cfdb61e3ccd5b12e1",
+      "name": "Attraction crests · It’s a Small World",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "c46edff7363c80259",
+      "name": "Attraction crests · Jungle Cruise",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "cbadbc6470c2ad39f",
+      "name": "Attraction crests · Mad Tea Party",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "c269e408764f08ec3",
+      "name": "Attraction crests · Main entrance",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "c7039ebe856680b39",
+      "name": "Attraction crests · Mickey Mouse Revue",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "c3a94e560abab5ea0",
+      "name": "Attraction crests · Mr. Toad’s Wild Ride",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "c857a63e910a42e75",
+      "name": "Attraction crests · Character Parade",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "caf0c02ec8db1366e",
+      "name": "Attraction crests · Peter Pan’s Flight",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "c4f8d34c4af6774f5",
+      "name": "Attraction crests · Skyway",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "c09ef8de580ffe346",
+      "name": "Attraction crests · Snow White’s Adventures",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "cc20feedffacf3735",
+      "name": "Attraction crests · Swiss Family Island Treehouse",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "cd8bb5387f8e94597",
+      "name": "Attraction crests · Tropical Serenade",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
+      "id": "cc6b2c14dfdff8720",
+      "name": "Attraction crests · Walt Disney World Railroad",
+      "variant": "",
+      "release": "mk-crest21",
+      "year": 2021,
+      "theme": "Magic Kingdom’s 50th · Attraction crests",
+      "series": "world-mk-crest21"
+    },
+    {
       "id": "w_hk-bday-2005_pin",
       "name": "2005 · Mickey · Name tag",
       "variant": "",
@@ -7585,6 +7784,339 @@
       "year": 2024,
       "theme": "Wreck-It Ralph · Vanellope",
       "series": "seq-mc24"
+    },
+    {
+      "id": "c55d9082531628f3e",
+      "name": "Space Mountain · Minnie",
+      "variant": "",
+      "release": "seq-ma20-01-us",
+      "year": 2020,
+      "theme": "Space Mountain",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c5c2b06a2b268440a",
+      "name": "Space Mountain · Ear headband",
+      "variant": "",
+      "release": "seq-ma20-01-us",
+      "year": 2020,
+      "theme": "Space Mountain",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "cf16a28a437cf125c",
+      "name": "Space Mountain · Mountain emblem",
+      "variant": "",
+      "release": "seq-ma20-01-us",
+      "year": 2020,
+      "theme": "Space Mountain",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c079aea7fabd46498",
+      "name": "Pirates of the Caribbean · Minnie",
+      "variant": "",
+      "release": "seq-ma20-02-us",
+      "year": 2020,
+      "theme": "Pirates of the Caribbean",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c2b7feec1d4f882d9",
+      "name": "Pirates of the Caribbean · Ear headband",
+      "variant": "",
+      "release": "seq-ma20-02-us",
+      "year": 2020,
+      "theme": "Pirates of the Caribbean",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c9d04a49de222ec56",
+      "name": "Pirates of the Caribbean · Skull with bow",
+      "variant": "",
+      "release": "seq-ma20-02-us",
+      "year": 2020,
+      "theme": "Pirates of the Caribbean",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c144bda31be8b4568",
+      "name": "Mad Tea Party · Minnie",
+      "variant": "",
+      "release": "seq-ma20-03-us",
+      "year": 2020,
+      "theme": "Mad Tea Party",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c2aabe47577ac183c",
+      "name": "Mad Tea Party · Ear headband",
+      "variant": "",
+      "release": "seq-ma20-03-us",
+      "year": 2020,
+      "theme": "Mad Tea Party",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c6b46d0fe15a121d7",
+      "name": "Mad Tea Party · Teacup",
+      "variant": "",
+      "release": "seq-ma20-03-us",
+      "year": 2020,
+      "theme": "Mad Tea Party",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c2d4dbb45e4b2777e",
+      "name": "It’s a Small World · Minnie",
+      "variant": "",
+      "release": "seq-ma20-04-us",
+      "year": 2020,
+      "theme": "It’s a Small World",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c13ebd6bea0bdea5b",
+      "name": "It’s a Small World · Ear headband",
+      "variant": "",
+      "release": "seq-ma20-04-us",
+      "year": 2020,
+      "theme": "It’s a Small World",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c94077c7716ccb5eb",
+      "name": "It’s a Small World · Clock face",
+      "variant": "",
+      "release": "seq-ma20-04-us",
+      "year": 2020,
+      "theme": "It’s a Small World",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c422a237ace19bfa2",
+      "name": "Enchanted Tiki Room · Minnie",
+      "variant": "",
+      "release": "seq-ma20-05-us",
+      "year": 2020,
+      "theme": "Enchanted Tiki Room",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "cb12d1c15a9832a55",
+      "name": "Enchanted Tiki Room · Ear headband",
+      "variant": "",
+      "release": "seq-ma20-05-us",
+      "year": 2020,
+      "theme": "Enchanted Tiki Room",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "cf47376df16769ebb",
+      "name": "Enchanted Tiki Room · Parrot",
+      "variant": "",
+      "release": "seq-ma20-05-us",
+      "year": 2020,
+      "theme": "Enchanted Tiki Room",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c6b26bbf783e36633",
+      "name": "Peter Pan’s Flight · Minnie",
+      "variant": "",
+      "release": "seq-ma20-06-us",
+      "year": 2020,
+      "theme": "Peter Pan’s Flight",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "cd825132e71678041",
+      "name": "Peter Pan’s Flight · Ear headband",
+      "variant": "",
+      "release": "seq-ma20-06-us",
+      "year": 2020,
+      "theme": "Peter Pan’s Flight",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c0c07d302f52ae76d",
+      "name": "Peter Pan’s Flight · Galleon",
+      "variant": "",
+      "release": "seq-ma20-06-us",
+      "year": 2020,
+      "theme": "Peter Pan’s Flight",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c14e718cb8a05f37a",
+      "name": "King Arthur Carrousel · Minnie",
+      "variant": "",
+      "release": "seq-ma20-07-us",
+      "year": 2020,
+      "theme": "King Arthur Carrousel",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c2a58cd2f4c015e05",
+      "name": "King Arthur Carrousel · Ear headband",
+      "variant": "",
+      "release": "seq-ma20-07-us",
+      "year": 2020,
+      "theme": "King Arthur Carrousel",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "ce8ff2a897642527f",
+      "name": "King Arthur Carrousel · Carousel horse",
+      "variant": "",
+      "release": "seq-ma20-07-us",
+      "year": 2020,
+      "theme": "King Arthur Carrousel",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c6debb4e5406707ba",
+      "name": "Dumbo · Minnie",
+      "variant": "",
+      "release": "seq-ma20-08-us",
+      "year": 2020,
+      "theme": "Dumbo",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "cf9b304332e8bcc3c",
+      "name": "Dumbo · Ear headband",
+      "variant": "",
+      "release": "seq-ma20-08-us",
+      "year": 2020,
+      "theme": "Dumbo",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c394048d36ff22655",
+      "name": "Dumbo · Flying elephant vehicle",
+      "variant": "",
+      "release": "seq-ma20-08-us",
+      "year": 2020,
+      "theme": "Dumbo",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c44369dee9f435480",
+      "name": "Big Thunder Mountain Railroad · Minnie",
+      "variant": "",
+      "release": "seq-ma20-09-us",
+      "year": 2020,
+      "theme": "Big Thunder Mountain Railroad",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "cfd92ec4c9d0be2d8",
+      "name": "Big Thunder Mountain Railroad · Ear headband",
+      "variant": "",
+      "release": "seq-ma20-09-us",
+      "year": 2020,
+      "theme": "Big Thunder Mountain Railroad",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "ce1c554125c42d3eb",
+      "name": "Big Thunder Mountain Railroad · Mine train car",
+      "variant": "",
+      "release": "seq-ma20-09-us",
+      "year": 2020,
+      "theme": "Big Thunder Mountain Railroad",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c948a8cfa09e160f3",
+      "name": "Haunted Mansion · Minnie",
+      "variant": "",
+      "release": "seq-ma20-10-us",
+      "year": 2020,
+      "theme": "Haunted Mansion",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c716e517e994849ba",
+      "name": "Haunted Mansion · Ear headband",
+      "variant": "",
+      "release": "seq-ma20-10-us",
+      "year": 2020,
+      "theme": "Haunted Mansion",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c6cfadbc2c78ba85a",
+      "name": "Haunted Mansion · Madame Leota",
+      "variant": "",
+      "release": "seq-ma20-10-us",
+      "year": 2020,
+      "theme": "Haunted Mansion",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "ce2299e89cc0e0022",
+      "name": "Jungle Cruise · Minnie",
+      "variant": "",
+      "release": "seq-ma20-11-us",
+      "year": 2020,
+      "theme": "Jungle Cruise",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c368d8f7a9d76353b",
+      "name": "Jungle Cruise · Ear headband",
+      "variant": "",
+      "release": "seq-ma20-11-us",
+      "year": 2020,
+      "theme": "Jungle Cruise",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "ce0b18e4e45a74a28",
+      "name": "Jungle Cruise · Elephant sign",
+      "variant": "",
+      "release": "seq-ma20-11-us",
+      "year": 2020,
+      "theme": "Jungle Cruise",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c01aa0a4a9abb4fce",
+      "name": "Castle fireworks · Minnie",
+      "variant": "",
+      "release": "seq-ma20-12-us",
+      "year": 2020,
+      "theme": "Castle fireworks",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "ce59aee20d82e9b63",
+      "name": "Castle fireworks · Ear headband",
+      "variant": "",
+      "release": "seq-ma20-12-us",
+      "year": 2020,
+      "theme": "Castle fireworks",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c974f26885626d2d9",
+      "name": "Castle fireworks · Fantasyland castle",
+      "variant": "",
+      "release": "seq-ma20-12-us",
+      "year": 2020,
+      "theme": "Castle fireworks",
+      "series": "seq-ma20"
+    },
+    {
+      "id": "c106b6d8ddc59fd44",
+      "name": "Starter · Castle logo",
+      "variant": "",
+      "release": "ma20-portfolio",
+      "year": 2020,
+      "theme": "Collector portfolio",
+      "series": "seq-ma20"
     },
     {
       "id": "f_fieldnotes_d_1363933485e9c6c81a907450",
@@ -9239,6 +9771,15 @@
       "editionSize": 300
     },
     {
+      "release": "mk-crest21",
+      "venue": "Walt Disney World",
+      "issued": "2021-10",
+      "channel": "retail",
+      "expected": 20,
+      "checked": "2026-12-28",
+      "editionSize": 2000
+    },
+    {
       "release": "hk-bday-2005",
       "venue": "Hong Kong Disneyland",
       "issued": "2005",
@@ -10391,6 +10932,176 @@
       "locations": [
         "Disney Store UK",
         "Disney Store Europe"
+      ]
+    },
+    {
+      "release": "seq-ma20-01-us",
+      "venue": "Disney Store US",
+      "issued": "2020-01",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 1,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/space-mountain-minnie-mouse-the-main-attraction-pin-set"
+      ]
+    },
+    {
+      "release": "seq-ma20-02-us",
+      "venue": "Disney Store US",
+      "issued": "2020-02",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 2,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/pirates-of-the-caribbean-minnie-mouse-the-main-attraction-pin-set",
+        "https://mickeyblog.com/2020/02/15/minnie-mouse-the-main-attraction-pirates-of-the-caribbean-collect-out-but-not-for-long/"
+      ]
+    },
+    {
+      "release": "seq-ma20-03-us",
+      "venue": "Disney Store US",
+      "issued": "2020-03",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 3,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/mad-tea-party-minnie-mouse-the-main-attraction-pin-set"
+      ]
+    },
+    {
+      "release": "seq-ma20-04-us",
+      "venue": "Disney Store US",
+      "issued": "2020-04",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 4,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/its-a-small-world-minnie-mouse-the-main-attraction-pin-set/"
+      ]
+    },
+    {
+      "release": "seq-ma20-05-us",
+      "venue": "Disney Store US",
+      "issued": "2020-05",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 5,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/the-enchanted-tiki-room-minnie-mouse-the-main-attraction-pin-set"
+      ]
+    },
+    {
+      "release": "seq-ma20-06-us",
+      "venue": "Disney Store US",
+      "issued": "2020-07",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 6,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/peter-pans-flight-minnie-mouse-the-main-attraction-pin-set"
+      ]
+    },
+    {
+      "release": "seq-ma20-07-us",
+      "venue": "Disney Store US",
+      "issued": "2020-08",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 7,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/king-arthur-carrousel-minnie-mouse-the-main-attraction-pin-set"
+      ]
+    },
+    {
+      "release": "seq-ma20-08-us",
+      "venue": "Disney Store US",
+      "issued": "2020-08",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 8,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/dumbo-minnie-mouse-the-main-attraction-pin-set"
+      ]
+    },
+    {
+      "release": "seq-ma20-09-us",
+      "venue": "Disney Store US",
+      "issued": "2020-09",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 9,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/big-thunder-mountain-railroad-minnie-mouse-the-main-attraction-pin-set"
+      ]
+    },
+    {
+      "release": "seq-ma20-10-us",
+      "venue": "Disney Store US",
+      "issued": "2020-10",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 10,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/the-haunted-mansion-minnie-mouse-the-main-attraction-pin-set"
+      ]
+    },
+    {
+      "release": "seq-ma20-11-us",
+      "venue": "Disney Store US",
+      "issued": "2020-11",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 11,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/jungle-cruise-minnie-mouse-the-main-attraction-pin-set",
+        "https://carstairsconsiders.blogspot.com/2021/02/"
+      ]
+    },
+    {
+      "release": "seq-ma20-12-us",
+      "venue": "Disney Store US",
+      "issued": "2020-12",
+      "channel": "retail",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "number": 12,
+      "of": 12,
+      "references": [
+        "https://disneypinsblog.com/blogs/news/nighttime-fireworks-castle-minnie-mouse-the-main-attraction-pin-set"
+      ]
+    },
+    {
+      "release": "ma20-portfolio",
+      "venue": "Disney Store US",
+      "issued": "2020",
+      "channel": "starter",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "references": [
+        "https://allears.net/2020/01/15/disneys-upcoming-main-attraction-collection-to-include-a-must-have-pin-portfolio/",
+        "https://www.disneyfoodblog.com/2020/01/14/check-this-out-minnie-mouse-the-main-attraction-collection-will-include-special-items-for-pin-collectors/"
       ]
     },
     {

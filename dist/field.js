@@ -89,7 +89,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v56'
+const offlineVersion='v57'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -259,7 +259,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.30 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.31 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -382,8 +382,8 @@ const baseById=new Map(basePins.map(p=>[p.id,p]))
 const correctedNames=new Map(),previousNames=new Map()
 for(const entry of FieldData.openIndex.records){
  const base=baseById.get(entry.id)
- if(!base||!entry.aliases?.length)continue
- previousNames.set(base.id,[...new Set([base.name,...entry.aliases])])
+ if(!base||!entry.aliases?.length&&base.name===entry.name)continue
+ previousNames.set(base.id,[...new Set([base.name,...(entry.aliases||[])])])
  base.name=entry.name
  correctedNames.set(base.id,base.name)
 }
@@ -395,7 +395,7 @@ const shade=s=>colors[Array.from(s).reduce((a,b)=>a+b.charCodeAt(0),0)%colors.le
 function token(p){
  const id=['space','pirates','tea','smallworld','tiki','pan','carousel','dumbo','thunder','mansion','cruise','christmasfireworks'][Number(p.id?.split('_')[1])]
  const n=p.id?.startsWith('p2_')?PARKS.kingdom.items[id]?.art:null
- const art=p.photo?'':n==null?(p.mark?esc(p.mark):treatBadge(p)||stateArt(p)):`<i style="background-image:url(/art/kingdom${Math.floor(n/16)}.webp);background-position:${n%4*100/3}% ${Math.floor(n/4)%4*100/3}%"></i>`
+ const art=p.photo?'':n==null?(p.mark?esc(p.mark):treatBadge(p)||parkKeepsake(p)||stateArt(p)):`<i style="background-image:url(/art/kingdom${Math.floor(n/16)}.webp);background-position:${n%4*100/3}% ${Math.floor(n/4)%4*100/3}%"></i>`
  return `<span class="fd-jewel" style="--gem:${shade(p.name)}" aria-hidden="true">${p.photo?'<img alt="" src="'+p.photo+'">':art}</span>`
 }
 const boardOrder=(a,b)=>(a.boardIndex||0)-(b.boardIndex||0)
@@ -1472,6 +1472,40 @@ const islandEmblem=id=>{
   case 'minnie':return fill('M27 44V34H25L36 26L47 34H45V44H39V37H33V44Z')
   case 'rest':return line('M36 29L32 44M25 44H41')+fill('M24 34Q36 17 48 34Z')+fill('M30 34Q36 17 42 34Z',pink)
  }
+}
+// Original series symbols. Slot numbers come from the open release
+// metadata. A portfolio starter has no monthly number.
+function parkKeepsake(p){
+ const entry=openEntries.get(p.id)
+ const series=entry?.series
+ if(series!=='seq-ma20'&&series!=='world-mk-crest21')return ''
+ const outline=(d,c)=>jewelPath(d,c,'#633542',5)+jewelPath(d,c,'#ffdb92',2.7)
+ const trim=(d,c='#fff7d5',n=2)=>jewelPath(d,'none',c,n)
+ const badge=(x,y,s,label)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><text x="0" y="7">'+esc(label)+'</text></g>'
+ if(series==='world-mk-crest21'){
+  const title=galleryName(p).replace(/^Walt Disney World /,'')
+  const letters=title.split(' ').filter(s=>!['the','of','a'].includes(s.toLowerCase())).map(s=>s[0]).join('').slice(0,3)
+  const k=Array.from(p.id).reduce((m,c)=>(31*m+c.charCodeAt(0))&7,1)
+  const [light,dark]=pinSwatches[k]
+  return brooch(outline('M36 5Q49 16 63 13L60 41Q58 56 36 67Q14 56 12 41L9 13Q23 16 36 5Z',dark)+
+   jewelPath('M16 20L31 33L36 11L41 33L56 20L52 41L36 56L20 41Z',light,'none',0)+
+   outline('M8 30Q36 23 64 30L62 48Q36 41 10 48Z',dark)+badge(36,36,.82,letters)+
+   badge(36,54,.52,'50')+glint(36,19,5))
+ }
+ const n=editions.get(p.id)?.[0]?.number
+ if(!n)return brooch(outline('M9 10H61V60H9Z','#302974')+trim('M18 12V58M22 49H54M27 47V31L32 24L36 31V47M36 46V21L40 14L44 21V47M44 46V33L48 27L52 33V47')+glint(54,15,5))
+ const [light,dark]=pinSwatches[(n+5)%8]
+ const label=String(n).padStart(2,'0')
+ const code=entry.name.endsWith(' · Minnie')?'ribbon':entry.name.endsWith(' · Ear headband')?'band':'ride'
+ const bow=outline('M36 34Q9 9 7 28L8 45Q9 58 36 41Q63 58 64 45L65 28Q63 9 36 34Z',light)+
+  trim('M18 31L30 37L19 42M53 31L42 37L54 42',dark,3)+jewelDot(36,37,7,dark)
+ if(code==='ribbon')return brooch(outline('M25 30L16 64L28 59L34 65L37 43L41 65L48 59L56 64L48 30Z',dark)+
+  '<g transform="translate(0 -11)">'+bow+'</g>'+jewelDot(36,42,14,'#ffda93')+jewelDot(36,42,12,dark)+badge(36,42,.74,label)+glint(11,11,4))
+ if(code==='band')return brooch(outline('M15 61C-3 0 75 0 57 61H50C56 16 16 16 22 61Z',dark)+
+   jewelDot(17,21,12,'#ffda93')+jewelDot(55,21,12,'#ffda93')+jewelDot(17,21,10,light)+jewelDot(55,21,10,light)+
+   '<g transform="translate(14 1) scale(.61)">'+bow+'</g>'+jewelDot(36,49,13,'#ffda93')+jewelDot(36,49,11,dark)+badge(36,49,.69,label))
+ return brooch(outline('M6 17L60 9L65 26C55 29 57 41 67 41L66 54L12 63L9 48C19 45 17 34 6 34Z',dark)+
+  trim('M18 24L51 19M24 54L56 49',light,3)+badge(36,36,1.14,label)+glint(55,15,4)+glint(16,54,3))
 }
 function seriesSymbol(p,seed){
  const release=/^s_(dd23|haw25)_(\d\d)_(\w+)$/.exec(p.id)
