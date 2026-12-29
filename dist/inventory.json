@@ -2,8 +2,8 @@
   "format": "field-notes-pins-1",
   "license": "CC0-1.0",
   "scope": "Our original factual metadata and arrangement only. No license to images, brands or external pages. Partial coverage.",
-  "designs": 633,
-  "releases": 188,
+  "designs": 711,
+  "releases": 215,
   "sources": [
     {
       "key": "mm22",
@@ -664,6 +664,138 @@
       "region": "Tokyo DisneySea",
       "references": [
         "https://mezzomiki.jp/post-79827/"
+      ]
+    },
+    {
+      "key": "world-hk-x-15",
+      "title": "Hong Kong Disneyland · 10th anniversary jumbo",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://www.disney-magical-kingdom-blog.com/2015/12/blog-post_26.html",
+        "https://hkmsg.blogspot.com/2015/12/10_27.html"
+      ]
+    },
+    {
+      "key": "world-hk-cny06",
+      "title": "Hong Kong Disneyland · Year of the Dog puzzle",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://hkmsg.blogspot.com/2012/01/stories-of-hong-kong-disney-pin-hong.html"
+      ]
+    },
+    {
+      "key": "world-hk-uniform14",
+      "title": "Hong Kong Disneyland · Name tags",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://hkmsg.blogspot.com/2014/11/4201411.html"
+      ]
+    },
+    {
+      "key": "world-hk-ix-14",
+      "title": "Hong Kong Disneyland · 9th anniversary",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://www.disney-magical-kingdom-blog.com/2014/09/9_7.html"
+      ]
+    },
+    {
+      "key": "world-hk-viii-13",
+      "title": "Hong Kong Disneyland · 8th anniversary",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://hkmsg.blogspot.com/2013/08/hong-kong-disneyland-8th-anniversary.html",
+        "https://www.disney-magical-kingdom-blog.com/2013/09/8_15.html"
+      ]
+    },
+    {
+      "key": "world-hk-auto14",
+      "title": "Hong Kong Disneyland · Autograph books",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://www.disney-magical-kingdom-blog.com/2014/08/blog-post_30.html"
+      ]
+    },
+    {
+      "key": "world-hk-autof14",
+      "title": "Hong Kong Disneyland · Autograph book completer",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://www.disney-magical-kingdom-blog.com/2014/08/blog-post_30.html"
+      ]
+    },
+    {
+      "key": "world-hk-pairs13",
+      "title": "Hong Kong Disneyland · 8th anniversary pairs",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://www.disney-magical-kingdom-blog.com/2013/07/blog-post_5.html"
+      ]
+    },
+    {
+      "key": "world-hk-glow14",
+      "title": "Hong Kong Disneyland · Glow parade",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://www.disney-magical-kingdom-blog.com/2014/10/blog-post_2.html"
+      ]
+    },
+    {
+      "key": "world-hk-letter14",
+      "title": "Hong Kong Disneyland · Hong Kong letters",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://www.disney-magical-kingdom-blog.com/2014/04/blog-post_15.html"
+      ]
+    },
+    {
+      "key": "world-hk-end14",
+      "title": "Hong Kong Disneyland · Trading day completers",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://www.disney-magical-kingdom-blog.com/2014/04/blog-post_15.html"
+      ]
+    },
+    {
+      "key": "world-hk-dwarfs14",
+      "title": "Hong Kong Disneyland · Snow White & the dwarfs",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://www.disney-magical-kingdom-blog.com/2014/04/blog-post_15.html"
+      ]
+    },
+    {
+      "key": "world-hk-lny14-pals",
+      "title": "Hong Kong Disneyland · Lunar New Year · Mickey & friends",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://www.disney-magical-kingdom-blog.com/2014/02/2014.html"
+      ]
+    },
+    {
+      "key": "world-hk-lny14-alice",
+      "title": "Hong Kong Disneyland · Lunar New Year · Wonderland",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://www.disney-magical-kingdom-blog.com/2014/02/2014.html"
+      ]
+    },
+    {
+      "key": "world-hk-lny14-toys",
+      "title": "Hong Kong Disneyland · Lunar New Year · Toy Story",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://www.disney-magical-kingdom-blog.com/2014/02/2014.html"
+      ]
+    },
+    {
+      "key": "world-hk-bday",
+      "title": "Hong Kong Disneyland · Walt’s birthday 2005–2017",
+      "region": "Hong Kong Disneyland",
+      "references": [
+        "https://hkmsg.blogspot.com/2012/11/walt-disneys-birthday-pin-2012-donald.html",
+        "https://www.disney-magical-kingdom-blog.com/2013/11/2013_24.html",
+        "https://hkmsg.blogspot.com/2017/11/2017_8.html"
       ]
     },
     {
@@ -5709,6 +5841,708 @@
       "series": "world-tds-fan17"
     },
     {
+      "id": "w_hk-x-15_castle",
+      "name": "10th anniversary jumbo · Sleeping Beauty Castle with ten friends",
+      "variant": "",
+      "release": "hk-x-15",
+      "year": 2015,
+      "theme": "Park anniversaries · 10th anniversary jumbo",
+      "series": "world-hk-x-15"
+    },
+    {
+      "id": "w_hk-cny06_plaque",
+      "name": "Year of the Dog puzzle · Top plaque · 夢想成真",
+      "variant": "",
+      "release": "hk-cny06",
+      "year": 2006,
+      "theme": "Lunar New Year · Year of the Dog puzzle",
+      "series": "world-hk-cny06"
+    },
+    {
+      "id": "w_hk-uniform14_minnie",
+      "name": "Name tags · Minnie · City Hall",
+      "variant": "",
+      "release": "hk-uniform14",
+      "year": 2014,
+      "theme": "Cast costumes · Name tags",
+      "series": "world-hk-uniform14"
+    },
+    {
+      "id": "w_hk-uniform14_mickey",
+      "name": "Name tags · Mickey · Ragtime pianist",
+      "variant": "",
+      "release": "hk-uniform14",
+      "year": 2014,
+      "theme": "Cast costumes · Name tags",
+      "series": "world-hk-uniform14"
+    },
+    {
+      "id": "w_hk-uniform14_donald",
+      "name": "Name tags · Donald · Park services",
+      "variant": "",
+      "release": "hk-uniform14",
+      "year": 2014,
+      "theme": "Cast costumes · Name tags",
+      "series": "world-hk-uniform14"
+    },
+    {
+      "id": "w_hk-uniform14_goofy",
+      "name": "Name tags · Goofy · Snack kiosk",
+      "variant": "",
+      "release": "hk-uniform14",
+      "year": 2014,
+      "theme": "Cast costumes · Name tags",
+      "series": "world-hk-uniform14"
+    },
+    {
+      "id": "w_hk-uniform14_daisy",
+      "name": "Name tags · Daisy · City Hall",
+      "variant": "",
+      "release": "hk-uniform14",
+      "year": 2014,
+      "theme": "Cast costumes · Name tags",
+      "series": "world-hk-uniform14"
+    },
+    {
+      "id": "w_hk-ix-14_art",
+      "name": "9th anniversary · Art",
+      "variant": "",
+      "release": "hk-ix-14",
+      "year": 2014,
+      "theme": "Park anniversaries · 9th anniversary",
+      "series": "world-hk-ix-14"
+    },
+    {
+      "id": "w_hk-ix-14_buttercup",
+      "name": "9th anniversary · Buttercup",
+      "variant": "",
+      "release": "hk-ix-14",
+      "year": 2014,
+      "theme": "Park anniversaries · 9th anniversary",
+      "series": "world-hk-ix-14"
+    },
+    {
+      "id": "w_hk-ix-14_dolly",
+      "name": "9th anniversary · Dolly",
+      "variant": "",
+      "release": "hk-ix-14",
+      "year": 2014,
+      "theme": "Park anniversaries · 9th anniversary",
+      "series": "world-hk-ix-14"
+    },
+    {
+      "id": "w_hk-ix-14_mike",
+      "name": "9th anniversary · Mike Wazowski",
+      "variant": "",
+      "release": "hk-ix-14",
+      "year": 2014,
+      "theme": "Park anniversaries · 9th anniversary",
+      "series": "world-hk-ix-14"
+    },
+    {
+      "id": "w_hk-ix-14_mr",
+      "name": "9th anniversary · Mr. Potato Head",
+      "variant": "",
+      "release": "hk-ix-14",
+      "year": 2014,
+      "theme": "Park anniversaries · 9th anniversary",
+      "series": "world-hk-ix-14"
+    },
+    {
+      "id": "w_hk-ix-14_mrs",
+      "name": "9th anniversary · Mrs. Potato Head",
+      "variant": "",
+      "release": "hk-ix-14",
+      "year": 2014,
+      "theme": "Park anniversaries · 9th anniversary",
+      "series": "world-hk-ix-14"
+    },
+    {
+      "id": "w_hk-ix-14_olaf",
+      "name": "9th anniversary · Olaf",
+      "variant": "",
+      "release": "hk-ix-14",
+      "year": 2014,
+      "theme": "Park anniversaries · 9th anniversary",
+      "series": "world-hk-ix-14"
+    },
+    {
+      "id": "w_hk-ix-14_sulley",
+      "name": "9th anniversary · Sulley",
+      "variant": "",
+      "release": "hk-ix-14",
+      "year": 2014,
+      "theme": "Park anniversaries · 9th anniversary",
+      "series": "world-hk-ix-14"
+    },
+    {
+      "id": "w_hk-ix-14_squishy",
+      "name": "9th anniversary · Squishy",
+      "variant": "",
+      "release": "hk-ix-14",
+      "year": 2014,
+      "theme": "Park anniversaries · 9th anniversary",
+      "series": "world-hk-ix-14"
+    },
+    {
+      "id": "w_hk-viii-13_bambi",
+      "name": "8th anniversary · Bambi",
+      "variant": "",
+      "release": "hk-viii-13",
+      "year": 2013,
+      "theme": "Park anniversaries · 8th anniversary",
+      "series": "world-hk-viii-13"
+    },
+    {
+      "id": "w_hk-viii-13_cheshire",
+      "name": "8th anniversary · Cheshire Cat",
+      "variant": "",
+      "release": "hk-viii-13",
+      "year": 2013,
+      "theme": "Park anniversaries · 8th anniversary",
+      "series": "world-hk-viii-13"
+    },
+    {
+      "id": "w_hk-viii-13_figaro",
+      "name": "8th anniversary · Figaro",
+      "variant": "",
+      "release": "hk-viii-13",
+      "year": 2013,
+      "theme": "Park anniversaries · 8th anniversary",
+      "series": "world-hk-viii-13"
+    },
+    {
+      "id": "w_hk-viii-13_genie",
+      "name": "8th anniversary · Genie",
+      "variant": "",
+      "release": "hk-viii-13",
+      "year": 2013,
+      "theme": "Park anniversaries · 8th anniversary",
+      "series": "world-hk-viii-13"
+    },
+    {
+      "id": "w_hk-viii-13_nemo",
+      "name": "8th anniversary · Nemo",
+      "variant": "",
+      "release": "hk-viii-13",
+      "year": 2013,
+      "theme": "Park anniversaries · 8th anniversary",
+      "series": "world-hk-viii-13"
+    },
+    {
+      "id": "w_hk-viii-13_sebastian",
+      "name": "8th anniversary · Sebastian",
+      "variant": "",
+      "release": "hk-viii-13",
+      "year": 2013,
+      "theme": "Park anniversaries · 8th anniversary",
+      "series": "world-hk-viii-13"
+    },
+    {
+      "id": "w_hk-viii-13_simba",
+      "name": "8th anniversary · Simba",
+      "variant": "",
+      "release": "hk-viii-13",
+      "year": 2013,
+      "theme": "Park anniversaries · 8th anniversary",
+      "series": "world-hk-viii-13"
+    },
+    {
+      "id": "w_hk-viii-13_thumper",
+      "name": "8th anniversary · Thumper",
+      "variant": "",
+      "release": "hk-viii-13",
+      "year": 2013,
+      "theme": "Park anniversaries · 8th anniversary",
+      "series": "world-hk-viii-13"
+    },
+    {
+      "id": "w_hk-auto14_goofy",
+      "name": "Autograph books · Goofy",
+      "variant": "",
+      "release": "hk-auto14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Autograph books",
+      "series": "world-hk-auto14"
+    },
+    {
+      "id": "w_hk-auto14_mickey",
+      "name": "Autograph books · Mickey",
+      "variant": "",
+      "release": "hk-auto14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Autograph books",
+      "series": "world-hk-auto14"
+    },
+    {
+      "id": "w_hk-auto14_donald",
+      "name": "Autograph books · Donald",
+      "variant": "",
+      "release": "hk-auto14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Autograph books",
+      "series": "world-hk-auto14"
+    },
+    {
+      "id": "w_hk-auto14_pluto",
+      "name": "Autograph books · Pluto",
+      "variant": "",
+      "release": "hk-auto14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Autograph books",
+      "series": "world-hk-auto14"
+    },
+    {
+      "id": "w_hk-auto14_minnie",
+      "name": "Autograph books · Minnie",
+      "variant": "",
+      "release": "hk-auto14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Autograph books",
+      "series": "world-hk-auto14"
+    },
+    {
+      "id": "w_hk-auto14_pooh",
+      "name": "Autograph books · Winnie the Pooh",
+      "variant": "",
+      "release": "hk-auto14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Autograph books",
+      "series": "world-hk-auto14"
+    },
+    {
+      "id": "w_hk-auto14_tigger",
+      "name": "Autograph books · Tigger",
+      "variant": "",
+      "release": "hk-auto14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Autograph books",
+      "series": "world-hk-auto14"
+    },
+    {
+      "id": "w_hk-auto14_stitch",
+      "name": "Autograph books · Stitch",
+      "variant": "",
+      "release": "hk-auto14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Autograph books",
+      "series": "world-hk-auto14"
+    },
+    {
+      "id": "w_hk-autof14_duffy",
+      "name": "Autograph book completer · Duffy",
+      "variant": "",
+      "release": "hk-autof14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Autograph book completer",
+      "series": "world-hk-autof14"
+    },
+    {
+      "id": "w_hk-pairs13_ducks",
+      "name": "8th anniversary pairs · Donald & Daisy",
+      "variant": "",
+      "release": "hk-pairs13",
+      "year": 2013,
+      "theme": "Park anniversaries · 8th anniversary pairs",
+      "series": "world-hk-pairs13"
+    },
+    {
+      "id": "w_hk-pairs13_chip",
+      "name": "8th anniversary pairs · Chip & Dale",
+      "variant": "",
+      "release": "hk-pairs13",
+      "year": 2013,
+      "theme": "Park anniversaries · 8th anniversary pairs",
+      "series": "world-hk-pairs13"
+    },
+    {
+      "id": "w_hk-pairs13_mouse",
+      "name": "8th anniversary pairs · Mickey & Minnie",
+      "variant": "",
+      "release": "hk-pairs13",
+      "year": 2013,
+      "theme": "Park anniversaries · 8th anniversary pairs",
+      "series": "world-hk-pairs13"
+    },
+    {
+      "id": "w_hk-pairs13_goofy",
+      "name": "8th anniversary pairs · Goofy & Pluto",
+      "variant": "",
+      "release": "hk-pairs13",
+      "year": 2013,
+      "theme": "Park anniversaries · 8th anniversary pairs",
+      "series": "world-hk-pairs13"
+    },
+    {
+      "id": "w_hk-glow14_goofy",
+      "name": "Glow parade · Goofy",
+      "variant": "",
+      "release": "hk-glow14",
+      "year": 2014,
+      "theme": "Paint the Night · Glow parade",
+      "series": "world-hk-glow14"
+    },
+    {
+      "id": "w_hk-glow14_minnie",
+      "name": "Glow parade · Minnie",
+      "variant": "",
+      "release": "hk-glow14",
+      "year": 2014,
+      "theme": "Paint the Night · Glow parade",
+      "series": "world-hk-glow14"
+    },
+    {
+      "id": "w_hk-glow14_mickey",
+      "name": "Glow parade · Sorcerer Mickey",
+      "variant": "",
+      "release": "hk-glow14",
+      "year": 2014,
+      "theme": "Paint the Night · Glow parade",
+      "series": "world-hk-glow14"
+    },
+    {
+      "id": "w_hk-glow14_donald",
+      "name": "Glow parade · Donald",
+      "variant": "",
+      "release": "hk-glow14",
+      "year": 2014,
+      "theme": "Paint the Night · Glow parade",
+      "series": "world-hk-glow14"
+    },
+    {
+      "id": "w_hk-letter14_alien",
+      "name": "Hong Kong letters · O · Toy Story Aliens",
+      "variant": "",
+      "release": "hk-letter14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Hong Kong letters",
+      "series": "world-hk-letter14"
+    },
+    {
+      "id": "w_hk-letter14_lotso",
+      "name": "Hong Kong letters · N · Lotso",
+      "variant": "",
+      "release": "hk-letter14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Hong Kong letters",
+      "series": "world-hk-letter14"
+    },
+    {
+      "id": "w_hk-letter14_genie",
+      "name": "Hong Kong letters · G · Genie",
+      "variant": "",
+      "release": "hk-letter14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Hong Kong letters",
+      "series": "world-hk-letter14"
+    },
+    {
+      "id": "w_hk-letter14_peter",
+      "name": "Hong Kong letters · K · Peter Pan",
+      "variant": "",
+      "release": "hk-letter14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Hong Kong letters",
+      "series": "world-hk-letter14"
+    },
+    {
+      "id": "w_hk-letter14_hook",
+      "name": "Hong Kong letters · O · Captain Hook",
+      "variant": "",
+      "release": "hk-letter14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Hong Kong letters",
+      "series": "world-hk-letter14"
+    },
+    {
+      "id": "w_hk-letter14_queen",
+      "name": "Hong Kong letters · N · Queen of Hearts",
+      "variant": "",
+      "release": "hk-letter14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Hong Kong letters",
+      "series": "world-hk-letter14"
+    },
+    {
+      "id": "w_hk-letter14_cheshire",
+      "name": "Hong Kong letters · G · Cheshire Cat",
+      "variant": "",
+      "release": "hk-letter14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Hong Kong letters",
+      "series": "world-hk-letter14"
+    },
+    {
+      "id": "w_hk-end14_alice",
+      "name": "Trading day completers · Alice · H",
+      "variant": "",
+      "release": "hk-end14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Trading day completers",
+      "series": "world-hk-end14"
+    },
+    {
+      "id": "w_hk-end14_dopey",
+      "name": "Trading day completers · Dopey · Seven Dwarfs",
+      "variant": "",
+      "release": "hk-end14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Trading day completers",
+      "series": "world-hk-end14"
+    },
+    {
+      "id": "w_hk-dwarfs14_snow",
+      "name": "Snow White & the dwarfs · Snow White",
+      "variant": "",
+      "release": "hk-dwarfs14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Snow White & the dwarfs",
+      "series": "world-hk-dwarfs14"
+    },
+    {
+      "id": "w_hk-dwarfs14_happy",
+      "name": "Snow White & the dwarfs · Happy",
+      "variant": "",
+      "release": "hk-dwarfs14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Snow White & the dwarfs",
+      "series": "world-hk-dwarfs14"
+    },
+    {
+      "id": "w_hk-dwarfs14_bashful",
+      "name": "Snow White & the dwarfs · Bashful",
+      "variant": "",
+      "release": "hk-dwarfs14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Snow White & the dwarfs",
+      "series": "world-hk-dwarfs14"
+    },
+    {
+      "id": "w_hk-dwarfs14_doc",
+      "name": "Snow White & the dwarfs · Doc",
+      "variant": "",
+      "release": "hk-dwarfs14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Snow White & the dwarfs",
+      "series": "world-hk-dwarfs14"
+    },
+    {
+      "id": "w_hk-dwarfs14_grumpy",
+      "name": "Snow White & the dwarfs · Grumpy",
+      "variant": "",
+      "release": "hk-dwarfs14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Snow White & the dwarfs",
+      "series": "world-hk-dwarfs14"
+    },
+    {
+      "id": "w_hk-dwarfs14_sleepy",
+      "name": "Snow White & the dwarfs · Sleepy",
+      "variant": "",
+      "release": "hk-dwarfs14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Snow White & the dwarfs",
+      "series": "world-hk-dwarfs14"
+    },
+    {
+      "id": "w_hk-dwarfs14_sneezy",
+      "name": "Snow White & the dwarfs · Sneezy",
+      "variant": "",
+      "release": "hk-dwarfs14",
+      "year": 2014,
+      "theme": "Hidden Mickey · Snow White & the dwarfs",
+      "series": "world-hk-dwarfs14"
+    },
+    {
+      "id": "w_hk-lny14-pals_daisy",
+      "name": "Lunar New Year · Mickey & friends · Daisy",
+      "variant": "",
+      "release": "hk-lny14-pals",
+      "year": 2014,
+      "theme": "Hidden Mickey · Lunar New Year · Mickey & friends",
+      "series": "world-hk-lny14-pals"
+    },
+    {
+      "id": "w_hk-lny14-pals_donald",
+      "name": "Lunar New Year · Mickey & friends · Donald",
+      "variant": "",
+      "release": "hk-lny14-pals",
+      "year": 2014,
+      "theme": "Hidden Mickey · Lunar New Year · Mickey & friends",
+      "series": "world-hk-lny14-pals"
+    },
+    {
+      "id": "w_hk-lny14-pals_minnie",
+      "name": "Lunar New Year · Mickey & friends · Minnie",
+      "variant": "",
+      "release": "hk-lny14-pals",
+      "year": 2014,
+      "theme": "Hidden Mickey · Lunar New Year · Mickey & friends",
+      "series": "world-hk-lny14-pals"
+    },
+    {
+      "id": "w_hk-lny14-alice_rabbit",
+      "name": "Lunar New Year · Wonderland · White Rabbit",
+      "variant": "",
+      "release": "hk-lny14-alice",
+      "year": 2014,
+      "theme": "Hidden Mickey · Lunar New Year · Wonderland",
+      "series": "world-hk-lny14-alice"
+    },
+    {
+      "id": "w_hk-lny14-alice_hatter",
+      "name": "Lunar New Year · Wonderland · Mad Hatter",
+      "variant": "",
+      "release": "hk-lny14-alice",
+      "year": 2014,
+      "theme": "Hidden Mickey · Lunar New Year · Wonderland",
+      "series": "world-hk-lny14-alice"
+    },
+    {
+      "id": "w_hk-lny14-alice_cheshire",
+      "name": "Lunar New Year · Wonderland · Cheshire Cat",
+      "variant": "",
+      "release": "hk-lny14-alice",
+      "year": 2014,
+      "theme": "Hidden Mickey · Lunar New Year · Wonderland",
+      "series": "world-hk-lny14-alice"
+    },
+    {
+      "id": "w_hk-lny14-toys_rex",
+      "name": "Lunar New Year · Toy Story · Rex",
+      "variant": "",
+      "release": "hk-lny14-toys",
+      "year": 2014,
+      "theme": "Hidden Mickey · Lunar New Year · Toy Story",
+      "series": "world-hk-lny14-toys"
+    },
+    {
+      "id": "w_hk-lny14-toys_mrs",
+      "name": "Lunar New Year · Toy Story · Mrs. Potato Head",
+      "variant": "",
+      "release": "hk-lny14-toys",
+      "year": 2014,
+      "theme": "Hidden Mickey · Lunar New Year · Toy Story",
+      "series": "world-hk-lny14-toys"
+    },
+    {
+      "id": "w_hk-lny14-toys_mr",
+      "name": "Lunar New Year · Toy Story · Mr. Potato Head",
+      "variant": "",
+      "release": "hk-lny14-toys",
+      "year": 2014,
+      "theme": "Hidden Mickey · Lunar New Year · Toy Story",
+      "series": "world-hk-lny14-toys"
+    },
+    {
+      "id": "w_hk-bday-2005_pin",
+      "name": "2005 · Mickey · Name tag",
+      "variant": "",
+      "release": "hk-bday-2005",
+      "year": 2005,
+      "theme": "Walt’s birthday",
+      "series": "world-hk-bday"
+    },
+    {
+      "id": "w_hk-bday-2007_pin",
+      "name": "2007 · Mickey",
+      "variant": "",
+      "release": "hk-bday-2007",
+      "year": 2007,
+      "theme": "Walt’s birthday",
+      "series": "world-hk-bday"
+    },
+    {
+      "id": "w_hk-bday-2008_pin",
+      "name": "2008 · Minnie",
+      "variant": "",
+      "release": "hk-bday-2008",
+      "year": 2008,
+      "theme": "Walt’s birthday",
+      "series": "world-hk-bday"
+    },
+    {
+      "id": "w_hk-bday-2009_pin",
+      "name": "2009 · Stitch",
+      "variant": "",
+      "release": "hk-bday-2009",
+      "year": 2009,
+      "theme": "Walt’s birthday",
+      "series": "world-hk-bday"
+    },
+    {
+      "id": "w_hk-bday-2010_pin",
+      "name": "2010 · Chip & Dale",
+      "variant": "",
+      "release": "hk-bday-2010",
+      "year": 2010,
+      "theme": "Walt’s birthday",
+      "series": "world-hk-bday"
+    },
+    {
+      "id": "w_hk-bday-2011_pin",
+      "name": "2011 · Tinker Bell",
+      "variant": "",
+      "release": "hk-bday-2011",
+      "year": 2011,
+      "theme": "Walt’s birthday",
+      "series": "world-hk-bday"
+    },
+    {
+      "id": "w_hk-bday-2012_pin",
+      "name": "2012 · Donald",
+      "variant": "",
+      "release": "hk-bday-2012",
+      "year": 2012,
+      "theme": "Walt’s birthday",
+      "series": "world-hk-bday"
+    },
+    {
+      "id": "w_hk-bday-2013_pin",
+      "name": "2013 · Sulley & Mike",
+      "variant": "",
+      "release": "hk-bday-2013",
+      "year": 2013,
+      "theme": "Walt’s birthday",
+      "series": "world-hk-bday"
+    },
+    {
+      "id": "w_hk-bday-2014_pin",
+      "name": "2014 · Lotso & Alien",
+      "variant": "",
+      "release": "hk-bday-2014",
+      "year": 2014,
+      "theme": "Walt’s birthday",
+      "series": "world-hk-bday"
+    },
+    {
+      "id": "w_hk-bday-2015_pin",
+      "name": "2015 · Elsa & Anna",
+      "variant": "",
+      "release": "hk-bday-2015",
+      "year": 2015,
+      "theme": "Walt’s birthday",
+      "series": "world-hk-bday"
+    },
+    {
+      "id": "w_hk-bday-2016_pin",
+      "name": "2016 · Gelatoni",
+      "variant": "",
+      "release": "hk-bday-2016",
+      "year": 2016,
+      "theme": "Walt’s birthday",
+      "series": "world-hk-bday"
+    },
+    {
+      "id": "w_hk-bday-2017_pin",
+      "name": "2017 · Oswald",
+      "variant": "",
+      "release": "hk-bday-2017",
+      "year": 2017,
+      "theme": "Walt’s birthday",
+      "series": "world-hk-bday"
+    },
+    {
       "id": "s_wis19_01_lead",
       "name": "Dumbo · Portrait",
       "variant": "",
@@ -8276,6 +9110,283 @@
       "channel": "retail",
       "expected": 7,
       "checked": "2026-12-28"
+    },
+    {
+      "release": "hk-x-15",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2015-12",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "editionSize": 300
+    },
+    {
+      "release": "hk-cny06",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2006-01",
+      "channel": "retail",
+      "expected": 6,
+      "checked": "2026-12-28",
+      "editionSize": 2006
+    },
+    {
+      "release": "hk-uniform14",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2014-10",
+      "channel": "retail",
+      "expected": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "hk-ix-14",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2014",
+      "channel": "retail",
+      "expected": 9,
+      "checked": "2026-12-28",
+      "editionSize": 300
+    },
+    {
+      "release": "hk-viii-13",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2013",
+      "channel": "retail",
+      "expected": 8,
+      "checked": "2026-12-28",
+      "editionSize": 300
+    },
+    {
+      "release": "hk-auto14",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2014",
+      "channel": "trade",
+      "expected": 8,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "hk-autof14",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2014",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "hk-pairs13",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2013",
+      "channel": "retail",
+      "expected": 4,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "hk-glow14",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2014-10",
+      "channel": "retail",
+      "expected": 4,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "hk-letter14",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2014",
+      "channel": "trade",
+      "expected": 7,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "hk-end14",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2014",
+      "channel": "retail",
+      "expected": 2,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "hk-dwarfs14",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2014",
+      "channel": "trade",
+      "expected": 7,
+      "checked": "2026-12-28"
+    },
+    {
+      "release": "hk-lny14-pals",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2014",
+      "channel": "trade",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "editionSize": 300
+    },
+    {
+      "release": "hk-lny14-alice",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2014",
+      "channel": "trade",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "editionSize": 300
+    },
+    {
+      "release": "hk-lny14-toys",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2014",
+      "channel": "trade",
+      "expected": 3,
+      "checked": "2026-12-28",
+      "editionSize": 300
+    },
+    {
+      "release": "hk-bday-2005",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2005",
+      "channel": "cast",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "references": [
+        "https://hkmsg.blogspot.com/2012/11/walt-disneys-birthday-pin-2012-donald.html",
+        "https://www.disney-magical-kingdom-blog.com/2013/11/2013_24.html",
+        "https://hkmsg.blogspot.com/2017/11/2017_8.html"
+      ]
+    },
+    {
+      "release": "hk-bday-2007",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2007",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "references": [
+        "https://hkmsg.blogspot.com/2012/11/walt-disneys-birthday-pin-2012-donald.html",
+        "https://www.disney-magical-kingdom-blog.com/2013/11/2013_24.html",
+        "https://hkmsg.blogspot.com/2017/11/2017_8.html"
+      ]
+    },
+    {
+      "release": "hk-bday-2008",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2008",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "references": [
+        "https://hkmsg.blogspot.com/2012/11/walt-disneys-birthday-pin-2012-donald.html",
+        "https://www.disney-magical-kingdom-blog.com/2013/11/2013_24.html",
+        "https://hkmsg.blogspot.com/2017/11/2017_8.html"
+      ]
+    },
+    {
+      "release": "hk-bday-2009",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2009",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "references": [
+        "https://hkmsg.blogspot.com/2012/11/walt-disneys-birthday-pin-2012-donald.html",
+        "https://www.disney-magical-kingdom-blog.com/2013/11/2013_24.html",
+        "https://hkmsg.blogspot.com/2017/11/2017_8.html"
+      ]
+    },
+    {
+      "release": "hk-bday-2010",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2010",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "references": [
+        "https://hkmsg.blogspot.com/2012/11/walt-disneys-birthday-pin-2012-donald.html",
+        "https://www.disney-magical-kingdom-blog.com/2013/11/2013_24.html",
+        "https://hkmsg.blogspot.com/2017/11/2017_8.html"
+      ]
+    },
+    {
+      "release": "hk-bday-2011",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2011",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "references": [
+        "https://hkmsg.blogspot.com/2012/11/walt-disneys-birthday-pin-2012-donald.html",
+        "https://www.disney-magical-kingdom-blog.com/2013/11/2013_24.html",
+        "https://hkmsg.blogspot.com/2017/11/2017_8.html"
+      ]
+    },
+    {
+      "release": "hk-bday-2012",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2012-11",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "references": [
+        "https://hkmsg.blogspot.com/2012/11/walt-disneys-birthday-pin-2012-donald.html"
+      ],
+      "editionSize": 500
+    },
+    {
+      "release": "hk-bday-2013",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2013",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "references": [
+        "https://www.disney-magical-kingdom-blog.com/2013/11/2013_24.html"
+      ],
+      "editionSize": 500
+    },
+    {
+      "release": "hk-bday-2014",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2014-11",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "references": [
+        "https://hkmsg.blogspot.com/2014/11/2014_11.html"
+      ],
+      "editionSize": 500
+    },
+    {
+      "release": "hk-bday-2015",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2015-12",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "references": [
+        "https://hkmsg.blogspot.com/2015/12/"
+      ],
+      "editionSize": 500
+    },
+    {
+      "release": "hk-bday-2016",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2016",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "references": [
+        "https://hkmsg.blogspot.com/2016/"
+      ],
+      "editionSize": 500
+    },
+    {
+      "release": "hk-bday-2017",
+      "venue": "Hong Kong Disneyland",
+      "issued": "2017-11",
+      "channel": "retail",
+      "expected": 1,
+      "checked": "2026-12-28",
+      "references": [
+        "https://hkmsg.blogspot.com/2017/11/2017_8.html"
+      ],
+      "editionSize": 500
     },
     {
       "release": "seq-wis19-01-us",

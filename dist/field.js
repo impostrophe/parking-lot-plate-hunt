@@ -89,7 +89,7 @@ function override(on){
 // One registration entry for plates, parks and the direct Explore screen.
 // An existing worker can be active while its replacement is still staging.
 // The active worker reports its version and the actual route inventory.
-const offlineVersion='v53'
+const offlineVersion='v54'
 let offlineText='Checking the offline copy…',offlineMode='working',offlineCount=0,offlineTicket=0,retryJob
 let registering=false
 const watched=new WeakSet()
@@ -259,7 +259,7 @@ function parking(match){
  }
 }
 const find=menu.querySelector('.nearby-park button'),result=find.nextElementSibling
-menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.27 · <a href="/explore">Check for updates</a></div>')
+menu.insertAdjacentHTML('beforeend','<div class="fd-version">Plate Hunt 1.28 · <a href="/explore">Check for updates</a></div>')
 const hint='Check once or choose a place below.'
 find.textContent='◎ Current location'
 result.textContent=hint
@@ -1271,7 +1271,7 @@ function pinEditor(p){
  selectedPin=p
  const custom=!p||p.id.startsWith('u')
  show('pins',`${btn('shelf','‹ Gallery','fd-link')}
- ${p?`<div class="fd-feature">${token(p)}<h2>${esc(p.name)}</h2><p>${esc(p.set)} · ${esc(p.year)}<br>${p.count||0} collected ${p.count?' · Last added '+esc(p.last):''}</p></div>
+ ${p?`<div class="fd-feature">${token(p)}<h2>${esc(p.id.startsWith('w_hk-bday-')?galleryName(p):p.name)}</h2><p>${esc(seriesTerms(p.set))} · ${esc(p.year)}<br>${p.count||0} collected ${p.count?' · Last added '+esc(p.last):''}</p></div>
  <div class="fd-line">${btn('again','＋ One more','fd-main')}${p.count?btn('minus','− One','fd-alt'):''}</div>`:'<h2>Add a pin</h2>'}
  ${p?pinProvenance(p)+(p.photo?btn("checkPin","Compare a photo","fd-alt")+btn('inspections:'+p.id,'Inspections for this design ›','fd-link'):""):""}
  <form id="pin-form">${custom?`<label>Name<input name="title" required maxlength="160" value="${esc(p?.name)}"></label>
@@ -1479,6 +1479,23 @@ function seriesSymbol(p,seed){
  const [light,dark]=pinSwatches[specific??((seed^(seed>>>9))&7)]
  const metal=(path,fill)=>jewelPath(path,fill,'#5a332b',4.5)+jewelPath(path,fill,'#ffdb86',2.6)
  const num=(x,y,n)=>'<text x="'+x+'" y="'+y+'">'+n+'</text>'
+ const birthday=/^w_hk-bday-(\d{4})_pin$/.exec(p.id)
+ if(birthday){
+  const n=Number(birthday[1])
+  const [frost,fondant]=pinSwatches[(n-2005)%8]
+  const candle=x=>jewelPath('M'+x+' 26v-9','none','#fff7cc',4)+
+   jewelPath('M'+x+' 15q-6 -2 0 -10q6 8 0 10','#ff9949','#ffde69',1.7)
+  const tier=metal('M11 52V33Q11 25 36 25T61 33V52C61 63 11 63 11 52Z',fondant)
+  const icing=jewelPath('M11 35V32C11 20 61 20 61 32V36Q58 41 53 36Q50 32 46 35Q39 38 33 35Q28 33 24 37Q19 41 11 35Z',frost,'#fff2bd',1.8)
+  return brooch(metal('M5 52L67 52Q64 65 36 65T5 52Z',frost)+tier+icing+
+   [24,36,48].map(candle).join('')+num(36,55,birthday[1].slice(-2))+glint(9,21,4)+glint(62,44,3))
+ }
+ if(/^w_hk-(?:letter14_\w+|end14_alice)$/.test(p.id)){
+  const letter=p.id.endsWith('_alice')?'H':galleryName(p)[0]
+  return brooch(metal('M14 7H58L50 29H22Z',light)+jewelPath('M31 9H41V24H31Z','#fff4c9','none',0)+
+   metal('M36 16L59 29V52L36 66L13 52V29Z',dark)+jewelDot(36,41,19,light)+jewelDot(36,41,16,dark)+
+   num(36,48,esc(letter))+glint(55,27,4))
+ }
  if(release){
   const [,line,no,slot]=release
   if(line==='dd23'){
@@ -2552,6 +2569,25 @@ const pinVocabulary=[
  ['disney cruise line','dcl','ディズニー クルーズライン','迪士尼邮轮','迪士尼郵輪'],
  ['disney store','ディズニーストア','迪士尼商店'],
  ['tokyo','東京','东京'],['shanghai','上海'],['hong kong','hongkong','香港'],['paris','巴黎','パリ'],
+ ['autograph books','簽名簿','签名簿','簽名冊','签名册','サイン帳'],
+ ['name tags','名牌','姓名牌','name badges','nametags','name tag','name badge','nametag'],
+ ['lunar new year','chinese new year','農曆新年','农历新年','春節','春节','舊曆新年','新春','旧正月','cny'],
+ ['paint the night','迪士尼光影匯','迪士尼光影汇'],
+ ['anniversary','週年','周年'],['8th','八週年','八周年','第八週年','8週年','8周年'],
+ ['9th','九週年','九周年','第九週年','9週年','9周年'],
+ ['10th','十週年','十周年','第十週年','10週年','10周年'],
+ ['walts birthday','華特迪士尼生日','华特迪士尼生日','walt disney birthday','walt disneys birthday'],
+ ['birthday','生日','誕生日','anniversaire','cumpleanos'],
+ ['cast','演藝人員','演艺人员'],['jumbo','珍寶','珍宝'],
+ ['chip','鋼牙','钢牙'],['dale','大鼻'],['oswald','奧斯華','奥斯华','奥斯華','オズワルド'],
+ ['genie','精靈'],['elsa','愛莎','爱莎'],['anna','安娜'],['gelatoni','小東尼','小东尼'],
+ ['mike','大眼仔','米高華素基'],['sulley','毛毛'],['olaf','小白'],
+ ['peter pan','小飛俠','小飞侠'],['hook','鐵勾船長','铁钩船长'],
+ ['alice','愛麗絲','爱丽丝'],['lotso','勞蘇','劳苏','草莓熊'],['alien','綠色小人','绿色小人'],
+ ['cheshire cat','妙妙貓','妙妙猫','チェシャ猫'],['queen of hearts','紅心皇后','红心皇后'],
+ ['thumper','大腳','大脚'],['tinker bell','奇妙仙子'],['rex','抱抱龍','抱抱龙'],
+ ['toy story','反斗奇兵'],['figaro','阿飛','阿飞'],['nemo','MO仔','尼莫'],['bambi','班比'],
+ ['dopey','糊塗','糊涂'],['white rabbit','白兔先生'],['mad hatter','瘋帽子','疯帽子'],
  ['hidden mickey','隠れミッキー','隐藏米奇','隱藏米奇'],
  ['hidden disney','隠れディズニー','隐藏迪士尼','隱藏迪士尼'],
  ['game','ゲーム景品','景品','ゲーム','遊戲獎品','游戏奖品'],
@@ -2622,7 +2658,7 @@ const aliasPattern=(()=>{
 const normalizePinTerms=text=>text.replace(aliasPattern,(_,east,previous,west)=>
  (previous||'')+' '+pinSynonyms.get(east||west)+' ').replace(/\s+/g,' ').trim()
 const pinTokens=input=>{
- const text=normalizePinTerms(foldPinText(input).replace(/(\d{4})年(?=\d{1,2}月)/gu,'$1 '))
+ const text=normalizePinTerms(foldPinText(String(input||'').replace(/(\d)[,，](?=\d{3}(?!\d))/gu,'$1')).replace(/(\d{4})年/gu,'$1 ').replace(/(?:\ble|\blimited edition|限量發行|限量发行|限量版|限量)\s*(\d+)(?:枚)?/gu,(_,size)=>' edition'+size+' '))
  const focused=text.replace(/ピンバッジ|ピンバッチ|徽章|胸針|胸针/gu,' ').replace(/\s+/g,' ').trim()
  return focused||text
 }
@@ -2631,11 +2667,13 @@ function pinLookup(input){
  const full=raw===folded?raw:raw+' '+folded
  return /tokyo disney(?:land|sea)/.test(full)?full+' tokyo disney resort':full
 }
+// The span names a checklist. Only actual release years belong to an item.
+const seriesTerms=title=>title?.replace(/ \d{4}–\d{4}$/u,'')
 const pinSearchMemo=new WeakMap()
 function searchablePin(p){
  if(!pinSearchMemo.has(p)){
   const name=pinTokens(p.name)
-  const local=pinLookup([p.name,p.set,p.variant,p.board,...(previousNames.get(p.id)||[])].join(' '))
+  const local=pinLookup([p.name,seriesTerms(p.set),p.variant,p.board,...(previousNames.get(p.id)||[])].join(' '))
   const terms=marketTerms.get(p.id)?.map(r=>local+' '+r.terms)||[local+' '+p.year]
   pinSearchMemo.set(p,{name,terms,notes:p.notes?pinLookup(p.notes):''})
  }
@@ -2643,6 +2681,7 @@ function searchablePin(p){
 }
 function includesTerm(text,word){
  // #1 and 1月 should not also match #10 or 11月.
+ if(/^edition\d+$/.test(word))return (' '+text+' ').includes(' '+word+' ')
  if(word[0]==='#'&&/^#\d+$/.test(word))return (text+' ').includes(word+' ')
  if(word.endsWith('月')&&/^\d+月$/.test(word))return (' '+text).includes(' '+word)
  return text.includes(word)
@@ -2671,7 +2710,7 @@ for(const p of openIndex.records){
   if(!families.has(p.variantOf))families.set(p.variantOf,new Set())
   families.get(p.variantOf).add(p.id)
  }
- const terms=pinLookup([p.name,p.theme,p.variant,p.year,s.title,...(p.aliases||[]),
+ const terms=pinLookup([p.name,p.theme,p.variant,p.year,seriesTerms(s.title),d?.editionSize?'edition'+d.editionSize:'',...(p.aliases||[]),
   ...(d?[releaseNames[d.channel],d.issued,monthTerms(d.issued),...venuesFor(d),...(d.number?['#'+d.number,'#'+String(d.number).padStart(2,'0'),'series '+d.number]:[])]:[s.region])].join(' '))
  if(!marketTerms.has(p.id))marketTerms.set(p.id,[])
  marketTerms.get(p.id).push({terms,places:d?venuesFor(d):[s.region]})
@@ -2696,11 +2735,12 @@ function galleryTheme(p){
  return prefix&&p.set.startsWith(prefix)?p.set.slice(prefix.length):p.set?.split(' · ').at(-1)
 }
 function gallerySet(p){
- const label=galleryTheme(p)
+ const label=seriesTerms(galleryTheme(p))
  const yr=year&&!year.endsWith('s')?year:p.year
  return label.endsWith(' '+yr)?label.slice(0,-yr.length-1):label
 }
 const galleryName=p=>{
+ if(p.id?.startsWith('w_hk-bday-'))return p.name.replace(/^\d{4} · /,'')
  const prefix=galleryTheme(p)+' · '
  return wordsForPin.has(p.id)&&p.name.startsWith(prefix)?p.name.slice(prefix.length):p.name
 }
